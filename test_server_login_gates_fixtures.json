@@ -1,0 +1,917 @@
+{
+ "calls": [
+  "FindFile_V30",
+  "FindFile_V40",
+  "GET1002_ch1",
+  "GET1004_ch1",
+  "GET1040_ch1",
+  "GET1067_ch1",
+  "GET1067_ch2",
+  "GET3237_ch1",
+  "GET_DEVICECFG_V40",
+  "GET_HDCFG_V40",
+  "GetFileByTime_V40",
+  "SET1003_ch1",
+  "SET1005_ch1",
+  "SET1041_ch1",
+  "SET1068_ch1",
+  "SET1068_ch2",
+  "SET3238_ch1",
+  "ability1",
+  "ability14",
+  "ability8",
+  "ability9",
+  "stdxml_services"
+ ],
+ "changed_bits": {
+  "63.0": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "666ca03908b7a87c5afd3ad9b9c3fa31422f57a1097855206d54ddf628f403f3",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "63.1": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "c9ae28b01c369d9c3275bbdf97e7483d5341534928fb296b6dc532575c4e5988",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "63.2": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "aa562acbae5e0000a0109d9eb6dde2f86d22153ac8b51f78bc50e77a88619803",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "63.3": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "468388783d399a65f76e14643b081229a6e5258ec8dbdc20614b9e16941eb49f",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "63.4": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "af37cdaad1f253904c2da7d038a10bae6fdd87c41b50f14a3e24520c165daeda",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "63.5": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "4a7535bb05772909a730793b4fbf830e3dc35fcef9f832a29ccdbdb6811960aa",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "63.6": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "a92fc2160422fe2024a2143dcdc89421d4aed1a1d0c484793f9aa3f9f2f37174",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "63.7": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "accffb2fcdb8e18477b4c24bb261a3933f394587545a32df23cb03b8a71cac3f",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "64.0": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "03777fe48a1cd0ab3e23d27488310bfa95b57e4aca8927f4eae606fe72199bca",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "64.1": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "bee52578c2696f9378c22af6e6bfabd1b62e28e393caa9ae3ed6b4815bbf69fe",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "64.2": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "0eb718c152a89266e16b93e8c03e79f1b54c33e90c75cfa83fa59a46a987731a",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "64.3": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "e947483058e2bf49fffaff51642d0419ffeb9ece5e426b102b4d11408d494dc4",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "64.4": {
+   "calls": [
+    "GET_DEVICECFG_V40",
+    "GET_HDCFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "0aca07df87435b81b985ef59c49ae1df5e21ae5cf20f8fdcd53d0bfc6f24309f",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    },
+    "GET_HDCFG_V40": {
+     "error": 6,
+     "ok": 0,
+     "output_sha256": null,
+     "requests": [
+      [
+       1138969,
+       1660944386,
+       36,
+       65535,
+       "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+      ]
+     ],
+     "returned": 4294967295
+    }
+   }
+  },
+  "64.5": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "f0e11089237d77b2ed27f810183a40a159c8f401f5260e066d1c3d2a580ac8eb",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "64.6": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "7cf89be8f327f3aad418eea374f36ba44d2d73eefcbe892e90aedd4d107de1d8",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "64.7": {
+   "calls": [
+    "GET_DEVICECFG_V40"
+   ],
+   "result": {
+    "GET_DEVICECFG_V40": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "b2eb608da4279f61b85030e41d90cdb29de55ced6c85fb1c803eb29280717e47",
+     "requests": [
+      [
+       1118402,
+       1660944384,
+       32,
+       0,
+       "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+     ],
+     "returned": 180
+    }
+   }
+  },
+  "65.3": {
+   "calls": [
+    "GET1067_ch1",
+    "GET1067_ch2",
+    "SET1068_ch1",
+    "SET1068_ch2"
+   ],
+   "result": {
+    "GET1067_ch1": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "a5bea0d7a2049e4acce658db7fdd620c1cab483f7a936d49d8576f745cc95179",
+     "requests": [
+      [
+       1118358,
+       1660944386,
+       36,
+       1,
+       "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d"
+      ]
+     ],
+     "returned": 152
+    },
+    "GET1067_ch2": {
+     "error": 0,
+     "ok": 1,
+     "output_sha256": "a5bea0d7a2049e4acce658db7fdd620c1cab483f7a936d49d8576f745cc95179",
+     "requests": [
+      [
+       1118358,
+       1660944386,
+       36,
+       2,
+       "433ebf5bc03dffa38536673207a21281612cef5faa9bc7a4d5b9be2fdb12cf1a"
+      ]
+     ],
+     "returned": 152
+    },
+    "SET1068_ch1": {
+     "error": 0,
+     "ok": 1,
+     "requests": [
+      [
+       1118357,
+       1660944386,
+       184,
+       1,
+       "1b504701d43b964690201edea108fa49c65a9de8ab22411fbed9664fec667ad6"
+      ]
+     ]
+    },
+    "SET1068_ch2": {
+     "error": 0,
+     "ok": 1,
+     "requests": [
+      [
+       1118357,
+       1660944386,
+       184,
+       2,
+       "be2f5f1d85638d3bcc1865c12a6620edc2d796ba3e9817f2b80194813e1cfae5"
+      ]
+     ]
+    }
+   }
+  },
+  "79.0": {
+   "calls": [
+    "stdxml_services"
+   ],
+   "result": {
+    "stdxml_services": {
+     "error": 23,
+     "ok": 0,
+     "output_sha256": null,
+     "requests": [],
+     "returned": 0
+    }
+   }
+  }
+ },
+ "login_body_size": 252,
+ "login_refused_bits": [
+  [
+   73,
+   6
+  ]
+ ],
+ "loopback_peer_only": true,
+ "reference": {
+  "FindFile_V30": {
+   "error": null,
+   "handle_valid": true,
+   "requests": [
+    [
+     1118272,
+     1660944384,
+     180,
+     0,
+     "30bc35cd7e25d696c1422f0509938bd0e17801b77b8dbd501bb470cc18db2b1a"
+    ]
+   ],
+   "results": [
+    {
+     "card": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+     "end": [
+      2026,
+      5,
+      4,
+      10,
+      1,
+      0
+     ],
+     "locked": 97,
+     "name": "ch01_0001.mp4",
+     "size": 74565,
+     "start": [
+      2026,
+      5,
+      4,
+      10,
+      0,
+      0
+     ],
+     "state": 1000,
+     "type": 132
+    },
+    {
+     "card": "0000000000000000000000000000000000000000000000000000000000000000",
+     "end": [
+      2026,
+      5,
+      4,
+      10,
+      5,
+      0
+     ],
+     "locked": 0,
+     "name": "ch01_0002.mp4",
+     "size": 424090,
+     "start": [
+      2026,
+      5,
+      4,
+      10,
+      1,
+      0
+     ],
+     "state": 1000,
+     "type": 132
+    },
+    {
+     "state": 1003
+    }
+   ]
+  },
+  "FindFile_V40": {
+   "error": null,
+   "handle_valid": true,
+   "requests": [
+    [
+     1118272,
+     1660944384,
+     180,
+     0,
+     "30bc35cd7e25d696c1422f0509938bd0e17801b77b8dbd501bb470cc18db2b1a"
+    ]
+   ],
+   "results": [
+    {
+     "card": "4142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60",
+     "end": [
+      2026,
+      5,
+      4,
+      10,
+      1,
+      0
+     ],
+     "index": 0,
+     "locked": 97,
+     "name": "ch01_0001.mp4",
+     "quick": 99,
+     "size": 74565,
+     "start": [
+      2026,
+      5,
+      4,
+      10,
+      0,
+      0
+     ],
+     "state": 1000,
+     "stream": 100,
+     "type": 0
+    },
+    {
+     "card": "0000000000000000000000000000000000000000000000000000000000000000",
+     "end": [
+      2026,
+      5,
+      4,
+      10,
+      5,
+      0
+     ],
+     "index": 0,
+     "locked": 0,
+     "name": "ch01_0002.mp4",
+     "quick": 0,
+     "size": 424090,
+     "start": [
+      2026,
+      5,
+      4,
+      10,
+      1,
+      0
+     ],
+     "state": 1000,
+     "stream": 0,
+     "type": 132
+    },
+    {
+     "state": 1003
+    }
+   ]
+  },
+  "GET1002_ch1": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "a125e9836b6cef369bbc8fcf1da889f38e5d5d9752a95b00ace2c8a22e9f1aee",
+   "requests": [
+    [
+     1114128,
+     1660944386,
+     36,
+     1,
+     "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d"
+    ]
+   ],
+   "returned": 7752
+  },
+  "GET1004_ch1": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "1a532095a32ac2560494f49a1a3d886ca5f1828062feb5deb68017dc79cd3d43",
+   "requests": [
+    [
+     1114144,
+     1660944386,
+     36,
+     1,
+     "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d"
+    ]
+   ],
+   "returned": 508
+  },
+  "GET1040_ch1": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "c8db10205613b71ab086240a02d0a60ad7c20c7c107d5b787dcaaeae7456bcec",
+   "requests": [
+    [
+     1114176,
+     1660944386,
+     36,
+     1,
+     "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d"
+    ]
+   ],
+   "returned": 116
+  },
+  "GET1067_ch1": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "a5bea0d7a2049e4acce658db7fdd620c1cab483f7a936d49d8576f745cc95179",
+   "requests": [
+    [
+     1118358,
+     1660944386,
+     32,
+     1,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+   ],
+   "returned": 152
+  },
+  "GET1067_ch2": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "a5bea0d7a2049e4acce658db7fdd620c1cab483f7a936d49d8576f745cc95179",
+   "requests": [
+    [
+     1118358,
+     1660944386,
+     32,
+     2,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+   ],
+   "returned": 152
+  },
+  "GET3237_ch1": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "4299b0653f973e7c1449f4db288b857dcf48ef54a9742dc9d249d0b01e292e86",
+   "requests": [
+    [
+     1126438,
+     1660944386,
+     36,
+     1,
+     "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d"
+    ]
+   ],
+   "returned": 68
+  },
+  "GET_DEVICECFG_V40": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "e17d389a26c2dd4d8959c0c8bc2f3efdfdbff7d8f5117113b921da96b9a621e7",
+   "requests": [
+    [
+     1118402,
+     1660944384,
+     32,
+     0,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+   ],
+   "returned": 180
+  },
+  "GET_HDCFG_V40": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "df659bf04b70b52b328a1314b44e1c9b8769a3ddc4a633260815620937a82688",
+   "requests": [
+    [
+     1118288,
+     1660944384,
+     32,
+     0,
+     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+   ],
+   "returned": 4760
+  },
+  "GetFileByTime_V40": {
+   "error": null,
+   "file_sha256": "43bde13b6e62f90c212754e93b49ce9f7c9915b552789789e0b6a3f40d8996c9",
+   "handle_valid": true,
+   "requests": [
+    [
+     196866,
+     1660944384,
+     96,
+     0,
+     "d7d5d658939ac6dcde3e6fac880bb0b2adcd1d0c505d0d05cb9f1fb6fcefa17a"
+    ],
+    [
+     196867,
+     1660944384,
+     36,
+     0,
+     "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    ]
+   ],
+   "start_ok": true
+  },
+  "SET1003_ch1": {
+   "error": 0,
+   "ok": 1,
+   "requests": [
+    [
+     1114129,
+     1660944386,
+     2004,
+     1,
+     "bec3ae152ea9419e757f7c2c9602e74e5314192b300f9c2aa6315349f8fa861f"
+    ]
+   ]
+  },
+  "SET1005_ch1": {
+   "error": 0,
+   "ok": 1,
+   "requests": [
+    [
+     1114145,
+     1660944386,
+     544,
+     1,
+     "8d85d8e0847b0eb7769069cd2ef7b49704844f93cafce8306f72b6349468dd93"
+    ]
+   ]
+  },
+  "SET1041_ch1": {
+   "error": 0,
+   "ok": 1,
+   "requests": [
+    [
+     1114177,
+     1660944386,
+     152,
+     1,
+     "c13faf62f0d62a06e7a4b690b0308294b4ce8858bfcb0382e655ad23ba1b374e"
+    ]
+   ]
+  },
+  "SET1068_ch1": {
+   "error": 0,
+   "ok": 1,
+   "requests": [
+    [
+     1118357,
+     1660944386,
+     184,
+     1,
+     "4d02e83a71b9356d8453aa7ab48d17f64b99f4a99a1b909279afdd9261d8d6db"
+    ]
+   ]
+  },
+  "SET1068_ch2": {
+   "error": 0,
+   "ok": 1,
+   "requests": [
+    [
+     1118357,
+     1660944386,
+     184,
+     2,
+     "4d02e83a71b9356d8453aa7ab48d17f64b99f4a99a1b909279afdd9261d8d6db"
+    ]
+   ]
+  },
+  "SET3238_ch1": {
+   "error": 0,
+   "ok": 1,
+   "requests": [
+    [
+     1126439,
+     1660944386,
+     104,
+     1,
+     "7a62e15c290ff1d6a8b325f3ab9a557775fd4df709e559fc84c35d0b2d86b25f"
+    ]
+   ]
+  },
+  "ability1": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "7735ce1954b889aedb021f6f88ae91268589dca602a6ff5d85f54269220959e9",
+   "requests": [
+    [
+     69632,
+     1660944384,
+     36,
+     0,
+     "b40711a88c7039756fb8a73827eabe2c0fe5a0346ca7e0a104adc0fc764f528d"
+    ]
+   ]
+  },
+  "ability14": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "cf3012de77bd7bec48a3fa3d48230facdd8a57a505e64c2da315d3b0626fd55b",
+   "requests": [
+    [
+     69632,
+     1660944384,
+     109,
+     0,
+     "44e6f8c312d8bbbc6be2c0774578b1ca93b88c8992963db33a74a8063dc6b86e"
+    ]
+   ]
+  },
+  "ability8": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "5a8f720ceff497fd571eedc817f845d192005b1adee397b7dc86c195f4fbbf56",
+   "requests": [
+    [
+     69632,
+     1660944384,
+     233,
+     0,
+     "1686465a639888ea26d4e64e7eacb5c59664416328ac9fa4ae417311ed31f690"
+    ]
+   ]
+  },
+  "ability9": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "b83ff4c1f431f3891d78527aa9ab3f35ff553f66dece20872e118cb208b7bd84",
+   "requests": [
+    [
+     69632,
+     1660944384,
+     107,
+     0,
+     "bfe53e508298c3bfd24ea2346e1bd63ef4102f8450113f7898fa09a22522b519"
+    ]
+   ]
+  },
+  "stdxml_services": {
+   "error": 0,
+   "ok": 1,
+   "output_sha256": "31e4ad9d88262318792cce5ce4d16f29dffe25552e0bcaa9c5438891289e9323",
+   "requests": [
+    [
+     1142784,
+     1660944384,
+     108,
+     0,
+     "9af5e0309bc180e22e877498096abf5d8292563a85eee224dd35848f69397433"
+    ]
+   ],
+   "returned": 37
+  }
+ },
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "synthetic_only": true
+}

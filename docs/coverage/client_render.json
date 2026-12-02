@@ -1,0 +1,282 @@
+[
+ {
+  "name": "NET_DVR_CapturePicture",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Frame of the received stream decoded by the local FFmpeg (capture_preview_frame / capture_frame, BMP or JPEG); unit tests with a fake FFmpeg, optional real-FFmpeg test. The last decodable frame of the retained bytes, not the frame PlayCtrl is displaying.",
+  "module": "camera_native_preview_client.capture_frame",
+  "blocker": "Not SDK-compared (client-side decoding/rendering has no wire form); real-FFmpeg test runs only when FFmpeg is configured."
+ },
+ {
+  "name": "NET_DVR_CapturePictureBlock",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "As CapturePicture (JPEG or BMP selectable per call instead of SetCapturePictureMode).",
+  "module": "camera_native_preview_client.capture_frame",
+  "blocker": "Not SDK-compared (client-side decoding/rendering has no wire form); real-FFmpeg test runs only when FFmpeg is configured."
+ },
+ {
+  "name": "NET_DVR_CapturePictureBlock_New",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "As CapturePictureBlock, image returned in memory.",
+  "module": "camera_native_preview_client.capture_frame",
+  "blocker": "Not SDK-compared (client-side decoding/rendering has no wire form); real-FFmpeg test runs only when FFmpeg is configured."
+ },
+ {
+  "name": "NET_DVR_CapturePicture_V50",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "As CapturePicture, image returned in memory.",
+  "module": "camera_native_preview_client.capture_frame",
+  "blocker": "Not SDK-compared (client-side decoding/rendering has no wire form); real-FFmpeg test runs only when FFmpeg is configured."
+ },
+ {
+  "name": "NET_DVR_CapturePlaybackPictureBlock",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "capture_frame on playback/downloaded PS bytes (e.g. native SD download output) with the local FFmpeg.",
+  "module": "camera_native_preview_client.capture_frame",
+  "blocker": "Not SDK-compared (client-side decoding/rendering has no wire form); real-FFmpeg test runs only when FFmpeg is configured."
+ },
+ {
+  "name": "NET_DVR_CapturePlaybackPictureBlock_New",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "As CapturePlaybackPictureBlock, image returned in memory.",
+  "module": "camera_native_preview_client.capture_frame",
+  "blocker": "Not SDK-compared (client-side decoding/rendering has no wire form); real-FFmpeg test runs only when FFmpeg is configured."
+ },
+ {
+  "name": "NET_DVR_ClientGetVideoEffect",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "Client-side PlayCtrl picture adjustment of the decoded image not implemented."
+ },
+ {
+  "name": "NET_DVR_ClientGetframeformat",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "ATM/POS transaction-overlay frame format: the sampled cameras declare no ATM capability (camera-capability-audit.json).",
+  "module": "",
+  "blocker": "Needs an ATM/POS-capable device."
+ },
+ {
+  "name": "NET_DVR_ClientGetframeformat_V30",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "ATM/POS transaction-overlay frame format: not declared by the sampled cameras.",
+  "module": "",
+  "blocker": "Needs an ATM/POS-capable device."
+ },
+ {
+  "name": "NET_DVR_ClientSetVideoEffect",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "Client-side PlayCtrl picture adjustment not implemented."
+ },
+ {
+  "name": "NET_DVR_ClientSetframeformat",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "ATM/POS transaction-overlay frame format: not declared by the sampled cameras.",
+  "module": "",
+  "blocker": "Needs an ATM/POS-capable device."
+ },
+ {
+  "name": "NET_DVR_ClientSetframeformat_V30",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "ATM/POS transaction-overlay frame format: not declared by the sampled cameras.",
+  "module": "",
+  "blocker": "Needs an ATM/POS-capable device."
+ },
+ {
+  "name": "NET_DVR_CloseSound",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "Exclusive sound mode not implemented (see OpenSound)."
+ },
+ {
+  "name": "NET_DVR_CloseSoundShare",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Browser equivalent: the same listen toggle mutes the tiles (site/video.js).",
+  "module": "site/video.js",
+  "blocker": "Browser behaviour, not an SDK API; volume/exclusive mode missing."
+ },
+ {
+  "name": "NET_DVR_GetPlayBackOsdTime",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12, NET_DVR_TIME left untouched, on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. For a frame time OsdClock gives a PTS-anchored approximation (not the camera OSD). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window PlayCtrl answered error 502 (no decodable frame in the synthetic stream)."
+ },
+ {
+  "name": "NET_DVR_GetPlayBackPlayerIndex",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): -1 with error 12 on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window the SDK returned PlayCtrl port 0 on the playback handle."
+ },
+ {
+  "name": "NET_DVR_GetRealPlayOsdTime",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12, NET_DVR_TIME left untouched, on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. For a frame time OsdClock gives a PTS-anchored approximation (not the camera OSD). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window PlayCtrl answered error 502 (no decodable frame in the synthetic stream)."
+ },
+ {
+  "name": "NET_DVR_GetRealPlayerIndex",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): -1 with error 12 on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window the SDK returned PlayCtrl port 0."
+ },
+ {
+  "name": "NET_DVR_OpenSound",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "Exclusive single-window sound is not implemented; the browser toggle unmutes all tiles (share mode only)."
+ },
+ {
+  "name": "NET_DVR_OpenSoundShare",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Browser equivalent, not Python: the live view plays camera audio in the browser through the listen toggle (site/video.js, video.muted per tile, all tiles together = shared sound).",
+  "module": "site/video.js",
+  "blocker": "Browser behaviour, not an SDK API; volume/exclusive mode missing."
+ },
+ {
+  "name": "NET_DVR_PlayBackByNameLocDisplay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "(lUserID, name): 0x30301 + the name bytes up to the NUL (0..1000 bytes and an unterminated 8 KiB buffer sent whole, no padding); one short connection per call; status 1 TRUE, body 43, status 0/2/13/closed -> 9/2/23/9; NULL 17, unknown user 47. Native loc_display_by_name behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Plays on the device local video output; no physical check."
+ },
+ {
+  "name": "NET_DVR_PlayBackByTimeLocDisplay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "(lUserID, channel, start, stop): the same 0x30301 with channel BE32 + start + stop (six BE32 words each); refused locally (17) unless the dates are real Gregorian dates (29 February only in leap years), hour 0..24, minute and second 0..59 and stop >= start in time order; any year and any channel sent; replies as by name. Structure-pointer shapes refused (17). Native loc_display_by_time (datetime inputs, stop >= start) behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Plays on the device local video output; no physical check."
+ },
+ {
+  "name": "NET_DVR_PlayBackSurfaceChanged",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): 0 with error 0 on the playback handle, -1 with error 12 on the preview and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window -1/12 on the playback handle."
+ },
+ {
+  "name": "NET_DVR_PlayControlLocDisplay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "(lUserID, code): codes 5, 6, 7, 8, 18, 19 send 0x30303, 0x30304, 0x30306, 0x30305, 0x30308, 0x30307 with no tail; every other code 0..255 and the large values tried are refused locally (17); extra arguments change nothing; replies as by name. Native loc_display_control behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Meaning of the codes not documented publicly; no physical check."
+ },
+ {
+  "name": "NET_DVR_RealPlaySurfaceChanged",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): -1 with error 12 (window argument NULL or a window) on every handle; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window still -1/12 (no Direct3D surface)."
+ },
+ {
+  "name": "NET_DVR_RefreshPlay",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12 on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window: FALSE/12 on the preview handle, FALSE/502 on the playback handle."
+ },
+ {
+  "name": "NET_DVR_RenderPrivateData",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12 for the argument sets tried on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. private_data() extracts the private-stream (0xBD) PES without drawing (content not decoded). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window TRUE on the preview handle (PlayCtrl overlay)."
+ },
+ {
+  "name": "NET_DVR_RenderPrivateDataEx",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12 for the argument sets tried on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. private_data() extracts the private-stream (0xBD) PES without drawing (content not decoded). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window TRUE for (1, 1, 1) and FALSE/501 for (2, 0, 0) on the preview handle."
+ },
+ {
+  "name": "NET_DVR_RigisterDrawFun",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "GDI draw callback on an SDK play window: no SDK window rendering exists."
+ },
+ {
+  "name": "NET_DVR_RigisterPlayBackDrawFun",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "GDI draw callback on an SDK play window: no SDK window rendering exists."
+ },
+ {
+  "name": "NET_DVR_SetAudioMode",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "No exclusive/shared mode switch; browser plays all tiles while listening."
+ },
+ {
+  "name": "NET_DVR_SetPlayerBufNumber",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "PlayCtrl decode buffer count: no PlayCtrl player."
+ },
+ {
+  "name": "NET_DVR_StopLocDisplayPlay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "(lUserID): 0x3030b, no tail; replies as PlayBackByNameLocDisplay; unknown user 47. Native stop_loc_display behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "No physical check."
+ },
+ {
+  "name": "NET_DVR_ThrowBFrame",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "PlayCtrl B-frame dropping: no PlayCtrl player."
+ },
+ {
+  "name": "NET_DVR_Volume",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No equivalent.",
+  "module": "",
+  "blocker": "No volume control in the browser view or in Python."
+ }
+]

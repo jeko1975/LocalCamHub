@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-26",
+  "SDK_command": 3237,
+  "wire_GET": "0x113026",
+  "scope": "Read-only real SDK/native configuration comparison, default first channel",
+  "matches": [
+    {
+      "family": "C6N",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 68,
+      "configured_volume_equal": true,
+      "reserved_bytes_equal_and_zero": 63,
+      "direct_raw_volume_SDK_comparison": true,
+      "report_sha256": "301186b76a630ba0d3555d420be35126021a0baff2aad4bd655eaa94af137b07"
+    },
+    {
+      "family": "H8c",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 68,
+      "configured_volume_equal": true,
+      "reserved_bytes_equal_and_zero": 63,
+      "direct_raw_volume_SDK_comparison": true,
+      "report_sha256": "aba5b9aa352a2b31159d7776e89b189a2ceef8d7e95ea1ec0d55be52ef0f694d"
+    },
+    {
+      "family": "C90",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 68,
+      "configured_volume_equal": true,
+      "reserved_bytes_equal_and_zero": 63,
+      "direct_raw_volume_SDK_comparison": true,
+      "report_sha256": "06fbba0cbe88e54c16d985e69b6a93db92b0ed83a60b9c0fc5e34c2bd035c2fb"
+    }
+  ],
+  "explicit_second_lens_verified": false,
+  "physical_SET_or_sound": false,
+  "acoustic_output_or_hardware_availability_verified": false,
+  "private_values_saved": false,
+  "full_function_contract_verified": false,
+  "production_changed": false,
+  "limits": [
+    "Only one installed sample per family; not all firmware/channel/error modes",
+    "Read equality is not physical loudspeaker or volume application verification"
+  ]
+}

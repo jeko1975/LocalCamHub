@@ -1,0 +1,223 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect LocalCamHub",
+        "description": "Use the LAN HTTPS address of the LocalCamHub gateway and an API v1 token created on the server. TLS verification cannot be turned off.",
+        "data": {
+          "url": "Gateway URL",
+          "token": "API v1 token",
+          "tls_mode": "Certificate verification"
+        },
+        "data_description": {
+          "url": "For example https://192.168.1.200:9443 (no path).",
+          "token": "Create it in LocalCamHub under Functions > Integrations. Required: cameras:read. Useful: snapshot, live:view, events:read, diagnostics:read; ptz and plates:read only if needed.",
+          "tls_mode": "Pin the SHA-256 fingerprint, or paste the server certificate (PEM)."
+        }
+      },
+      "fingerprint": {
+        "title": "Certificate fingerprint",
+        "description": "Read the SHA-256 fingerprint ON THE SERVER (see docs/SMART_HOME.md) and type it here. The certificate presented at {url} has fingerprint:\n\n`{presented}`\n\nIf they differ, stop: someone else is answering.",
+        "data": {
+          "fingerprint": "SHA-256 fingerprint read on the server"
+        }
+      },
+      "certificate": {
+        "title": "Server certificate",
+        "description": "Paste the PEM certificate of {url} (server.crt, public part only). It becomes the only trusted root for this connection.",
+        "data": {
+          "ca_pem": "Certificate (PEM)"
+        }
+      },
+      "reconfigure": {
+        "title": "Update address or certificate",
+        "description": "Use this after the yearly certificate renewal or if the server changed address.",
+        "data": {
+          "url": "Gateway URL",
+          "tls_mode": "Certificate verification"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New token",
+        "description": "The token for {url} was rejected. Create a new one on the server.",
+        "data": {
+          "token": "API v1 token"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Use an https:// address without path, for example https://192.168.1.200:9443.",
+      "invalid_auth": "Token rejected.",
+      "missing_scope": "The token lacks the cameras:read scope.",
+      "cannot_connect": "Cannot reach the gateway.",
+      "tls_mismatch": "The server certificate does not match the pinned one.",
+      "invalid_fingerprint": "A SHA-256 fingerprint has 64 hex digits.",
+      "fingerprint_mismatch": "The fingerprint you typed differs from the one presented on the network.",
+      "invalid_certificate": "Not a valid PEM certificate (never paste the private key).",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This LocalCamHub server is already configured.",
+      "reauth_successful": "Token updated.",
+      "reconfigure_successful": "Connection updated.",
+      "wrong_server": "This is a different LocalCamHub server."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "LocalCamHub options",
+        "data": {
+          "push": "Updates",
+          "motion_off_delay": "Motion off delay",
+          "plates": "Licence plate events"
+        },
+        "data_description": {
+          "push": "Event stream (recommended), signed webhook to Home Assistant, or polling only (no motion).",
+          "motion_off_delay": "Seconds without new motion before the sensor turns off.",
+          "plates": "Personal data: creates plate event entities and localcamhub_plate events. Needs plates:read and plates enabled for the token's user. Off by default."
+        }
+      },
+      "webhook": {
+        "title": "Webhook for LocalCamHub",
+        "description": "In LocalCamHub (Functions > Integrations > Webhook) allow this destination and create a webhook with this URL, events motion (and plate if enabled) and the same token:\n\n{webhook_url}\n\nThen paste here the secret (whsec_...) that LocalCamHub shows once. The webhook accepts only requests from the local network. A Home Assistant running on the LocalCamHub server itself cannot receive webhooks: use the event stream.",
+        "data": {
+          "webhook_secret": "Webhook secret (whsec_...)"
+        }
+      }
+    },
+    "error": {
+      "invalid_webhook_secret": "The secret starts with whsec_ and is shown by LocalCamHub when the webhook is created."
+    }
+  },
+  "selector": {
+    "tls_mode": {
+      "options": {
+        "fingerprint": "SHA-256 fingerprint (pinning)",
+        "certificate": "Server certificate (PEM)"
+      }
+    },
+    "push": {
+      "options": {
+        "sse": "Event stream (SSE)",
+        "webhook": "Signed webhook",
+        "polling": "Polling only"
+      }
+    },
+    "direction": {
+      "options": {
+        "up": "Up",
+        "down": "Down",
+        "left": "Left",
+        "right": "Right",
+        "up_left": "Up left",
+        "up_right": "Up right",
+        "down_left": "Down left",
+        "down_right": "Down right",
+        "zoom_in": "Zoom in",
+        "zoom_out": "Zoom out"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "motion": {
+        "name": "Motion"
+      },
+      "online": {
+        "name": "Connected"
+      },
+      "recording": {
+        "name": "Recording"
+      },
+      "event_stream": {
+        "name": "Event stream"
+      },
+      "engine": {
+        "name": "Video engine"
+      }
+    },
+    "event": {
+      "plate": {
+        "name": "Licence plate",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "plate_recognized": "Plate recognised"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "archive_free": {
+        "name": "Archive free space"
+      },
+      "archive_quota": {
+        "name": "Continuous recording quota"
+      },
+      "archive_disk_usage": {
+        "name": "Archive disk usage"
+      },
+      "archive_errors": {
+        "name": "Archive copy errors"
+      }
+    }
+  },
+  "exceptions": {
+    "ptz_not_allowed": {
+      "message": "{entity} cannot be moved with this token."
+    },
+    "unknown_preset": {
+      "message": "Preset {preset} does not exist on this camera."
+    }
+  },
+  "issues": {
+    "tls_mismatch": {
+      "title": "LocalCamHub certificate changed",
+      "description": "The certificate presented by {url} no longer matches the pinned one. If you renewed it on the server, verify the new fingerprint there and use Reconfigure. Otherwise do not proceed."
+    },
+    "server_changed": {
+      "title": "LocalCamHub identity changed",
+      "description": "{url} answers with a different server identifier. This happens when the gateway certificate is regenerated. Verify the new fingerprint on the server and use Reconfigure."
+    }
+  },
+  "services": {
+    "ptz_move": {
+      "name": "PTZ move",
+      "description": "Moves a LocalCamHub camera briefly in one direction (the camera stops by itself).",
+      "fields": {
+        "direction": {
+          "name": "Direction",
+          "description": "Movement or zoom direction."
+        },
+        "speed": {
+          "name": "Speed",
+          "description": "From 0.1 to 1."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Seconds, from 0.1 to 0.5."
+        }
+      }
+    },
+    "ptz_stop": {
+      "name": "PTZ stop",
+      "description": "Stops PTZ movement."
+    },
+    "ptz_home": {
+      "name": "PTZ home",
+      "description": "Moves the camera to its home position."
+    },
+    "ptz_preset": {
+      "name": "PTZ preset",
+      "description": "Moves the camera to a stored preset.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "Preset identifier, as listed in the camera's presets attribute."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+Portions of camera_native_auth.py are adapted from:
+RenierM26/pyEzvizApi, pyezvizapi/hcnetsdk.py
+https://github.com/RenierM26/pyEzvizApi
+Revision: 605e5bad78b073984cf466b9f2ca6d9e5beb7ba8
+Copyright: pyEzvizApi contributors. Licensed under Apache License, Version 2.0.
+
+Changes by LocalCamHub contributors, 2026-10-23: extracted only the four-round
+device command-authentication helpers, removed unrelated SDK/cloud/media APIs,
+replaced project-specific validation exceptions, and added a narrow wrapper.
+The upstream implementation is the interoperability reference for login frames.
+
+Portions of camera_native_auth_sdk.py are adapted from the same file at revision
+06d7783509da10ced86cd04c1ae842a996b08070 (Apache License, Version 2.0): the
+command-auth MAC mask term (_hcnetsdk_command_port_auth_mask). Changes by LocalCamHub
+contributors, 2026-11-27: standalone helper with generic validation errors; the time,
+base and seed terms around it were measured black-box by LocalCamHub contributors.
+No proprietary SDK, vendor headers, keys, credentials or captured frames included.
+
+Portions of camera_native_stream_header.py and the hex fixtures in
+test_stream_remux_fixtures.json are adapted from the same project at revision
+57be4a4fd27bbd50237cf7ceeecd2d9c2f34f772 (Apache License, Version 2.0):
+pyezvizapi/streaming/media/header.py (IMKH v1.1 layout and codec codes),
+pyezvizapi/streaming/local/packets.py and payloads.py (length-prefixed IDMX/RTP
+records, 55667788 sentinel, 0x0D shim) and tests/fixtures/stream/mpeg_ps_h264.hex and
+x80_idmx_hevc.hex (synthetic fixtures, PR #287). Changes by LocalCamHub contributors,
+2026-11-27: standalone fail-closed helpers, strict sequential record reader without the
+upstream sentinel-scanning resynchronisation, fixtures re-encoded as hex strings.
+
+camera_native_auth.py, 2026-11-27 (LocalCamHub contributors): timed_addend and
+word_elapsed follow the rule "addend = session id + seconds since login" of
+pyezvizapi/streaming/local/hcnetsdk/protocol_types/framing.py (HcNetSdkCommandPortControlTemplate
+.to_frame, addend_delta) at revision 57be4a4fd27bbd50237cf7ceeecd2d9c2f34f772 (Apache
+License, Version 2.0). Re-implemented, no upstream code copied; the elapsed term was
+checked against the original SDK on a loopback bench (tools/native_timed_word_bench.py).

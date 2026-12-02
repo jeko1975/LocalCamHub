@@ -1,0 +1,2647 @@
+{
+ "loopback_peer_only": true,
+ "synthetic_only": true,
+ "no_camera_contacted": true,
+ "DLL_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "method": "tools/maintenance_sdk_capture.py survey_get/survey_set",
+ "compared_fields": "tail, size, command word, family word, header bytes 30:32 (not bytes 24:30 nor the auth word)",
+ "gets": {
+  "NET_DVR_GET_AUDIOCHAN_CFG": {
+   "name": "NET_DVR_GET_AUDIOCHAN_CFG",
+   "sdk": 1322,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 2162707,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 2162707,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 2162707,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 56,
+    "header": "u32",
+    "abi_size": 176,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u32": 0
+    },
+    "size_minus_1_error": 6,
+    "size_plus_1_error": 6
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     176,
+     1
+    ],
+    [
+     1,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     1,
+     "w",
+     4,
+     1
+    ],
+    [
+     5,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     8,
+     4,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     4,
+     "w",
+     15,
+     -1
+    ],
+    [
+     16,
+     16,
+     "v4",
+     16,
+     1
+    ],
+    [
+     32,
+     128,
+     "v6",
+     20,
+     1
+    ],
+    [
+     160,
+     2,
+     "w",
+     41,
+     -1
+    ],
+    [
+     162,
+     14,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "5ef9debfa0b78406fe6220de34e9fca1646cd0f1f58ab388ca0a3f1f3e2a5d9f",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "48822c0b8ffbc98ec1cb54e4d176b89c6264fced002aa156232e6b2a8e4d6e63",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "1e477c4c0a7eb16eb780a7908541a25b2776eb655b91ba414fbc1eadb0f25d29",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "96cb83cbe760a85ed7c53b120c68b7174b1e38c6d5d6da3b5f4d6fd1e36a31af",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_GET_VOICE_PROMPTION_CFG_CAP": {
+   "name": "NET_DVR_GET_VOICE_PROMPTION_CFG_CAP",
+   "sdk": 2219,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 17,
+    "requests_ch1": [],
+    "requests_ch2": []
+   },
+   "result": "no_single_request"
+  },
+  "NET_DVR_GET_VOICE_PROMPTION_CFG": {
+   "name": "NET_DVR_GET_VOICE_PROMPTION_CFG",
+   "sdk": 2220,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 17,
+    "requests_ch1": [],
+    "requests_ch2": []
+   },
+   "result": "no_single_request"
+  },
+  "NET_DVR_GET_AUDIO_NAME": {
+   "name": "NET_DVR_GET_AUDIO_NAME",
+   "sdk": 3385,
+   "ack_only": {
+    "SDK_bool": true,
+    "SDK_error": 0,
+    "requests_ch1": [
+     {
+      "command": 1127445,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1127445,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1127445,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 0,
+    "header": "none",
+    "abi_size": 0,
+    "verdicts": {
+     "none": 0
+    }
+   },
+   "result": "degenerate_empty_reply",
+   "empty_view_probe": [
+    {
+     "wire_size": 0,
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "bytes_returned": 0,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 1,
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "bytes_returned": 0,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 4,
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "bytes_returned": 0,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 64,
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "bytes_returned": 0,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 200,
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "bytes_returned": 0,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 363,
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "bytes_returned": 0,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 364,
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "bytes_returned": 0,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 365,
+     "SDK_bool": false,
+     "SDK_error": 43,
+     "bytes_returned": 77,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 366,
+     "SDK_bool": false,
+     "SDK_error": 43,
+     "bytes_returned": 77,
+     "buffer_touched": false
+    },
+    {
+     "wire_size": 1024,
+     "SDK_bool": false,
+     "SDK_error": 43,
+     "bytes_returned": 77,
+     "buffer_touched": false
+    }
+   ]
+  },
+  "NET_DVR_GET_VOICEBROADCAST_CAPABILITIES": {
+   "name": "NET_DVR_GET_VOICEBROADCAST_CAPABILITIES",
+   "sdk": 3674,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 17,
+    "requests_ch1": [],
+    "requests_ch2": []
+   },
+   "result": "no_single_request"
+  },
+  "NET_DVR_GET_AUDIO_ACTIVATION_CFG": {
+   "name": "NET_DVR_GET_AUDIO_ACTIVATION_CFG",
+   "sdk": 6326,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 1139074,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1139074,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1139074,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 288,
+    "header": "u32",
+    "abi_size": 288,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u32": 0
+    },
+    "size_minus_1_error": 0,
+    "size_plus_1_error": 0
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     32,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     1,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     1,
+     "w",
+     4,
+     1
+    ],
+    [
+     5,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     8,
+     4,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     12,
+     1
+    ],
+    [
+     14,
+     2,
+     "w",
+     15,
+     -1
+    ],
+    [
+     16,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     17,
+     1,
+     "w",
+     17,
+     1
+    ],
+    [
+     18,
+     2,
+     "w",
+     19,
+     -1
+    ],
+    [
+     20,
+     2,
+     "w",
+     21,
+     -1
+    ],
+    [
+     22,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     24,
+     9,
+     "w",
+     24,
+     1
+    ],
+    [
+     33,
+     255,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "dcfacfc1d39f3e334f73daaaf37f10746e828bc5cbe2545f4ae9c4922dce67f7",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "10eade592c819f05ac70f3a1b5a03ba7d7475f58537a96a0b6870ecf11f88de0",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "a85becde0df9826c10cd4d140915f6e1d654761dca7f34786c3cf4fa241fb63b",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "52ef675739ac5abdacf9fcb3268002b4566f3c53741ea63c9184c583ef037459",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_GET_MIX_AUDIOIN_CFG": {
+   "name": "NET_DVR_GET_MIX_AUDIOIN_CFG",
+   "sdk": 6351,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 1139078,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1139078,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1139078,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 96,
+    "header": "u16",
+    "abi_size": 96,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u16": 0
+    },
+    "size_minus_1_error": 6,
+    "size_plus_1_error": 6
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     96,
+     1
+    ],
+    [
+     1,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     4,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     4,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     4,
+     "w",
+     12,
+     1
+    ],
+    [
+     16,
+     16,
+     "c",
+     0,
+     1
+    ],
+    [
+     32,
+     2,
+     "w",
+     32,
+     1
+    ],
+    [
+     34,
+     62,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "1e13af64920df3782d0aed8ac0f06aba11679c7a3c1372178d304d8a221f002c",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "5f3769490c5ad71939d3d79d58e24bf7be146947c1b38e77b6ddc507e694141b",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "ce90ccf9a69312a8d39926f45ed13b2d5d9924385fbcadf2d40d8b04f4765053",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "e854dbf75d8018874f20928c8ed7a1068d2d2f9d3ff56061b87ea2d77cb10739",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_GET_MIX_AUDIOOUT_CFG": {
+   "name": "NET_DVR_GET_MIX_AUDIOOUT_CFG",
+   "sdk": 6353,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 1139080,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1139080,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1139080,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 80,
+    "header": "u16",
+    "abi_size": 80,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u16": 0
+    },
+    "size_minus_1_error": 6,
+    "size_plus_1_error": 6
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     80,
+     1
+    ],
+    [
+     1,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     3,
+     "w",
+     4,
+     1
+    ],
+    [
+     7,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     8,
+     2,
+     "w",
+     9,
+     -1
+    ],
+    [
+     10,
+     2,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     13,
+     -1
+    ],
+    [
+     14,
+     6,
+     "w",
+     14,
+     1
+    ],
+    [
+     20,
+     4,
+     "w",
+     23,
+     -1
+    ],
+    [
+     24,
+     1,
+     "w",
+     24,
+     1
+    ],
+    [
+     25,
+     55,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "38274627b98ab02164442656370ba44a5483ee61d3c3db08df75630075fd73b3",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "c8f2224197dabb48cb22a244fed2ce8b1a1c2d3c92127529b14e4e2f059051a9",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "895c08fab253d745e8fbfc3a0132c73b8d51c97d1414503935fa4685fcd0ef14",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "ab19d55b1b8753a06755f308c365bb5843fcb4f9b91fd062437e0853bb5a57e3",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_GET_AUDIOIN_VOLUME_CFG": {
+   "name": "NET_DVR_GET_AUDIOIN_VOLUME_CFG",
+   "sdk": 6355,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 1139048,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1139048,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1139048,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 52,
+    "header": "u16",
+    "abi_size": 52,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u16": 0
+    },
+    "size_minus_1_error": 6,
+    "size_plus_1_error": 6
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     52,
+     1
+    ],
+    [
+     1,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     "w",
+     5,
+     -1
+    ],
+    [
+     6,
+     2,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     2,
+     "w",
+     9,
+     -1
+    ],
+    [
+     10,
+     2,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     13,
+     -1
+    ],
+    [
+     14,
+     2,
+     "w",
+     15,
+     -1
+    ],
+    [
+     16,
+     2,
+     "w",
+     17,
+     -1
+    ],
+    [
+     18,
+     2,
+     "w",
+     19,
+     -1
+    ],
+    [
+     20,
+     2,
+     "w",
+     20,
+     1
+    ],
+    [
+     22,
+     2,
+     "w",
+     23,
+     -1
+    ],
+    [
+     24,
+     8,
+     "w",
+     24,
+     1
+    ],
+    [
+     32,
+     2,
+     "w",
+     33,
+     -1
+    ],
+    [
+     34,
+     2,
+     "w",
+     35,
+     -1
+    ],
+    [
+     36,
+     2,
+     "w",
+     37,
+     -1
+    ],
+    [
+     38,
+     2,
+     "w",
+     39,
+     -1
+    ],
+    [
+     40,
+     2,
+     "w",
+     41,
+     -1
+    ],
+    [
+     42,
+     2,
+     "w",
+     43,
+     -1
+    ],
+    [
+     44,
+     2,
+     "w",
+     45,
+     -1
+    ],
+    [
+     46,
+     2,
+     "w",
+     47,
+     -1
+    ],
+    [
+     48,
+     4,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "f121d9071957d362f939cb7320c310e5c9e23b3f465ae3f4c72b966655e16025",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "b9b3dfa7db87f3854b3345da3977863ccde4af3099b65535e2515706d1febaff",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "860de0ab651b2b651214de02dd6ef83f8c054ea254c9150537f5f97c5c832d90",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "44ddf9a26eaf0eab8bae750b5ebb91d640d52c3a5cc9d4f4a9233c6f780d9516",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_GET_AUDIO_DIACRITICAL_CFG": {
+   "name": "NET_DVR_GET_AUDIO_DIACRITICAL_CFG",
+   "sdk": 6359,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 1139055,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1139055,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1139055,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 68,
+    "header": "u16",
+    "abi_size": 68,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u16": 0
+    },
+    "size_minus_1_error": 6,
+    "size_plus_1_error": 6
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     68,
+     1
+    ],
+    [
+     1,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     "w",
+     4,
+     1
+    ],
+    [
+     6,
+     62,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "7b4dcad642fc046734b40e320a165e2c63e5deb655f3f8f2d8f49c3e1a2a2374",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "3a8688b6f1b6ebe57761ebb3ae961a98a2b9c6105cda6cc0a0b8892038dca974",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "2d5ff948c88cbcd8a05a8117f7f14dec2f5a8fa8fda4e2c529c6ba1c04689d23",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "67b12b81da1e4252b1268689cd6b10e630fd84cab325c71431d02ea1c4abcb78",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_GET_AUDIOOUT_VOLUME_CFG": {
+   "name": "NET_DVR_GET_AUDIOOUT_VOLUME_CFG",
+   "sdk": 6369,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 1139051,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1139051,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1139051,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 52,
+    "header": "u16",
+    "abi_size": 52,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u16": 0
+    },
+    "size_minus_1_error": 6,
+    "size_plus_1_error": 6
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     52,
+     1
+    ],
+    [
+     1,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     "w",
+     5,
+     -1
+    ],
+    [
+     6,
+     2,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     2,
+     "w",
+     9,
+     -1
+    ],
+    [
+     10,
+     2,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     13,
+     -1
+    ],
+    [
+     14,
+     2,
+     "w",
+     15,
+     -1
+    ],
+    [
+     16,
+     2,
+     "w",
+     17,
+     -1
+    ],
+    [
+     18,
+     2,
+     "w",
+     19,
+     -1
+    ],
+    [
+     20,
+     2,
+     "w",
+     20,
+     1
+    ],
+    [
+     22,
+     2,
+     "w",
+     23,
+     -1
+    ],
+    [
+     24,
+     8,
+     "w",
+     24,
+     1
+    ],
+    [
+     32,
+     2,
+     "w",
+     33,
+     -1
+    ],
+    [
+     34,
+     2,
+     "w",
+     35,
+     -1
+    ],
+    [
+     36,
+     2,
+     "w",
+     37,
+     -1
+    ],
+    [
+     38,
+     2,
+     "w",
+     39,
+     -1
+    ],
+    [
+     40,
+     2,
+     "w",
+     41,
+     -1
+    ],
+    [
+     42,
+     2,
+     "w",
+     43,
+     -1
+    ],
+    [
+     44,
+     2,
+     "w",
+     45,
+     -1
+    ],
+    [
+     46,
+     2,
+     "w",
+     47,
+     -1
+    ],
+    [
+     48,
+     4,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "fecd46602d74e80db1c679dc15a86e9dfb9abbbe6dfc432ee34da690866833f3",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "f87c40c60ec9c6429f8b11a860d1a679388eb99ef22928c91aa0abf9981189c8",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "edf17bdc55bda4a23be3cd0d6b7ba3394a619491133f5825020f94af542f540e",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "44ddf9a26eaf0eab8bae750b5ebb91d640d52c3a5cc9d4f4a9233c6f780d9516",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_GET_AUDIO_EFFECTIVE_CFG": {
+   "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG",
+   "sdk": 6396,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 17,
+    "requests_ch1": [],
+    "requests_ch2": []
+   },
+   "result": "no_single_request"
+  },
+  "NET_DVR_GET_AUDIO_EFFECTIVE_CFG_CAP": {
+   "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG_CAP",
+   "sdk": 6398,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 17,
+    "requests_ch1": [],
+    "requests_ch2": []
+   },
+   "result": "no_single_request"
+  },
+  "NET_DVR_GET_VIDEO_AUDIOIN_CFG": {
+   "name": "NET_DVR_GET_VIDEO_AUDIOIN_CFG",
+   "sdk": 9118,
+   "ack_only": {
+    "SDK_bool": false,
+    "SDK_error": 6,
+    "requests_ch1": [
+     {
+      "command": 1139465,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 1,
+      "tail": "00000001"
+     }
+    ],
+    "requests_ch2": [
+     {
+      "command": 1139465,
+      "family": 1660944386,
+      "size": 36,
+      "channel_be16": 2,
+      "tail": "00000002"
+     }
+    ]
+   },
+   "wire": 1139465,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "size": {
+    "result": "accepted",
+    "wire_size": 40,
+    "header": "u16",
+    "abi_size": 40,
+    "source": "camera_native_config_table size, re-checked",
+    "verdicts": {
+     "u16": 0
+    },
+    "size_minus_1_error": 6,
+    "size_plus_1_error": 6
+   },
+   "view": [
+    [
+     0,
+     1,
+     "c",
+     40,
+     1
+    ],
+    [
+     1,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     4,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     1,
+     "w",
+     8,
+     1
+    ],
+    [
+     9,
+     31,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "view_rules": [],
+   "view_unmapped": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "292c6c8d534518f2c0ecfb73fda7d575b180befbf5744afd8e8bc8c90b4337d9",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "659b7d210ffe9bdf5f209c20c072b9e796fc08a8a181ebf1f8ec747e0714763a",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "3fa2cd164e1328f114848341b926805cf163e81b3f570a95be3dd13324cab747",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "c500c1961899dae370fbb7cc4d6650f191ecb14289742123393427de457c31ae",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  }
+ },
+ "sets": {
+  "NET_DVR_SET_AUDIOCHAN_CFG": {
+   "name": "NET_DVR_SET_AUDIOCHAN_CFG",
+   "sdk": 1321,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 2162706,
+       "family": 1660944386,
+       "size": 92,
+       "channel_be16": 1,
+       "tail": "00000001000000384300000083f8eb4daca56cfd1a5e8036400f21fc94b06595b4d1fe64835cd2ae0000000032fe0000000000000000000000000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 2162706,
+       "family": 1660944386,
+       "size": 92,
+       "channel_be16": 2,
+       "tail": "00000002000000384300000083f8eb4daca56cfd1a5e8036400f21fc94b06595b4d1fe64835cd2ae0000000032fe0000000000000000000000000000"
+      }
+     ]
+    }
+   },
+   "wire": 2162706,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": null,
+   "serialize_rules": null,
+   "serialize_unmapped": 0,
+   "body_size": 56,
+   "abi_size": 176,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "9d7ab3b170e72b0a19e208d62abf63f8b477e0d9bb0098eb1416535571c8350c",
+     "native_equal": false
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "8675c810abf2240ace42753b8be6f57c8a31197a15462cedf51fe0c7b0377c1c",
+     "native_equal": false
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "a6683bf2ef64a067e9f4600936cdd8ddbb6dee582ef53f25c112fff446ac88f9",
+     "native_equal": false
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "0439724fa75a95b953541004c3f870b9ea94fd5e80d0e389beb324cf8e4bb557",
+     "native_equal": true
+    }
+   ],
+   "result": "serialize_mismatch"
+  },
+  "NET_DVR_SET_VOICE_PROMPTION_CFG": {
+   "name": "NET_DVR_SET_VOICE_PROMPTION_CFG",
+   "sdk": 2221,
+   "result": "structure_size_unknown"
+  },
+  "NET_DVR_SET_AUDIO_NAME": {
+   "name": "NET_DVR_SET_AUDIO_NAME",
+   "sdk": 3384,
+   "result": "structure_size_unknown"
+  },
+  "NET_DVR_SET_VOICEBROADCAST_CFG": {
+   "name": "NET_DVR_SET_VOICEBROADCAST_CFG",
+   "sdk": 3675,
+   "result": "structure_size_unknown"
+  },
+  "NET_DVR_SET_AUDIO_ACTIVATION_CFG": {
+   "name": "NET_DVR_SET_AUDIO_ACTIVATION_CFG",
+   "sdk": 6327,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139075,
+       "family": 1660944386,
+       "size": 324,
+       "channel_be16": 1,
+       "tail": "0000000101200000d700000078b7c39b790f9a5300ea390493df0000b039cffdbd63d9d9ae000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139075,
+       "family": 1660944386,
+       "size": 324,
+       "channel_be16": 2,
+       "tail": "0000000201200000d700000078b7c39b790f9a5300ea390493df0000b039cffdbd63d9d9ae000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    }
+   },
+   "wire": 1139075,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": [
+    [
+     0,
+     1,
+     "c",
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     32,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     1,
+     "w",
+     4,
+     1
+    ],
+    [
+     5,
+     3,
+     "c",
+     0,
+     1
+    ],
+    [
+     8,
+     4,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     12,
+     1
+    ],
+    [
+     14,
+     2,
+     "w",
+     15,
+     -1
+    ],
+    [
+     16,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     17,
+     1,
+     "w",
+     17,
+     1
+    ],
+    [
+     18,
+     2,
+     "w",
+     19,
+     -1
+    ],
+    [
+     20,
+     2,
+     "w",
+     21,
+     -1
+    ],
+    [
+     22,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     24,
+     9,
+     "w",
+     24,
+     1
+    ],
+    [
+     33,
+     255,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "serialize_rules": [],
+   "serialize_unmapped": 0,
+   "body_size": 288,
+   "abi_size": 288,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "23a141b320d2792096eb1dd546b44ddd5be0d04e1290ae256c5a971ed22bb92e",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "5fb4907ec67a363c9e9c6cb22976158063e8e38da0f67fe402eaa1c9a2ce2078",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "050d1c92c5dd6c28ea40e1ca0d92c1637c45e2a5b254bc12c6074bcf4ec91284",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "d826d8bc759802e4ceb3ac247c135ac3dff468b391c5e1734aee4325ccb4dd0d",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_SET_MIX_AUDIOIN_CFG": {
+   "name": "NET_DVR_SET_MIX_AUDIOIN_CFG",
+   "sdk": 6352,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139079,
+       "family": 1660944386,
+       "size": 132,
+       "channel_be16": 1,
+       "tail": "00000001006000006f622212ec41536133b98d9b000000000000000000000000000000006f0f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139079,
+       "family": 1660944386,
+       "size": 132,
+       "channel_be16": 2,
+       "tail": "00000002006000006f622212ec41536133b98d9b000000000000000000000000000000006f0f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    }
+   },
+   "wire": 1139079,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": [
+    [
+     0,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     96,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     4,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     4,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     4,
+     "w",
+     12,
+     1
+    ],
+    [
+     16,
+     16,
+     "c",
+     0,
+     1
+    ],
+    [
+     32,
+     2,
+     "w",
+     32,
+     1
+    ],
+    [
+     34,
+     62,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "serialize_rules": [],
+   "serialize_unmapped": 0,
+   "body_size": 96,
+   "abi_size": 96,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "da6ffcb52284713d6640bc73b16945b136fa589fd0659df91a547216a3117560",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "837fad0ac9249a569f4c4929013da70d83bd0d690db94d313400555e997c38f8",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "5a575f9589272a33df75be9cbeb6535ab0cf8523fc9f8654dc8c4d8e1977e7eb",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "0e5087696f8e0c43cc11d10551b60fc42fb9798c65145cfd90e002fe535e6234",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_SET_MIX_AUDIOOUT_CFG": {
+   "name": "NET_DVR_SET_MIX_AUDIOOUT_CFG",
+   "sdk": 6354,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139081,
+       "family": 1660944386,
+       "size": 116,
+       "channel_be16": 1,
+       "tail": "0000000100500000446c35007c8a1490babc0bb3eae16ddd8ab108305300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139081,
+       "family": 1660944386,
+       "size": 116,
+       "channel_be16": 2,
+       "tail": "0000000200500000446c35007c8a1490babc0bb3eae16ddd8ab108305300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    }
+   },
+   "wire": 1139081,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": [
+    [
+     0,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     80,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     3,
+     "w",
+     4,
+     1
+    ],
+    [
+     7,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     8,
+     2,
+     "w",
+     9,
+     -1
+    ],
+    [
+     10,
+     2,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     13,
+     -1
+    ],
+    [
+     14,
+     6,
+     "w",
+     14,
+     1
+    ],
+    [
+     20,
+     4,
+     "w",
+     23,
+     -1
+    ],
+    [
+     24,
+     1,
+     "w",
+     24,
+     1
+    ],
+    [
+     25,
+     55,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "serialize_rules": [],
+   "serialize_unmapped": 0,
+   "body_size": 80,
+   "abi_size": 80,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "d3abdb65c2c193f3af4948294efa87cf04d2bb69d43701503372e6e70a228fff",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "a69509466801829ec79d9fefb9afff5d530b831064969ef4dd64ec11a23d5614",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "74e0969d1f3e60f566a1431234e001f15e0af40bf73527ff26b68aff7be87235",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "a66915e94965a347b8af50610682523ba09f7883f7239140f1be09267151af19",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_SET_AUDIOIN_VOLUME_CFG": {
+   "name": "NET_DVR_SET_AUDIOIN_VOLUME_CFG",
+   "sdk": 6356,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139050,
+       "family": 1660944386,
+       "size": 88,
+       "channel_be16": 1,
+       "tail": "000000010034000050067731d2b50a5c7c04756b3a18a84f798d5205fb96dc0bc6ad08a65c3f8cf1a3d24967e3258e558405652300000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139050,
+       "family": 1660944386,
+       "size": 88,
+       "channel_be16": 2,
+       "tail": "000000020034000050067731d2b50a5c7c04756b3a18a84f798d5205fb96dc0bc6ad08a65c3f8cf1a3d24967e3258e558405652300000000"
+      }
+     ]
+    }
+   },
+   "wire": 1139050,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": [
+    [
+     0,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     52,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     "w",
+     5,
+     -1
+    ],
+    [
+     6,
+     2,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     2,
+     "w",
+     9,
+     -1
+    ],
+    [
+     10,
+     2,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     13,
+     -1
+    ],
+    [
+     14,
+     2,
+     "w",
+     15,
+     -1
+    ],
+    [
+     16,
+     2,
+     "w",
+     17,
+     -1
+    ],
+    [
+     18,
+     2,
+     "w",
+     19,
+     -1
+    ],
+    [
+     20,
+     2,
+     "w",
+     20,
+     1
+    ],
+    [
+     22,
+     2,
+     "w",
+     23,
+     -1
+    ],
+    [
+     24,
+     8,
+     "w",
+     24,
+     1
+    ],
+    [
+     32,
+     2,
+     "w",
+     33,
+     -1
+    ],
+    [
+     34,
+     2,
+     "w",
+     35,
+     -1
+    ],
+    [
+     36,
+     2,
+     "w",
+     37,
+     -1
+    ],
+    [
+     38,
+     2,
+     "w",
+     39,
+     -1
+    ],
+    [
+     40,
+     2,
+     "w",
+     41,
+     -1
+    ],
+    [
+     42,
+     2,
+     "w",
+     43,
+     -1
+    ],
+    [
+     44,
+     2,
+     "w",
+     45,
+     -1
+    ],
+    [
+     46,
+     2,
+     "w",
+     47,
+     -1
+    ],
+    [
+     48,
+     4,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "serialize_rules": [],
+   "serialize_unmapped": 0,
+   "body_size": 52,
+   "abi_size": 52,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "ff12d1b863c616f1b33db2ba599a78ebc7fa8e022883423272574cf26228ce6d",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "6179961096c3685e671a16ffb37a08d4df4ec8643ffd2ad5ff1904fb09ecdbbd",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "e7971f441e9f4f91bc40a4291fa6e757a88630079c4f74affb02040227d78c94",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "29da9d5acb0dacbcd55ff18816c733df6c85f2630f2e19bd51e54d14e8158508",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_SET_AUDIO_DIACRITICAL_CFG": {
+   "name": "NET_DVR_SET_AUDIO_DIACRITICAL_CFG",
+   "sdk": 6360,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139056,
+       "family": 1660944386,
+       "size": 104,
+       "channel_be16": 1,
+       "tail": "0000000100440000301e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139056,
+       "family": 1660944386,
+       "size": 104,
+       "channel_be16": 2,
+       "tail": "0000000200440000301e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    }
+   },
+   "wire": 1139056,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": [
+    [
+     0,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     68,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     "w",
+     4,
+     1
+    ],
+    [
+     6,
+     62,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "serialize_rules": [],
+   "serialize_unmapped": 0,
+   "body_size": 68,
+   "abi_size": 68,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "e1e8ad43cff8fc7f6c99d9ded26f898982305b15878701d611ab4360919799d8",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "9b5ac27c3a340632dbe517de47416016be4a607e562c9cac871fb11bb2788741",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "7fab3ec72c30d115a2ec49c9450504d88030bed45e375386b224bc10036575d1",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "0c1859ae84475fa1c45df2ac3a9d742980741f5f47fa508e34df1e9516a2d06f",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_SET_AUDIOOUT_VOLUME_CFG": {
+   "name": "NET_DVR_SET_AUDIOOUT_VOLUME_CFG",
+   "sdk": 6370,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139052,
+       "family": 1660944386,
+       "size": 88,
+       "channel_be16": 1,
+       "tail": "000000010034000054fea35ecb903d4c1b268be0eca8c2456fa763a1633468fc903c9dc5e65334ab2f9530bebdfa27937a2b130100000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139052,
+       "family": 1660944386,
+       "size": 88,
+       "channel_be16": 2,
+       "tail": "000000020034000054fea35ecb903d4c1b268be0eca8c2456fa763a1633468fc903c9dc5e65334ab2f9530bebdfa27937a2b130100000000"
+      }
+     ]
+    }
+   },
+   "wire": 1139052,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": [
+    [
+     0,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     52,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     2,
+     "w",
+     5,
+     -1
+    ],
+    [
+     6,
+     2,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     2,
+     "w",
+     9,
+     -1
+    ],
+    [
+     10,
+     2,
+     "w",
+     11,
+     -1
+    ],
+    [
+     12,
+     2,
+     "w",
+     13,
+     -1
+    ],
+    [
+     14,
+     2,
+     "w",
+     15,
+     -1
+    ],
+    [
+     16,
+     2,
+     "w",
+     17,
+     -1
+    ],
+    [
+     18,
+     2,
+     "w",
+     19,
+     -1
+    ],
+    [
+     20,
+     2,
+     "w",
+     20,
+     1
+    ],
+    [
+     22,
+     2,
+     "w",
+     23,
+     -1
+    ],
+    [
+     24,
+     8,
+     "w",
+     24,
+     1
+    ],
+    [
+     32,
+     2,
+     "w",
+     33,
+     -1
+    ],
+    [
+     34,
+     2,
+     "w",
+     35,
+     -1
+    ],
+    [
+     36,
+     2,
+     "w",
+     37,
+     -1
+    ],
+    [
+     38,
+     2,
+     "w",
+     39,
+     -1
+    ],
+    [
+     40,
+     2,
+     "w",
+     41,
+     -1
+    ],
+    [
+     42,
+     2,
+     "w",
+     43,
+     -1
+    ],
+    [
+     44,
+     2,
+     "w",
+     45,
+     -1
+    ],
+    [
+     46,
+     2,
+     "w",
+     47,
+     -1
+    ],
+    [
+     48,
+     4,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "serialize_rules": [],
+   "serialize_unmapped": 0,
+   "body_size": 52,
+   "abi_size": 52,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "e52d54c7a73288cc4aa134ebd3010021c090ee07acd497af1bf1fc1ca4fe826d",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "e15e5ecf79fba3731c3b63048cd9edaae8e9938fcc115091e4caf5773e15bac8",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "94016ed4e25d961090ba0efd081e15deb9f5caefceb2dae22f74d4c05c57fc81",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "29da9d5acb0dacbcd55ff18816c733df6c85f2630f2e19bd51e54d14e8158508",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  },
+  "NET_DVR_SET_AUDIO_EFFECTIVE_CFG": {
+   "name": "NET_DVR_SET_AUDIO_EFFECTIVE_CFG",
+   "sdk": 6397,
+   "result": "structure_size_unknown"
+  },
+  "NET_DVR_SET_VIDEO_AUDIOIN_CFG": {
+   "name": "NET_DVR_SET_VIDEO_AUDIOIN_CFG",
+   "sdk": 9119,
+   "first_structure": {
+    "1": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139472,
+       "family": 1660944386,
+       "size": 76,
+       "channel_be16": 1,
+       "tail": "000000010028000012db6eafc600000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    },
+    "2": {
+     "SDK_bool": true,
+     "SDK_error": 0,
+     "requests": [
+      {
+       "command": 1139472,
+       "family": 1660944386,
+       "size": 76,
+       "channel_be16": 2,
+       "tail": "000000020028000012db6eafc600000000000000000000000000000000000000000000000000000000000000"
+      }
+     ]
+    }
+   },
+   "wire": 1139472,
+   "family": 1660944386,
+   "channel": "header_and_tail_be32",
+   "serialize": [
+    [
+     0,
+     1,
+     "c",
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     "c",
+     40,
+     1
+    ],
+    [
+     2,
+     2,
+     "c",
+     0,
+     1
+    ],
+    [
+     4,
+     4,
+     "w",
+     7,
+     -1
+    ],
+    [
+     8,
+     1,
+     "w",
+     8,
+     1
+    ],
+    [
+     9,
+     31,
+     "c",
+     0,
+     1
+    ]
+   ],
+   "serialize_rules": [],
+   "serialize_unmapped": 0,
+   "body_size": 40,
+   "abi_size": 40,
+   "checks": [
+    {
+     "input": "sdk_view_of_synthetic_get_seed1",
+     "SDK_accepted": true,
+     "sdk_sha256": "e97ff7c459bd4dfdf0e19ddec064ceaf35d10e787a7b96fe1e7baa55b58e1e37",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed2",
+     "SDK_accepted": true,
+     "sdk_sha256": "8bad46018843367b81ce4b824f88fd1d89d814c64457043ed459a9c391f09f70",
+     "native_equal": true
+    },
+    {
+     "input": "sdk_view_of_synthetic_get_seed3",
+     "SDK_accepted": true,
+     "sdk_sha256": "092dbc9d615bc5e516e717de73f6c61f5694be8746a9b1ea1b3179c760269958",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "SDK_accepted": true,
+     "sdk_sha256": "7954e295a5c8f06dc8ee5a3b28107ac615a59e22304df35fbaa34bfbf9d0af1f",
+     "native_equal": true
+    }
+   ],
+   "result": "verified"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-24",
+  "status": "staged_private_candidate_not_installed",
+  "reference": "HCNetSDK V6.1.9.4 build20220412 Windows x64",
+  "feature": "pure network configuration payload preparation",
+  "prepared_fields": 23,
+  "network_set_command_observed": "0x110001",
+  "network_set_body_bytes": 492,
+  "synthetic_authentication": true,
+  "synthetic_response_cases": 64,
+  "individual_mutations_compared": 1472,
+  "all_modified_byte_destinations_match_reference": true,
+  "blocked_set_calls_with_baseline_and_discovery": 1560,
+  "locally_answered_configuration_gets": 65,
+  "camera_connections": 0,
+  "camera_configuration_writes": 0,
+  "motor_commands": 0,
+  "production_gate_changed": false,
+  "http_routes_added": false,
+  "network_save_transport_added": false,
+  "whole_payload_equivalence_claimed": false,
+  "unknown_original_bytes_preserved": true,
+  "pppoe_credentials_decoded_or_editable": false,
+  "private_wire_payload_can_include_original_secret_bytes": true,
+  "wire_payload_logged_or_committed": false,
+  "remaining": [
+    "physical acceptance, normalization and exact restoration",
+    "device reconnection after any address or port modification",
+    "full error and capability mapping",
+    "unmapped configuration fields, resolver port and all V50 contracts",
+    "entire official SDK equivalence"
+  ]
+}

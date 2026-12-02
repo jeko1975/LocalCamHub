@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localcamhub"
+version = "0.1.0.dev0"
+description = "Private LAN IP camera and browser webcam management"
+license = "LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception"
+license-files = ["LICENSE", "HCNetSDK-EXCEPTION.txt", "NOTICE", "THIRD_PARTY.md", "third_party/pyezvizapi/LICENSE", "third_party/pyezvizapi/NOTICE", "third_party/jsqr/LICENSE", "third_party/jsqr/NOTICE"]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["aiohttp>=3.9,<4", "cryptography>=42", "Pillow>=10", "pywin32>=306; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+test = ["tzdata"]
+client = ["selenium>=4.20,<5", "pystray>=0.19,<1"]
+anpr = ["fast-alpr[onnx]>=0.4,<0.5"]
+mcp = ["mcp>=1.10,<3"]
+
+[project.scripts]
+localcamhub = "localcamhub:main"
+localcamhub-client = "client:main"
+localcamhub-desktop = "avvia_vid:main"
+localcamhub-mcp = "localcamhub_mcp:main"
+
+[tool.setuptools]
+py-modules = ["localcamhub", "client", "video_server", "access_registry", "branding_store", "access_routes", "camera_archive", "archive_maintenance", "camera_control", "camera_backend", "camera_feeds", "camera_onvif", "camera_discovery", "camera_autoconfig", "camera_routes", "ip_cameras", "recording_routes", "sd_recordings", "camera_native", "camera_native_auth", "camera_native_settings", "camera_native_audio", "camera_native_aac", "camera_native_aac_codec", "camera_native_voice", "camera_native_network", "camera_native_diagnostics", "camera_native_wifi", "camera_native_ptz", "camera_snapshot", "native_recordings", "stream_recordings", "motion_recording", "video_engine", "client_updates", "client_msi", "avvia_vid", "avvia_vid_update", "video_certificate", "client_auth", "plate_recognition", "plate_history", "plate_secondpass", "plate_replay_permit", "plate_live_postprocess", "plate_backfill", "plate_worker", "camera_native_download_name_transport", "camera_native_sd_by_name", "camera_native_sd_by_time", "camera_native_sd_finite", "camera_native_sd_publication", "camera_native_sd_sealed", "camera_native_sd_streams", "camera_native_sd_validation", "camera_native_download_name", "camera_native_audioout_volume", "camera_native_recordcfg_v30", "camera_native_compresscfg_v30", "camera_native_piccfg_v30", "camera_native_ccdparamcfg", "camera_native_audioinput", "camera_native_video_input_effect", "camera_native_audio_input_set", "camera_native_audio_input_contract", "camera_native_audioout_volume_set", "camera_native_audioout_volume_contract", "camera_native_compresscfg_set", "camera_native_compresscfg_contract", "camera_native_piccfg_set", "camera_native_piccfg_contract", "camera_native_ccdparamcfg_set", "camera_native_ccdparamcfg_contract", "camera_native_ability", "camera_native_errors", "camera_native_control_session", "camera_native_recordcfg_set", "camera_native_recordcfg_contract", "camera_native_stdxml", "sd_recordings_sdk", "plate_frame_prep", "plate_worker_alt", "api_tokens", "api_v1", "localcamhub_mcp", "camera_native_ability_types", "camera_native_audio_files", "camera_native_config", "camera_native_config_table", "camera_native_g726", "camera_native_maintenance", "camera_native_maintenance_config", "camera_native_maintenance_layouts", "camera_native_playback", "camera_native_playback_session", "camera_native_preview", "camera_native_preview_client", "camera_native_ptz_api", "camera_native_ptz_config", "camera_native_ptz_struct", "camera_native_remote_config", "camera_native_runtime", "camera_native_session_api", "camera_native_voicetalk", "camera_native_alarm", "camera_native_alarm_config", "camera_native_serial", "webpush_crypto", "push_rules", "push_store", "push_sender", "push_channels", "push_notifications", "phone_ca", "camera_native_aac_stream", "camera_native_alt_reads", "camera_native_audio_config", "camera_native_audio_config_layouts", "camera_native_auth_sdk", "camera_native_ezviz_isapi", "camera_native_g7221", "camera_native_keepalive", "camera_native_session_v2", "camera_native_voicecom", "camera_native_g7221_external", "camera_native_playback_config", "camera_native_playback_ext", "camera_native_playback_layouts", "camera_native_ptz_layouts", "camera_native_ptz_measured", "camera_native_ptz_std", "camera_native_devfam", "camera_native_devfam_face", "camera_native_devfam_layouts", "camera_native_devfam_misc", "camera_native_devfam_vca", "camera_native_fn_common", "camera_native_fn_device", "camera_native_fn_files", "camera_native_fn_layouts", "camera_native_fn_logs", "camera_native_fn_runtime", "camera_native_fn_std", "camera_native_alarm_listen", "camera_native_playback_rest", "camera_native_preview_ext", "camera_native_render_client", "camera_native_bulk_config", "camera_native_bulk_config_layouts", "camera_native_session_tls", "camera_native_header_reply", "camera_native_sd_improvements", "camera_native_stream_remux", "camera_native_stream_header", "camera_native_rtp", "camera_native_resolve", "camera_native_bulk_remote", "camera_native_bulk_remote_layouts", "camera_native_t1", "camera_native_upload", "camera_native_fn_getset", "camera_native_fn_getset_layouts", "camera_native_fn_vca_getset", "camera_native_fn_vca_getset_layouts"]
+
+[tool.setuptools.data-files]
+"share/localcamhub/site" = ["site/*.html", "site/*.js", "site/*.css", "site/*.png", "site/*.txt", "site/*.webmanifest"]

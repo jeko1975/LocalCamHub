@@ -1,0 +1,856 @@
+{
+ "check_seeds": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18
+ ],
+ "loopback_peer_only": true,
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "rows": {
+  "NET_DVR_GET_ALARM_INFO": {
+   "base_result": null,
+   "boundaries": [],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "one_byte",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "8889eb3cdd3d0ac94711b47ce78b430d8e23a7b31ecc994c56d0c3310c87674a"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "edges": [],
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "request_equal": true,
+    "start_checks": [
+     {
+      "SDK_accepted": true,
+      "input": "random1",
+      "native_equal": true,
+      "sdk_sha256": "eed253a1551f0d8d73763adc55f6bcce65a059cf13005aaff178cc6a4ed6a8c9"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random2",
+      "native_equal": true,
+      "sdk_sha256": "86aca05ae20db2a5b2b3b0c653f883053bb03251e97db37552407d0b4146cf9b"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random3",
+      "native_equal": true,
+      "sdk_sha256": "845735d5b1c0019a7eac765f3c7dba2f61c940c93838888707567ae697b9103d"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "ones",
+      "native_equal": true,
+      "sdk_sha256": "013dabcc8e1e4e3b52a81d7e385d6dd627fffec524feef9e4d384e7484619d3e"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "zero",
+      "native_equal": true,
+      "sdk_sha256": "a3e814a12b62b9893c08e2bc893fb528451478d5e0dca6a60f3c4fc9b7c51328"
+     }
+    ],
+    "start_learn": "learned",
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true
+   },
+   "name": "NET_DVR_GET_ALARM_INFO",
+   "request": {
+    "channel_be16": 0,
+    "command": 1073923,
+    "family": 1660944384,
+    "size": 256,
+    "tail": "00e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 4193,
+   "shape": {
+    "sdk": 4193
+   },
+   "spec_sha256": "e26e1b93db90fa1c6f0e924cda124dc223d71c40088f2383b882ea0f9fc5bd95",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_FIGURE": {
+   "base_result": null,
+   "boundaries": [
+    {
+     "input": "short",
+     "native_accepted": false,
+     "sdk_accepted": true
+    }
+   ],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "fdf4c9e36b7c0114c1ffdb242335895070a0dee81cab546bbac36c1e94f3737b"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "c0db52c78eec27b62be40d6c2a53bb23b9266a98cc79068e9b7019b7cad7f8a9"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "8dc18c02d28f6ac218fc2144367c17b82443793676ba24fb266d729254795c41"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "62fc3f00d4e285db1036183682cf8b22afac6b95a1cdf29afc0606c60567e650"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "c17c891ef6b216fbe6d6aba10ecd3dac23b8fdd10ae92f9475bfe046f2256a36"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "71546c19543fcfd6bdedcfcf31b7e65640f690adb0ba7831775d0274ff67bbcf"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "1c42ffa3eadb3f32706317682f56322e385c6058a202d648be974b77c96f03d5"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "232867084df211bcfde7f696a30d5693a245239464724af0669f79c34a174575"
+    },
+    {
+     "input": "empty",
+     "sdk_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    {
+     "input": "ones_head",
+     "sdk_sha256": "9df5eca52b9e0a2e500311c2316444d2a0425bd585838846a82cd5a9203c258b"
+    },
+    {
+     "input": "larger",
+     "sdk_sha256": "86acdca558e8aabf48ed855fc0b5e6d85cbd000aa3ff47f2a1013418ef9c1f76"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "edges": [
+     {
+      "input": "short",
+      "native_accepted": false,
+      "sdk_accepted": true
+     }
+    ],
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "request_equal": true,
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true
+   },
+   "name": "NET_DVR_GET_FIGURE",
+   "request": {
+    "channel_be16": 0,
+    "command": 1139716,
+    "family": 1660944384,
+    "size": 116,
+    "tail": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 6610,
+   "shape": {
+    "sdk": 6610
+   },
+   "spec_sha256": "b09a7b37d03bd5b291849886d07314f755859efedf2e8a3c5819d21c723daed8",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_FORM_DATA": {
+   "base_result": null,
+   "boundaries": [],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "1fb7811af807db52fdd76da3db1da2d25bf047fd5f0906e8859d46f6103b0121"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "fbbf3a674ec849454139e5cbce4fc413bc71d13d1c5bba6c5a466a7867d812b8"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "5821a829e353482a668f934b6fe7e7f0833c6700e55d946e21b7657ea278cf36"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "19502d6f3ef732a6db6e5376093c8dfde0e4a86053b718d80b94dadaa856c733"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "7f7f05009dcd8ccfc4fbeb7df144c0c9218de52c67666d454293e36ccb83b763"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "f1c2c15136eeee93cf97d1172dcad24468954f53a72afd3bc6205cccdeea47a9"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "946c84e50ad2277b24e12d1ea93e6524406ab258ee1ec4cc74de3ae123f05dde"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "e8fd3b60235794754903cc1e95c8f2d84e0532d462c5bcd06b13abe916164390"
+    },
+    {
+     "input": "empty",
+     "sdk_sha256": "4d13958a1405254f9f2de9761756f3332ad70d91f10145daea86845d78cd022c"
+    },
+    {
+     "input": "nul_first",
+     "sdk_sha256": "4d13958a1405254f9f2de9761756f3332ad70d91f10145daea86845d78cd022c"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "1bc514d87b92c1990ba8d3fb7a0601f65c6c189ead8f452e725da40afc3a1f5e"
+    },
+    {
+     "input": "larger",
+     "sdk_sha256": "7665e3acd1398c04e761eb3f5b93d3b1b81d27e7c19a7bb71cab8265578cd0ff"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "edges": [],
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "request_equal": true,
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true
+   },
+   "name": "NET_DVR_GET_FORM_DATA",
+   "request": {
+    "channel_be16": 0,
+    "command": 1122822,
+    "family": 1660944384,
+    "size": 42,
+    "tail": "0000000a040000000d0a"
+   },
+   "sdk": 2556,
+   "shape": {
+    "sdk": 2556
+   },
+   "spec_sha256": "730f672c1cc1b72a093d35e1809cc7545440aca4c36c30893b518dc99f51f044",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_NOTICE_VIDEO_DATA": {
+   "base_result": null,
+   "boundaries": [
+    {
+     "input": "short",
+     "native_accepted": false,
+     "sdk_accepted": true
+    }
+   ],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "e2f3e5e0c43f3ff7f26fce09bb1c0d55a78f543b0356d98a18f1c706426ea1be"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "86c2fcc00b1bc89f762c185c98f30bc18bcf11e70f059d06bcecf3240dff06ff"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "3b3d9567708aaccc0395d701693aedb5a92135d6f01593c4fffbb010247e4e40"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "5f1eeb66c853378850cbb8a3384f8bf50ec13107c21f51012a74f238f47c094a"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "245f97c581b8a9455a31413680a2c74b4940fe02d22d38819dc5102e960447c2"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "18a431110a3fe90f500a97647a9cc002780eba47291c26fc2a1b6e26654931c4"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "6098cf1da4c05f48ea331568cad8b9539ad86a436895ae5b6fc2e2dc6a5ca1c1"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "c6b489f51d44054e1bd96b5ee22653b7d42f6bfe2f0988224ca07b244b7a598f"
+    },
+    {
+     "input": "empty",
+     "sdk_sha256": "55548279b274d5174f81f107a34532a9498709dd9646787351974a77840181a0"
+    },
+    {
+     "input": "ones_head",
+     "sdk_sha256": "ea599d67a81547849a77539f8cae06898db84d5ebd7ec234f5e457084a0521ba"
+    },
+    {
+     "input": "larger",
+     "sdk_sha256": "84e8924cb2b7cbf932b95596071fcfd0d9aac6da16a415c9d61deef1c5b60fb8"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "edges": [
+     {
+      "input": "short",
+      "native_accepted": false,
+      "sdk_accepted": true
+     }
+    ],
+    "head_word_tables": {
+     "0": 255,
+     "1": 184,
+     "2": 0,
+     "3": 0
+    },
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "request_equal": true,
+    "start_checks": [
+     {
+      "SDK_accepted": true,
+      "input": "random1",
+      "native_equal": true,
+      "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random2",
+      "native_equal": true,
+      "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random3",
+      "native_equal": true,
+      "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "ones",
+      "native_equal": true,
+      "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "zero",
+      "native_equal": true,
+      "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e"
+     }
+    ],
+    "start_learn": "learned",
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true
+   },
+   "name": "NET_DVR_GET_NOTICE_VIDEO_DATA",
+   "request": {
+    "channel_be16": 0,
+    "command": 1204273,
+    "family": 1660944384,
+    "size": 292,
+    "tail": "0104000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 16050,
+   "shape": {
+    "sdk": 16050
+   },
+   "spec_sha256": "5daf6f660c6394b4222bf8ad20c8e458b30b6f635116c34efcd508644973314d",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_REC_PASSBACK_TASK_EXECUTABLE": {
+   "base_result": null,
+   "boundaries": [
+    {
+     "input": "short",
+     "native_accepted": false,
+     "sdk_accepted": true
+    }
+   ],
+   "checks": [
+    {
+     "input": "base",
+     "sdk_sha256": "97980c63828782c9f8479e350e2a70b2d1d77966dd139c83fc0075c2f4559c14"
+    },
+    {
+     "input": "seed11",
+     "sdk_sha256": "922105d76dddf484079301daef59747b21f8cdbd2c4a11e4c8b642be72ad9a4a"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "fc5a5e89715f1d83a4d39468268b76d615563b8d1428fe5584ef8091125a2219"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "18b7d7ae18cf4206eb9493640a5ec19b8440fb117e15fa4a516195b3215c1374"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "1427dd8b4c13b6ede12b06f4d8eace3a86cf4e8176b5ae0a75fc7d4def285b5d"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "4d29dc0df303c5f9fc18206d2a59edb563e9ed65faa85f6a423867a94b1a961a"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "a12bd35aa0eeac6f2ef71895cb3e0db8637e6f86d45d3f32773252df1964c402"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "d6b99bf03c8d09daab2a5d58611b19d009ad6ed4230c18d20b1b01ccb9787ff7"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "e5aa42bcf82d644c66860aa3c873dc7741828a983b54e7b3983ca97d3c8211b3"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "8461945c3b4f07093e00d0d7c7aedc8db3a7aee4ea954dcddaa34ad4d4da922f"
+    },
+    {
+     "input": "longer",
+     "sdk_sha256": "4b7550519a71946c27aa5dba598fc0b7c58a0701d00e2eefee8d481e690ad52d"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "edges": [
+     {
+      "input": "short",
+      "native_accepted": false,
+      "sdk_accepted": true
+     }
+    ],
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "request_equal": true,
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true,
+    "validated": {}
+   },
+   "name": "NET_DVR_GET_REC_PASSBACK_TASK_EXECUTABLE",
+   "request": {
+    "channel_be16": 0,
+    "command": 1138735,
+    "family": 1660944384,
+    "size": 32,
+    "tail": ""
+   },
+   "sdk": 6243,
+   "shape": {
+    "sdk": 6243
+   },
+   "spec_sha256": "ab5aa62d8933280a0cbf0dbff60325787112327cb4cfc9f37511e3f738aeb529",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  }
+ },
+ "synthetic_only": true
+}

@@ -1,0 +1,219 @@
+[
+ {
+  "name": "NET_DVR_SET_USERCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 5252-byte structure -> 1028-byte tail equal on 12 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions orw, wc; duplicate user names -> SDK error 79, nothing sent (8 name cases); bit 7 of login byte 86 set -> the SDK sends another tail (refused natively) (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_SECURITY_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig sends 0x2000b, and after a bare ACK falls back to 0x113043 (status 13 on the first -> 23, status 2 -> 2); replies to 0x113043 of 0..256 bytes -> 6, 300 bytes and more -> 43, with every size word (none, BE32, BE16, BE32-4): no accepted length for random content (the expected length depends on the content); round 8: on the ISAPI login mode (loopback HTTP fake) Get/SetDVRConfig and Get/SetDeviceConfig with sizes 0..4096 (step 4) answered 17 or 23 and sent no HTTP request; round 9: replies of every length 4..1,196 (step 4, none/BE32 size word) with plausible content (all 0x01, BE32 1, BE16 8000, random values 0..3) were refused the same way; round 9 bis: dwOutBufferSize 1 MiB and 8 random seeds per length (none/BE32 size word) for every length 4..1,399 of the 0x113043 reply: 6 up to 260 bytes, 43 from 261, none accepted; round 10: at 252..260 bytes, 256 random seeds and 32 typed bodies each (levels 0..3, flags 0/1, BE32/LE32 small values) with five size words (none, BE32, LE32, BE16, BE32-4), as the reply to 0x2000b and to the 0x113043 fallback: always 6; reply header words 2 and 4 varied (0/1/2/family; 0, 1, 16, length, length+16, -1, family) on lengths 4..396: 6 or 43; round 11 ter (2026-12-01): at the last length answered 6 (260 bytes) and the first answered 43 (261), every byte of a zero body set alone to every value 1..255 (132,855 replies to the 0x113043 fallback): the outcome never changed, so the SDK decides 6 / 43 on the reply length alone and accepts no length of this one-frame reply. EXHAUSTED AT THE BENCH (rounds 1-11 ter, 2026-12-01): no accepted reply length exists for this form; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_EX",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 5444-byte structure -> 1220-byte tail equal on 12 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions orw, wc; duplicate user names -> SDK error 79, nothing sent (8 name cases); bit 7 of login byte 86 set -> the SDK sends another tail (refused natively) (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 7812 bytes (u32 size word) -> 25348-byte structure equal to the SDK on 16 synthetic bodies (random, all-0xFF, NULs in every string field); conversions bit, t, v4, v6sdk, xor (case NET_DVR_GET_USERCFG_V30 of tools/fn_getset_capture.py); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET as the inverse of the verified GET_USERCFG_V30 view: SetDVRConfig of the structures that GET produces from its 24 check inputs (dwSize as the GET writes it) sends 0x110031 with the wire body the view reads, the bytes the view ignores at zero (camera_native_fn_getset.invert_view), equal on every input and on channels 1 and 2; structures no GET produces are refused natively; duplicate user names -> SDK error 79, nothing sent (8 name cases); login gates (6 logins compared): bit 7 of byte 86 set -> another tail (refused natively); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_FUZZY_UPGRADE",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "reply boundary 365 bytes: error 6 below, 43 above, with every size word and single-byte change of the first 40 bytes (bulk capture): content validated beyond the scan; round 8: on the ISAPI login mode (loopback HTTP fake) Get/SetDVRConfig and Get/SetDeviceConfig with sizes 0..4096 (step 4) answered 17 or 23 and sent no HTTP request; round 9: replies of every length 4..799 with zero, 0x01, BE32 1 and random 0..3 content, none/BE32 size word: only 6 or 43; round 9 bis: dwOutBufferSize 1 MiB and 8 random seeds per length 4..1,023 (none/BE32 size word): 6 below 365, 43 from 365, none accepted; round 10: at 360..364 bytes the same 1,920 bodies per length: always 6; reply header words 2 and 4 varied: 6 or 43; round 11 ter (2026-12-01): at the last length answered 6 (364 bytes) and the first answered 43 (365), every byte of a zero body set alone to every value 1..255 (185,895 replies): the outcome never changed, so the SDK decides 6 / 43 on the reply length alone and accepts no length. EXHAUSTED AT THE BENCH (rounds 1-11 ter, 2026-12-01): no accepted reply length exists for this form; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_SET_EZVIZ_ACCESS_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 516-byte structure -> 516-byte tail equal on 12 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions copies only; bit 7 of login byte 86 set -> the SDK sends another tail (refused natively) (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICECFG_V50",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 180 bytes (u32 size word) -> 500-byte structure equal to the SDK on 24 synthetic bodies (random, all-0xFF, NULs in every string field, device-type names); conversions dtname, xor, year100 (case NET_DVR_GET_DEVICECFG_V50 of tools/fn_getset_capture.py); structure bytes 165/169/236 are taken from the login reply bytes 63/64/65, equal on 3 logins (synthetic, complement, multiply patterns) and on a camera-shaped body"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V51",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 7812 bytes (u32 size word) -> 632584-byte structure equal to the SDK on 16 synthetic bodies (random, all-0xFF, NULs in every string field); conversions bit, clist, v4, v6sdk, xor (case NET_DVR_GET_USERCFG_V51 of tools/fn_getset_capture.py); also equal on 2163 single-bit bodies (every bit of user 0, samples of users 1/15/31), sparse bodies and 64 IPv6 edge addresses; channel bitmaps -> LE32 lists, IPv4/IPv6 as text, names and passwords XOR 73 8B 55 44; login gate: bit 7 of login reply byte 78 set -> the SDK sends 0x110032 (not measured): refused natively; bit 7 of login byte 86 set: same output (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V51",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET as the inverse of the verified GET_USERCFG_V51 view: SetDVRConfig of the structures that GET produces from its 24 check inputs (dwSize as the GET writes it) sends 0x110031 with the wire body the view reads, the bytes the view ignores at zero (camera_native_fn_getset.invert_view), equal on every input and on channels 1 and 2; structures no GET produces are refused natively; duplicate user names -> SDK error 79, nothing sent (8 name cases); login gates (6 logins compared): bit 7 of byte 78 set -> the SDK does not send 0x110031 (0x110033, not measured): refused natively; bit 7 of byte 86 set -> another tail (refused natively); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V52",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "every bulk shape refused locally with 17 (GetDVRConfig 4..64 KiB, GetDeviceConfig condition 0..2048 x output 4..16 KiB, Get/SetSTDConfig condition 0..1024 in both data types, StartRemoteConfig, GetDeviceStatus); no request found; round 8: on the ISAPI login mode (loopback HTTP fake) Get/SetDVRConfig and Get/SetDeviceConfig with sizes 0..4096 (step 4) answered 17 or 23 and sent no HTTP request; round 9 bis: GetDVRConfig and GetDeviceConfig (conditions 0, 4, 72, 80, 512 bytes) with output 64 KiB, 1 MiB and 4 MiB: 17 locally, nothing sent; round 9 bis: also 17 with nothing sent under the multiply, complement and all-zero login reply bodies (sizes 4..64 KiB, conditions 0..128): no login capability bit unlocks them; round 10: every bit of the second login reply flipped alone (bytes 4..251 on the all-zero body, bytes 40..120 also on the multiply body; Get/SetDVRConfig and Get/SetDeviceConfig, sizes 4 KiB, 64 KiB, 1 MiB): always 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); round 11 ter (2026-12-01): with the input (the SET structure, the GET / SET condition) placed right before a PAGE_NOACCESS page and 0 or 4 bytes readable, declared sizes 4..1 MiB, Get/SetDVRConfig and Get/SetDeviceConfig: 17 at once, no fault and nothing sent, so the refusal comes before the SDK reads any input; login reply byte 52 (byDVRType, low byte of wDevType) 0..255 and byte 51 0..255, and wDevType (bytes 66 / 67) on every value 0..1,023, each high byte with low bytes 0/1/2/3/0x30/0x80/0xFF and the first 200 values of six equal ranges, one fresh login each: always 17 with nothing sent. EXHAUSTED AT THE BENCH (rounds 1-11 ter, 2026-12-01): refused before any input is read, under every login bit and device type tried; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V52",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "every bulk shape refused locally with 17 (GetDVRConfig 4..64 KiB, GetDeviceConfig condition 0..2048 x output 4..16 KiB, Get/SetSTDConfig condition 0..1024 in both data types, StartRemoteConfig, GetDeviceStatus); no request found; round 8: on the ISAPI login mode (loopback HTTP fake) Get/SetDVRConfig and Get/SetDeviceConfig with sizes 0..4096 (step 4) answered 17 or 23 and sent no HTTP request; round 9 bis: also 17 with nothing sent under the multiply, complement and all-zero login reply bodies (sizes 4..64 KiB, conditions 0..128): no login capability bit unlocks them; round 10: every bit of the second login reply flipped alone (bytes 4..251 on the all-zero body, bytes 40..120 also on the multiply body; Get/SetDVRConfig and Get/SetDeviceConfig, sizes 4 KiB, 64 KiB, 1 MiB): always 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); round 11 ter (2026-12-01): with the input (the SET structure, the GET / SET condition) placed right before a PAGE_NOACCESS page and 0 or 4 bytes readable, declared sizes 4..1 MiB, Get/SetDVRConfig and Get/SetDeviceConfig: 17 at once, no fault and nothing sent, so the refusal comes before the SDK reads any input; login reply byte 52 (byDVRType, low byte of wDevType) 0..255 and byte 51 0..255, and wDevType (bytes 66 / 67) on every value 0..1,023, each high byte with low bytes 0/1/2/3/0x30/0x80/0xFF and the first 200 values of six equal ranges, one fresh login each: always 17 with nothing sent. EXHAUSTED AT THE BENCH (rounds 1-11 ter, 2026-12-01): refused before any input is read, under every login bit and device type tried; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_GET_SINGLE_SECURITY_QUESTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "every bulk shape refused locally with 17 (GetDVRConfig 4..64 KiB, GetDeviceConfig condition 0..2048 x output 4..16 KiB, Get/SetSTDConfig condition 0..1024 in both data types, StartRemoteConfig, GetDeviceStatus); no request found; round 8: on the ISAPI login mode (loopback HTTP fake) Get/SetDVRConfig and Get/SetDeviceConfig with sizes 0..4096 (step 4) answered 17 or 23 and sent no HTTP request; round 9 bis: GetDVRConfig and GetDeviceConfig (conditions 0, 4, 72, 80, 512 bytes) with output 64 KiB, 1 MiB and 4 MiB: 17 locally, nothing sent; round 9 bis: also 17 with nothing sent under the multiply, complement and all-zero login reply bodies (sizes 4..64 KiB, conditions 0..128): no login capability bit unlocks them; round 10: every bit of the second login reply flipped alone (bytes 4..251 on the all-zero body, bytes 40..120 also on the multiply body; Get/SetDVRConfig and Get/SetDeviceConfig, sizes 4 KiB, 64 KiB, 1 MiB): always 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); round 11 ter (2026-12-01): with the input (the SET structure, the GET / SET condition) placed right before a PAGE_NOACCESS page and 0 or 4 bytes readable, declared sizes 4..1 MiB, Get/SetDVRConfig and Get/SetDeviceConfig: 17 at once, no fault and nothing sent, so the refusal comes before the SDK reads any input; login reply byte 52 (byDVRType, low byte of wDevType) 0..255 and byte 51 0..255, and wDevType (bytes 66 / 67) on every value 0..1,023, each high byte with low bytes 0/1/2/3/0x30/0x80/0xFF and the first 200 values of six equal ranges, one fresh login each: always 17 with nothing sent. EXHAUSTED AT THE BENCH (rounds 1-11 ter, 2026-12-01): refused before any input is read, under every login bit and device type tried; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_SET_SINGLE_SECURITY_QUESTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "every bulk shape refused locally with 17 (GetDVRConfig 4..64 KiB, GetDeviceConfig condition 0..2048 x output 4..16 KiB, Get/SetSTDConfig condition 0..1024 in both data types, StartRemoteConfig, GetDeviceStatus); no request found; round 8: on the ISAPI login mode (loopback HTTP fake) Get/SetDVRConfig and Get/SetDeviceConfig with sizes 0..4096 (step 4) answered 17 or 23 and sent no HTTP request; round 9 bis: also 17 with nothing sent under the multiply, complement and all-zero login reply bodies (sizes 4..64 KiB, conditions 0..128): no login capability bit unlocks them; round 10: every bit of the second login reply flipped alone (bytes 4..251 on the all-zero body, bytes 40..120 also on the multiply body; Get/SetDVRConfig and Get/SetDeviceConfig, sizes 4 KiB, 64 KiB, 1 MiB): always 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); round 11 ter (2026-12-01): with the input (the SET structure, the GET / SET condition) placed right before a PAGE_NOACCESS page and 0 or 4 bytes readable, declared sizes 4..1 MiB, Get/SetDVRConfig and Get/SetDeviceConfig: 17 at once, no fault and nothing sent, so the refusal comes before the SDK reads any input; login reply byte 52 (byDVRType, low byte of wDevType) 0..255 and byte 51 0..255, and wDevType (bytes 66 / 67) on every value 0..1,023, each high byte with low bytes 0/1/2/3/0x30/0x80/0xFF and the first 200 values of six equal ranges, one fresh login each: always 17 with nothing sent. EXHAUSTED AT THE BENCH (rounds 1-11 ter, 2026-12-01): refused before any input is read, under every login bit and device type tried; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUDSTORAGE_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "device GET without data (zero view): request equal to the SDK; a reply of status 1 and 0..392 bytes makes the SDK write the 508-byte structure ALWAYS ALL ZERO, whatever the reply holds (output filled with 0xEE first; 18 check replies: zero, random, all 0x01): NO FIELD IS MAPPED; the native view returns the same zero structure; longer replies refused as the SDK does; every other status of 71 tried (0, 2..64, 100, 255, 256, 1000..1002, 65536; empty, 16- and 256-byte bodies) ends with the SDK error measured for it (table zero_view.status_errors); a real device may answer in another form, which the bench did not find (owner decision 2026-12-01: compared \"without data\", as GET_ALARM_INFO); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44",
+  "blocker": "compared WITHOUT DATA: the structure is always all zero and no field is mapped (the SDK copies nothing from any accepted reply); a real device may answer in another form, which the bench did not find"
+ },
+ {
+  "name": "NET_DVR_GET_CERT",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 1296 bytes (none size word) -> 1312-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions xor, z (case NET_DVR_GET_CERT of tools/fn_getset_capture.py); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 7812 bytes (u32 size word) -> 536584-byte structure equal to the SDK on 16 synthetic bodies (random, all-0xFF, NULs in every string field); conversions bit, clist, v4, v6sdk, xor (case NET_DVR_GET_USERCFG_V40 of tools/fn_getset_capture.py); also equal on 2163 single-bit bodies (every bit of user 0, samples of users 1/15/31), sparse bodies and 64 IPv6 edge addresses; channel bitmaps -> LE32 lists, IPv4/IPv6 as text, names and passwords XOR 73 8B 55 44; login gate: bit 7 of login reply byte 78 set -> SDK error 17, nothing sent; bit 7 of login byte 86 set: same output (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET as the inverse of the verified GET_USERCFG_V40 view: SetDVRConfig of the structures that GET produces from its 24 check inputs (dwSize as the GET writes it) sends 0x110031 with the wire body the view reads, the bytes the view ignores at zero (camera_native_fn_getset.invert_view), equal on every input and on channels 1 and 2; structures no GET produces are refused natively; duplicate user names -> SDK error 79, nothing sent (8 name cases); login gates (6 logins compared): bit 7 of byte 78 set -> the SDK does not send 0x110031 (0x110033, not measured): refused natively; bit 7 of byte 86 set -> another tail (refused natively); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_USER_RIGHT_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 156 bytes (u16m4 size word) -> 152-byte structure equal to the SDK on 4 synthetic bodies (random, all-0xFF); conversions copies only (case NET_DVR_GET_USER_RIGHT_CFG of tools/bulk_config_capture.py); adopted from bulk_config round 19 (xor_fields: user-name field of the condition XOR 73 8B 55 44) (tools/bulk_config_capture.py): the reply framing is 156 bytes (u16m4 size word), the condition -> request tail map equal on 3 conditions (random1, random2, ones); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_SET_USER_RIGHT_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "device SET: request (command, family, size, header channel, tail) equal to the SDK; 152-byte structure -> 236-byte tail equal on 12 synthetic inputs (random structures and random conditions, all-0xFF, zero, NULs in string fields); conversions xor; same tail with bit 7 of login byte 86 set (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V50",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 7812 bytes (u32 size word) -> 536584-byte structure equal to the SDK on 16 synthetic bodies (random, all-0xFF, NULs in every string field); conversions bit, clist, v4, v6sdk, xor (case NET_DVR_GET_USERCFG_V50 of tools/fn_getset_capture.py); also equal on 2163 single-bit bodies (every bit of user 0, samples of users 1/15/31), sparse bodies and 64 IPv6 edge addresses; channel bitmaps -> LE32 lists, IPv4/IPv6 as text, names and passwords XOR 73 8B 55 44; login gate: bit 7 of login reply byte 78 set -> SDK error 17, nothing sent; bit 7 of login byte 86 set: same output (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V50",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET as the inverse of the verified GET_USERCFG_V50 view: SetDVRConfig of the structures that GET produces from its 24 check inputs (dwSize as the GET writes it) sends 0x110031 with the wire body the view reads, the bytes the view ignores at zero (camera_native_fn_getset.invert_view), equal on every input and on channels 1 and 2; structures no GET produces are refused natively; duplicate user names -> SDK error 79, nothing sent (8 name cases); login gates (6 logins compared): bit 7 of byte 78 set -> SDK error 17, nothing sent; bit 7 of byte 86 set -> another tail (refused natively); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_URL",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "GetSTDConfig XML mode: condition byte 4 selects the URL name (1 OneDrive, 2 GoogleDrive, 3 DropBox, 257 OneDrive, 258 GoogleDrive, 259 DropBox), every other value 0..300 and large values -> 17 locally; request tunnel block equal to the SDK; reply XML copied unchanged after the 12-byte descriptor; status 13 -> 23; synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_IPADDR_FILTERCFG_V50",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 1048 bytes (u32 size word) -> 1048-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions copies only (case NET_DVR_GET_IPADDR_FILTERCFG_V50 of tools/fn_getset_capture.py)"
+ },
+ {
+  "name": "NET_DVR_SET_IPADDR_FILTERCFG_V50",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "device SET: request (command, family, size, header channel, tail) equal to the SDK; 1048-byte structure -> 1052-byte tail equal on 12 synthetic inputs (random structures and random conditions, all-0xFF, zero, NULs in string fields); conversions copies only; same tail with bit 7 of login byte 86 set (6 logins compared)"
+ },
+ {
+  "name": "NET_DVR_GET_STREAM_DST_COMPRESSIONINFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 120 bytes (u32m4 size word) -> 116-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions t (case NET_DVR_GET_STREAM_DST_COMPRESSIONINFO of tools/fn_getset_capture.py)"
+ },
+ {
+  "name": "NET_DVR_GET_CURRENT_VALID_PORT",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "GetDVRConfig sends 0x110000 (NETCFG_V30) then 0x11610d, both without a tail; first reply body of 4..492 bytes (content ignored), second of 12..1,112 bytes with BE32 3 at 8; the SDK writes 6 bytes (80 00 00 00 + LE16 of the BE16 at 6); statuses 13/0/2/close -> 23/9/2/9; equal on 8 random second replies (camera_native_fn_getset.read_valid_port)"
+ },
+ {
+  "name": "NET_DVR_SET_PRIVILEGE_PASSWORD",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 168-byte structure -> 168-byte tail equal on 12 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions xor; bit 7 of login byte 86 set -> the SDK sends another tail (refused natively) (6 logins compared); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_SET_OPERATION_TIME_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 264-byte structure -> 264-byte tail equal on 32 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields, every mode value); conversions switch; same tail with bit 7 of login byte 86 set (6 logins compared)"
+ },
+ {
+  "name": "NET_DVR_GET_DEV_LOGIN_RET_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_getset",
+  "evidence": "answered locally without any request: NET_DVR_DEVICEINFO_V40 (344 bytes) equal to camera_native_session_api.device_info_v40 of the login reply body on 3 logins, any channel; dwOutBufferSize 0 -> 17, any other size writes all 344 bytes; lpBytesReturned untouched (camera_native_fn_getset.dev_login_ret_info); synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ }
+]

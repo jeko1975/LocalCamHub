@@ -1,0 +1,2670 @@
+{
+ "date": "2026-11-27",
+ "scope": "read-only physical comparison native vs original SDK, owner go-ahead; no writes, no control commands",
+ "tool": "tools/physical_read_check.py",
+ "raw_data": "kept outside the repository",
+ "models": {
+  "C6N": {
+   "cameras": 1,
+   "lenses_checked": 1,
+   "preview_open": true,
+   "verdict_counts": {
+    "equal": 40,
+    "both_unsupported": 82,
+    "both_same_sdk_error": 3,
+    "both_no_reply": 1
+   },
+   "checks": [
+    {
+     "check": "Login_V40 device info",
+     "name": "NET_DVR_Login_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Login_V30 device info (same native login reply)",
+     "name": "NET_DVR_Login_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Login device info (same native login reply)",
+     "name": "NET_DVR_Login",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICECFG ch1",
+     "name": "NET_DVR_GET_DEVICECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG ch1",
+     "name": "NET_DVR_GET_NETCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_TIMECFG ch1",
+     "name": "NET_DVR_GET_TIMECFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ZONEANDDST ch1",
+     "name": "NET_DVR_GET_ZONEANDDST",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FTPCFG ch1",
+     "name": "NET_DVR_GET_FTPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETAPPCFG ch1",
+     "name": "NET_DVR_GET_NETAPPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NTPCFG ch1",
+     "name": "NET_DVR_GET_NTPCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG_OTHER ch1",
+     "name": "NET_DVR_GET_NETCFG_OTHER",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_EMAILPARACFG ch1",
+     "name": "NET_DVR_GET_EMAILPARACFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_WORKMODE ch1",
+     "name": "NET_DVR_GET_WIFI_WORKMODE",
+     "verdict": "both_same_sdk_error",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG_V30 ch1",
+     "name": "NET_DVR_GET_NETCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_EMAILCFG_V30 ch1",
+     "name": "NET_DVR_GET_EMAILCFG_V30",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDCFG ch1",
+     "name": "NET_DVR_GET_HDCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICESTATECFG ch1",
+     "name": "NET_DVR_GET_DEVICESTATECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNMPCFG ch1",
+     "name": "NET_DVR_GET_SNMPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DIALSTATUS ch1",
+     "name": "NET_DVR_GET_DIALSTATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETWORK_BONDING ch1",
+     "name": "NET_DVR_GET_NETWORK_BONDING",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LINK_STATUS ch1",
+     "name": "NET_DVR_GET_LINK_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUTO_REBOOT_CFG ch1",
+     "name": "NET_DVR_GET_AUTO_REBOOT_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICE_PIN ch1",
+     "name": "NET_DVR_GET_DEVICE_PIN",
+     "verdict": "both_same_sdk_error",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IPADDR_FILTERCFG ch1",
+     "name": "NET_DVR_GET_IPADDR_FILTERCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FTPCFG_SECOND ch1",
+     "name": "NET_DVR_GET_FTPCFG_SECOND",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDCFG_V40 ch1",
+     "name": "NET_DVR_GET_HDCFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_QOS_CFG ch1",
+     "name": "NET_DVR_GET_QOS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HTTPS_CFG ch1",
+     "name": "NET_DVR_GET_HTTPS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ONLINE_USER_CFG ch1",
+     "name": "NET_DVR_GET_ONLINE_USER_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG ch1",
+     "name": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_UPGRADE_INFO ch1",
+     "name": "NET_DVR_GET_UPGRADE_INFO",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICE_TRANS_STATUS ch1",
+     "name": "NET_DVR_GET_DEVICE_TRANS_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetDVRWorkState_V30",
+     "name": "NET_DVR_GetDVRWorkState_V30",
+     "verdict": "both_same_sdk_error",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICECFG_V40",
+     "name": "NET_DVR_GET_DEVICECFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_STATUS",
+     "name": "NET_DVR_GET_WIFI_STATUS",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_CFG",
+     "name": "NET_DVR_GET_WIFI_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG ch1",
+     "name": "NET_DVR_GET_PICCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING ch1",
+     "name": "NET_DVR_GET_SHOWSTRING",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_EX ch1",
+     "name": "NET_DVR_GET_PICCFG_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_EX ch1",
+     "name": "NET_DVR_GET_SHOWSTRING_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SWITCH_LAMP_CFG ch1",
+     "name": "NET_DVR_GET_SWITCH_LAMP_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V30 ch1",
+     "name": "NET_DVR_GET_PICCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_RECORDCFG_V30 ch1",
+     "name": "NET_DVR_GET_RECORDCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_V30 ch1",
+     "name": "NET_DVR_GET_SHOWSTRING_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COMPRESSCFG_V30 ch1",
+     "name": "NET_DVR_GET_COMPRESSCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CCDPARAMCFG ch1",
+     "name": "NET_DVR_GET_CCDPARAMCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LIGHTSNAPCFG ch1",
+     "name": "NET_DVR_GET_LIGHTSNAPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGEOVERLAYCFG ch1",
+     "name": "NET_DVR_GET_IMAGEOVERLAYCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPENABLECFG ch1",
+     "name": "NET_DVR_GET_SNAPENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_VIDEO_INPUT_EFFECT ch1",
+     "name": "NET_DVR_GET_VIDEO_INPUT_EFFECT",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SPARTAN_STATUS ch1",
+     "name": "NET_DVR_GET_SPARTAN_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_OSDCFG ch1",
+     "name": "NET_DVR_GET_OSDCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGE_CUT_MODE ch1",
+     "name": "NET_DVR_GET_IMAGE_CUT_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CMS_CFG ch1",
+     "name": "NET_DVR_GET_CMS_CFG",
+     "verdict": "both_no_reply",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNEAK_CFG ch1",
+     "name": "NET_DVR_GET_SNEAK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_RS485_CASCADE_CFG ch1",
+     "name": "NET_DVR_GET_RS485_CASCADE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG ch1",
+     "name": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PREVIEW_DELAY_CFG ch1",
+     "name": "NET_DVR_GET_PREVIEW_DELAY_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_OUT_SCALE_CFG ch1",
+     "name": "NET_DVR_GET_OUT_SCALE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_STATUS_DETECTCFG ch1",
+     "name": "NET_DVR_GET_STATUS_DETECTCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG ch1",
+     "name": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG ch1",
+     "name": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPINFO_CFG ch1",
+     "name": "NET_DVR_GET_SNAPINFO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIO_INPUT ch1",
+     "name": "NET_DVR_GET_AUDIO_INPUT",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CAMERA_DEHAZE_CFG ch1",
+     "name": "NET_DVR_GET_CAMERA_DEHAZE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIOOUT_VOLUME ch1",
+     "name": "NET_DVR_GET_AUDIOOUT_VOLUME",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVSERVER_CFG ch1",
+     "name": "NET_DVR_GET_DEVSERVER_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG ch1",
+     "name": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CORRIDOR_MODE ch1",
+     "name": "NET_DVR_GET_CORRIDOR_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG ch1",
+     "name": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDVOLUME_CFG ch1",
+     "name": "NET_DVR_GET_HDVOLUME_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SAVE_PATH_CFG ch1",
+     "name": "NET_DVR_GET_SAVE_PATH_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_T1TEST_CFG ch1",
+     "name": "NET_DVR_GET_T1TEST_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NAT_CFG ch1",
+     "name": "NET_DVR_GET_NAT_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_POE_CFG ch1",
+     "name": "NET_DVR_GET_POE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CUSTOM_PRO_CFG ch1",
+     "name": "NET_DVR_GET_CUSTOM_PRO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG ch1",
+     "name": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SOCKS_CFG ch1",
+     "name": "NET_DVR_GET_SOCKS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WD1_CFG ch1",
+     "name": "NET_DVR_GET_WD1_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CONNECT_POS_CFG ch1",
+     "name": "NET_DVR_GET_CONNECT_POS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HD_STATUS ch1",
+     "name": "NET_DVR_GET_HD_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V40 ch1",
+     "name": "NET_DVR_GET_PICCFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COURSE_INDEX_CFG ch1",
+     "name": "NET_DVR_GET_COURSE_INDEX_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_INFRARED_CMD_NAME_CFG ch1",
+     "name": "NET_DVR_GET_INFRARED_CMD_NAME_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CASE_INFO ch1",
+     "name": "NET_DVR_GET_CASE_INFO",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AREA_MASK_CFG ch1",
+     "name": "NET_DVR_GET_AREA_MASK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FUSION_CFG ch1",
+     "name": "NET_DVR_GET_FUSION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PIP_CFG ch1",
+     "name": "NET_DVR_GET_PIP_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_POWERON_DELAY_CFG ch1",
+     "name": "NET_DVR_GET_POWERON_DELAY_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NS_RING_CFG ch1",
+     "name": "NET_DVR_GET_NS_RING_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WDR_CFG ch1",
+     "name": "NET_DVR_GET_WDR_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZPOS ch1",
+     "name": "NET_DVR_GET_PTZPOS",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZSCOPE ch1",
+     "name": "NET_DVR_GET_PTZSCOPE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CRUISE ch1",
+     "name": "NET_DVR_GET_CRUISE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZ_PARKACTION_CFG ch1",
+     "name": "NET_DVR_GET_PTZ_PARKACTION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "PTZ.position ch1",
+     "name": null,
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZCruise ch1 route1",
+     "name": "NET_DVR_GetPTZCruise",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZProtocol_Ex ch1",
+     "name": "NET_DVR_GetPTZProtocol_Ex",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPtzPosition ch1 id1",
+     "name": "NET_DVR_GetPtzPosition",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetPTZProtocol",
+     "name": "NET_DVR_GetPTZProtocol",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x001",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x002",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x003",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x00f",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x012",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x013",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x008 ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x009 ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x00e ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/deviceInfo",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig_Conv /ISAPI/System/capabilities",
+     "name": "NET_DVR_STDXMLConfig_Conv",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/time",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/Video/inputs/channels",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Streaming/channels/101",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Image/channels/1",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Event/capabilities",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/ContentMgmt/Storage",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/PTZCtrl/channels/1/capabilities",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/EZVIZ/IPC/System/servicesSwitch",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V30 ch1",
+     "name": "NET_DVR_FindFile_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V40 ch1",
+     "name": "NET_DVR_FindFile_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "CaptureJPEGPicture_NEW ch1",
+     "name": "NET_DVR_CaptureJPEGPicture_NEW",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetCurrentAudioCompress",
+     "name": "NET_DVR_GetCurrentAudioCompress",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetCurrentAudioCompress_V50",
+     "name": "NET_DVR_GetCurrentAudioCompress_V50",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_TestDVRAlive",
+     "name": "NET_DVR_TestDVRAlive",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Logout",
+     "name": "NET_DVR_Logout",
+     "verdict": "equal",
+     "diff_offsets": null
+    }
+   ]
+  },
+  "H8c": {
+   "cameras": 1,
+   "lenses_checked": 1,
+   "preview_open": true,
+   "verdict_counts": {
+    "equal": 42,
+    "both_unsupported": 78,
+    "both_refused_same_status": 5,
+    "both_no_reply": 1
+   },
+   "checks": [
+    {
+     "check": "Login_V40 device info",
+     "name": "NET_DVR_Login_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Login_V30 device info (same native login reply)",
+     "name": "NET_DVR_Login_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Login device info (same native login reply)",
+     "name": "NET_DVR_Login",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICECFG ch1",
+     "name": "NET_DVR_GET_DEVICECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG ch1",
+     "name": "NET_DVR_GET_NETCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_TIMECFG ch1",
+     "name": "NET_DVR_GET_TIMECFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ZONEANDDST ch1",
+     "name": "NET_DVR_GET_ZONEANDDST",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FTPCFG ch1",
+     "name": "NET_DVR_GET_FTPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETAPPCFG ch1",
+     "name": "NET_DVR_GET_NETAPPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NTPCFG ch1",
+     "name": "NET_DVR_GET_NTPCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG_OTHER ch1",
+     "name": "NET_DVR_GET_NETCFG_OTHER",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_EMAILPARACFG ch1",
+     "name": "NET_DVR_GET_EMAILPARACFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_WORKMODE ch1",
+     "name": "NET_DVR_GET_WIFI_WORKMODE",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG_V30 ch1",
+     "name": "NET_DVR_GET_NETCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_EMAILCFG_V30 ch1",
+     "name": "NET_DVR_GET_EMAILCFG_V30",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDCFG ch1",
+     "name": "NET_DVR_GET_HDCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICESTATECFG ch1",
+     "name": "NET_DVR_GET_DEVICESTATECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNMPCFG ch1",
+     "name": "NET_DVR_GET_SNMPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DIALSTATUS ch1",
+     "name": "NET_DVR_GET_DIALSTATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETWORK_BONDING ch1",
+     "name": "NET_DVR_GET_NETWORK_BONDING",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LINK_STATUS ch1",
+     "name": "NET_DVR_GET_LINK_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUTO_REBOOT_CFG ch1",
+     "name": "NET_DVR_GET_AUTO_REBOOT_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICE_PIN ch1",
+     "name": "NET_DVR_GET_DEVICE_PIN",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IPADDR_FILTERCFG ch1",
+     "name": "NET_DVR_GET_IPADDR_FILTERCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FTPCFG_SECOND ch1",
+     "name": "NET_DVR_GET_FTPCFG_SECOND",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDCFG_V40 ch1",
+     "name": "NET_DVR_GET_HDCFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_QOS_CFG ch1",
+     "name": "NET_DVR_GET_QOS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HTTPS_CFG ch1",
+     "name": "NET_DVR_GET_HTTPS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ONLINE_USER_CFG ch1",
+     "name": "NET_DVR_GET_ONLINE_USER_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG ch1",
+     "name": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_UPGRADE_INFO ch1",
+     "name": "NET_DVR_GET_UPGRADE_INFO",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICE_TRANS_STATUS ch1",
+     "name": "NET_DVR_GET_DEVICE_TRANS_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetDVRWorkState_V30",
+     "name": "NET_DVR_GetDVRWorkState_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICECFG_V40",
+     "name": "NET_DVR_GET_DEVICECFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_STATUS",
+     "name": "NET_DVR_GET_WIFI_STATUS",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_CFG",
+     "name": "NET_DVR_GET_WIFI_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG ch1",
+     "name": "NET_DVR_GET_PICCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING ch1",
+     "name": "NET_DVR_GET_SHOWSTRING",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_EX ch1",
+     "name": "NET_DVR_GET_PICCFG_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_EX ch1",
+     "name": "NET_DVR_GET_SHOWSTRING_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SWITCH_LAMP_CFG ch1",
+     "name": "NET_DVR_GET_SWITCH_LAMP_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V30 ch1",
+     "name": "NET_DVR_GET_PICCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_RECORDCFG_V30 ch1",
+     "name": "NET_DVR_GET_RECORDCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_V30 ch1",
+     "name": "NET_DVR_GET_SHOWSTRING_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COMPRESSCFG_V30 ch1",
+     "name": "NET_DVR_GET_COMPRESSCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CCDPARAMCFG ch1",
+     "name": "NET_DVR_GET_CCDPARAMCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LIGHTSNAPCFG ch1",
+     "name": "NET_DVR_GET_LIGHTSNAPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGEOVERLAYCFG ch1",
+     "name": "NET_DVR_GET_IMAGEOVERLAYCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPENABLECFG ch1",
+     "name": "NET_DVR_GET_SNAPENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_VIDEO_INPUT_EFFECT ch1",
+     "name": "NET_DVR_GET_VIDEO_INPUT_EFFECT",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SPARTAN_STATUS ch1",
+     "name": "NET_DVR_GET_SPARTAN_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_OSDCFG ch1",
+     "name": "NET_DVR_GET_OSDCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGE_CUT_MODE ch1",
+     "name": "NET_DVR_GET_IMAGE_CUT_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CMS_CFG ch1",
+     "name": "NET_DVR_GET_CMS_CFG",
+     "verdict": "both_no_reply",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNEAK_CFG ch1",
+     "name": "NET_DVR_GET_SNEAK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_RS485_CASCADE_CFG ch1",
+     "name": "NET_DVR_GET_RS485_CASCADE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG ch1",
+     "name": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PREVIEW_DELAY_CFG ch1",
+     "name": "NET_DVR_GET_PREVIEW_DELAY_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_OUT_SCALE_CFG ch1",
+     "name": "NET_DVR_GET_OUT_SCALE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_STATUS_DETECTCFG ch1",
+     "name": "NET_DVR_GET_STATUS_DETECTCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG ch1",
+     "name": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG ch1",
+     "name": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPINFO_CFG ch1",
+     "name": "NET_DVR_GET_SNAPINFO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIO_INPUT ch1",
+     "name": "NET_DVR_GET_AUDIO_INPUT",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CAMERA_DEHAZE_CFG ch1",
+     "name": "NET_DVR_GET_CAMERA_DEHAZE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIOOUT_VOLUME ch1",
+     "name": "NET_DVR_GET_AUDIOOUT_VOLUME",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVSERVER_CFG ch1",
+     "name": "NET_DVR_GET_DEVSERVER_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG ch1",
+     "name": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CORRIDOR_MODE ch1",
+     "name": "NET_DVR_GET_CORRIDOR_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG ch1",
+     "name": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDVOLUME_CFG ch1",
+     "name": "NET_DVR_GET_HDVOLUME_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SAVE_PATH_CFG ch1",
+     "name": "NET_DVR_GET_SAVE_PATH_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_T1TEST_CFG ch1",
+     "name": "NET_DVR_GET_T1TEST_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NAT_CFG ch1",
+     "name": "NET_DVR_GET_NAT_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_POE_CFG ch1",
+     "name": "NET_DVR_GET_POE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CUSTOM_PRO_CFG ch1",
+     "name": "NET_DVR_GET_CUSTOM_PRO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG ch1",
+     "name": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SOCKS_CFG ch1",
+     "name": "NET_DVR_GET_SOCKS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WD1_CFG ch1",
+     "name": "NET_DVR_GET_WD1_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CONNECT_POS_CFG ch1",
+     "name": "NET_DVR_GET_CONNECT_POS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HD_STATUS ch1",
+     "name": "NET_DVR_GET_HD_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V40 ch1",
+     "name": "NET_DVR_GET_PICCFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COURSE_INDEX_CFG ch1",
+     "name": "NET_DVR_GET_COURSE_INDEX_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_INFRARED_CMD_NAME_CFG ch1",
+     "name": "NET_DVR_GET_INFRARED_CMD_NAME_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CASE_INFO ch1",
+     "name": "NET_DVR_GET_CASE_INFO",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AREA_MASK_CFG ch1",
+     "name": "NET_DVR_GET_AREA_MASK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FUSION_CFG ch1",
+     "name": "NET_DVR_GET_FUSION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PIP_CFG ch1",
+     "name": "NET_DVR_GET_PIP_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_POWERON_DELAY_CFG ch1",
+     "name": "NET_DVR_GET_POWERON_DELAY_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NS_RING_CFG ch1",
+     "name": "NET_DVR_GET_NS_RING_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WDR_CFG ch1",
+     "name": "NET_DVR_GET_WDR_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZPOS ch1",
+     "name": "NET_DVR_GET_PTZPOS",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZSCOPE ch1",
+     "name": "NET_DVR_GET_PTZSCOPE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CRUISE ch1",
+     "name": "NET_DVR_GET_CRUISE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZ_PARKACTION_CFG ch1",
+     "name": "NET_DVR_GET_PTZ_PARKACTION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "PTZ.position ch1",
+     "name": null,
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZCruise ch1 route1",
+     "name": "NET_DVR_GetPTZCruise",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZProtocol_Ex ch1",
+     "name": "NET_DVR_GetPTZProtocol_Ex",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPtzPosition ch1 id1",
+     "name": "NET_DVR_GetPtzPosition",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetPTZProtocol",
+     "name": "NET_DVR_GetPTZProtocol",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x001",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x002",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x003",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x00f",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x012",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x013",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x008 ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x009 ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x00e ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/deviceInfo",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig_Conv /ISAPI/System/capabilities",
+     "name": "NET_DVR_STDXMLConfig_Conv",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/time",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/Video/inputs/channels",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Streaming/channels/101",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Image/channels/1",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Event/capabilities",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/ContentMgmt/Storage",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/PTZCtrl/channels/1/capabilities",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/EZVIZ/IPC/System/servicesSwitch",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V30 ch1",
+     "name": "NET_DVR_FindFile_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V40 ch1",
+     "name": "NET_DVR_FindFile_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "CaptureJPEGPicture_NEW ch1",
+     "name": "NET_DVR_CaptureJPEGPicture_NEW",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetCurrentAudioCompress",
+     "name": "NET_DVR_GetCurrentAudioCompress",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetCurrentAudioCompress_V50",
+     "name": "NET_DVR_GetCurrentAudioCompress_V50",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_TestDVRAlive",
+     "name": "NET_DVR_TestDVRAlive",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Logout",
+     "name": "NET_DVR_Logout",
+     "verdict": "equal",
+     "diff_offsets": null
+    }
+   ]
+  },
+  "C90": {
+   "cameras": 1,
+   "lenses_checked": 2,
+   "preview_open": true,
+   "verdict_counts": {
+    "equal": 56,
+    "both_unsupported": 120,
+    "both_refused_same_status": 5,
+    "both_no_reply": 1,
+    "unverified": 2
+   },
+   "checks": [
+    {
+     "check": "Login_V40 device info",
+     "name": "NET_DVR_Login_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Login_V30 device info (same native login reply)",
+     "name": "NET_DVR_Login_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Login device info (same native login reply)",
+     "name": "NET_DVR_Login",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICECFG ch1",
+     "name": "NET_DVR_GET_DEVICECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG ch1",
+     "name": "NET_DVR_GET_NETCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_TIMECFG ch1",
+     "name": "NET_DVR_GET_TIMECFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ZONEANDDST ch1",
+     "name": "NET_DVR_GET_ZONEANDDST",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FTPCFG ch1",
+     "name": "NET_DVR_GET_FTPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETAPPCFG ch1",
+     "name": "NET_DVR_GET_NETAPPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NTPCFG ch1",
+     "name": "NET_DVR_GET_NTPCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG_OTHER ch1",
+     "name": "NET_DVR_GET_NETCFG_OTHER",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_EMAILPARACFG ch1",
+     "name": "NET_DVR_GET_EMAILPARACFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_WORKMODE ch1",
+     "name": "NET_DVR_GET_WIFI_WORKMODE",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETCFG_V30 ch1",
+     "name": "NET_DVR_GET_NETCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_EMAILCFG_V30 ch1",
+     "name": "NET_DVR_GET_EMAILCFG_V30",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDCFG ch1",
+     "name": "NET_DVR_GET_HDCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICESTATECFG ch1",
+     "name": "NET_DVR_GET_DEVICESTATECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNMPCFG ch1",
+     "name": "NET_DVR_GET_SNMPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DIALSTATUS ch1",
+     "name": "NET_DVR_GET_DIALSTATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NETWORK_BONDING ch1",
+     "name": "NET_DVR_GET_NETWORK_BONDING",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LINK_STATUS ch1",
+     "name": "NET_DVR_GET_LINK_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LINK_STATUS ch2",
+     "name": "NET_DVR_GET_LINK_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUTO_REBOOT_CFG ch1",
+     "name": "NET_DVR_GET_AUTO_REBOOT_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICE_PIN ch1",
+     "name": "NET_DVR_GET_DEVICE_PIN",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IPADDR_FILTERCFG ch1",
+     "name": "NET_DVR_GET_IPADDR_FILTERCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IPADDR_FILTERCFG ch2",
+     "name": "NET_DVR_GET_IPADDR_FILTERCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FTPCFG_SECOND ch1",
+     "name": "NET_DVR_GET_FTPCFG_SECOND",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDCFG_V40 ch1",
+     "name": "NET_DVR_GET_HDCFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_QOS_CFG ch1",
+     "name": "NET_DVR_GET_QOS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HTTPS_CFG ch1",
+     "name": "NET_DVR_GET_HTTPS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ONLINE_USER_CFG ch1",
+     "name": "NET_DVR_GET_ONLINE_USER_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG ch1",
+     "name": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_UPGRADE_INFO ch1",
+     "name": "NET_DVR_GET_UPGRADE_INFO",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICE_TRANS_STATUS ch1",
+     "name": "NET_DVR_GET_DEVICE_TRANS_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetDVRWorkState_V30",
+     "name": "NET_DVR_GetDVRWorkState_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVICECFG_V40",
+     "name": "NET_DVR_GET_DEVICECFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_STATUS",
+     "name": "NET_DVR_GET_WIFI_STATUS",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WIFI_CFG",
+     "name": "NET_DVR_GET_WIFI_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG ch1",
+     "name": "NET_DVR_GET_PICCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG ch2",
+     "name": "NET_DVR_GET_PICCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING ch1",
+     "name": "NET_DVR_GET_SHOWSTRING",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING ch2",
+     "name": "NET_DVR_GET_SHOWSTRING",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_EX ch1",
+     "name": "NET_DVR_GET_PICCFG_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_EX ch2",
+     "name": "NET_DVR_GET_PICCFG_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_EX ch1",
+     "name": "NET_DVR_GET_SHOWSTRING_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_EX ch2",
+     "name": "NET_DVR_GET_SHOWSTRING_EX",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SWITCH_LAMP_CFG ch1",
+     "name": "NET_DVR_GET_SWITCH_LAMP_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SWITCH_LAMP_CFG ch2",
+     "name": "NET_DVR_GET_SWITCH_LAMP_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V30 ch1",
+     "name": "NET_DVR_GET_PICCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V30 ch2",
+     "name": "NET_DVR_GET_PICCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_RECORDCFG_V30 ch1",
+     "name": "NET_DVR_GET_RECORDCFG_V30",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_RECORDCFG_V30 ch2",
+     "name": "NET_DVR_GET_RECORDCFG_V30",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_V30 ch1",
+     "name": "NET_DVR_GET_SHOWSTRING_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SHOWSTRING_V30 ch2",
+     "name": "NET_DVR_GET_SHOWSTRING_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COMPRESSCFG_V30 ch1",
+     "name": "NET_DVR_GET_COMPRESSCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COMPRESSCFG_V30 ch2",
+     "name": "NET_DVR_GET_COMPRESSCFG_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CCDPARAMCFG ch1",
+     "name": "NET_DVR_GET_CCDPARAMCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CCDPARAMCFG ch2",
+     "name": "NET_DVR_GET_CCDPARAMCFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LIGHTSNAPCFG ch1",
+     "name": "NET_DVR_GET_LIGHTSNAPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_LIGHTSNAPCFG ch2",
+     "name": "NET_DVR_GET_LIGHTSNAPCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGEOVERLAYCFG ch1",
+     "name": "NET_DVR_GET_IMAGEOVERLAYCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGEOVERLAYCFG ch2",
+     "name": "NET_DVR_GET_IMAGEOVERLAYCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPENABLECFG ch1",
+     "name": "NET_DVR_GET_SNAPENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPENABLECFG ch2",
+     "name": "NET_DVR_GET_SNAPENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_VIDEO_INPUT_EFFECT ch1",
+     "name": "NET_DVR_GET_VIDEO_INPUT_EFFECT",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_VIDEO_INPUT_EFFECT ch2",
+     "name": "NET_DVR_GET_VIDEO_INPUT_EFFECT",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SPARTAN_STATUS ch1",
+     "name": "NET_DVR_GET_SPARTAN_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SPARTAN_STATUS ch2",
+     "name": "NET_DVR_GET_SPARTAN_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_OSDCFG ch1",
+     "name": "NET_DVR_GET_OSDCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_OSDCFG ch2",
+     "name": "NET_DVR_GET_OSDCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGE_CUT_MODE ch1",
+     "name": "NET_DVR_GET_IMAGE_CUT_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_IMAGE_CUT_MODE ch2",
+     "name": "NET_DVR_GET_IMAGE_CUT_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CMS_CFG ch1",
+     "name": "NET_DVR_GET_CMS_CFG",
+     "verdict": "both_no_reply",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CMS_CFG ch2",
+     "name": "NET_DVR_GET_CMS_CFG",
+     "verdict": "unverified",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNEAK_CFG ch1",
+     "name": "NET_DVR_GET_SNEAK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNEAK_CFG ch2",
+     "name": "NET_DVR_GET_SNEAK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_RS485_CASCADE_CFG ch1",
+     "name": "NET_DVR_GET_RS485_CASCADE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG ch1",
+     "name": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG ch2",
+     "name": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PREVIEW_DELAY_CFG ch1",
+     "name": "NET_DVR_GET_PREVIEW_DELAY_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PREVIEW_DELAY_CFG ch2",
+     "name": "NET_DVR_GET_PREVIEW_DELAY_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_OUT_SCALE_CFG ch1",
+     "name": "NET_DVR_GET_OUT_SCALE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_STATUS_DETECTCFG ch1",
+     "name": "NET_DVR_GET_STATUS_DETECTCFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG ch1",
+     "name": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG ch2",
+     "name": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG ch1",
+     "name": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG ch2",
+     "name": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPINFO_CFG ch1",
+     "name": "NET_DVR_GET_SNAPINFO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SNAPINFO_CFG ch2",
+     "name": "NET_DVR_GET_SNAPINFO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIO_INPUT ch1",
+     "name": "NET_DVR_GET_AUDIO_INPUT",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIO_INPUT ch2",
+     "name": "NET_DVR_GET_AUDIO_INPUT",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CAMERA_DEHAZE_CFG ch1",
+     "name": "NET_DVR_GET_CAMERA_DEHAZE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CAMERA_DEHAZE_CFG ch2",
+     "name": "NET_DVR_GET_CAMERA_DEHAZE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIOOUT_VOLUME ch1",
+     "name": "NET_DVR_GET_AUDIOOUT_VOLUME",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AUDIOOUT_VOLUME ch2",
+     "name": "NET_DVR_GET_AUDIOOUT_VOLUME",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVSERVER_CFG ch1",
+     "name": "NET_DVR_GET_DEVSERVER_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_DEVSERVER_CFG ch2",
+     "name": "NET_DVR_GET_DEVSERVER_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG ch1",
+     "name": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG ch2",
+     "name": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CORRIDOR_MODE ch1",
+     "name": "NET_DVR_GET_CORRIDOR_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CORRIDOR_MODE ch2",
+     "name": "NET_DVR_GET_CORRIDOR_MODE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG ch1",
+     "name": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG ch2",
+     "name": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HDVOLUME_CFG ch1",
+     "name": "NET_DVR_GET_HDVOLUME_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SAVE_PATH_CFG ch1",
+     "name": "NET_DVR_GET_SAVE_PATH_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SAVE_PATH_CFG ch2",
+     "name": "NET_DVR_GET_SAVE_PATH_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_T1TEST_CFG ch1",
+     "name": "NET_DVR_GET_T1TEST_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_T1TEST_CFG ch2",
+     "name": "NET_DVR_GET_T1TEST_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NAT_CFG ch1",
+     "name": "NET_DVR_GET_NAT_CFG",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_POE_CFG ch1",
+     "name": "NET_DVR_GET_POE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CUSTOM_PRO_CFG ch1",
+     "name": "NET_DVR_GET_CUSTOM_PRO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CUSTOM_PRO_CFG ch2",
+     "name": "NET_DVR_GET_CUSTOM_PRO_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG ch1",
+     "name": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_SOCKS_CFG ch1",
+     "name": "NET_DVR_GET_SOCKS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WD1_CFG ch1",
+     "name": "NET_DVR_GET_WD1_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WD1_CFG ch2",
+     "name": "NET_DVR_GET_WD1_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CONNECT_POS_CFG ch1",
+     "name": "NET_DVR_GET_CONNECT_POS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CONNECT_POS_CFG ch2",
+     "name": "NET_DVR_GET_CONNECT_POS_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_HD_STATUS ch1",
+     "name": "NET_DVR_GET_HD_STATUS",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V40 ch1",
+     "name": "NET_DVR_GET_PICCFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PICCFG_V40 ch2",
+     "name": "NET_DVR_GET_PICCFG_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COURSE_INDEX_CFG ch1",
+     "name": "NET_DVR_GET_COURSE_INDEX_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_COURSE_INDEX_CFG ch2",
+     "name": "NET_DVR_GET_COURSE_INDEX_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_INFRARED_CMD_NAME_CFG ch1",
+     "name": "NET_DVR_GET_INFRARED_CMD_NAME_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_INFRARED_CMD_NAME_CFG ch2",
+     "name": "NET_DVR_GET_INFRARED_CMD_NAME_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CASE_INFO ch1",
+     "name": "NET_DVR_GET_CASE_INFO",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AREA_MASK_CFG ch1",
+     "name": "NET_DVR_GET_AREA_MASK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_AREA_MASK_CFG ch2",
+     "name": "NET_DVR_GET_AREA_MASK_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FUSION_CFG ch1",
+     "name": "NET_DVR_GET_FUSION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_FUSION_CFG ch2",
+     "name": "NET_DVR_GET_FUSION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PIP_CFG ch1",
+     "name": "NET_DVR_GET_PIP_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_POWERON_DELAY_CFG ch1",
+     "name": "NET_DVR_GET_POWERON_DELAY_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NS_RING_CFG ch1",
+     "name": "NET_DVR_GET_NS_RING_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_NS_RING_CFG ch2",
+     "name": "NET_DVR_GET_NS_RING_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WDR_CFG ch1",
+     "name": "NET_DVR_GET_WDR_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_WDR_CFG ch2",
+     "name": "NET_DVR_GET_WDR_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZPOS ch1",
+     "name": "NET_DVR_GET_PTZPOS",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZPOS ch2",
+     "name": "NET_DVR_GET_PTZPOS",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZSCOPE ch1",
+     "name": "NET_DVR_GET_PTZSCOPE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZSCOPE ch2",
+     "name": "NET_DVR_GET_PTZSCOPE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_CRUISE ch1",
+     "name": "NET_DVR_GET_CRUISE",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZ_PARKACTION_CFG ch1",
+     "name": "NET_DVR_GET_PTZ_PARKACTION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GET_PTZ_PARKACTION_CFG ch2",
+     "name": "NET_DVR_GET_PTZ_PARKACTION_CFG",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "PTZ.position ch1",
+     "name": null,
+     "verdict": "unverified",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZCruise ch1 route1",
+     "name": "NET_DVR_GetPTZCruise",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZProtocol_Ex ch1",
+     "name": "NET_DVR_GetPTZProtocol_Ex",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPtzPosition ch1 id1",
+     "name": "NET_DVR_GetPtzPosition",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "PTZ.position ch2",
+     "name": null,
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZCruise ch2 route1",
+     "name": "NET_DVR_GetPTZCruise",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPTZProtocol_Ex ch2",
+     "name": "NET_DVR_GetPTZProtocol_Ex",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetPtzPosition ch2 id1",
+     "name": "NET_DVR_GetPtzPosition",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetPTZProtocol",
+     "name": "NET_DVR_GetPTZProtocol",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x001",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x002",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x003",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x00f",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x012",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x013",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "both_refused_same_status",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x008 ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x008 ch2",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x009 ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x009 ch2",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x00e ch1",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "GetDeviceAbility 0x00e ch2",
+     "name": "NET_DVR_GetDeviceAbility",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/deviceInfo",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig_Conv /ISAPI/System/capabilities",
+     "name": "NET_DVR_STDXMLConfig_Conv",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/time",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/System/Video/inputs/channels",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Streaming/channels/101",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Image/channels/1",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/Event/capabilities",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/ContentMgmt/Storage",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/PTZCtrl/channels/1/capabilities",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "both_unsupported",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_STDXMLConfig /ISAPI/EZVIZ/IPC/System/servicesSwitch",
+     "name": "NET_DVR_STDXMLConfig",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V30 ch1",
+     "name": "NET_DVR_FindFile_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V40 ch1",
+     "name": "NET_DVR_FindFile_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V30 ch2",
+     "name": "NET_DVR_FindFile_V30",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "FindFile_V40 ch2",
+     "name": "NET_DVR_FindFile_V40",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "CaptureJPEGPicture_NEW ch1",
+     "name": "NET_DVR_CaptureJPEGPicture_NEW",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "CaptureJPEGPicture_NEW ch2",
+     "name": "NET_DVR_CaptureJPEGPicture_NEW",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetCurrentAudioCompress",
+     "name": "NET_DVR_GetCurrentAudioCompress",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_GetCurrentAudioCompress_V50",
+     "name": "NET_DVR_GetCurrentAudioCompress_V50",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_TestDVRAlive",
+     "name": "NET_DVR_TestDVRAlive",
+     "verdict": "equal",
+     "diff_offsets": null
+    },
+    {
+     "check": "NET_DVR_Logout",
+     "name": "NET_DVR_Logout",
+     "verdict": "equal",
+     "diff_offsets": null
+    }
+   ]
+  }
+ },
+ "notes": [
+  "not_supported_same_sdk_error: the camera answered wire status 13 and both the SDK and the native path report SDK error 23; no data compared.",
+  "no_reply_both: the camera answered neither request (SDK error 9, native network error).",
+  "same_sdk_error: the native path reports the same SDK error as the SDK on the same camera reply (e.g. 6 for an empty status-1 reply, 43 for the eight-slot work state).",
+  "The SDK output buffer is 256 KB: NET_DVR_PICCFG_V40 is 77,140 bytes and a 64 KB buffer made the SDK process die inside the DLL in earlier runs (reproduced on the bench)."
+ ]
+}

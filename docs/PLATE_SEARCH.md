@@ -1,0 +1,13 @@
+# Plate search, confirmed corrections and temporal associations
+
+The overview has an always-visible **Cerca targa (anche parziale)** field. Search any contiguous part of the letters/numbers, case-insensitively, with **Cerca** or Enter. Spaces and formatting hyphens are ignored; **Azzera ricerca** clears this filter. Camera/day filters remain available. Search is evaluated before grouping/pagination and survives opening a plate and returning to the list. Closing/revoking access clears it.
+
+Search uses `POST /api/plate-events/search` with a JSON `query`, keeping the supplied characters out of URLs/access logs. Feature authorization, camera ACLs, Origin validation, retention and the existing media checks are preserved.
+
+Optional owner-confirmed corrections live only in the protected runtime file `plate_corrections.json`, schema `{"version":1,"aliases":{"AB123CV":"AB123CW"}}` (artificial example). Give it the same private ACL as the recognition configuration before atomically replacing it. The file and backups are excluded from Git; LocalCamHub hygiene rejects them. Raw database readings and images are never rewritten. Corrected detail rows retain `ocr_plate`.
+
+Temporal associations use only authorized cameras and retained readings: equal-length plates, exactly one differing position, different cameras and strictly less than 60 seconds. Confirmed corrections win; otherwise the higher-confidence direct reference wins, followed by latest timestamp and stable ID. Inferred readings cannot become references, and processed references cannot be renamed by weaker observations: no transitive drift. The overview/detail explicitly mark automatic associations as requiring verification. This is a probable association, not proof that nearby vehicles are identical.
+
+One actual archived file appears once in a plate detail, even if it supplied many recognized frames. Deduplication uses the archive ID before pagination and retains reading count plus first/last occurrence. Rows with no known archived file retain their reading identity and supported microSD lookup; the UI does not invent a shared file ID. Stored readings remain available to legacy flat clients.
+
+The production delta in `plate-search-production.patch` applies after the existing day-first and grouped-history patches (`git apply --unidiff-zero`). Only the history handler and its new read-only search route change in the frozen `plate_recognition` module; the Recognition class, SDK choice, recordings and recovery remain unchanged. `site/events.js` is the only changed site asset. Validate frozen modules and keep official SDK production selection.

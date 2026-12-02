@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+# Pinned synthetic SDK reference: preserve exact bytes used by digest checks.
+test_compresscfg_sdk_contract_fixtures.json binary
+test_piccfg_sdk_contract_fixtures.json binary
+test_ccdparamcfg_sdk_contract_fixtures.json binary

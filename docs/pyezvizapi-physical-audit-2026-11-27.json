@@ -1,0 +1,113 @@
+{
+ "date": "2026-11-27",
+ "scope": "read-only LAN run of pyEzvizApi 2.8.0 (57be4a4) by the coordinating session, 2026-11-27; not a run of the native code; one camera at a time: one C6N, one H8c, one C90 (lens 1 and 2). Outcome classes and shapes only; no addresses, serials, payload contents.",
+ "tls_8443": {
+  "C6N": {
+   "handshake": "TLS 1.2 ECDHE-RSA-CHACHA20-POLY1305",
+   "login_v40_over_tls": "ok",
+   "GET1040": 1,
+   "servicesSwitch": 1,
+   "ability_8": 1,
+   "ability_14": 1
+  },
+  "C90": {
+   "handshake": "TLS 1.2 ECDHE-RSA-CHACHA20-POLY1305",
+   "login_v40_over_tls": "ok",
+   "GET1040": 1,
+   "servicesSwitch": 1,
+   "ability_8": 1,
+   "ability_14": 1,
+   "GET1004": "still refused (status 13)"
+  },
+  "H8c": {
+   "handshake": "connection reset during the handshake"
+  },
+  "note": "pyEzvizApi discovery over TLS gets 151 at its second request because it uses a frozen auth word; a physical check of camera_native_session_tls.SessionTls (timed word) is still to be done, with a decided SHA-256 certificate pin."
+ },
+ "device_ability": {
+  "ability_17": {
+   "C6N": 1,
+   "H8c": 1,
+   "C90": 1,
+   "shape": "RecordAbility (one RecordScheduleNum node), AccessProtocolAbility, PTZAbility; on the C90 PTZAbility answers status 1000 on lens 1 and status 1 on lens 2"
+  },
+  "ability_5": {
+   "C6N": 1,
+   "H8c": 1,
+   "C90": 1
+  },
+  "note": "Ability types 17 and 5 were not in the native physical read audit. The per-lens status 1000 of PTZAbility identifies the fixed lens."
+ },
+ "GET3398_EZVIZ_ACCESS_CFG": {
+  "wire_command": "0x113420",
+  "C6N": "status 1, 516-byte body",
+  "C90": "status 1, 516-byte body",
+  "H8c": "no reply",
+  "note": "Only live platform-access read (CMS_CFG is answered by none). Same wire command and 516-byte size as camera_native_bulk_config_layouts 3398. The content is a secret: only the shape was recorded."
+ },
+ "login_serial": {
+  "H8c": "42 characters (model, date, serial), ending with the 9-character EZVIZ serial; camera_native.serial_matches (equal or suffix) accepts it (test_native_pyezviz_fixes.Identity.test_long_42_character_login_serial)"
+ },
+ "not_useful": [
+  "GET1004 and C90 motion: same outcome as native (status 13, no MotionDetection in VideoPicAbility)",
+  "CMS: no reply",
+  "SD download without keepalive and with a frozen word fails after 42.6 s of a 108 s file: the old incomplete_transfer picture, confirming R1/R2",
+  "SD search on the H8c unstable (camera silent 90-150 s after the ACK) with the same request body as native"
+ ],
+ "session_tls_native": {
+  "scope": "read-only physical check of camera_native_session_tls.SessionTls (native code, timed auth word, pinned certificate) by the coordinating session, 2026-11-27 evening, tools/session_tls_check.py at 3b00863; certificate fingerprints read by the probe and pinned per camera by owner decision (values not recorded here)",
+  "C6N": {
+   "probe": "TLS 1.2",
+   "login": "ok",
+   "time_get_0x20500": {
+    "10": "status 1, 24 bytes",
+    "60": "status 1, 24 bytes",
+    "300": "status 1, 24 bytes"
+   },
+   "relogins": 0,
+   "logout": "sent"
+  },
+  "C90": {
+   "probe": "TLS 1.2",
+   "first_session_attempt": "TCP timeout on 8443",
+   "second_session_attempt": {
+    "login": "ok",
+    "time_get_0x20500": {
+     "10": "NativeNetworkError",
+     "60": "NativeNetworkError",
+     "300": "NativeNetworkError"
+    },
+    "logout": "no reply"
+   },
+   "stopped": true,
+   "verdict": "inconclusive: the camera had three live WebRTC views open and possibly server microSD downloads at that time"
+  },
+  "open_hypotheses": [
+   "load on the first C90 (live views, microSD downloads) at the time of the failed run"
+  ],
+  "C90_second_unit": {
+   "scope": "another C90 with no other traffic, 2026-11-27 21:15-21:30, code at 422dbf4 (TlsWire.close = TCP reset like the SDK), tools/session_tls_check.py",
+   "probe": "TLS 1.2 ECDHE-RSA-CHACHA20-POLY1305",
+   "close_reset": {
+    "login": "ok (0.5 s)",
+    "time_get_0x20500": {
+     "10": "status 1, 24 bytes (0.47 s)",
+     "60": "status 1, 24 bytes (0.75 s)"
+    },
+    "connections": "one per request",
+    "relogins": 0,
+    "logout": "sent"
+   },
+   "close_fin_after_5_min": {
+    "login": "ok (0.92 s)",
+    "time_get_0x20500": {
+     "10": "status 1",
+     "60": "status 1"
+    },
+    "correction_2026_11_28": "Not a FIN close of the session: at that time --close fin used the module's SessionTls, whose TlsWire.close resets since 422dbf4, so only the probe closed with FIN and every session connection closed with a TCP reset, as in close_reset. A FIN close of the session connections on the C90 is untested (tools/session_tls_check.py --close fin now uses session_tls_conn_bench.FinSessionTls)."
+   },
+   "close_notify": "not run (not needed)"
+  },
+  "conclusion": "SessionTls is physically verified on one C6N and one C90 (reads: login, time GET at 10/60/300 s on the C6N and 10/60 s on the C90, logout), with the reset close like the SDK. Both C90 runs of the second unit closed the session connections with a reset (the 'fin' run closed only the probe with FIN, see correction_2026_11_28), so the hypothesis \"a FIN keeps the only TLS worker busy\" is neither confirmed nor ruled out; the reset close stays because it matches the SDK. The failure on the first C90 was under load and is inconclusive."
+ }
+}

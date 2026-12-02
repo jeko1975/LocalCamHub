@@ -1,0 +1,71 @@
+--- a/plate_recognition.py
++++ b/plate_recognition.py
+@@ -282,4 +282,5 @@
+-        access.require(request)
+-        if not access.plates_enabled(request):raise web.HTTPForbidden(text='Targhe riconosciute non abilitate per questo utente o PC.')
+-        allowed={key:row for key,row in rows().items() if row['enabled'] and access.allowed(request,'ip:'+key,'plates')}
+-        camera=request.query.get('camera','')
++        def permitted():
++            access.require(request)
++            if not access.plates_enabled(request):raise web.HTTPForbidden(text='Targhe riconosciute non abilitate per questo utente o PC.')
++            return {key:row for key,row in rows().items() if row['enabled'] and access.allowed(request,'ip:'+key,'plates')}
++        allowed=permitted();camera=request.query.get('camera','')
+@@ -289,2 +290,17 @@
+-        start,end,offset=period(request);items=[]
+-        if allowed:
++        start,end,offset=period(request);group=request.query.get('group','');seed=request.query.get('passages','')
++        if group not in ('','plate') or group and seed:raise web.HTTPBadRequest(text='Selezione storico non valida.')
++        text=None
++        if seed:
++            if not re.fullmatch('[a-f0-9]{32}',seed):raise web.HTTPBadRequest(text='Selezione storico non valida.')
++            event=service.event(seed)
++            if not event:raise web.HTTPNotFound(text='Lettura non disponibile.')
++            access.require(request,'ip:'+event[1],'plates')
++            if event[1] not in allowed:raise web.HTTPForbidden(text='Telecamera non disponibile.')
++            if datetime.fromisoformat(event[2].replace('Z','+00:00'))<service.retention_cutoff():raise web.HTTPNotFound(text='Lettura non disponibile.')
++            text=event[3]
++        def collect():
++            items=[];records=[]
++            if not allowed:return items,False
++            marks=','.join('?' for _ in allowed);fields='p.id,p.camera,p.time,p.plate,p.confidence,m.image,m.lens'
++            where='p.camera IN ('+marks+') AND p.time>=? AND p.time<?';params=(*allowed,start,end)
++            if text is not None:where+=' AND p.plate=?';params+=text,
+@@ -292,7 +308,26 @@
+-                marks=','.join('?' for _ in allowed)
+-                records=db.execute('SELECT p.id,p.camera,p.time,p.plate,p.confidence,m.image,m.lens FROM plates p LEFT JOIN plate_media m ON m.id=p.id WHERE p.camera IN ('+marks+') AND p.time>=? AND p.time<? ORDER BY p.time DESC,p.id LIMIT 101 OFFSET ?',(*allowed,start,end,offset)).fetchall()
+-            for ident,cam,stamp,text,score,image,lens in records[:100]:
+-                snapshot=service.archive.snapshot_path(image) if service.archive and image else None
+-                video=service.archive.video_at(cam,stamp,lens or '1') if service.archive else None
+-                items.append({'id':ident,'camera':cam,'label':allowed[cam]['label'],'lens':lens or '1','time':stamp,'plate':text,'confidence':score,'snapshot':'/api/plate-events/'+ident+'/snapshot' if snapshot else None,'video':bool(video)})
+-        else:records=[]
++                if group:
++                    records=db.execute('WITH visible AS (SELECT '+fields+',COUNT(*) OVER(PARTITION BY p.plate) AS passages,ROW_NUMBER() OVER(PARTITION BY p.plate ORDER BY p.time DESC,p.id) AS rank FROM plates p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+') SELECT id,camera,time,plate,confidence,image,lens,passages FROM visible WHERE rank=1 ORDER BY time DESC,id LIMIT 101 OFFSET ?',(*params,offset)).fetchall()
++                else:
++                    records=db.execute('SELECT '+fields+' FROM plates p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+' ORDER BY p.time DESC,p.id LIMIT 101 OFFSET ?',(*params,offset)).fetchall()
++                def payload(row):
++                    ident,cam,stamp,value,score,image,lens=row[:7]
++                    snapshot=service.archive.snapshot_path(image) if service.archive and image else None
++                    video=service.archive.video_at(cam,stamp,lens or '1') if service.archive else None
++                    return {'id':ident,'camera':cam,'label':allowed[cam]['label'],'lens':lens or '1','time':stamp,'plate':value,'confidence':score,'snapshot':'/api/plate-events/'+ident+'/snapshot' if snapshot else None,'video':bool(video)}
++                for row in records[:100]:
++                    item=payload(row)
++                    if group:
++                        # The preview belongs to the newest passage with a retained video,
++                        # never to an older photograph chosen just because it still exists.
++                        item['passages']=row[7];item['preview']=dict(item) if item['video'] else None
++                        if item['preview'] is None and service.archive:
++                            candidates=db.execute('SELECT '+fields+' FROM plates p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+' AND p.plate=? ORDER BY p.time DESC,p.id',(*params,row[3]))
++                            for candidate in candidates:
++                                if candidate[0]==row[0]:continue
++                                preview=payload(candidate)
++                                if preview['video']:item['preview']=preview;break
++                    items.append(item)
++            return items,len(records)>100
++        items,more=await asyncio.to_thread(collect)
++        current=permitted()
++        if any(key not in current or current[key]['label']!=row['label'] for key,row in allowed.items()):raise web.HTTPForbidden(text='Permessi aggiornati: riaprire lo storico.')
+@@ -300,2 +335,2 @@
+-        choices=[{'id':key,'label':row['label'],'sd_events':row.get('provider','hikvision')=='hikvision'} for key,row in rows().items() if key in active and row['enabled'] and access.allowed(request,'ip:'+key,'plates')]
+-        return web.json_response({'items':items,'cameras':choices,'next_offset':offset+100 if len(records)>100 else None},headers={'Cache-Control':'no-store'})
++        choices=[{'id':key,'label':row['label'],'sd_events':row.get('provider','hikvision')=='hikvision'} for key,row in current.items() if key in active]
++        return web.json_response({'items':items,'cameras':choices,'next_offset':offset+100 if more else None,'mode':'groups' if group else 'passages' if seed else 'events','plate':text},headers={'Cache-Control':'no-store'})

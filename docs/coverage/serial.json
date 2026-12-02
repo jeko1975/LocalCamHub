@@ -1,0 +1,202 @@
+[
+ {
+  "name": "NET_DVR_GetTransparentParam",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native equivalent.",
+  "module": "",
+  "blocker": "Prototype not available in the public references read; transparent-parameter interfaces of other device classes."
+ },
+ {
+  "name": "NET_DVR_SendTo232Port",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request 0x30601 tail (1, 0, data), >1016 bytes -> local error 17; compared with test_serial_sdk_fixtures.json (tools/serial_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); gated by _allow_serial=True. Not verified on any camera.",
+  "module": "camera_native_serial.py",
+  "blocker": "Receive direction (device -> SDK callback) not found: no tried push reached the callback. The owner's cameras declare no serial port (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list), so no physical use is possible."
+ },
+ {
+  "name": "NET_DVR_SendToSerialPort",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request 0x30601 tail (type, index, data); compared with test_serial_sdk_fixtures.json (tools/serial_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); gated by _allow_serial=True. Not verified on any camera.",
+  "module": "camera_native_serial.py",
+  "blocker": "Receive direction (device -> SDK callback) not found: no tried push reached the callback. The owner's cameras declare no serial port (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list), so no physical use is possible."
+ },
+ {
+  "name": "NET_DVR_SerialSend",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Frames (8+n, channel) + data, chunks of 1016 bytes, compared for 4 sends x 5 sessions with test_serial_sdk_fixtures.json (tools/serial_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); native send gated by _allow_serial=True. Not verified on any camera.",
+  "module": "camera_native_serial.py",
+  "blocker": "Receive direction (device -> SDK callback) not found: no tried push reached the callback. The owner's cameras declare no serial port (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list), so no physical use is possible."
+ },
+ {
+  "name": "NET_DVR_SerialStart",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request 0x30600 tail (port type) on a new connection; statuses 0/2/13 -> 9/2/23; compared with test_serial_sdk_fixtures.json (tools/serial_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_serial.py",
+  "blocker": "Receive direction (device -> SDK callback) not found: no tried push reached the callback. The owner's cameras declare no serial port (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list), so no physical use is possible."
+ },
+ {
+  "name": "NET_DVR_SerialStart_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_SERIALSTART_V40 serializer; request 0x30600 tail (dwSerialType; bySerialNum not sent); compared with test_serial_sdk_fixtures.json (tools/serial_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_serial.py",
+  "blocker": "Receive direction (device -> SDK callback) not found: no tried push reached the callback. The owner's cameras declare no serial port (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list), so no physical use is possible."
+ },
+ {
+  "name": "NET_DVR_SerialStop",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "No wire command; connection reset; second stop -> 12; compared with test_serial_sdk_fixtures.json (tools/serial_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_serial.py",
+  "blocker": "Receive direction (device -> SDK callback) not found: no tried push reached the callback. The owner's cameras declare no serial port (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list), so no physical use is possible."
+ },
+ {
+  "name": "NET_DVR_SetTransparentDataCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native equivalent.",
+  "module": "",
+  "blocker": "Prototype not available in the public references read; transparent-parameter interfaces of other device classes."
+ },
+ {
+  "name": "NET_DVR_SetTransparentParam",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native equivalent.",
+  "module": "",
+  "blocker": "Prototype not available in the public references read; transparent-parameter interfaces of other device classes."
+ },
+ {
+  "name": "NET_DVR_GET_RS232CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x20310 (measured on the loopback bench); structure not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_RS232CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_RS232CFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x110060/0x110061 (no channel), 240-byte wire vs 492-byte ABI; the eight serial-port entries compared both ways on random synthetic structures with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); the PPP block (text addresses, user, password) is kept opaque and preserved on writes. SET gated by _allow_write and _allow_serial_config. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py",
+  "blocker": "PPP part of the ABI not produced natively."
+ },
+ {
+  "name": "NET_DVR_SET_RS232CFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x110060/0x110061 (no channel), 240-byte wire vs 492-byte ABI; the eight serial-port entries compared both ways on random synthetic structures with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); the PPP block (text addresses, user, password) is kept opaque and preserved on writes. SET gated by _allow_write and _allow_serial_config. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py",
+  "blocker": "PPP part of the ABI not produced natively."
+ },
+ {
+  "name": "NET_DVR_GET_USING_SERIALPORT",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "serial-port selection; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list. GET wire word 0x111a01 measured.",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_USING_SERIALPORT",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "serial-port selection; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_MAINBOARD_SERIAL",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_MAINBOARD_SERIAL",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x111a06 (measured on the loopback bench); structure not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_CAMERACHAN_SERIALCFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "serial configuration of encoder camera channels (DVR/encoder); docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list. GET wire word 0x111a11 measured.",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_CAMERACHAN_SERIALCFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "serial configuration of encoder camera channels (DVR/encoder); docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_COMPASS_CAPABILITIES",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "electronic compass; not declared by the cameras (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_RS485_WORK_MODE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "RS-485 work mode/protocol; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list. GET wire word 0x120100 measured.",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_RS485_WORK_MODE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "RS-485 work mode/protocol; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_RS485_PROTOCOL_VERSION",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "RS-485 work mode/protocol; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list. GET wire word 0x120301 measured.",
+  "module": "",
+  "blocker": "No serial/RS-485 hardware on the owner's cameras; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_TEST_COMMAND",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_TEST_COMMAND",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x200010 (measured on the loopback bench); structure not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ }
+]

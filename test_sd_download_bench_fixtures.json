@@ -1,0 +1,2135 @@
+{
+ "captured": "2026-11-30",
+ "cases": {
+  "announced_double": {
+   "description": "announced size twice the real one",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 0.5
+   }
+  },
+  "announced_half": {
+   "description": "announced size half the real one",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 0.1
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 0.6
+   }
+  },
+  "announced_zero": {
+   "description": "announced size 0",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 1.3
+   }
+  },
+  "close_mid": {
+   "description": "device closes after 3 of 8 blocks",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "diagnostic": {
+     "announced_bytes": 16424,
+     "announced_frames": 250,
+     "announced_seconds": 10,
+     "block_count": 4,
+     "cause": "connection_closed",
+     "eof_received": false,
+     "header_seen": true,
+     "phase": "native_receive",
+     "raw_bytes": 6184
+    },
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "exists": false
+    },
+    "keepalives": [],
+    "message": "La telecamera ha chiuso il trasferimento SD: riprovare.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "7b59f514733640af18a409d76c8ce4e2fc41844398d3a38e27988d11128ed0f7",
+     "size": 6184
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "message": "Trasferimento SD interrotto dalla telecamera.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      200
+     ],
+     "first": [
+      0,
+      200
+     ],
+     "last": [
+      0,
+      200
+     ]
+    },
+    "sdk_error": 0,
+    "seconds": 0.6
+   }
+  },
+  "complete": {
+   "description": "whole stream, end block",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      13
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 0.9
+   }
+  },
+  "end_with_payload": {
+   "description": "end block carrying 4 bytes",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 0.5
+   }
+  },
+  "header_only": {
+   "description": "header then the end block",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "diagnostic": {
+     "announced_bytes": 16424,
+     "announced_frames": 250,
+     "announced_seconds": 10,
+     "block_count": 2,
+     "cause": "invalid_block",
+     "end_cause": "empty_stream",
+     "eof_received": true,
+     "header_seen": true,
+     "phase": "native_receive",
+     "raw_bytes": 40,
+     "unexpected_kind": 21,
+     "unexpected_size": 8
+    },
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "exists": false
+    },
+    "keepalives": [],
+    "message": "La telecamera non ha completato il filmato SD: riprovare.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "fec0e799acc894b017b6b8e09eb9b3418f8086d3537f77f6c450444ea1d32d7b",
+     "size": 40
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 40,
+    "seconds": 0.6
+   }
+  },
+  "no_end_close": {
+   "description": "all data, no end block, device closes",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "diagnostic": {
+     "announced_bytes": 16424,
+     "announced_frames": 250,
+     "announced_seconds": 10,
+     "block_count": 9,
+     "cause": "connection_closed",
+     "eof_received": false,
+     "header_seen": true,
+     "phase": "native_receive",
+     "raw_bytes": 16424
+    },
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "exists": false
+    },
+    "keepalives": [],
+    "message": "La telecamera ha chiuso il trasferimento SD: riprovare.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "message": "Trasferimento SD interrotto dalla telecamera.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      200
+     ],
+     "first": [
+      0,
+      200
+     ],
+     "last": [
+      0,
+      200
+     ]
+    },
+    "sdk_error": 0,
+    "seconds": 0.6
+   }
+  },
+  "no_end_silent": {
+   "description": "all data, no end block, connection left open",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "diagnostic": {
+     "announced_bytes": 16424,
+     "announced_frames": 250,
+     "announced_seconds": 10,
+     "block_count": 9,
+     "cause": "network_timeout",
+     "eof_received": false,
+     "header_seen": true,
+     "phase": "native_receive",
+     "raw_bytes": 16424
+    },
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "exists": false
+    },
+    "keepalives": [
+     2.02,
+     4.04,
+     6.06,
+     8.08,
+     10.1,
+     12.13,
+     14.15,
+     16.17,
+     18.19,
+     20.21,
+     22.24,
+     24.25,
+     26.27,
+     28.28,
+     30.3,
+     32.32,
+     34.35,
+     36.36,
+     38.39,
+     40.41,
+     42.41,
+     44.41,
+     46.44,
+     48.46,
+     50.47,
+     52.49,
+     54.5,
+     56.53,
+     58.55,
+     60.55,
+     62.57,
+     64.59,
+     66.61,
+     68.62,
+     70.63,
+     72.64,
+     74.66,
+     76.67,
+     78.69,
+     80.69,
+     82.72,
+     84.74,
+     86.75,
+     88.78
+    ],
+    "message": "Trasferimento SD in attesa della rete: riprovare.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "seconds": 90.8
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [
+     5.03,
+     10.03,
+     15.03,
+     20.03,
+     25.04,
+     30.04,
+     35.03
+    ],
+    "message": "Trasferimento SD interrotto dalla telecamera.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "positions": {
+     "count": 141,
+     "distinct": [
+      0,
+      200
+     ],
+     "first": [
+      0,
+      0,
+      0
+     ],
+     "last": [
+      0,
+      0,
+      200
+     ]
+    },
+    "sdk_error": 0,
+    "seconds": 35.5
+   }
+  },
+  "pause_20s": {
+   "description": "20 s pause mid stream",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [
+     2.02,
+     4.03,
+     6.04,
+     8.06,
+     10.09,
+     12.11,
+     14.12,
+     16.14,
+     18.15
+    ],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 20.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [
+     5.04,
+     10.03,
+     15.03
+    ],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 81,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      0,
+      0
+     ],
+     "last": [
+      0,
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 20.6
+   }
+  },
+  "pause_5s": {
+   "description": "5 s pause mid stream",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [
+     2.04,
+     4.05
+    ],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      13
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 5.1
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 21,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      0,
+      0
+     ],
+     "last": [
+      0,
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 5.3
+   }
+  },
+  "sd_file_short": {
+   "description": "end block after 2 of 8 blocks (file ends before the request)",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "0ba5463ba532532e53ba963c64e426e211252bd22995c3f06ebf61c9910ed5bc",
+     "size": 4136
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 4136,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "0ba5463ba532532e53ba963c64e426e211252bd22995c3f06ebf61c9910ed5bc",
+     "size": 4136
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 4136,
+    "seconds": 0.8
+   }
+  },
+  "second_header_mid": {
+   "description": "a second 64-byte header after 3 of 8 blocks",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "7af779b855d3fd3e13d49d5ecc4e5082247e520cc5213597591e0dc2d223a0dd",
+     "size": 16464
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16464,
+    "seconds": 0.1
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "7af779b855d3fd3e13d49d5ecc4e5082247e520cc5213597591e0dc2d223a0dd",
+     "size": 16464
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16464,
+    "seconds": 0.7
+   }
+  },
+  "second_header_then_close": {
+   "description": "all data, a second 64-byte header, then close",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "diagnostic": {
+     "announced_bytes": 16424,
+     "announced_frames": 250,
+     "announced_seconds": 10,
+     "block_count": 10,
+     "cause": "connection_closed",
+     "eof_received": false,
+     "header_seen": true,
+     "phase": "native_receive",
+     "raw_bytes": 16464,
+     "second_header": true
+    },
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "exists": false
+    },
+    "keepalives": [],
+    "message": "La telecamera ha chiuso il trasferimento SD: riprovare.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "0e29aed22c17c202c92a0581be630662ab7eb8fb116ecdcbe5ea40d9ea08a5a2",
+     "size": 16464
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "message": "Trasferimento SD interrotto dalla telecamera.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      200
+     ],
+     "first": [
+      0,
+      200
+     ],
+     "last": [
+      0,
+      200
+     ]
+    },
+    "sdk_error": 0,
+    "seconds": 0.9
+   }
+  },
+  "second_header_then_data": {
+   "description": "all data, a second header, two more data blocks, end block",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "2ef250297a7b3b17130a6d07a52d8deeb92e017a9fda92237abf2b6ebe8eef23",
+     "size": 20560
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 20560,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "2ef250297a7b3b17130a6d07a52d8deeb92e017a9fda92237abf2b6ebe8eef23",
+     "size": 20560
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 20560,
+    "seconds": 1.1
+   }
+  },
+  "second_header_then_end": {
+   "description": "all data, a second 64-byte header, then the end block",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "0e29aed22c17c202c92a0581be630662ab7eb8fb116ecdcbe5ea40d9ea08a5a2",
+     "size": 16464
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16464,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "0e29aed22c17c202c92a0581be630662ab7eb8fb116ecdcbe5ea40d9ea08a5a2",
+     "size": 16464
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16464,
+    "seconds": 0.8
+   }
+  },
+  "second_header_then_silent": {
+   "description": "all data, a second 64-byte header, then nothing",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "diagnostic": {
+     "announced_bytes": 16424,
+     "announced_frames": 250,
+     "announced_seconds": 10,
+     "block_count": 10,
+     "cause": "network_timeout",
+     "eof_received": false,
+     "header_seen": true,
+     "phase": "native_receive",
+     "raw_bytes": 16464,
+     "second_header": true
+    },
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "exists": false
+    },
+    "keepalives": [
+     2.02,
+     4.03,
+     6.06,
+     8.08,
+     10.09,
+     12.11,
+     14.11,
+     16.13,
+     18.14,
+     20.16,
+     22.16,
+     24.19,
+     26.2,
+     28.21,
+     30.23,
+     32.25,
+     34.26,
+     36.28,
+     38.3,
+     40.33,
+     42.34,
+     44.36,
+     46.37,
+     48.38,
+     50.39,
+     52.41,
+     54.42,
+     56.42,
+     58.44,
+     60.47,
+     62.47,
+     64.5,
+     66.51,
+     68.53,
+     70.55,
+     72.56,
+     74.59,
+     76.6,
+     78.61,
+     80.63,
+     82.64,
+     84.67,
+     86.69,
+     88.7
+    ],
+    "message": "Trasferimento SD in attesa della rete: riprovare.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "seconds": 90.7
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": false,
+     "sha256": "0e29aed22c17c202c92a0581be630662ab7eb8fb116ecdcbe5ea40d9ea08a5a2",
+     "size": 16464
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [
+     5.02,
+     10.03,
+     15.02,
+     20.03,
+     25.03,
+     30.04,
+     35.05
+    ],
+    "message": "Trasferimento SD interrotto dalla telecamera.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "positions": {
+     "count": 141,
+     "distinct": [
+      0,
+      200
+     ],
+     "first": [
+      0,
+      0,
+      0
+     ],
+     "last": [
+      0,
+      0,
+      200
+     ]
+    },
+    "sdk_error": 0,
+    "seconds": 35.9
+   }
+  },
+  "slow_blocks": {
+   "description": "one block every 1.5 s",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [
+     2.51,
+     5.51,
+     8.51,
+     11.51
+    ],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 12.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103",
+     "0x30109"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [
+     5.03,
+     10.03
+    ],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 49,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      0,
+      0
+     ],
+     "last": [
+      0,
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 12.8
+   }
+  },
+  "status_frame_mid": {
+   "description": "16-byte status frame inside the stream",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "returned": 16424,
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": true,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+     "size": 16424
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 16424,
+    "seconds": 0.5
+   }
+  },
+  "tiny_clip": {
+   "description": "500 data bytes then the end block",
+   "native": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "diagnostic": {
+     "announced_bytes": 540,
+     "announced_frames": 250,
+     "announced_seconds": 10,
+     "block_count": 3,
+     "cause": "invalid_block",
+     "end_cause": "short_stream",
+     "eof_received": true,
+     "header_seen": true,
+     "phase": "native_receive",
+     "raw_bytes": 540,
+     "unexpected_kind": 21,
+     "unexpected_size": 8
+    },
+    "error_type": "RetryableRecordingError",
+    "file": {
+     "exists": false
+    },
+    "keepalives": [],
+    "message": "La telecamera non ha completato il filmato SD: riprovare.",
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "error",
+    "seconds": 0.0
+   },
+   "sdk": {
+    "commands": [
+     "0x10000",
+     "0x10100",
+     "0x30102",
+     "0x30103"
+    ],
+    "file": {
+     "equals_stream": false,
+     "exists": true,
+     "is_prefix_of_stream": true,
+     "sha256": "d6feff8d68d996a5debaec2f3402e9294397a00144ebc8745c28992f8e99e5e1",
+     "size": 540
+    },
+    "heartbeat_results": [
+     1
+    ],
+    "keepalives": [],
+    "open_window": [
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      0
+     ],
+     [
+      2026,
+      11,
+      20,
+      11,
+      0,
+      10
+     ]
+    ],
+    "outcome": "ok",
+    "positions": {
+     "count": 2,
+     "distinct": [
+      0,
+      100
+     ],
+     "first": [
+      0,
+      100
+     ],
+     "last": [
+      0,
+      100
+     ]
+    },
+    "returned": 540,
+    "seconds": 0.6
+   }
+  }
+ },
+ "loopback_peer_only": true,
+ "no_camera_contacted": true,
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "stream_bytes": 16424,
+ "stream_sha256": "cfcc1cae8b4a0ad2f0f13adb4dff06686f9d41bafcbc48bfbd0d85f39a46983e",
+ "synthetic_only": true
+}

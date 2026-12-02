@@ -1,0 +1,17 @@
+[
+ {
+  "name": "NET_DVR_GetDeviceAbility",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "139 types: tail = type BE32 + input verbatim identical to the SDK; output copy/zero-fill, error 43, status 2/13/23/1000 mapping as captured; types 0x400-0x402 (binary structures, other commands) refused",
+  "module": "camera_native_ability_types.py"
+ },
+ {
+  "name": "NET_DVR_GetSTDAbility",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "all 164 types tried returned 17 locally with a 4-byte condition; nothing reached the wire",
+  "module": "camera_native_ability_types.py",
+  "blocker": "argument structure/condition format not established"
+ }
+]

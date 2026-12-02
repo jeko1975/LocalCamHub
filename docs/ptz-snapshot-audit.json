@@ -1,0 +1,191 @@
+{
+  "date": "2026-10-23",
+  "scope": "private candidate only; production selection unchanged",
+  "sdk_full_api_equivalence_verified": 0,
+  "first_owner_selected_sample": "sample-01",
+  "ptz_serializer_calls_total": 1396,
+  "ptz_serializer_samples": [
+    {
+      "sample": "sample-01",
+      "all_sdk_payloads_match_candidate": true,
+      "calls": 349,
+      "apis": [
+        "NET_DVR_PTZControlWithSpeed_Other",
+        "NET_DVR_PTZControl_Other",
+        "NET_DVR_PTZCruise_Other",
+        "NET_DVR_PTZPreset_Other",
+        "NET_DVR_PTZTrack_Other",
+        "NET_DVR_SetDVRConfig_PTZPOS"
+      ],
+      "all_actuations_blocked_before_camera": true,
+      "native_position_read_matches_reference": true
+    },
+    {
+      "sample": "sample-02",
+      "all_sdk_payloads_match_candidate": true,
+      "calls": 349,
+      "apis": [
+        "NET_DVR_PTZControlWithSpeed_Other",
+        "NET_DVR_PTZControl_Other",
+        "NET_DVR_PTZCruise_Other",
+        "NET_DVR_PTZPreset_Other",
+        "NET_DVR_PTZTrack_Other",
+        "NET_DVR_SetDVRConfig_PTZPOS"
+      ],
+      "all_actuations_blocked_before_camera": true,
+      "native_position_read_matches_reference": true
+    },
+    {
+      "sample": "sample-03",
+      "all_sdk_payloads_match_candidate": true,
+      "calls": 349,
+      "apis": [
+        "NET_DVR_PTZControlWithSpeed_Other",
+        "NET_DVR_PTZControl_Other",
+        "NET_DVR_PTZCruise_Other",
+        "NET_DVR_PTZPreset_Other",
+        "NET_DVR_PTZTrack_Other",
+        "NET_DVR_SetDVRConfig_PTZPOS"
+      ],
+      "all_actuations_blocked_before_camera": true,
+      "native_position_read_matches_reference": true
+    },
+    {
+      "sample": "sample-04",
+      "all_sdk_payloads_match_candidate": true,
+      "calls": 349,
+      "apis": [
+        "NET_DVR_PTZControlWithSpeed_Other",
+        "NET_DVR_PTZControl_Other",
+        "NET_DVR_PTZCruise_Other",
+        "NET_DVR_PTZPreset_Other",
+        "NET_DVR_PTZTrack_Other",
+        "NET_DVR_SetDVRConfig_PTZPOS"
+      ],
+      "all_actuations_blocked_before_camera": true,
+      "native_position_read_matches_reference": true
+    }
+  ],
+  "snapshot_samples": [
+    {
+      "sample": "sample-01",
+      "lens": 1,
+      "sdk_loaded": false,
+      "files_written": false,
+      "valid_jpeg": true,
+      "width": 1280,
+      "height": 720,
+      "bytes": 294136
+    },
+    {
+      "sample": "sample-02",
+      "lens": 1,
+      "sdk_loaded": false,
+      "files_written": false,
+      "valid_jpeg": true,
+      "width": 1280,
+      "height": 720,
+      "bytes": 178220
+    },
+    {
+      "sample": "sample-03",
+      "lens": 1,
+      "sdk_loaded": false,
+      "files_written": false,
+      "valid_jpeg": true,
+      "width": 768,
+      "height": 432,
+      "bytes": 60244
+    },
+    {
+      "sample": "sample-04",
+      "lens": 1,
+      "sdk_loaded": false,
+      "files_written": false,
+      "valid_jpeg": true,
+      "width": 1280,
+      "height": 720,
+      "bytes": 133056
+    },
+    {
+      "sample": "sample-04",
+      "lens": 2,
+      "sdk_loaded": false,
+      "files_written": false,
+      "valid_jpeg": true,
+      "width": 1280,
+      "height": 720,
+      "bytes": 133068
+    }
+  ],
+  "dual_lens_sample_has_distinct_snapshot_uris": true,
+  "first_sample_physical_check": {
+    "sample": "sample-01",
+    "temporary_preset_removed": true,
+    "existing_presets_preserved": true,
+    "existing_presets_count": 3,
+    "view_approximately_restored": true,
+    "exact_original_view_not_verified": true,
+    "preset_goto_operationally_verified": false,
+    "continuous_movement_operationally_observed": true,
+    "capture_jpeg_operationally_verified": true,
+    "images_retained_on_disk": false,
+    "notes": "Restoration used visual feedback against post-move landmarks and the measured initial shift; original image was not retained. Do not claim exact restoration or verified preset recall."
+  },
+  "reference_sdk_stop_results": [
+    {
+      "api": "NET_DVR_PTZControl_Other",
+      "ok": false,
+      "error": 11
+    },
+    {
+      "api": "NET_DVR_PTZControlWithSpeed_Other",
+      "ok": false,
+      "error": 11
+    }
+  ],
+  "native_stop_results": [
+    {
+      "with_speed": false,
+      "version": 0,
+      "family": "0xe",
+      "status": 14,
+      "reply_bytes": 0,
+      "zero_padding": true
+    },
+    {
+      "with_speed": false,
+      "version": 2,
+      "family": "0xe",
+      "status": 14,
+      "reply_bytes": 0,
+      "zero_padding": true
+    },
+    {
+      "with_speed": true,
+      "version": 0,
+      "family": "0xe",
+      "status": 14,
+      "reply_bytes": 0,
+      "zero_padding": true
+    },
+    {
+      "with_speed": true,
+      "version": 2,
+      "family": "0xe",
+      "status": 14,
+      "reply_bytes": 0,
+      "zero_padding": true
+    }
+  ],
+  "limitations": [
+    "PTZ serializers are compared, not certified physical functions.",
+    "First-sample legacy position read stayed unchanged during observed ONVIF motion: it is not reliable physical telemetry.",
+    "First-sample position SET acknowledged without observed movement. Preset recall also acknowledged without observed movement, including with explicit speed.",
+    "Existing presets preserved; temporary preset removed. View restored approximately; exact original framing was not verified.",
+    "No patrol/track/auxiliary hardware actuation was tested.",
+    "JPEG capture uses camera-default size/quality; full SDK parameters and ABI are not implemented.",
+    "C90 read/login timeouts were retried as read-only checks; not classified as lack of support.",
+    "Short pre-test SD excerpts were unsuitable as visual restoration references; transfer/decode validation alone is not image-content validation."
+  ]
+}

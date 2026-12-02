@@ -1,0 +1,702 @@
+{
+ "camera_contacted": false,
+ "captured_on": "2026-11-27",
+ "g711": {
+  "encoder_handle_null": true,
+  "encoder_in_frame_size": 640,
+  "init_error": 0,
+  "laws": {
+   "alaw": {
+    "decode_first_256_sha256": "e04788d110e58ff8c70c93b8480190d973e3b67876b6119abbaec766cc75c174",
+    "decode_in_data_size": 320,
+    "decode_ok": true,
+    "decode_out_frame_size": 640,
+    "decode_proc_data_size": 320,
+    "encode_out_frame_sizes": [
+     320
+    ],
+    "encode_sha256": "38488f6fd710f4686360edc4d38639f96c491595ef93f8eb8d62d5e07ca6ce7b"
+   },
+   "mulaw": {
+    "decode_first_256_sha256": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827",
+    "decode_in_data_size": 320,
+    "decode_ok": true,
+    "decode_out_frame_size": 640,
+    "decode_proc_data_size": 320,
+    "encode_out_frame_sizes": [
+     320
+    ],
+    "encode_sha256": "90c29de505fb68e766118303bd552a16005dcf810873698bee1d8f3b247ce28c"
+   }
+  }
+ },
+ "g722": {
+  "decode_short_input": {
+   "error": 17,
+   "in_data_size": 40,
+   "ok": false
+  },
+  "decoder": [
+   {
+    "frames_sha256": "dde871bb461fa3b9b8d70547e2cf52e9dace46d9343163ee04bd0805907b6805",
+    "name": "silence",
+    "proc_and_out_sizes": [
+     [
+      80,
+      1280
+     ]
+    ]
+   },
+   {
+    "frames_sha256": "46a5ce6d5711de8efcbf8b110bfb240ec6eaeb0b9db9816c77c3fa0de513aee1",
+    "name": "sine1k",
+    "proc_and_out_sizes": [
+     [
+      80,
+      1280
+     ]
+    ]
+   },
+   {
+    "frames_sha256": "0fb8a693cc8ad8836130084c929ea42b4bef528a3cd5b42781f34a91faa3cb39",
+    "name": "noise",
+    "proc_and_out_sizes": [
+     [
+      80,
+      1280
+     ]
+    ]
+   }
+  ],
+  "encoder": [
+   {
+    "first_frame_hex": "8e0abd30833f00ff00000000000000000000ff00ffffffffffffffffffffffffffffffffffffffff8e0abd30833f00ff00000000000000000000ff00ffffffffffffffffffffffffffffffffffffffff",
+    "frames_sha256": "6ed0cfdedcab70f77d9c86c44419df9a20a8d9dde9d0a4f7a71bd4cd6eafe328",
+    "name": "silence",
+    "out_frame_sizes": [
+     80
+    ]
+   },
+   {
+    "first_frame_hex": "ff9c493a26058c7a249332c99f4ca5c83f693751d20a7e92727bcbe57693da0addcab6824ee0ff4afd7c8592e0963d9e7ff0f1ff1a35ffefffffffffffffffffffffffffffffffffffffffffffffffff",
+    "frames_sha256": "6c243b71ac2eb4e29e38af98073bd8d22aff6ad5de67b174145666b53f2d31ab",
+    "name": "sine1k",
+    "out_frame_sizes": [
+     80
+    ]
+   },
+   {
+    "first_frame_hex": "12c2b302eb9f4c44229550a19c0628b1ac223738189015feaf55252698468dc103332fa8259affffb0dd2956b93fb40a942641af9712bdb43a0d73d580e23d621b25c2dca408b6ef80c16de2e285ffff",
+    "frames_sha256": "0ce053f341abe53b03aa2e360dc3468033237522b3fdf6cb276b509b4267e55b",
+    "name": "noise",
+    "out_frame_sizes": [
+     80
+    ]
+   }
+  ],
+  "encoder_in_frame_size": 1280,
+  "sample_rate_hz": 16000
+ },
+ "g726": {
+  "decoder": [
+   {
+    "first_frame_head_hex": "f0ff100040005000e8ffb8ff98ff84004cffc8ffd400a0ff5000b0ffc8ff4800",
+    "frames_sha256": "c7d6109d98c85c763510ca7fe4e5086ddb09044f40079c606cc98a488dfd367f",
+    "name": "random"
+   },
+   {
+    "first_frame_head_hex": "f0fff0ffc0ffe8fff0fff0ffc0ff1800e8fff0ff480088ffc0ffc400acfe2c02",
+    "frames_sha256": "7b6ede22519e3a6877e481621aa2ff0a47b046c6eed1c1428d26acb232ae29e1",
+    "name": "random2"
+   },
+   {
+    "first_frame_head_hex": "1000100010001000100010001000100010001000100010001000100010001000",
+    "frames_sha256": "85fed159d89c1da63998176ff8da865d8ff4ecd7af1bd93677a5f26aa9761e0e",
+    "name": "zeros"
+   },
+   {
+    "first_frame_head_hex": "f0fff0fff0fff0fff0fff0fff0fff0fff0fff0fff0fff0fff0fff0fff0fff0ff",
+    "frames_sha256": "f53e3558535d233a3129acdd7e3837f228a5bfe0897726d30e4bcd22ba57a938",
+    "name": "ones"
+   }
+  ],
+  "encoded_frame_bytes": 80,
+  "encoder": [
+   {
+    "first_frame_hex": "00000000000cc30330f0c03cc033003300f3c00c0c0c300c0fcc00cc300f0c03cc03300303030c00fcc0300c0c303300f300c0c03cc00f300c0c0c03cc00f0c0330033000f0c0c03cc03030300ff00c3",
+    "frame_sha256": [
+     "4bdeb6aa54e5ee80606c9c7343b690ee64cb4df46d28fa33a93b54282a21b221",
+     "cc74a7be5aa80076130a283037ecb9edd14a285f9708329183c821ae49928589",
+     "ad41036844d3fe23bf37dce7f8b8789e370169cbefab31f81ea0e2f76b1202a7",
+     "db117ba7fa67966ef238b9a0f732f3ea9780b690ca8b6b97c3c73c07fa15f165"
+    ],
+    "frames_sha256": "784e9a97b4ece5edc99424929aa987fe085b742ea63b6159f88b005fd0f73064",
+    "name": "silence"
+   },
+   {
+    "first_frame_hex": "15554aaab1110febec04403bbbc04473eeff0504ceef8c4103faf8c11008be20d01c2fbfc111c22ffc111c38bfcd1073e2fc0140ceec8dddc3fbf8341df3bff007732238034d98e3f1c4df3bce1c1c32",
+    "frame_sha256": [
+     "d0e163d4f56e7ee42e4bae1ce30feee0b3a15ff76dd0e37b0e228d7778837fd4",
+     "701ea7efc45423910b8a020cbf09549beb725b126cc5ce7f4f31b643215576eb",
+     "b77ad3f8f27c1f67fb4345996fbef4be308b3cd592a2944dcf0914e224f2a853",
+     "eb79920d0efcd15145e7468db90250009dadc166a4ed4728df4901e76f5db378",
+     "df242316ef89bc758227e1d3748e803b5b3f47f6ad5ca4021b3f6eb4751ac456",
+     "334aaba0a68aa87eeb1b9b8a0214e5012361e851bb8a96748eed6711c8363092"
+    ],
+    "frames_sha256": "c34236cb8e3d67544dc66dcb1da9e1a66c99bbb8930bc8c26c42621e2a748ab7",
+    "name": "sine440"
+   },
+   {
+    "first_frame_hex": "155555555000400cfaeefbefbfffc11110410037feeef8b2330110401f7e38b23f0d04100c3a2e382034007608e3cf34771f3f8bcf1dd37c8fe200c403fcbfcc771c8f8e7c400fffe0c1dc3f88cc130f",
+    "frame_sha256": [
+     "0170fff8d9e8678cf88248a4b8308ad80f891401b5bc946ea85a25904d89617d",
+     "51910d1eefc8647d3b67d3ce1f15c153c5f55f5c89a185e3fc0e0fc1bcd63180",
+     "ceca234119c10de6918d85e53ed70e55d735f7e2dc245df5e921ff891a0ca8de",
+     "f1da9c8a79f427e1cdf05d5c87d65f3176f125df6aa44a9da8bb578231a86889",
+     "b1bd1169f9d7c8d3b6af583055903925fe282e1a6085ac3578f3d7775977aaae",
+     "5a7f48345a1d0e81da1514b64ef77e20e4ffaf9468f8645c70b1ed249b221b90",
+     "37de370c22b55705b7c440c86b63a786324d4cfed23e38a3122b2e3d40f0700b",
+     "22d137b9621746cc78f3d4262818f9d2db2b662f32a972a15161edeb5deb275a",
+     "435b79b38aa0a2a6ce8f8b6b48e12f80827392dd3f5d4e0efb7ee175757a6671",
+     "2ae55eed4b2513b39b4d1169ac681450fa3f0edbf7f94fc4488c2c146ab7684d"
+    ],
+    "frames_sha256": "9d4b8bf6f3fce56c84497e1d9ee0dce7a1ad3cc72b1fbe647a4c963bdba442c1",
+    "name": "sweep"
+   },
+   {
+    "first_frame_hex": "599559998a961d0239a0e4d20560747ae3fb6d7dd520b8eee4c6d89388ed4429e2d531397b939139af46c499e0c1fb912234d72b4abf6e26521b9d44aef6af8b6ad0aeb362183b48b70abd26e51e2af0",
+    "frame_sha256": [
+     "78b4078e7f2ae72f4c063cd799fcc2e1fde7221aa7d7662856167e803aa8112e",
+     "e83d4746b219c05a8b44d3dd618c2a3d215469e72eb6d7e79d76e4812b574dd5",
+     "2f391aae3519f2da978829ecfbe8a284116d997cec6f2268ec420e87c305e80b",
+     "4db3c48ca467f4e4463fa41da04ee8afcc7c5e82635a73268b3cd56918dd503f",
+     "80535e135693640749b5dd30251ea1ee78424d637fc0258371e228b3e84fa018",
+     "558303fe934657339c638f50f701e84a1224834ee081827de5ef2180ae4ec3bd"
+    ],
+    "frames_sha256": "cea20261483cc4b93a9709dd94b759b6e03c0b3d5d9a7fa34e714d48b78aa46b",
+    "name": "noise"
+   },
+   {
+    "first_frame_hex": "79aae38420223c2370df31030ee0fcddfe3cfd004c7c4ff0f734f17fe32fc70ccb1c0b7f8f8f3dfdfffb347e3334f0d373fc4ceecc840b04cfc04f207138c0fdc4f80ce338cc0cfdfefc02f0c1fc4333",
+    "frame_sha256": [
+     "12b5ed740ed5528cdad0be0d97a580c704de38b3724bb2feda4adda37fa0a66d",
+     "372641ee38f3c622a150bce38ecb1b3723c5925300f897d65f1600b692f50f32",
+     "d6b04358289e101f10bf90b1e24a6fc541cde35b18704b05ee182206ad752ec3",
+     "913bec5293903d1572fc1a81f9316cbcd1ccc95d79a5e43458f093b09d397d2c",
+     "d8375b5117bda107acee45556c1fff4faa507aab6ec8bbb8ae2121ca86793754",
+     "1b554f91d69825ac33c9b52bf260e343ac3d934049162b505aafe62c02f6c083"
+    ],
+    "frames_sha256": "72f8dcf09456e605e0731e3fe882c1a73b5e0ec888e8dabe579b9f103d1639d6",
+    "name": "noise_quiet"
+   },
+   {
+    "first_frame_hex": "aaaaa55555abbae51111afbbe50141a2fbe5c440a22fb5c440a3bef5c410a3ee24c44db3b8870410a0be24c413a622255e10a622255145ad8e255e13b3bec59dc7b3b2f5c040a638e5f740a62235c01c",
+    "frame_sha256": [
+     "b1fdfa80d3ff4f72bc0a61373a2e9fef0ecca88c57b9536cf5112df803bacaf6",
+     "a97e8d138f74c99bf353cf571304714bce5feb05d4866315372cf3e8dd9708b4",
+     "cba196cc8f39135b0da5a08101e851ab1ac37977adff547bd0a2cafb45532940",
+     "8fa7a5680fa649d8f6327ef6a7fcad1db2f6e1b606943097485bdb2b759dafed",
+     "f60954199b30dba0e95beca27dc010b047b517e97c98411ebc9dd74f55095810",
+     "9a4168a42aa5ec354eb9c5bf8d202817065507ac5b78114dc2f405b809448b63"
+    ],
+    "frames_sha256": "39cfcd384f6d7dc4edfc0753c4f04275d95db2eef56ee3d9424699e84949e75a",
+    "name": "full_scale"
+   },
+   {
+    "first_frame_hex": "15555555540411046accfafffbf8fffc041441104110410476b67e3c3b20ff80f3d7704101774ddc4deb73883cb3208cf7c0d007777101347412a93f8c3ef0cb3c33034dd00410047101aa17bfd23f08",
+    "frame_sha256": [
+     "90961e388d9e38b63f7275ff4ac407832634d29ef6816963d5a2a2a33c95119f",
+     "e48cf7daea2124b47628a853df0a889f06088272cc35ec9da77bcfae1da33f9b",
+     "ed32aa07e204463db427ea3d8a18828a35d494fa621a5e6a3b63e5b63ffb3d54",
+     "cef233dad6b54740cb33479ed1fc18f5f5e55ba75a74013b89b5c99e93583161"
+    ],
+    "frames_sha256": "cdca18652cdc355f17517401c7f898b5b8061773a78d4e127691132039dbddc7",
+    "name": "ramp"
+   }
+  ],
+  "input_tail": "zero bytes after each 640-byte frame",
+  "overread_samples_this_process": 511,
+  "pcm_frame_bytes": 640
+ },
+ "generated_by": "tools/audio_sdk_capture.py",
+ "reference_dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "synthetic_inputs_only": true,
+ "voice": {
+  "audio_files": {
+   "audio_ctrl": [
+    {
+     "audio_num": 1,
+     "ctrl_param": 1,
+     "ok": true,
+     "requests": [
+      {
+       "command": "0x11124b",
+       "size": 40,
+       "tail_hex": "0000000100000001"
+      }
+     ]
+    },
+    {
+     "audio_num": 6,
+     "ctrl_param": 2,
+     "ok": true,
+     "requests": [
+      {
+       "command": "0x11124b",
+       "size": 40,
+       "tail_hex": "0000000600000002"
+      }
+     ]
+    },
+    {
+     "audio_num": 10,
+     "ctrl_param": 1,
+     "ok": true,
+     "requests": [
+      {
+       "command": "0x11124b",
+       "size": 40,
+       "tail_hex": "0000000a00000001"
+      }
+     ]
+    }
+   ],
+   "download": [
+    {
+     "audio_num": 1,
+     "handle_ok": true,
+     "progress": 0,
+     "requests": [
+      {
+       "command": "0x11124a",
+       "size": 36,
+       "tail_hex": "00000001"
+      }
+     ],
+     "stop": true
+    },
+    {
+     "audio_num": 6,
+     "handle_ok": true,
+     "progress": 0,
+     "requests": [
+      {
+       "command": "0x11124a",
+       "size": 36,
+       "tail_hex": "00000006"
+      }
+     ],
+     "stop": true
+    }
+   ],
+   "upload": [
+    {
+     "audio_num": 6,
+     "audio_type": 0,
+     "handle_ok": true,
+     "progress": 0,
+     "requests": [
+      {
+       "command": "0x111249",
+       "size": 68,
+       "tail_hex": "000000060002000100001f4000000000000000000000000000000000000000000000082c"
+      }
+     ],
+     "stop": true,
+     "wav_hex": "524946462408000057415645666d74201000000001000100401f0000803e000002001000646174610008000011f7fe602dbea2ca51f609cdc9111e4ebcd02fa413444276ac11b3b0460e78261958c96f73e0ba99f17e0aa3b0d7f244dca5ad2344360ead1faa38e2deaa46a132a1106700f8fe1b01cd31712fa22a65b1d2b9fa70ed1e901de612ccf8f89580429feae0484e9c264fd7587095509d67cf02e962fc66f6dd9795676413bf1ff6e0aecb6f8473283bc1a3d6d901df0c58b8d5dfa48251b2b5478fd90942c6300342b9ce5468960fe5c4b2bc2d5184ddb16b932ace0d740f1ed2fa2d049b5fc5199da879b4f9b189eb8ccd2de1904aeb8c6f2857d820f6a3f906001967f564496dcf77071cbb06c216fa4f4e8ab7386d49390efbce2150e150e8a05e381b6f20e72cfa4e3951a933939a777ac4046b2e4eca779c03831725de34ff6d5bf4e4e13074b9c1faf89ece09e188e217413fa5662513653001e312c3a8c820e894166bb755b402de228c60de04c121e6245e6f4fe5000ace1cc6434ab575d22146a58333cabc185796cca89507e8b8c4786ad0b5cadcd8393acf6aaa317213e6f74dd08f2790c1c7e94b8cd1f6810b813f01c48eb9e580e403f69cc5196b71d8e02e60cc1470a2a95ab3d63882549e0b062b6f1a70bd8b38dc1b22df0b684910f76f4b1b2aeae4fcd9e4e897049b6da930a2372fa5d7eeefe6e83ffd186523fafb66cbfb99aa18ba40efa01807300dea8a68dba368c692d361a15817f44747df55583d2e36ad072f39d7759f874ac465f1e63d190f3d09e8a6b63e4672fdc5f9d48946d0e12f57babbf3789963499eeca312738ad0525f733f5db35e703010226b20f1b0358fa6a2eb9d1face63a559e48c65723eff4d022f9fda596c27e3f3c32f4f24a66e9d001f83f5950cdaa66caa5a8eabc733e6e54b2c2810cdb32aec9c2b69c3fb7db3378aa33b284b520b6ba178a38026a74c7567150f8021ba6e9e36032a2f5dbc9af3c1038331bfd06d12efd4d6d481139110bd23f5a1911384e6948f263f005f7f150c3867c644fa9a29f67adbf67f303966fb7fa18a8c35a70b787986095bf094335e627c701c18bfa5417eaea80fa81663e82882e9cb4f57344b65ed9d24af42b42d5a5b0773243d87825961939c75fdd27d5ec9c690e43e1aab694937d05fa1264356ffae6ab3a1399da3273602079a4d7341af0ac2370739739a7e2e6f2e2dc08721a7590f7e9babf337357aafa7b85dad554ccbe6a3f9513f5af3424368a3cb5974f00a74afa96c7671377adc2138a933ed083eeac98cf0ecf3b15b3f2a0709e82c43f1feebfaf1d33465cc177e4829c9109450c413107a38138b19f8d655de445b68d37331d0044e226b614023a256e352ef50ab2c162fa924860ccd5e198528af181b1c3b6934ba1d561d4ca7b40cc61bacceb192a1abff235c6167b46919bee7852bcb6740e0d26e40d5d2629380d1094c368c26ba7d9a3b0311b95fd0735a7c0125d3fe76c54061527770c2f56286215a1798d19c8473ae0f2e9161fc88ff97d76d1a3955a1f383b414a73d4395ce11d54cf144d70155dab516eb360e8bc222c0bb173fff06d3e7f701c6fe7e3037401c9dfbca5b31a9f48f722590e1ea643fa334629ea9db3bfacc1b2d9c278cc7b226655e70a5c9991c1fc48dc3539c43abd1ace86fb1864bc6ae3644e3f788e0f08f752ab7a0c6af5493d7274cf86cdc2c320575ff990a517fe8081090db9611311b5080bda5eef7eaa1c5f7befa62309a6dc1ad0bb51d373ca0135e08983356934c839bed3338e6b2b5c544a5255f38c872e77872b2fd14297fbfa0c1e0a5fa543d9e1e9f2238cc37ccfdae39690b901572501b80c41f2b8ae86bedbbfd1a2146990b33d2211a34527701e432d4200c8b84065504d882595387159183274afe0c26e0a083aef1e28a1d8aead16f4d0371a670235c2ec70bef6234225ba4122029dacaeb5a03c1d52671baa2fcf917fc4429e861ad567ff75f71edc3f5be80a22900318b6031cdb484281bfad9eb3738839efe78a03080085d36242eed37c5f04b82325fc5e3d5e043ae4a72d61e11c6c9970843e5d38e4171b6b05b9398fbaf0dd4e730019e9ed55c4b0354f3711f0839121fddd81db8678bbd5b6af0b24c32da8c03144562c0cf408f879e5aa59164fe369477842d44212d74ce5f100b768b1c50ae82956cbe257c8fee6cc8c6c4ecb6254af36995725d9340e96b2d620eda65f60dea6d4b6ace3f248877b04b119f678549d8f140892fef737f4eb300ba7600e1684a45417635fc0a9a70a5a2c90c96f3042a589461a11080712e724d8ab3a857a70e97ab7d49e6599e84e1d4ea8e8cd0c3c6edbc70d68ffebdf488a0b6746ca6a8ddb384ad6de59abb7c7fbe32a7244c58acbe946ef4c39e5bb0207692bb5c43455f11441d9b227da168189f9000f156b8e51480ad09a70778d840cb653c33ec7d43f63198986c251fb4cdb4db9e17499c98e1de6c77d9bbc9d308eeb6b5b9b54783fe97fbf9a2c3c43274d3d6f7dbad7210f661d6af4a9526c2aaf5f567f8875f4f4c157bd78eeddfef9bcfd8ffc4893f8cef45c6041d486e8c75e03bfad96b97fa3db8069d22781a229098839e082ef87175ee33719e2920a5c16da2a1865b19832dc8d023cd7ade59b079cd4b35f78b002edda502a0fc840daa18677725051bc1270d0f689744187f4750de9489dc8a92d1fd8ece91c191a7947be6ffccd258699a6e5830cd3a02187a20fed0c82d571cfbd2ccd8b725af6b53b468d7cf5649d9a74655c30c9977d3a9a7e4c7b966bc0e35db5b282c3ad2e0a302a8861a9bda827bfdd9da54ddb9fd51c40738b307f607ca59ef88103e947d8f88e16344fe341be7176c53e384db5ba7d2b46ac18ff550b6ba477f41985c516e66a1ac5433a63710a306077d81c7f"
+    },
+    {
+     "audio_num": 3,
+     "audio_type": 0,
+     "handle_ok": true,
+     "progress": 0,
+     "requests": [
+      {
+       "command": "0x111249",
+       "size": 68,
+       "tail_hex": "000000030001000200003e8000000000000000000000000000000000000000000000032c"
+      }
+     ],
+     "stop": true,
+     "wav_hex": "524946462403000057415645666d74201000000001000200803e0000007d000002000800646174610003000030f63b2ffc6eb8787482c2fa43bfebffb4d8bebd20fda9395e3816549d302f321870299b8902c49e00644984073eb7107120969088e3ba79cbfeeb6fb38c46665211c42ded34708a11aded74196fb5b534c67f3a74a119df249d2a914731555ad97e7a17f4eed42cf404b2d1e548f86ab61398f2e43ca17b3d53fa24cf6985db3a2f0a42ec9f4830ee4d444dbdb147360e00ddae7bac5ce8a71e119d9d311e5aea9b6aabcb5cc9d723d7283b441c9269c5d6b4762c8d3c05a0033c544c70e256ba978f622a098b380919e4ccfc58113c17469fb827340589f376b18ac64a1e4e77513c328cf36f3e136998c150e3550b1459dc580aadef5b6e96a25fa049dddb5524e8f392dbcd2e29429c1ce2345ca41db1c521a95a185860a85d0473185ba08420e3f40cc6b1a71e72fce563c6d562abfc2dfb477bd3a5c33bb61f6916b6ade68bfebd1572785aac3b2f51fc10cb41f7f8643563e0c34a75c74d040e9f0a9505593399a0c8f76b09f3554b6d1c1017f75a246bb5e4bf66267c16da5d59450f42263fd7c1d82c102e0d07c2165e4484a9ba4e58d5750279f9bbea16f2eb5d33afa8431ac200d9dcf5ffd52453ca9c224df77bc8823c264c9e16563c8e20f11bcde53470b046b82d2641a0989c608b8dc031e2c40463379c9a7deeb253f9ca43425373287937e931bc14d25f2099b07445be65e00fe87dfcfb440e663c1d3190a79eed5a610771933e7a2e83402b7ca492db1f510a0ccd990a2e87ecc17b0bf3e7901afc565445653288675ecc0f3715fd705024debc1b5bc35d99d916af178a6e77fd7928807bf891bbdd7e4b861c677d01015f45575ea3f5316c2b499e4f66985ade9343ad65c0d054ee012fd0c4d8c2f6c538762c3429014d01a92dab22b0e4fd449dfd7605039c6de53d4e976d4186dd64f084d50872b44a415227538bebb81165984a97c4057b622bc376b650e69559af8e242ded4da5c2cda3f16f0f28d98936761ca4191ee03c4dd182c69f02ecc9305db97dd284c065b67281db03c4014fed63744bb87b1bd7b6ee59defcd3623753fc1ea24760470f5ee2db9ea252"
+    },
+    {
+     "audio_num": 1,
+     "audio_type": 0,
+     "handle_ok": true,
+     "progress": 0,
+     "requests": [
+      {
+       "command": "0x111249",
+       "size": 68,
+       "tail_hex": "00000001000200010000ac4400000000000000000000000000000000000000000000012c"
+      }
+     ],
+     "stop": true,
+     "wav_hex": "524946462401000057415645666d7420100000000100010044ac000088580100020010006461746100010000d7f1786a03fa022fdb883f1eeb41aeca59028296108dfae1c27d820367911aa5b201f6cd40ea6119668e0508f8b384c6f186efcf428c6e5469931431f017990b77aad44f9a3f1a960fc18549e64838710a9e0cf4a736a4f5758f4ca8423c2680120f324f32faf71aed80f179bf7bf47a3df7a6ccd0b4518c7d724f933da0106812fc19e5b4f6095700fc799447c74fa524f95f7a97bd00975e76ba10cff72e79fb5c971b2dc5d444c57370a2080525993de6d5b5b5e37ee610e3ffee2d2068573084508db0d6172e61bdd7ef84d645fba0344d91846aa85712849dfc6fb617bf22bccace6e9d2602d3e1fd1542806ad66fb2240820ca53e056602823314c9eca"
+    }
+   ]
+  },
+  "captured": true,
+  "compression": {
+   "v1": {
+    "ok": true,
+    "requests": [
+     {
+      "command": "0x110044",
+      "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "returned_hex": "0605030000000001"
+   },
+   "v50_channel_struct_first_dword_2": {
+    "error": 0,
+    "ok": true,
+    "requests": [
+     {
+      "command": "0x110044",
+      "tail_hex": "000000010100000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "returned_hex": "060503aaaaaaaa01aaaaaaaaaaaaaaaa"
+   }
+  },
+  "scenarios": [
+   {
+    "callbacks": [
+     {
+      "flag": 1,
+      "hex": "2101c54fd1d01ab22574cb378aaef5b10808911933b9eb4ff229a5e4db3e57140128e0f4fae27e07f11a4327b7e94554ad853bb3ccd5b4d4d454d38d6d2600c760b0d44aedcc8e911060dc0536cd9fd08514c6c0044c074f397b385dbfc9c0da9be190f7bca0480abbd3eaa17018650d79117190185a57a6aac69d40dcd69a2dda81c12d68ec600b2fee9294bc6e4b6eb6d5020af9fdee5de091c894dff72e59",
+      "size": 160
+     },
+     {
+      "flag": 1,
+      "hex": "420282061a2359b62a3bca3d09243efebfff359b88e88a99e764043520d9c377d17b3d6a22a7e5dd548515b622035c344cf39a704caaf783607991f9cd8f7cc226308256198de773dc9e353b5d9ad1d60ca243aadd835351ef8e58b7ffb240424d483dc7bf2bed4481570a90c711ad08f527e412997972e355d5e79b155c41e9639f9db03a6bdd427a79179e2e36a6d21908a864f8a217cefcaec525394c2e4d",
+      "size": 160
+     }
+    ],
+    "client_volume_error": 0,
+    "client_volume_result": false,
+    "codec": "mulaw",
+    "function": "NET_DVR_StartVoiceCom_MR_V30",
+    "name": "mulaw_160",
+    "pushed_blocks_hex": [
+     "000000a8000000012101c54fd1d01ab22574cb378aaef5b10808911933b9eb4ff229a5e4db3e57140128e0f4fae27e07f11a4327b7e94554ad853bb3ccd5b4d4d454d38d6d2600c760b0d44aedcc8e911060dc0536cd9fd08514c6c0044c074f397b385dbfc9c0da9be190f7bca0480abbd3eaa17018650d79117190185a57a6aac69d40dcd69a2dda81c12d68ec600b2fee9294bc6e4b6eb6d5020af9fdee5de091c894dff72e59",
+     "000000a800000001420282061a2359b62a3bca3d09243efebfff359b88e88a99e764043520d9c377d17b3d6a22a7e5dd548515b622035c344cf39a704caaf783607991f9cd8f7cc226308256198de773dc9e353b5d9ad1d60ca243aadd835351ef8e58b7ffb240424d483dc7bf2bed4481570a90c711ad08f527e412997972e355d5e79b155c41e9639f9db03a6bdd427a79179e2e36a6d21908a864f8a217cefcaec525394c2e4d"
+    ],
+    "requests": [
+     {
+      "command": "0x110044",
+      "size": 68,
+      "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "command": "0x111030",
+      "size": 36,
+      "tail_hex": "00000000"
+     }
+    ],
+    "send_payload_seeds": [
+     1000,
+     1001,
+     1002
+    ],
+    "send_results": [
+     true,
+     true,
+     true
+    ],
+    "send_sizes": [
+     160,
+     160,
+     160
+    ],
+    "send_stream_hex": "0000000116490c1052c8cf7677deff49c05c0fa94a5dd36a5aaebf4444408e957a16eaf0b1d140cb19cf0914e9393847ca5c664d238262e34bf65840b282dec25cb11c8714f709cf22b05fb566097cb08b0822a3c18446ddd73c0722f5b2d8a1e5987572372b89b49392809c534afcc40b04f9356487a7663d362cb5ca484508edeb62517cfc098d87aacfc4b78e413a8f1122c3663c4ea78f253b8a34a4c8a59fe9cf43000000013748c95f8318d5c452aa347e4af2fa18425542736917540bb6692b71a128bde4b0f9a03fe32d771318237b607db523198e0759508723ec9466d60d4f31971c407447dd85cf7cd1247669a0b5bdc5bd734490801dd370006dccc9e0fc5a51b5a8acca19432f32c896e89916657b1c9c381d96d6f6256c7b13608ed848313df87ca67dc8a0ef46afcf9860d3ae337f69add0e94cad76d8d5d7d4350031401ee11a00000001544b8e1648eb96c05de53574c9783157f5a2e6f1d24635dda3248aa05acf298760aa7da13b68ecc9bdbc2df1e85f3a796f71f893075cafc3d2fb4f3b913e604532c78b993b3db8c6ba97498bd692f375cd2605770abf54731a3c80161a2a35307a63b4732cb96dd8d21df654cc15543d91a04374a44f5e569f9da293f8b723b81f63943dbdc11286cdf756a4a12784117f34e6c377872c44c80a0d80a6a5e10e",
+    "start_error": 0,
+    "start_handle_ok": true,
+    "stop_result": true,
+    "voice_channel": 1
+   },
+   {
+    "callbacks": [
+     {
+      "flag": 1,
+      "hex": "63034749cbf343040f4f010a838acb4fb7f7a482bb5161d6154da1d1fbe79463d053dd9ed8459bdaa59f569195ea1960e176a1c3807f4357b42d4274a0a97c054680561cf44169e2ccfee93e6b574e0689b6856ad9cf541ed6f560ea407b8098d6a9ad30038ba54e3a84e031b709c8058c36958281232545ff137adbc98adbc4b91e5c9d5287bd495597850a9258edbcafddaa6e015ff9931c3f0db1e6bb0014",
+      "size": 160
+     }
+    ],
+    "client_volume_error": 0,
+    "client_volume_result": false,
+    "codec": "alaw",
+    "function": "NET_DVR_StartVoiceCom_MR_V30",
+    "name": "alaw_160_channel2",
+    "pushed_blocks_hex": [
+     "000000a80000000163034749cbf343040f4f010a838acb4fb7f7a482bb5161d6154da1d1fbe79463d053dd9ed8459bdaa59f569195ea1960e176a1c3807f4357b42d4274a0a97c054680561cf44169e2ccfee93e6b574e0689b6856ad9cf541ed6f560ea407b8098d6a9ad30038ba54e3a84e031b709c8058c36958281232545ff137adbc98adbc4b91e5c9d5287bd495597850a9258edbcafddaa6e015ff9931c3f0db1e6bb0014"
+    ],
+    "requests": [
+     {
+      "command": "0x110044",
+      "size": 68,
+      "tail_hex": "000000010100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "command": "0x111030",
+      "size": 36,
+      "tail_hex": "00000001"
+     }
+    ],
+    "send_payload_seeds": [
+     1000,
+     1001
+    ],
+    "send_results": [
+     true,
+     true
+    ],
+    "send_sizes": [
+     160,
+     160
+    ],
+    "send_stream_hex": "0000000116490c1052c8cf7677deff49c05c0fa94a5dd36a5aaebf4444408e957a16eaf0b1d140cb19cf0914e9393847ca5c664d238262e34bf65840b282dec25cb11c8714f709cf22b05fb566097cb08b0822a3c18446ddd73c0722f5b2d8a1e5987572372b89b49392809c534afcc40b04f9356487a7663d362cb5ca484508edeb62517cfc098d87aacfc4b78e413a8f1122c3663c4ea78f253b8a34a4c8a59fe9cf43000000013748c95f8318d5c452aa347e4af2fa18425542736917540bb6692b71a128bde4b0f9a03fe32d771318237b607db523198e0759508723ec9466d60d4f31971c407447dd85cf7cd1247669a0b5bdc5bd734490801dd370006dccc9e0fc5a51b5a8acca19432f32c896e89916657b1c9c381d96d6f6256c7b13608ed848313df87ca67dc8a0ef46afcf9860d3ae337f69add0e94cad76d8d5d7d4350031401ee11a",
+    "start_error": 0,
+    "start_handle_ok": true,
+    "stop_result": true,
+    "voice_channel": 2
+   },
+   {
+    "callbacks": [
+     {
+      "flag": 1,
+      "hex": "8404040c3467f953a045fcee2b748e7a5a2d98a98b21320e890835860146a1f47a2202c811ad3e5dc3751a1d6a672ab661d0d89c4a10977a1640bd2ae332a368633b467e834a03fed29281039470c3c2b7eef6a40a58e93487e706d34576f3421dd8e568c59f86782300a399ed3ac41507d2abbcb5abd5b2bf32cf6c3b434e7791cd4f3a0aeefc2ebb26b8d3682ee52f852428baed4ea5ece557a63cb47d3037",
+      "size": 160
+     },
+     {
+      "flag": 1,
+      "hex": "a505c143e5b7e3e1853137d9a1da7bcb522509b0b898d9417b219062da78f6e07b0ae23ceb4f405a326f593add8e6fe2cc55e32f86c523aec2146ea78e14a3af038b92346e868d6fc2f25d06a2bd5c12",
+      "size": 80
+     }
+    ],
+    "client_volume_error": 0,
+    "client_volume_result": false,
+    "codec": "g726",
+    "function": "NET_DVR_StartVoiceCom_MR_V30",
+    "name": "g726_160",
+    "pushed_blocks_hex": [
+     "000000a8000000018404040c3467f953a045fcee2b748e7a5a2d98a98b21320e890835860146a1f47a2202c811ad3e5dc3751a1d6a672ab661d0d89c4a10977a1640bd2ae332a368633b467e834a03fed29281039470c3c2b7eef6a40a58e93487e706d34576f3421dd8e568c59f86782300a399ed3ac41507d2abbcb5abd5b2bf32cf6c3b434e7791cd4f3a0aeefc2ebb26b8d3682ee52f852428baed4ea5ece557a63cb47d3037",
+     "0000005800000001a505c143e5b7e3e1853137d9a1da7bcb522509b0b898d9417b219062da78f6e07b0ae23ceb4f405a326f593add8e6fe2cc55e32f86c523aec2146ea78e14a3af038b92346e868d6fc2f25d06a2bd5c12"
+    ],
+    "requests": [
+     {
+      "command": "0x110044",
+      "size": 68,
+      "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "command": "0x111030",
+      "size": 36,
+      "tail_hex": "00000000"
+     }
+    ],
+    "send_payload_seeds": [
+     1000,
+     1001
+    ],
+    "send_results": [
+     true,
+     true
+    ],
+    "send_sizes": [
+     160,
+     160
+    ],
+    "send_stream_hex": "0000000116490c1052c8cf7677deff49c05c0fa94a5dd36a5aaebf4444408e957a16eaf0b1d140cb19cf0914e9393847ca5c664d238262e34bf65840b282dec25cb11c8714f709cf22b05fb566097cb08b0822a3c18446ddd73c0722f5b2d8a1e5987572372b89b49392809c534afcc40b04f9356487a7663d362cb5ca484508edeb62517cfc098d87aacfc4b78e413a8f1122c3663c4ea78f253b8a34a4c8a59fe9cf43000000013748c95f8318d5c452aa347e4af2fa18425542736917540bb6692b71a128bde4b0f9a03fe32d771318237b607db523198e0759508723ec9466d60d4f31971c407447dd85cf7cd1247669a0b5bdc5bd734490801dd370006dccc9e0fc5a51b5a8acca19432f32c896e89916657b1c9c381d96d6f6256c7b13608ed848313df87ca67dc8a0ef46afcf9860d3ae337f69add0e94cad76d8d5d7d4350031401ee11a",
+    "start_error": 0,
+    "start_handle_ok": true,
+    "stop_result": true,
+    "voice_channel": 1
+   },
+   {
+    "callbacks": [
+     {
+      "flag": 1,
+      "hex": "c606860a2e44a0e58a7e36d32250b084e5d2ad3203c9b8976e6c31b3219f6283ab593fa2330adb8097f00fab486476822d2342ec06ba60f976392cd32ebddfaa450bc4289ac7e48d0e0cb438c9ea1214",
+      "size": 80
+     }
+    ],
+    "client_volume_error": 0,
+    "client_volume_result": false,
+    "codec": "g722",
+    "function": "NET_DVR_StartVoiceCom_MR_V30",
+    "name": "g722_80",
+    "pushed_blocks_hex": [
+     "0000005800000001c606860a2e44a0e58a7e36d32250b084e5d2ad3203c9b8976e6c31b3219f6283ab593fa2330adb8097f00fab486476822d2342ec06ba60f976392cd32ebddfaa450bc4289ac7e48d0e0cb438c9ea1214"
+    ],
+    "requests": [
+     {
+      "command": "0x110044",
+      "size": 68,
+      "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "command": "0x111030",
+      "size": 36,
+      "tail_hex": "00000000"
+     }
+    ],
+    "send_payload_seeds": [
+     1000,
+     1001,
+     1002
+    ],
+    "send_results": [
+     true,
+     true,
+     true
+    ],
+    "send_sizes": [
+     80,
+     80,
+     80
+    ],
+    "send_stream_hex": "0000000116490c1052c8cf7677deff49c05c0fa94a5dd36a5aaebf4444408e957a16eaf0b1d140cb19cf0914e9393847ca5c664d238262e34bf65840b282dec25cb11c8714f709cf22b05fb566097cb08b0822a3000000013748c95f8318d5c452aa347e4af2fa18425542736917540bb6692b71a128bde4b0f9a03fe32d771318237b607db523198e0759508723ec9466d60d4f31971c407447dd85cf7cd1247669a0b5bdc5bd7300000001544b8e1648eb96c05de53574c9783157f5a2e6f1d24635dda3248aa05acf298760aa7da13b68ecc9bdbc2df1e85f3a796f71f893075cafc3d2fb4f3b913e604532c78b993b3db8c6ba97498bd692f375",
+    "start_error": 0,
+    "start_handle_ok": true,
+    "stop_result": true,
+    "voice_channel": 1
+   },
+   {
+    "callbacks": [
+     {
+      "flag": 1,
+      "hex": "e7074345ff94ba57af0afde4a8fe4535edda3c2b307053d89c459457faa13597aa71df56c9e8a58766ea4c8cff8d33d680a6795fca6fd42da26dff5e439bdf6d25bb1062770b6a1c1e6c683dff278dc43e5873ced397bd2a51126639050d73dacb714858c6142336198443a85a330c108be43e3e3488f0f74021b5b7f2c995b328d313a758694167eeb13dd9fa7608932af982d4ec115c7ff968ab8d52c6302311c7fdb0e6991d93e6a458994c19b7f0f83061c3996e42e3b0e0c3ba61508a018a13dfef9adf9c16",
+      "size": 200
+     }
+    ],
+    "client_volume_error": 0,
+    "client_volume_result": false,
+    "codec": "aac",
+    "function": "NET_DVR_StartVoiceCom_MR_V30",
+    "name": "aac_lengths",
+    "pushed_blocks_hex": [
+     "000000d000000001e7074345ff94ba57af0afde4a8fe4535edda3c2b307053d89c459457faa13597aa71df56c9e8a58766ea4c8cff8d33d680a6795fca6fd42da26dff5e439bdf6d25bb1062770b6a1c1e6c683dff278dc43e5873ced397bd2a51126639050d73dacb714858c6142336198443a85a330c108be43e3e3488f0f74021b5b7f2c995b328d313a758694167eeb13dd9fa7608932af982d4ec115c7ff968ab8d52c6302311c7fdb0e6991d93e6a458994c19b7f0f83061c3996e42e3b0e0c3ba61508a018a13dfef9adf9c16"
+    ],
+    "requests": [
+     {
+      "command": "0x110044",
+      "size": 68,
+      "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "command": "0x111030",
+      "size": 36,
+      "tail_hex": "00000000"
+     }
+    ],
+    "send_payload_seeds": [
+     1000,
+     1001,
+     1002
+    ],
+    "send_results": [
+     true,
+     true,
+     true
+    ],
+    "send_sizes": [
+     80,
+     160,
+     40
+    ],
+    "send_stream_hex": "0000005016490c1052c8cf7677deff49c05c0fa94a5dd36a5aaebf4444408e957a16eaf0b1d140cb19cf0914e9393847ca5c664d238262e34bf65840b282dec25cb11c8714f709cf22b05fb566097cb08b0822a3000000a03748c95f8318d5c452aa347e4af2fa18425542736917540bb6692b71a128bde4b0f9a03fe32d771318237b607db523198e0759508723ec9466d60d4f31971c407447dd85cf7cd1247669a0b5bdc5bd734490801dd370006dccc9e0fc5a51b5a8acca19432f32c896e89916657b1c9c381d96d6f6256c7b13608ed848313df87ca67dc8a0ef46afcf9860d3ae337f69add0e94cad76d8d5d7d4350031401ee11a00000028544b8e1648eb96c05de53574c9783157f5a2e6f1d24635dda3248aa05acf298760aa7da13b68ecc9",
+    "start_error": 0,
+    "start_handle_ok": true,
+    "stop_result": true,
+    "voice_channel": 1
+   },
+   {
+    "callbacks": [
+     {
+      "flag": 1,
+      "hex": "2909ec355ddce665d7916bb84efc300efc2d98d2a4ba766cd43c4bc9268b7cf119d7848fc89bbee5c3ec447f2670619ab404cc50807803e9a56320673964b114d03fca3a345992e2355df990fbfd5eb9d306c6d77541a06c695bd3fa0c531c6adbcb95cd9e18933a8c4d1c99608f3a084b45a77ddd803e4b30424068b76f8b42f517db1a505cb7ad34e221e72be3152f24831166a3c47a015a596c3a888241af",
+      "size": 160
+     }
+    ],
+    "client_volume_error": 0,
+    "client_volume_result": false,
+    "codec": "mulaw",
+    "function": "NET_DVR_StartVoiceCom_MR_V30",
+    "name": "mulaw_receive_odd",
+    "pushed_blocks_hex": [
+     "0000006c000000010808297a8c0cfcd7f2e5a08fc452c5bff42509cb97039d232615ee2dfdb52be518ff647b3279c0e232f60758919924ce1981f7e34cadb73d7137f3ea5442b1d3b08f1e70d9951c73253d2595cd30c16956120017710da7235020eba7b39adcb0402a053a",
+     "000000a8000000022909ec355ddce665d7916bb84efc300efc2d98d2a4ba766cd43c4bc9268b7cf119d7848fc89bbee5c3ec447f2670619ab404cc50807803e9a56320673964b114d03fca3a345992e2355df990fbfd5eb9d306c6d77541a06c695bd3fa0c531c6adbcb95cd9e18933a8c4d1c99608f3a084b45a77ddd803e4b30424068b76f8b42f517db1a505cb7ad34e221e72be3152f24831166a3c47a015a596c3a888241af"
+    ],
+    "requests": [
+     {
+      "command": "0x110044",
+      "size": 68,
+      "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "command": "0x111030",
+      "size": 36,
+      "tail_hex": "00000000"
+     }
+    ],
+    "send_payload_seeds": [],
+    "send_results": [],
+    "send_sizes": [],
+    "send_stream_hex": "",
+    "start_error": 0,
+    "start_handle_ok": true,
+    "stop_result": true,
+    "voice_channel": 1
+   },
+   {
+    "callbacks": [
+     {
+      "flag": 1,
+      "hex": "000000014a0aab7c962fa561d8de6ab2cd76fb414bda3c501feb17bac171ea18dd6ce892c984591110de253f667312eeb39a78fa55726d93000740be114e621399cdcd1196bf9c26c018fb00f9a310ae90aa10bf5ab043bdac8ef472bfaeb3104c289cf20d6238fd9d933674b6c9fca8d786f20dc77332ff5ca31b0ecf513ab37ee550864c09878702db0ae46175a4edb9bbf8938b5ebb08a29b83924666618b",
+      "size": 160
+     }
+    ],
+    "client_volume_error": 0,
+    "client_volume_result": false,
+    "codec": "mulaw",
+    "function": "NET_DVR_StartVoiceCom_MR",
+    "name": "legacy_mr_mulaw",
+    "pushed_blocks_hex": [
+     "000000a8000000014a0aab7c962fa561d8de6ab2cd76fb414bda3c501feb17bac171ea18dd6ce892c984591110de253f667312eeb39a78fa55726d93000740be114e621399cdcd1196bf9c26c018fb00f9a310ae90aa10bf5ab043bdac8ef472bfaeb3104c289cf20d6238fd9d933674b6c9fca8d786f20dc77332ff5ca31b0ecf513ab37ee550864c09878702db0ae46175a4edb9bbf8938b5ebb08a29b83924666618b6e3941bb"
+    ],
+    "requests": [
+     {
+      "command": "0x110044",
+      "size": 68,
+      "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "command": "0x30500",
+      "size": 36,
+      "tail_hex": "00000000"
+     }
+    ],
+    "send_payload_seeds": [
+     1000,
+     1001
+    ],
+    "send_results": [
+     true,
+     true
+    ],
+    "send_sizes": [
+     160,
+     160
+    ],
+    "send_stream_hex": "0000000116490c1052c8cf7677deff49c05c0fa94a5dd36a5aaebf4444408e957a16eaf0b1d140cb19cf0914e9393847ca5c664d238262e34bf65840b282dec25cb11c8714f709cf22b05fb566097cb08b0822a3c18446ddd73c0722f5b2d8a1e5987572372b89b49392809c534afcc40b04f9356487a7663d362cb5ca484508edeb62517cfc098d87aacfc4b78e413a8f1122c3663c4ea78f253b8a34a4c8a59fe9cf43000000013748c95f8318d5c452aa347e4af2fa18425542736917540bb6692b71a128bde4b0f9a03fe32d771318237b607db523198e0759508723ec9466d60d4f31971c407447dd85cf7cd1247669a0b5bdc5bd734490801dd370006dccc9e0fc5a51b5a8acca19432f32c896e89916657b1c9c381d96d6f6256c7b13608ed848313df87ca67dc8a0ef46afcf9860d3ae337f69add0e94cad76d8d5d7d4350031401ee11a",
+    "start_error": 0,
+    "start_handle_ok": true,
+    "stop_result": true,
+    "voice_channel": null
+   }
+  ]
+ }
+}

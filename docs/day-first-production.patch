@@ -1,0 +1,54 @@
+--- a/camera_archive.py
++++ b/camera_archive.py
+@@ -52,0 +53,12 @@
++
++def calendar_windows(start,end):
++    """Server-local calendar midnights, converted separately across DST changes."""
++    after=start.astimezone(sd.UTC);end=end.astimezone(sd.UTC)
++    while after<end:
++        tomorrow=after.astimezone().date()+timedelta(days=1)
++        boundary=datetime.combine(tomorrow,datetime.min.time()).astimezone(sd.UTC)
++        until=min(end,boundary)
++        if until<=after:raise ValueError('Confine giorno locale non valido.')
++        yield after,until
++        after=until
++
+@@ -292 +304,3 @@
+-                for camera,row in self.rows().items():
++                rows=self.rows()
++                entries=((camera,row,begin,finish) for begin,finish in calendar_windows(start,end_at) for camera,row in rows.items()) if manual else ((camera,row,start,None) for camera,row in rows.items())
++                for camera,row,window_start,window_end in entries:
+@@ -296 +310 @@
+-                    self.state['camera']=row['label'];now=end_at if manual else datetime.now(sd.UTC)-timedelta(minutes=2)
++                    self.state['camera']=row['label'];now=window_end if manual else datetime.now(sd.UTC)-timedelta(minutes=2)
+@@ -299 +313 @@
+-                    after=max(start,sd.instant(previous[0])-(timedelta(0) if manual else timedelta(minutes=10))) if previous else start
++                    after=max(window_start,sd.instant(previous[0])-(timedelta(0) if manual else timedelta(minutes=10))) if previous else window_start
+@@ -303 +317 @@
+-                            until=min(now,after+timedelta(days=1))
++                            until=now if manual else min(now,after+timedelta(days=1))
+--- a/plate_backfill.py
++++ b/plate_backfill.py
+@@ -237,0 +238 @@
++        self.channel_histories={};self.history_job=self.state.get('id')
+@@ -239 +240,5 @@
+-        previous=self.history_state
++        if self.history_job!=self.state.get('id'):self.reset_history()
++        allowed=self.state.get('channels',[])
++        if not isinstance(allowed,list) or len(allowed)>64 or name not in allowed:raise ValueError('Canale storico non previsto dal recupero.')
++        for old in set(self.channel_histories)-set(allowed):self.channel_histories.pop(old)
++        previous_start,previous=self.channel_histories.get(name,(None,None))
+@@ -241,5 +246,8 @@
+-        if self.history_channel!=name or self.history_start is None or start<self.history_start or last is None or (start-last).total_seconds()>=15:
+-            self.history_state={'source':ident}
+-        else:self.history_state['source']=ident
+-        self.history_channel=name;self.history_start=start
+-        return self.history_state
++        if previous_start is None or start<previous_start or last is None or (start-last).total_seconds()>=15:
++            previous={'source':ident}
++        else:previous['source']=ident
++        self.channel_histories[name]=(start,previous)
++        # Compatibility aliases describe only the channel most recently selected.
++        self.history_channel=name;self.history_start=start;self.history_state=previous
++        return previous
++

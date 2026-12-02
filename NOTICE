@@ -1,0 +1,14 @@
+LocalCamHub
+Copyright (C) 2026 LocalCamHub contributors
+
+The project's own source code, documentation and default artwork use GNU GPL
+version 3 only, with the additional permission in HCNetSDK-EXCEPTION.txt.
+Read LICENSE and HCNetSDK-EXCEPTION.txt together.
+
+SPDX-License-Identifier: LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception
+This custom identifier denotes GPL-3.0-only plus that specific permission;
+it is not the name of an SPDX-listed standard exception.
+
+External dependencies and optional vendor SDKs retain their separate terms.
+No proprietary SDK binary or company runtime data is included. The exception
+grants no vendor rights. Vendor-side distribution clearance is still pending.

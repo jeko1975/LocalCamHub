@@ -1,0 +1,42 @@
+[
+ {
+  "name": "NET_DVR_SetESRealPlayCallBack",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Frame-level ES added: camera_native_stream_remux.FrameAssembler groups the PES of the received MPEG-PS into access units with PTS/DTS, codec (PSM or IMKH) and frame type (H.264 slice_type, HEVC IRAP) mapped to the public NET_DVR_PACKET_INFO_EX dwPacketType (1 I, 2 B, 3 P, 10 audio, 11 private). Bench 2026-11-27 (tools/stream_sdk_capture.py, test_stream_sdk_fixtures.json): the SDK data callback delivered the sent bytes verbatim, and remuxing the SDK's own chunks gives the same frames as the native preview's chunks on the loopback fake camera; SetESRealPlayCallBack returned TRUE but the SDK delivered no ES record (3 synthetic streams, also with a hidden play window), so the aggregation itself is NOT SDK-compared.",
+  "module": "camera_native_stream_remux.FrameAssembler (integration with camera_native_preview proposed, not applied)",
+  "blocker": "SDK ES callback silent on the bench (no SYSHEAD is ever produced from a synthetic peer); width/height/date fields not produced; no real camera stream observed."
+ },
+ {
+  "name": "NET_DVR_SetPlayBackESCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Same frame assembler applicable to the 19/20 playback media after the IMKH header (validate_complete_ps checks a finite stream to its last byte); loopback/synthetic tests only.",
+  "module": "camera_native_stream_remux.FrameAssembler / validate_complete_ps (integration with camera_native_render_client.es_adapter proposed, not applied)",
+  "blocker": "SDK playback ES callback not captured; no real camera SD media observed by this work."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Bench 2026-11-27: on a dwLinkMode 4 (RTP over RTSP) handle the SDK returns TRUE (error 12 only on TCP/UDP handles), completes DESCRIBE/SETUP/PLAY/TEARDOWN and greets the server_port data connection with the session number, but neither the standard nor the real-data callback received anything for 14 data-plane variants (interleaved $, BE16/BE32 length, bare RTP, UDP to client_port; PS-in-RTP with MP2P/H264 rtpmap and RFC 6184 H.264; with/without greeting echo). camera_native_rtp parses the standard RTP side (RFC 3550/6184/7798/3640, interleaved framing) on loopback only.",
+  "module": "camera_native_rtp (RTP side only)",
+  "blocker": "The data-plane framing the SDK expects is unknown, so there is no SDK output to compare; private-to-standard repackaging not implemented."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBackEx",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "As NET_DVR_SetStandardDataCallBack: TRUE on the RTSP handle, nothing delivered in 14 variants (test_stream_sdk_fixtures.json).",
+  "module": "camera_native_rtp (RTP side only)",
+  "blocker": "As NET_DVR_SetStandardDataCallBack."
+ },
+ {
+  "name": "NET_DVR_SaveRealData_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Raw stream only, as before; this work adds an ES->PS muxer (camera_native_stream_remux.PsMuxer) and RTP->PS remux (camera_native_rtp.RtpToPs) usable for a PS output, still no TS/RTP/MP4 conversion.",
+  "module": "camera_native_preview.RealPlay.save_real_data",
+  "blocker": "PS->TS/RTP/MP4 conversions not implemented; SDK file layout not compared (SaveRealData FALSE without a play window)."
+ }
+]

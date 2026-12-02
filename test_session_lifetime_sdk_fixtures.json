@@ -1,0 +1,526 @@
+{
+ "captured_utc": "2026-11-27T10:17:56Z",
+ "dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "formula": {
+  "commands": [
+   "0x10100",
+   "0x10200",
+   "0x110010",
+   "0x110040",
+   "0x113007",
+   "0x20000",
+   "0x20500"
+  ],
+  "families": [
+   "0x63000000",
+   "0x63000002"
+  ],
+  "matched": 69,
+  "mismatched": 0,
+  "samples_null_session": [
+   {
+    "auth": 3371818499,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 132352,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 2069941792,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 131072,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1332960838,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 1114176,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1596419349,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 1114128,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3517047984,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 1126407,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3503684256,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 66048,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3703600263,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 132352,
+    "elapsed": 0,
+    "seed": 12345,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3703600266,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 132352,
+    "elapsed": 3,
+    "seed": 12345,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 726264016,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 131072,
+    "elapsed": 3,
+    "seed": 12345,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 2262187348,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 1114176,
+    "elapsed": 3,
+    "seed": 12345,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3018169793,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 1114128,
+    "elapsed": 3,
+    "seed": 12345,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3107553980,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 1126407,
+    "elapsed": 3,
+    "seed": 12345,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3825914759,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 66048,
+    "elapsed": 3,
+    "seed": 12345,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3371818502,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 132352,
+    "elapsed": 3,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 851580292,
+    "base": 0,
+    "challenge": "66656463626139383736353433323130",
+    "command": 65792,
+    "elapsed": 3,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3763028682,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 132352,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1460748482,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 131072,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3887746466,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 1114176,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 279475131,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 1114128,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 2647968195,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 1126407,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3275686919,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 66048,
+    "elapsed": 0,
+    "seed": 0,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1917715573,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 132352,
+    "elapsed": 0,
+    "seed": 1515847681,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1917715575,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 132352,
+    "elapsed": 2,
+    "seed": 1515847681,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3914151435,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 131072,
+    "elapsed": 2,
+    "seed": 1515847681,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 112507896,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 1114176,
+    "elapsed": 2,
+    "seed": 1515847681,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 3668174583,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 1114128,
+    "elapsed": 2,
+    "seed": 1515847681,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1690568771,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 1126407,
+    "elapsed": 2,
+    "seed": 1515847681,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 172271267,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 66048,
+    "elapsed": 2,
+    "seed": 1515847681,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1738847576,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 132352,
+    "elapsed": 2,
+    "seed": 200,
+    "session_id": "00000000"
+   },
+   {
+    "auth": 1946816319,
+    "base": 305419896,
+    "challenge": "30313233343536373839616263646566",
+    "command": 65792,
+    "elapsed": 2,
+    "seed": 200,
+    "session_id": "00000000"
+   }
+  ]
+ },
+ "identity": {
+  "alive_packet": true,
+  "attempts": 1,
+  "login1_except_rsa_key": true,
+  "login1_prefix_0101": true,
+  "login2_proof": true,
+  "logout_auth_within_one_second": true,
+  "logout_packet": true,
+  "mac_login_equals_header_24_30": true,
+  "mac_selected_like_sdk": true,
+  "time_get_after_alive_seed": true,
+  "time_get_packet": true
+ },
+ "idle": {
+  "after_logout_call": [
+   "0x10100"
+  ],
+  "commands_while_idle": [
+   "0x10200",
+   "0x10200"
+  ],
+  "idle_seconds": 250.0,
+  "seconds_after_login": [
+   120,
+   240
+  ]
+ },
+ "relogin": {
+  "151_always": {
+   "native": {
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "login",
+     "0x20500@10203003",
+     "login",
+     "0x10100@10203004"
+    ],
+    "status": 151
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 151,
+    "ok": false,
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "login",
+     "0x20500@10203003",
+     "login",
+     "0x10100@10203004"
+    ]
+   }
+  },
+  "151_once": {
+   "native": {
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "0x10100@10203002"
+    ],
+    "status": 1
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 0,
+    "ok": true,
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "0x10100@10203002"
+    ]
+   }
+  },
+  "30_always": {
+   "native": {
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "login",
+     "0x20500@10203003",
+     "login",
+     "0x10100@10203004"
+    ],
+    "status": 30
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 47,
+    "ok": false,
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "login",
+     "0x20500@10203003",
+     "login",
+     "0x10100@10203004"
+    ]
+   }
+  },
+  "30_once": {
+   "native": {
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "0x10100@10203002"
+    ],
+    "status": 1
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 0,
+    "ok": true,
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "0x10100@10203002"
+    ]
+   }
+  },
+  "34_always": {
+   "native": {
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "login",
+     "0x20500@10203003",
+     "login",
+     "0x10100@10203004"
+    ],
+    "status": 34
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 55,
+    "ok": false,
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "login",
+     "0x20500@10203003",
+     "login",
+     "0x10100@10203004"
+    ]
+   }
+  },
+  "34_once": {
+   "native": {
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "0x10100@10203002"
+    ],
+    "status": 1
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 0,
+    "ok": true,
+    "sequence": [
+     "login",
+     "0x20500@10203001",
+     "login",
+     "0x20500@10203002",
+     "0x10100@10203002"
+    ]
+   }
+  },
+  "alive_151": {
+   "native": {
+    "sequence": [
+     "0x10200@10203001",
+     "login"
+    ],
+    "status": 1
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 0,
+    "ok": true,
+    "sequence": [
+     "0x10200@10203001",
+     "login"
+    ]
+   }
+  },
+  "alive_2": {
+   "native": {
+    "sequence": [
+     "0x10200@10203001"
+    ],
+    "status": 2
+   },
+   "same_sequence": true,
+   "sdk": {
+    "error": 7,
+    "ok": false,
+    "sequence": [
+     "0x10200@10203001"
+    ]
+   }
+  },
+  "logout_151": {
+   "sdk": {
+    "sequence": [
+     "0x10100@10203001"
+    ]
+   }
+  }
+ },
+ "source": "original HCNetSDK, loopback fake device only, synthetic values; client MAC never stored"
+}

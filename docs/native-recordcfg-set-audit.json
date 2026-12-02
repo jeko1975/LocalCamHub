@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-26",
+  "SDK_command": 1005,
+  "wire_GET": "0x110020",
+  "wire_SET": "0x110021",
+  "status": "private_native_writer_guarded_by_private_argument_not_compared_with_SDK",
+  "SDK_compared": false,
+  "SDK_reference_fixtures": 0,
+  "serializer_origin": [
+    "inverse of the GET1004 normalization measured on real C6N/H8c samples (whole 508-byte ABI equal)",
+    "request framing measured on the other channel-tailed SETs 1003/1041/3238: family 0x63000002, header channel BE16 at offset 30, tail BE32 channel + body"
+  ],
+  "SDK_buffer_bytes": 508,
+  "wire_body_bytes": 508,
+  "request_bytes": 544,
+  "byte_order_fields": {
+    "DWORD": [0, 4, 484, 488, 492],
+    "WORD": [8, 12, 16, 20, 24, 28, 32, 500]
+  },
+  "reserved_bytes": "passed through unchanged (apply keeps the bytes read from the camera); SDK SET behavior unknown",
+  "record_type_alias": "GET maps wire 9 to SDK 6; SET sends codes unchanged, no 6->9 mapping invented; re-read comparison is semantic so 6 and 9 compare equal",
+  "schema_fields_covered": ["enabled", "audio", "stream", "post", "pre", "all_day_0..6", "type_0..6", "schedule (7x8, stride 8, type in byte 5)"],
+  "schema_parity_with_camera_control": "offsets, formats and options checked against camera_control.schema; payload equal to camera_native_settings.update for every field",
+  "unexposed_fields": "device auto-delete 492, redundancy 496, passback 499, lock 500, backup/SVC/manage/extra-audio/header 502-506: serialized with measured byte order, not writable through apply, kept as read",
+  "ACK_forms_accepted": [
+    "16-byte status1/returned0 (measured on SET1003/1041/1068)",
+    "17-byte status1/returned99/0x7F (measured on SET1003/1041/1068)"
+  ],
+  "ACK_forms_rejected_by_analogy": ["status0", "status2"],
+  "other_completions": "uncertain: EOF, truncated, timeout, unknown status/returned/payload -> 're-read before retrying', no re-read, no restore",
+  "apply_guarantees": [
+    "private keyword _allow_write is True required before any argument access",
+    "fresh GET must equal the caller revision bytes, else nothing sent",
+    "exactly one SET dispatch, never retried",
+    "re-read compared on every decoded field",
+    "at most one restore of the original bytes, result reported in outcome",
+    "no HCNetSDK load; no HTTP route or worker imports the module"
+  ],
+  "tests": {
+    "pure_serializer_and_ACK": "test_native_recordcfg_contract.py (8 tests + 1 skipped until SDK fixtures exist)",
+    "owned_loopback_TCP_apply": "test_native_recordcfg_set.py (24 tests)",
+    "SDK_loaders_trapped": true,
+    "non_loopback_connections_refused": true
+  },
+  "SDK_capture_tool": "tools/recordcfg_sdk_capture.py (owner-run, loopback only, not part of runtime package, not executed: SDK unavailable to author)",
+  "physical_configuration_writes": 0,
+  "production_selection_changed": false,
+  "hardware_effects_verified": false,
+  "C90_supported": false,
+  "explicit_second_lens_verified": false,
+  "full_function_contract_verified": false,
+  "limits": [
+    "No original-SDK SET1005 request or ACK has been captured",
+    "C90 returns SDK23 / native status13 on GET1004: apply cannot start there",
+    "Camera-side normalization or recording effect never observed",
+    "Second lens/channel and other firmware unverified"
+  ],
+  "integration_2026_11_27": {
+    "group": "recording",
+    "writer": "_write_recording",
+    "wire_alias_9": "camera_control.encode accepts a schedule type outside 0,1,2,3,4,6,13 only where the slot already holds it (same rule as apply): the native alias 9 stays editable and preserved, never introduced",
+    "hooked_in": "camera_native_settings.Settings.write_blob (one guarded writer per group, no generic SET path left)",
+    "reachable_only_from": "camera_control.save_group on a native Settings object, i.e. camera_control.run(..., _native_settings=True); session camera_native_control_session.session",
+    "production_default": "SDK unchanged; no HTTP route, worker request field or setting selects the native path",
+    "gate_tests": "test_native_write_gate.py (imports, private argument, write_blob callers, fresh-interpreter route/worker imports, default and request-field runs, exactly one apply per group)",
+    "user_messages": "SET sent without a recognised positive ACK -> SDK fixed text \"La telecamera ha rifiutato il salvataggio. Rileggere i valori prima di riprovare.\" (camera_native_control_session); local refusals and reread mismatches keep their own Italian text; never retried",
+    "physical_ACK_reconciliation": {
+      "source": "native test build before the 2026-10-23 gate (commit 1957327 shape): speaker volume changed, reread and restored on one C6N, H8c and C90",
+      "what_that_build_checked": "second reply DWORD == 1 and status == 1 via camera_native.Wire.frame; size word, fourth DWORD and payload were not checked and no reply bytes were retained",
+      "accepted_now": "(size 16, second DWORD 1, status 1, returned 0, no payload) is a measured positive form for every guarded apply (second DWORD opaque); covered end to end by test_native_settings and test_native_write_gate through all six groups",
+      "not_accepted_without_evidence": "header-only reply with size word 0, nonzero fourth DWORD, or payload: outcome uncertain (reread before retrying); the first physical write per group must record the ACK shape",
+      "request_difference": "the applies send the SDK serializer form (channel in header bytes 30:32, zeroed reserved/opaque bytes); the October build left header bytes 24:32 zero. Physically unverified"
+    },
+    "physical_write_verified": false,
+    "cameras_contacted": false,
+    "dll_loaded": false
+  }
+}

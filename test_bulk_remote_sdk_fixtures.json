@@ -1,0 +1,3232 @@
+{
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "DLL_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "loopback_peer_only": true,
+ "synthetic_only": true,
+ "no_camera_contacted": true,
+ "date": "2026-12-01",
+ "callback_mode": true,
+ "not_captured": [],
+ "rows": {
+  "NET_DVR_GET_VCA_RULE_COLOR_CFG": {
+   "name": "NET_DVR_GET_VCA_RULE_COLOR_CFG",
+   "sdk": 410,
+   "family_group": "vca_analytics",
+   "result": "no_item_accepted",
+   "in_size": 0,
+   "wire": 1048820,
+   "family": 1660944384,
+   "header_channel": 0,
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_tail": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "NET_DVR_GET_CONNECT_LIST": {
+   "name": "NET_DVR_GET_CONNECT_LIST",
+   "sdk": 433,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 136,
+   "wire": 1118361,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 64,
+   "struct_size": 436,
+   "item_fixed": [
+    [
+     0,
+     "5d"
+    ]
+   ],
+   "start_fixed": [
+    [
+     0,
+     "88000000"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    0
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "9a85e4761f972a495f636da308b6318e7a27baf1d735b6edce7ffa910b8258e2",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "dbcd06486cb3ef57c30ee903ca18ba0df569c21d906d5123db5628734b1358c5",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "f762b8d4563a1bc19fc4c7ec25e16a6b1a33575b03e17376e054e7675908f4b2",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "16dddf1bff24c45369ec3fd5a931199372ad7b0ca6c8bbec7ed1c41b07fba9ed",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "9a85e4761f972a495f636da308b6318e7a27baf1d735b6edce7ffa910b8258e2",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "875e7b4e5b1d4f52855c92bde6bbb11e83fedc2f2357545d532e765dd571ecf2",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "6174c678e3d535a96a1f13b2484fac199285274e1cb79ff7cea8c461f7763aeb",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "2e2e8a8c7f6e382e71fae544386cae97bb91bff935187a96ed2e6adf82efa971",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "9501018677780489e3dbd69b5dd414847e8752edd22aef2e7ab23ca08520250b",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "c1979d6a68475f80ed974d2c99f3c3c7078f71c9aaec29096397b47ad68fcc3e",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "94927730c94d4701040daa11f3552b6cff5ff3b66e0e4819b6aff77803e70e77",
+   "start_serialize_sha256": "7b92fdb29cda9906810d7f1d5217465eb6411ec86700fcf90cacaef8d82b5b96"
+  },
+  "NET_DVR_GET_HISTORY_VALUE": {
+   "name": "NET_DVR_GET_HISTORY_VALUE",
+   "sdk": 2060,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 108,
+   "wire": 1118864,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 53,
+   "struct_size": 84,
+   "item_fixed": [
+    [
+     0,
+     "00"
+    ],
+    [
+     1,
+     "54"
+    ]
+   ],
+   "start_fixed": [
+    [
+     0,
+     "6c000000"
+    ]
+   ],
+   "two_blocks": [
+    1000,
+    1000,
+    1002
+   ],
+   "two_in_one_block": [
+    1000,
+    1000,
+    1002
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "getnext",
+   "getnext_statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1002
+     ],
+     "copied": 0
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "codes": [],
+     "copied": 0
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    }
+   },
+   "max_count": 128,
+   "max_count_measured": {
+    "3": true,
+    "5": true,
+    "128": true,
+    "129": false
+   },
+   "item_stride": 84,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "965f90a3558e0b71a424a14164eff96d1a880a240002988a68eb25e463967bda",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "9cd1931200994261c3b13478c1c881ee2caba78110a070ef2aa1baf6bb9cc35e",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "ac0167eabe92fbaf879454ff6b10b21ecf49c722626aa55b871a3aa5db50c867",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "1271f4d41b06729e01ac39c1ec197ca338259775fe12d696aba28a25e43e67bb",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "965f90a3558e0b71a424a14164eff96d1a880a240002988a68eb25e463967bda",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "eb4df16032f15261a0dffeb4efc0691ccc5ce4cfd0362acc5bf36761394f2bb7",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "c2490ef3e34812693bc32df1107cfed2d21902c559cd908bba093a48a7086942",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "a5a5e9d829d16c433ce4510e54128b0652fb72f8d0b7cbe0e0f236330f621082",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "76b8a0c417dc2f8c021a6eecbbf448cd78e9933bdca94321d0dcda1a230593fa",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "b2545d570fe79a0b36e6b6c818015f78651d65abfdf2f29229a80ae330d69d25",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "af1d88bbf0ef06c238738d80df94a4850571bd354d60d217fcc9385441a977d2",
+   "start_serialize_sha256": "6d1915cace11aa718f1da6d2b444c462ababe709ee30cebbb24a054f88e6cc25"
+  },
+  "NET_DVR_GET_ALL_REMOTECONTROLLER_LIST": {
+   "name": "NET_DVR_GET_ALL_REMOTECONTROLLER_LIST",
+   "sdk": 2205,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1122566,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 68,
+   "struct_size": 96,
+   "item_fixed": [
+    [
+     0,
+     "01"
+    ],
+    [
+     2,
+     "00"
+    ]
+   ],
+   "two_blocks": [
+    1000,
+    1000,
+    1002
+   ],
+   "two_in_one_block": [
+    1000,
+    1000,
+    1002
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "getnext",
+   "getnext_statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1002
+     ],
+     "copied": 0
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "codes": [],
+     "copied": 0
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    }
+   },
+   "max_count": 128,
+   "max_count_measured": {
+    "3": true,
+    "5": true,
+    "128": true,
+    "129": false
+   },
+   "item_stride": 96,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "2e1d69012d9cd63b9596e13a8fff0b67fca492f74b76c3a774789d718acab453",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "4070cec05491f7b30361f3ff12414cbf69f14c0145d7df3dde54b0d6b62cfd18",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "dce3fd71948a9a42344d92b4f771e05c48988d8b2692e4393ca25a7d2d3212f8",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "fe290d9b98c89ca811d814ae98ac126950d3f29c62c8afe593233f4370c87cd2",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "2e1d69012d9cd63b9596e13a8fff0b67fca492f74b76c3a774789d718acab453",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "dfb8fc79620835349c74655f874e7a17535f38b731c9852b366382d0f56b0ad3",
+   "start_tail": ""
+  },
+  "NET_DVR_GET_SCHEDULE_INFO": {
+   "name": "NET_DVR_GET_SCHEDULE_INFO",
+   "sdk": 2500,
+   "family_group": "alarm",
+   "result": "verified",
+   "in_size": 196,
+   "wire": 1122448,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 217,
+   "struct_size": 408,
+   "item_fixed": [],
+   "start_fixed": [
+    [
+     0,
+     "c4000000"
+    ]
+   ],
+   "two_blocks": [
+    1000,
+    1000,
+    1002
+   ],
+   "two_in_one_block": [
+    1000,
+    1000,
+    1002
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "getnext",
+   "getnext_statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1002
+     ],
+     "copied": 0
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "codes": [],
+     "copied": 0
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    }
+   },
+   "max_count": 128,
+   "max_count_measured": {
+    "3": true,
+    "5": true,
+    "128": true,
+    "129": false
+   },
+   "item_stride": 408,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "385888b76541f779841e5b3e0cc12b2563503152a8fea5f2dfd6c10bc82080e3",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "015be34ad533323144aa00a69e624d3ac7c59258bb2c42cf6914c476bd8c431c",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "f9b17e1c2ecb050355dabc71e777829b5972cec60e93cc9309a924753427cd38",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "399e675e79bdc6cf4b861d6a7e1227c97979b5c206aad5579cb276f0435fa3c4",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "385888b76541f779841e5b3e0cc12b2563503152a8fea5f2dfd6c10bc82080e3",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "a8ff6f3efa43dc4e19dcabb73969c288c4055b1badfe435179e15c8dba0e7433",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "67b4269c803a973bacf676ab8246766e484da61d6f3125c6b3575d0f756018e4",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "8d6c96d0684a3e177d6fc0a543936492f84418f31c6d9d80afa1658b65e04ceb",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "a4733fc5f5dc6491e2a8dea8a375b76f9151c28cb216430d68cbcc9932643310",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "f632164cff068f927be75993521c5b56d030fd693eea62e4b00b49d34ea8b474",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "46e8ccd4f2b4cf702a58cf1bddfc6523a4c9e7cedc1dedc48ecc73e5e61845f4",
+   "start_serialize_sha256": "6af2a40b4c10ac4a97c35fa46adf89dea78f8cf3dcb4ee5eb2865d02a6a9b943"
+  },
+  "NET_DVR_GET_FAILED_FACE_INFO": {
+   "name": "NET_DVR_GET_FAILED_FACE_INFO",
+   "sdk": 2522,
+   "family_group": "face_db",
+   "result": "verified",
+   "in_size": 132,
+   "wire": 1122484,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 72,
+   "struct_size": 164,
+   "item_fixed": [
+    [
+     0,
+     "35"
+    ]
+   ],
+   "start_fixed": [
+    [
+     0,
+     "84000000"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    0
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "b9f0be9bca15fc7d293cdfb7affaaf6c05dc6cb345fef2cd690067aa05e1a207",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "f301247f70d75f4ce3baf3e1ce6c7fbcf1eca691d0eb7a1643389d61cf70fcf9",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "d9f0358bfa90286cbb4aa3c156c10e31f9e0d9d094bacd272678df75f9155ab1",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "49b85a30541de2ea6217c6d457ec8a9c7acfb563011a1b74413d744f61425651",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "b9f0be9bca15fc7d293cdfb7affaaf6c05dc6cb345fef2cd690067aa05e1a207",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "2e87bbca7afb6ae4dd6d7fbcfcc855780e4d2927fc6c58b0ae47da215f907e30",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "2e87bbca7afb6ae4dd6d7fbcfcc855780e4d2927fc6c58b0ae47da215f907e30",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "2e87bbca7afb6ae4dd6d7fbcfcc855780e4d2927fc6c58b0ae47da215f907e30",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "2e87bbca7afb6ae4dd6d7fbcfcc855780e4d2927fc6c58b0ae47da215f907e30",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "2e87bbca7afb6ae4dd6d7fbcfcc855780e4d2927fc6c58b0ae47da215f907e30",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "3900d7390efbd067a9abd5ff64b70aa59b5c079520c3eae40a945b0d4b07176d",
+   "start_serialize_sha256": "6fbd5c09c60c37017d9ed898c3886189eb101d49ccd098ccd82ce57a2becbeb8"
+  },
+  "NET_DVR_GET_FACE_AND_TEMPLATE": {
+   "name": "NET_DVR_GET_FACE_AND_TEMPLATE",
+   "sdk": 2523,
+   "family_group": "face_db",
+   "result": "struct_too_large",
+   "in_size": 168,
+   "wire": 1122485,
+   "family": 1660944384,
+   "header_channel": 0,
+   "struct_size": 209080,
+   "start_fixed": [
+    [
+     0,
+     "a8000000"
+    ]
+   ],
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "6369ab0cd50d287074642045cf51983bdc6be031559838234929f0884c6caf2e",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "54e4f7caca63861ab879518a14e4c16dc6e965ff9e6bdfaad5c54298ee2ca539",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "3be1be27fa95b3342bf8798dfa45d14bd91546c68211563c1ebaa4ee2fe28bd6",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "b9340ec6b8ab3753ca80a9be303afe3a7170c57c6f507c82ddfbb9f000c8171f",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "ac1dd5a2fdb7ba527c43210f1a89ef30baa66b14475d723df462c0bcab2c6aed",
+     "native_equal": true
+    }
+   ],
+   "start_serialize_sha256": "8b57508d35e97f12492d0bbabb98e201f2d29854c4cc725ff62ae47661078a65"
+  },
+  "NET_DVR_GET_FORM_DATA": {
+   "name": "NET_DVR_GET_FORM_DATA",
+   "sdk": 2556,
+   "family_group": "other_device",
+   "result": "item_length_unclear",
+   "in_size": 4,
+   "wire": 1122822,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 4096,
+   "struct_size": 1792,
+   "start_fixed": [
+    [
+     0,
+     "04000000"
+    ]
+   ],
+   "prefix_checks": {
+    "longer_equal": [
+     false,
+     false
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "86c3edeaebc4d9b1e01c4431e1a5df33d54179f1464541d4251fd263ea3c2180",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "86c3edeaebc4d9b1e01c4431e1a5df33d54179f1464541d4251fd263ea3c2180",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "86c3edeaebc4d9b1e01c4431e1a5df33d54179f1464541d4251fd263ea3c2180",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "86c3edeaebc4d9b1e01c4431e1a5df33d54179f1464541d4251fd263ea3c2180",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "86c3edeaebc4d9b1e01c4431e1a5df33d54179f1464541d4251fd263ea3c2180",
+     "native_equal": true
+    }
+   ],
+   "start_serialize_sha256": "da9b7b5bba42cefffb20d71bf543864e6633be57bca7b781cdcd31ecc4d29f80"
+  },
+  "NET_DVR_GET_FACE": {
+   "name": "NET_DVR_GET_FACE",
+   "sdk": 2566,
+   "family_group": "face_db",
+   "result": "start_pattern_rejected",
+   "in_size": 168,
+   "wire": 1122455,
+   "family": 1660944384,
+   "header_channel": 0,
+   "sdk_faults": 0
+  },
+  "NET_DVR_GET_IPV6_LIST": {
+   "name": "NET_DVR_GET_IPV6_LIST",
+   "sdk": 3236,
+   "family_group": "maintenance",
+   "result": "verified",
+   "in_size": 76,
+   "wire": 1126437,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 72,
+   "struct_size": 136,
+   "item_fixed": [
+    [
+     0,
+     "00"
+    ],
+    [
+     1,
+     "00"
+    ],
+    [
+     2,
+     "00"
+    ],
+    [
+     3,
+     "88"
+    ]
+   ],
+   "start_fixed": [
+    [
+     0,
+     "4c000000"
+    ]
+   ],
+   "two_blocks": [
+    1000,
+    1000,
+    1002
+   ],
+   "two_in_one_block": [
+    1000,
+    1000,
+    1002
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "getnext",
+   "getnext_statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1002
+     ],
+     "copied": 0
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "codes": [],
+     "copied": 0
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    }
+   },
+   "max_count": 128,
+   "max_count_measured": {
+    "3": true,
+    "5": true,
+    "128": true,
+    "129": false
+   },
+   "item_stride": 136,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "4b831f3f5d4368d56a2b24d3265fd34d4b3350e05d627bf162e208202d98f27b",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "573d91d3c0b56989f4543177dac339e9baf3651bfd83b59a733e96e59a0ef757",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "7571669c6e2b4d19cc3c9a1715d0a468331863686ddc9f9e402d3317437c7f9e",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "c86225bbb976aa619fe990f7a5882ddc7d234d95c67311de3585122f89a765c3",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "4b831f3f5d4368d56a2b24d3265fd34d4b3350e05d627bf162e208202d98f27b",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "2145985fd165e10927d53c5c09eca8f0ff65215e5e2e4c85bf6f63d87eefcd13",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "41513b975d82efbcfbd0de6c6e803d68d03bb72e2a36df0c67367b6046e0f32a",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "7950c2f1e14704aad1058c3f0b9f49957357d696c99b45d89cd851bddeb45486",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "a7fc69ec5f2aa004f75f96d779a8fef7f94b661522277fc8232e5b4cf41851b1",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "6c31f892774153da2d406501dc20f853bfd8471979245d85aefa1e93b207e79d",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "fd60bfafc11ff4ed03c5f0e6f3e8595a0705b5e96dd8d1458021d86e12723f19",
+   "start_serialize_sha256": "b334a16205925cc0775c4cca2e2521cea161140935de91250c0bee24999f3533"
+  },
+  "NET_DVR_GET_PTZLOCKINFO": {
+   "name": "NET_DVR_GET_PTZLOCKINFO",
+   "sdk": 3290,
+   "family_group": "ptz",
+   "result": "verified",
+   "in_size": 72,
+   "wire": 1126492,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 4,
+   "struct_size": 136,
+   "item_fixed": [],
+   "start_fixed": [
+    [
+     0,
+     "48000000"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    0
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "2ba2282b4f7759c519cddf49bf49c231c3ad952e9cc7807aa7609a86e8ba9abd",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "121f0582122f5949a0e8a5918d6ea8b199b1404e73119dd2a138392d1f256181",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "241b36cb156b3328eeb6d91b6ac7827a0d803b3e4b6167c8e218857238af5801",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "5f4134d6ad063fc0fb29ae8e61418a2014867f6c28ddc1d470c80bcd8e08a371",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "2ba2282b4f7759c519cddf49bf49c231c3ad952e9cc7807aa7609a86e8ba9abd",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "ece0209c331be0c9ac756b59d974c193e1a991a18f8aad9cf7c72e5d927497c8",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "ecedbf01f2d788a33b18397d1c911f1d265e75efa2be416abfd25fc63420a6d4",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "7247ff7e15ed6135fc4aa46fd19ddb3b478ddd4973640963f9d8e3c21323a6e2",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "3d307a5ac356337ec5994a0456fb59cb1262afb88bc8acaa5c40df9dce125c4d",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "c077b4a55fec2fb3deb8ae0ea171d821736c09935aa3ad9dbde0fa0230aba715",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "05fe802331ef71177e12c445ebc547c23b8e9bd3a6f0b3d0f24e48e38b1e8a02",
+   "start_serialize_sha256": "89febb9e86b18fae0776e11060fd76dda7baf6750ad5596bdb6acf147f8ae6e6"
+  },
+  "NET_DVR_GET_ONLINEUSER_INFO": {
+   "name": "NET_DVR_GET_ONLINEUSER_INFO",
+   "sdk": 3762,
+   "family_group": "config",
+   "result": "verified",
+   "in_size": 136,
+   "wire": 1127762,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 76,
+   "struct_size": 324,
+   "item_fixed": [],
+   "start_fixed": [
+    [
+     0,
+     "88000000"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    0
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "12a3eb846b3541435ec65ef7f6d2f5b1e3626b4ddf7ee14ce3cf6659b707d05b",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "4000798a3bae1b0982d3689d65dac9486be9e944ec76b017ab1ba1d7280ed4fd",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "fab86b443414eb5a90bedc6b7a4eb1b979f7a30c902feed9fab72997a0aff066",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "65439df6ad9660636227ae09862bbb4564c9ebdd9633248174c1de3e4d5b7d6c",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "12a3eb846b3541435ec65ef7f6d2f5b1e3626b4ddf7ee14ce3cf6659b707d05b",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "f4b478236a59466d1969e2b5961eba5a0aad710b23e8f289fcdd3e4dc6057b34",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "e3ab1ce828d97527e12d9736c6d47298789f6f7c1fce1da9efb156e52f8f5d18",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "b54dfb9e54e09a3802d253a3396bec147a71ad84467151650ebdc3f2734a95ee",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "9501018677780489e3dbd69b5dd414847e8752edd22aef2e7ab23ca08520250b",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "c1979d6a68475f80ed974d2c99f3c3c7078f71c9aaec29096397b47ad68fcc3e",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "8f85cbd6dc8ffbe12a05e3bb60d405b8518609b080ede992d416ec6db08be146",
+   "start_serialize_sha256": "7b92fdb29cda9906810d7f1d5217465eb6411ec86700fcf90cacaef8d82b5b96"
+  },
+  "NET_DVR_GET_ALARM_INFO": {
+   "name": "NET_DVR_GET_ALARM_INFO",
+   "sdk": 4193,
+   "family_group": "alarm",
+   "result": "sdk_crashed",
+   "in_size": 224
+  },
+  "NET_DVR_GET_HEATMAP_RESULT": {
+   "name": "NET_DVR_GET_HEATMAP_RESULT",
+   "sdk": 5083,
+   "family_group": "vca_analytics",
+   "result": "sdk_crashed",
+   "in_size": 152
+  },
+  "NET_DVR_GET_WORK_STATUS": {
+   "name": "NET_DVR_GET_WORK_STATUS",
+   "sdk": 6189,
+   "family_group": "config",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1118320,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 11669,
+   "struct_size": 490264,
+   "item_fixed": [],
+   "sdk_faults": 0,
+   "delivery": "reply",
+   "max_body": 11704,
+   "twin": "NET_DVR_GET_WORK_STATUS_V50",
+   "api": "NET_DVR_GetDeviceConfig",
+   "out_size_edges": {
+    "490263": {
+     "ok": false,
+     "error": 17,
+     "requests": 0
+    },
+    "490265": {
+     "ok": false,
+     "error": 17,
+     "requests": 0
+    },
+    "65536": {
+     "ok": false,
+     "error": 17,
+     "requests": 0
+    }
+   },
+   "request_equal_to_twin": true,
+   "beyond_max_body": [
+    [
+     true,
+     43
+    ],
+    [
+     true,
+     43
+    ]
+   ],
+   "status13_item_status": 23,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "9c4ac365010ce4c4df27a0b92bfb339838b8d7d29adf47e5c0a1de143f3430ab",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "b3b404dce6e419a86ea625880c099dc8a469d7103343492e17e45fbb94aaf5e4",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "fcd0ad34bb2a43632a8b130027a1bd4c9302340928200ad08730e506ee9a3a7a",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "642c7ce8b117ab50f56796a52b9a410a673b9667a324a87ae59af2048964d153",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "e5d05522334c2c4f304277acb93f8c04330a249447c7804d2dcff287213904e8",
+     "native_equal": true
+    },
+    {
+     "input": "short0",
+     "sdk_sha256": "e5d05522334c2c4f304277acb93f8c04330a249447c7804d2dcff287213904e8",
+     "native_equal": true
+    },
+    {
+     "input": "short1",
+     "sdk_sha256": "18d4c6b58a1a01dcc5255ac7900228a1c0e5700f1786b94e8407e252bb89bbe6",
+     "native_equal": true
+    },
+    {
+     "input": "short7",
+     "sdk_sha256": "8bde0cad17b785d837465f8b969f716b606bdf7c21fc39b68e5e79266758beb0",
+     "native_equal": true
+    },
+    {
+     "input": "short100",
+     "sdk_sha256": "79201532faacc22edb3c3403b4593027a51f47deffd250f201f33cfec34cb259",
+     "native_equal": true
+    },
+    {
+     "input": "longest",
+     "sdk_sha256": "b3b404dce6e419a86ea625880c099dc8a469d7103343492e17e45fbb94aaf5e4",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "839b0364a749e8ed20978180f04e12797e349bdfd0d6e02067cabfc6d9bbb479",
+   "start_tail": ""
+  },
+  "NET_DVR_GET_WORK_STATUS_V50": {
+   "name": "NET_DVR_GET_WORK_STATUS_V50",
+   "sdk": 6200,
+   "family_group": "config",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1118320,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 11669,
+   "struct_size": 490264,
+   "item_fixed": [],
+   "prefix_checks": {
+    "longer_equal": true,
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e9030000"
+      ],
+      [
+       2,
+       490264,
+       "e5d05522334c2c4f304277acb93f8c04330a249447c7804d2dcff287213904e8"
+      ],
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e9030000"
+      ],
+      [
+       2,
+       490264,
+       "e5d05522334c2c4f304277acb93f8c04330a249447c7804d2dcff287213904e8"
+      ],
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "eb030000"
+      ]
+     ]
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e9030000"
+      ],
+      [
+       2,
+       490264,
+       "e5d05522334c2c4f304277acb93f8c04330a249447c7804d2dcff287213904e8"
+      ],
+      [
+       0,
+       "e8030000"
+      ],
+      [
+       0,
+       "eb030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "reply",
+   "max_body": 1048560,
+   "short_checks": [
+    {
+     "length": 0,
+     "sdk_sha256": "e5d05522334c2c4f304277acb93f8c04330a249447c7804d2dcff287213904e8",
+     "native_equal": true
+    },
+    {
+     "length": 1,
+     "sdk_sha256": "18d4c6b58a1a01dcc5255ac7900228a1c0e5700f1786b94e8407e252bb89bbe6",
+     "native_equal": true
+    },
+    {
+     "length": 7,
+     "sdk_sha256": "8bde0cad17b785d837465f8b969f716b606bdf7c21fc39b68e5e79266758beb0",
+     "native_equal": true
+    },
+    {
+     "length": 100,
+     "sdk_sha256": "79201532faacc22edb3c3403b4593027a51f47deffd250f201f33cfec34cb259",
+     "native_equal": true
+    },
+    {
+     "length": 11668,
+     "sdk_sha256": "f36dc53190aadb3df1b7567a3af648bb51e81cfb3aaa5157ebceaeab1f9932d7",
+     "native_equal": true
+    }
+   ],
+   "status13_events": [
+    [
+     0,
+     "eb030000"
+    ]
+   ],
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "9c4ac365010ce4c4df27a0b92bfb339838b8d7d29adf47e5c0a1de143f3430ab",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "b3b404dce6e419a86ea625880c099dc8a469d7103343492e17e45fbb94aaf5e4",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "fcd0ad34bb2a43632a8b130027a1bd4c9302340928200ad08730e506ee9a3a7a",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "642c7ce8b117ab50f56796a52b9a410a673b9667a324a87ae59af2048964d153",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "e5d05522334c2c4f304277acb93f8c04330a249447c7804d2dcff287213904e8",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "839b0364a749e8ed20978180f04e12797e349bdfd0d6e02067cabfc6d9bbb479",
+   "start_tail": ""
+  },
+  "NET_DVR_GET_FC": {
+   "name": "NET_DVR_GET_FC",
+   "sdk": 6229,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1139235,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 21,
+   "struct_size": 84,
+   "item_fixed": [
+    [
+     0,
+     "00"
+    ],
+    [
+     1,
+     "54"
+    ]
+   ],
+   "two_blocks": [
+    1000,
+    1000,
+    1002
+   ],
+   "two_in_one_block": [
+    1000,
+    1000,
+    1002
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "getnext",
+   "getnext_statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1002
+     ],
+     "copied": 0
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "codes": [],
+     "copied": 0
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    }
+   },
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "0a91bec66b0c33c322ef0b059f88a7899ae3dbf9c155a2f87c37e616fcd67d4e",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "53ba7bd61d7146a02823f8a631a328eff5a5357e16ef8ddfe0e7ea51ca9a561e",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "28b892388f3fcd98ae144d6ec36fdafa5c1fa9a459fa3d863052bef080c68432",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "04e1aaf88e5539616e4e1595dc31ad0e02b841482fcecca185f965105e0169ea",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "0a91bec66b0c33c322ef0b059f88a7899ae3dbf9c155a2f87c37e616fcd67d4e",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "5b7ee3c0b69873d537819c8ff5f105b32f3aa2d9295242f60a2a6f7c66fab037",
+   "start_tail": ""
+  },
+  "NET_DVR_GET_RECORD_SEGMENT_CFG": {
+   "name": "NET_DVR_GET_RECORD_SEGMENT_CFG",
+   "sdk": 6242,
+   "family_group": "playback",
+   "result": "verified",
+   "in_size": 348,
+   "wire": 1138734,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 8,
+   "struct_size": 264,
+   "item_fixed": [
+    [
+     2,
+     "cc"
+    ]
+   ],
+   "start_fixed": [
+    [
+     0,
+     "5c010000"
+    ]
+   ],
+   "two_blocks": [
+    1000,
+    1000,
+    1002
+   ],
+   "two_in_one_block": [
+    1000,
+    1000,
+    1002
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "getnext",
+   "getnext_statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1002
+     ],
+     "copied": 0
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "codes": [],
+     "copied": 0
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    }
+   },
+   "max_count": 128,
+   "max_count_measured": {
+    "3": true,
+    "5": true,
+    "128": true,
+    "129": false
+   },
+   "item_stride": 264,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "6951d099c994c7fbb55f0d30987e0da8ef489c4435b3ca19f7299f65694b440f",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "d60d6370aa2e7030ff48a13a6d59115bbce9e923a0a597e3122fbc7f594f1660",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "261a37840e2b5d829df622a1e7bc94c38d5d0ba80e1fed400097808077df1f7a",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "3f80ce4d9f39db2bf8391983c7e16db12f8b884dfc72a49678449f24c5763777",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "6951d099c994c7fbb55f0d30987e0da8ef489c4435b3ca19f7299f65694b440f",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "5b47256319df5e8f55d477e28c9d33ff302b0bcf03c5662bc7cf4b0840a8eb96",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "2f5e977bd7dadbbe57fdf8b1c663bdf6f9ef1ce2b54781e9e3c5a0ad3a4770dc",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "b2358aeea5a2bb508043e2bcafbbc8a109c8060dfb2ec49f1d47882d8d65205c",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "e8499a2ad1df3707e4da31a9d88a5e87b360a7d9d0bb5986ec41ee7766023498",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "1d3f1601e0b4c8dba98f5350e5bb9984c921c38de35fd92334c7a10743bbc2e6",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "6e776b3a859cd1e3fcdb2794a912cb5446254a3e4ee79dc36dbdab4a6e82d0b4",
+   "start_serialize_sha256": "15780e4c02bc9d7b167c3bef2d32bb6b8806cc8695844738d56f91fc09bdf1cc"
+  },
+  "NET_DVR_GET_REC_PASSBACK_TASK_EXECUTABLE": {
+   "name": "NET_DVR_GET_REC_PASSBACK_TASK_EXECUTABLE",
+   "sdk": 6243,
+   "family_group": "other_device",
+   "result": "item_length_unclear",
+   "in_size": 0,
+   "wire": 1138735,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 97,
+   "struct_size": 332,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": false
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_tail": ""
+  },
+  "NET_DVR_GET_THUMBNAILS": {
+   "name": "NET_DVR_GET_THUMBNAILS",
+   "sdk": 6253,
+   "family_group": "other_device",
+   "result": "length_buffer_mismatch",
+   "in_size": 0,
+   "wire": 1139716,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 4,
+   "struct_size": 280,
+   "item_fixed": [],
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "callback",
+   "item_form": "length_buffer",
+   "len_out": 268,
+   "ptr_out": 272,
+   "data_at": 4,
+   "short_item_refused": true,
+   "max_measured": 1048576,
+   "checks": [
+    {
+     "input": "length0",
+     "sdk_sha256": "e7718c8aad6e92ebdd591ed5b1f0a2067b2bcab92f1637663e28abe11af345b6",
+     "native_equal": true
+    },
+    {
+     "input": "length1",
+     "sdk_sha256": "56d1d5210265017373d30b82bfc8bf1bd58ec0ed2b06ad01b8c78cd7c75d377f",
+     "native_equal": false
+    },
+    {
+     "input": "length16",
+     "sdk_sha256": "70f6ad3eeda1a95a1a73d6e0aa15336147d44530efa07a2f42f13df0755645fa",
+     "native_equal": false
+    },
+    {
+     "input": "length100",
+     "sdk_sha256": "fbe4f75b2e8e60e2ecc2d6b89fad69adcbadd5d2a788ccf3a468756d11a0032d",
+     "native_equal": false
+    },
+    {
+     "input": "length1000",
+     "sdk_sha256": "73fcb535fecf6e2cc6f08641433ca9458fd5ae8b8d0cb627f95d695297e5e2a5",
+     "native_equal": false
+    },
+    {
+     "input": "length4096",
+     "sdk_sha256": "be92ac196e02d60ef70dc29bff77b6c66965ec9c1ca60d2add373cd6e23640c5",
+     "native_equal": false
+    }
+   ],
+   "view_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "start_tail": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "NET_DVR_GET_GOP_INFO": {
+   "name": "NET_DVR_GET_GOP_INFO",
+   "sdk": 6305,
+   "family_group": "config",
+   "result": "status_semantics_unclear",
+   "in_size": 280,
+   "wire": 1139477,
+   "family": 1660944384,
+   "header_channel": 0,
+   "start_fixed": [
+    [
+     0,
+     "18010000"
+    ]
+   ],
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "eb030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "eb030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "eb030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "def888593edb679630f2b1ee1b47d05860702b8583cf63949c79730326e82878",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "2b38c8da062efe87497e3cf723f39f98242c0d2d4264a34c7973acfc4169ea40",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "e1c4ab976e10f9fa7db7089c4bbbf4d7e29ae54a82c5b7e1e8b265fc088bad54",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "597e77c6863f062da00ebf4df8e4ec065230d78cbfdb518fee34c3888f3000ab",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "6a992bb63694a8f9f23198eae825d94463bf00cedcfbdd7c713fac2feb4b2779",
+     "native_equal": true
+    }
+   ],
+   "start_serialize_sha256": "44492968537e325c0655e610a303a5373f6203a81eb709f63e6f79e0e3a065a0"
+  },
+  "NET_DVR_GET_WIFI_CLIENT_LIST_INFO": {
+   "name": "NET_DVR_GET_WIFI_CLIENT_LIST_INFO",
+   "sdk": 6363,
+   "family_group": "maintenance",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1139068,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 40,
+   "struct_size": 192,
+   "item_fixed": [
+    [
+     2,
+     "74"
+    ]
+   ],
+   "two_blocks": [
+    1000,
+    1000,
+    1002
+   ],
+   "two_in_one_block": [
+    1000,
+    1000,
+    1002
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    }
+   },
+   "sdk_faults": 0,
+   "delivery": "getnext",
+   "getnext_statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1002
+     ],
+     "copied": 0
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "codes": [],
+     "copied": 0
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "codes": [
+      1003
+     ],
+     "copied": 0
+    }
+   },
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "47ea8b12fbac010372472ef5e1f66f2cbf8611bf76fb47ec70520fb7ed1defb7",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "6e1355866d874a74e73e47224b12e4e91877bf9c2de009c03e3ff48975152995",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "1c07bbb36e5f11f6e3c6dab1a3f26348817ef28d98af63eac4aad1048eb546a9",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "118b729b9796a3ca0fd70540a6b1a376238533d012f89631c8c18932a3081b2e",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "47ea8b12fbac010372472ef5e1f66f2cbf8611bf76fb47ec70520fb7ed1defb7",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "2af68195cdffcbbbcc48637583ba661b19edab6c4b5c5338c225acf9c427c3d2",
+   "start_tail": ""
+  },
+  "NET_DVR_GET_VQD_DIAGNOSE_INFO": {
+   "name": "NET_DVR_GET_VQD_DIAGNOSE_INFO",
+   "sdk": 6408,
+   "family_group": "vca_analytics",
+   "result": "status_semantics_unclear",
+   "in_size": 0,
+   "wire": 1139250,
+   "family": 1660944384,
+   "header_channel": 0,
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": []
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_tail": "00000000"
+  },
+  "NET_DVR_GET_COURSE_LIST": {
+   "name": "NET_DVR_GET_COURSE_LIST",
+   "sdk": 6434,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 824,
+   "wire": 1139257,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 541,
+   "struct_size": 844,
+   "item_fixed": [],
+   "start_fixed": [
+    [
+     0,
+     "38030000"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    2,
+    0
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "40ebf0af3e4e3decaec35f79ba82cd31e6b740e88db32911694be9645c1e72e5",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "d7a2fa213e3a6a5202657420495da6d3c11d1f217144d4b75ebe21e72b8b4d3f",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "4f91cd0e4bb3034d35b2a58dc76afc1cbfe456be4695003469fa1d62c3e913fb",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "2e05c2b2859bf9860754e89292874ceef95269e9ceecf7f103ce96ffc5c5d5e5",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "40ebf0af3e4e3decaec35f79ba82cd31e6b740e88db32911694be9645c1e72e5",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "f07637fe6efbd525f6d44fe903d3dde8740afbf5f0ae6ba187464d1d8165896b",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "0e6deb4d2933ed55b336c34319dedd4413c1998a980072eb3f83f2ebfbcd14fc",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "e29b963ba1932d441dcb743015f0a76202e72554b38427c4b1c9746244682c94",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "4ef6903b0a5d0e5653a71cefe1e6c6d0a34764f5ffbdaffaf4824c1748a1fe12",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "7f96a509be0747f90bd7d2760a2ad56acd944f2fb24eeab06f1910b95dea1b27",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "4a0b744dc0b37a527e3556c1539b7ab54d3b703b7ad7964d9aa4b857b8010588",
+   "start_serialize_sha256": "3c3a6ebcd98f76b845f47b026db3fd4fee13ed511c2d004c9e6362c0a589f261"
+  },
+  "NET_DVR_GET_STATISTIC_DATA_LIST": {
+   "name": "NET_DVR_GET_STATISTIC_DATA_LIST",
+   "sdk": 6444,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 336,
+   "wire": 1139264,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 56,
+   "struct_size": 356,
+   "item_fixed": [],
+   "start_fixed": [
+    [
+     0,
+     "50010000"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    0
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "5b974bcabd8dfd9fdf0603228e93974bf164662849003717f9f5002f3dd419dc",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "ff9b4902dc40061e5d4f488e38a4db84aad5e32e1e2072e1d16223d3fea7452e",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "e36f2d324afa6d4f05e54aa25b7953a8e12e1f6bb5cb85a1d706c3b5ccc1bc30",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "985632f25b3be48c1e37538e078cbd34deedfefdbe50c884b4cd9ba140c30e58",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "5b974bcabd8dfd9fdf0603228e93974bf164662849003717f9f5002f3dd419dc",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "b581cf75550a19a3c1d0e364f82f08cb0a166ab0806896d5a6f9f3faad624af0",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "47c645c180ac2abafa25522956a001a1f630b6e6d8916733f3f63100f87a3ee3",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "b57dcce5af0974807888f7ec0fcac99ed1675dfb011ff952b4beb26a5d1f9e84",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "033d61f38c567fa1f880cc4ab33faca5f64b6b0634c61dfcf6b95ff24d345acb",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "27e0121f13b3d54566f4b9ff0aefb9a9c18a7ab2c2a9ef6df85a0ce40f00cf94",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "164a2d65a5bc2ce215a5306383a44396a1ff8240107c87783ff47035c76df51f",
+   "start_serialize_sha256": "879ce3a6ef175e502aa9f027e818f933e7d812df1cd27ba8d2f89e595d3ccfa4"
+  },
+  "NET_DVR_GET_FIGURE": {
+   "name": "NET_DVR_GET_FIGURE",
+   "sdk": 6610,
+   "family_group": "other_device",
+   "result": "item_length_unclear",
+   "in_size": 0,
+   "wire": 1139716,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 4096,
+   "struct_size": 16,
+   "prefix_checks": {
+    "longer_equal": [
+     false,
+     false
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_tail": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "NET_DVR_GET_SCHEDULE_PUBLISH_PROGRESS": {
+   "name": "NET_DVR_GET_SCHEDULE_PUBLISH_PROGRESS",
+   "sdk": 9271,
+   "family_group": "alarm",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1151138,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 8,
+   "struct_size": 56,
+   "item_fixed": [
+    [
+     4,
+     "00"
+    ],
+    [
+     5,
+     "00"
+    ],
+    [
+     6,
+     "00"
+    ],
+    [
+     7,
+     "00"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    2,
+    0
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "8cef112d71aa43fd8f1018435186483d4e29bd8f802306048d2952fd3f194034",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "15fce291e731e3055f791cb5f59714b2d0f5752678d0c9a7d25ea62be8a4bc5c",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "bedc4db3b5fe8c17558031023811d714b3c9b2d73e4e1554f18d48cf73163d1e",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "d96804110a47da06feaa036547319b5283f64fdd89eac5932e1d903bcaf8f14a",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "84f882e44771978bca7ee574ac1e4f00c46184e7a5b9b612fb00803197f640ed",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "29eddcb808386294f44d8f5fac38fddb1ef05a739978826d47b0e18e567e4788",
+   "start_tail": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "NET_DVR_GET_PUBLISH_UPGRADE_PROGRESS": {
+   "name": "NET_DVR_GET_PUBLISH_UPGRADE_PROGRESS",
+   "sdk": 9272,
+   "family_group": "maintenance",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1151140,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 8,
+   "struct_size": 56,
+   "item_fixed": [
+    [
+     4,
+     "00"
+    ],
+    [
+     5,
+     "00"
+    ],
+    [
+     6,
+     "00"
+    ],
+    [
+     7,
+     "00"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    2,
+    0
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "ea8c457581b6dd818cf9260a9538fa45e67c118543ba5b5c43f088ae3b6e0226",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "a48d4665dada90ed3d63d5b655e4f453452dd5eae1c39da59e1cef447d703661",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "2d1d5053cc2e87836d3b654d87c6163562e679408e80c313606751c9f6e434c2",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "d96804110a47da06feaa036547319b5283f64fdd89eac5932e1d903bcaf8f14a",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "6fee78f353ad896e601866638d603d96ecc11f666e6af880884a65caca482a6d",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "29eddcb808386294f44d8f5fac38fddb1ef05a739978826d47b0e18e567e4788",
+   "start_tail": ""
+  },
+  "NET_DVR_GET_INSERTPLAY_PROGRESS": {
+   "name": "NET_DVR_GET_INSERTPLAY_PROGRESS",
+   "sdk": 9273,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 0,
+   "wire": 1151143,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 8,
+   "struct_size": 56,
+   "item_fixed": [
+    [
+     4,
+     "00"
+    ],
+    [
+     5,
+     "00"
+    ],
+    [
+     6,
+     "00"
+    ],
+    [
+     7,
+     "00"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    2,
+    0
+   ],
+   "multi_item_block": true,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "18ddca0b3cb03109e8689922f374f5a0bb34c6644fb69f79b65f2e39c8eee824",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "7b74a7f5c54d0e294afa2507ac998731e6c599ea2cc4360cdb5ee56d76d46431",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "bf9ee60358a407290af91673536b60a0b6818df284785d4421cf216fb8954b88",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "d96804110a47da06feaa036547319b5283f64fdd89eac5932e1d903bcaf8f14a",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "3d37c1ec5204efb9e0837f36b60dfb9039fc29a47ba8a09e41416ad779548ca9",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "29eddcb808386294f44d8f5fac38fddb1ef05a739978826d47b0e18e567e4788",
+   "start_tail": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "NET_DVR_GET_RING_LIST": {
+   "name": "NET_DVR_GET_RING_LIST",
+   "sdk": 16039,
+   "family_group": "other_device",
+   "result": "verified",
+   "in_size": 308,
+   "wire": 1204262,
+   "family": 1660944384,
+   "header_channel": 0,
+   "item_size": 141,
+   "struct_size": 444,
+   "item_fixed": [],
+   "start_fixed": [
+    [
+     0,
+     "34010000"
+    ]
+   ],
+   "two_blocks": [
+    2,
+    2,
+    0
+   ],
+   "two_in_one_block": [
+    2,
+    0
+   ],
+   "multi_item_block": false,
+   "prefix_checks": {
+    "longer_equal": [
+     true,
+     true
+    ],
+    "one_shorter_differs": true
+   },
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "checks": [
+    {
+     "input": "seed1",
+     "sdk_sha256": "2f914038b760f276b745a083e11fc2163a39bf6ba13923f37ad8abd189e8215e",
+     "native_equal": true
+    },
+    {
+     "input": "seed2",
+     "sdk_sha256": "ccfe9c8b1ecdda083f50db03ae18855ec3ee18317491b6e1458efdd6121ae145",
+     "native_equal": true
+    },
+    {
+     "input": "seed3",
+     "sdk_sha256": "1eed5586a154ee4440b855f0272fba9e3059414a81a2a0aa5421300f87c76a97",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "dfb3231f5cfb841f2993639e9ebe11771c9a1137a534627ede7f86307a5da5bd",
+     "native_equal": true
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "2f914038b760f276b745a083e11fc2163a39bf6ba13923f37ad8abd189e8215e",
+     "native_equal": true
+    }
+   ],
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "a14cd1be023453828fb78e6f927cd1c5cf4908e7f61a8c93c4c597832c651fbd",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "27cc2603af36e2b73fb21ef4270d97351562cc66850f09e4f7a6f69252d0b71a",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "8e526a30e5fa3a64f3824ac7f39a5d5a47746aaf033836d484fbf4337bf09faa",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "45c30ea56e18c8fc71b1e1beab2a56e9e8f2ea761aa03e2a0829fa7e437a8e01",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "6b86079962c7773faa46995ddd5e8b5aa6539d2383277d9edc9f089337a328de",
+     "native_equal": true
+    }
+   ],
+   "view_sha256": "d26da5da7edfbfdc806cd390c7efd7ae87fbcd3ccf83872ca9f5927f118f9f2b",
+   "start_serialize_sha256": "20a4f9c44df89a423df5729c82b9b4659547a2c3e9133ce92ee4cd29a693dcbe"
+  },
+  "NET_DVR_GET_NOTICE_VIDEO_DATA": {
+   "name": "NET_DVR_GET_NOTICE_VIDEO_DATA",
+   "sdk": 16050,
+   "family_group": "preview",
+   "result": "struct_too_large",
+   "in_size": 260,
+   "wire": 1204273,
+   "family": 1660944384,
+   "header_channel": 0,
+   "struct_size": 2097412,
+   "start_fixed": [
+    [
+     0,
+     "04010000"
+    ]
+   ],
+   "statuses": {
+    "ack_end": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ]
+    },
+    "ack_failed": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    },
+    "status13": {
+     "handle_ok": false,
+     "error": 23,
+     "events": []
+    },
+    "unknown_kind": {
+     "handle_ok": true,
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ]
+    }
+   },
+   "sdk_faults": 0,
+   "start_checks": [
+    {
+     "input": "random1",
+     "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e",
+     "native_equal": true
+    },
+    {
+     "input": "random2",
+     "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e",
+     "native_equal": true
+    },
+    {
+     "input": "random3",
+     "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e",
+     "native_equal": true
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e",
+     "native_equal": true
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "a63daafc5fd9da587ab3885e2518f15b39b0345d118eb6980a5b401b0496828e",
+     "native_equal": true
+    }
+   ],
+   "start_serialize_sha256": "b64411cca6b79ba5f3942c6fb7d652805cb45db29f9685a13b5eeb98de533453"
+  }
+ }
+}

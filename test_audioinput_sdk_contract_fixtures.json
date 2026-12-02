@@ -1,0 +1,146 @@
+{
+  "source": "reference-contract-matrix.json",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "case": "empty_ack",
+      "completion": "frame",
+      "received_hex": "00000010000000000000000100000000",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "opaque_zero_ack8",
+      "completion": "frame",
+      "received_hex": "000000180000000000000001000000000032010000000000",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "opaque_max_return3",
+      "completion": "frame",
+      "received_hex": "00000018ffffffff00000001000000030032010000000000",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "status0",
+      "completion": "frame",
+      "received_hex": "000000100000007b0000000000000000",
+      "SDK_bool": false,
+      "SDK_error_if_false": 9,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "status2",
+      "completion": "frame",
+      "received_hex": "00000010000000630000000200000000",
+      "SDK_bool": false,
+      "SDK_error_if_false": 2,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "returned99",
+      "completion": "frame",
+      "received_hex": "00000010000000010000000100000063",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "payload1",
+      "completion": "frame",
+      "received_hex": "000000110000000700000001000000007f",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "truncated_ack",
+      "completion": "eof",
+      "received_hex": "0000001800000000000000010000000000320100",
+      "SDK_bool": false,
+      "SDK_error_if_false": 9,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "missing_ack_close",
+      "completion": "eof",
+      "received_hex": "",
+      "SDK_bool": false,
+      "SDK_error_if_false": 9,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    },
+    {
+      "case": "missing_ack_timeout",
+      "completion": "timeout",
+      "received_hex": "",
+      "SDK_bool": false,
+      "SDK_error_if_false": 10,
+      "request": {
+        "command": "0x113202",
+        "family": "0x63000002",
+        "request_bytes": 44,
+        "header_channel": 1,
+        "tail_hex": "000000010032010000000000"
+      }
+    }
+  ]
+}

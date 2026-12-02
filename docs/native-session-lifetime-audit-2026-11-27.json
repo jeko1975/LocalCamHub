@@ -1,0 +1,231 @@
+{
+ "date": "2026-11-27",
+ "scope": "read-only physical check of native session lifetime (owner go-ahead): login, one time GET at 10/30/60/300 s, logout; tool tools/session_lifetime_check.py",
+ "models": {
+  "C6N": {
+   "native": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 151,
+     "30": 151,
+     "60": 151,
+     "300": 151
+    },
+    "relogins": 0
+   },
+   "v2-strict": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 1,
+     "30": 1,
+     "60": 1,
+     "300": 1
+    },
+    "relogins": 0
+   },
+   "v2": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 1,
+     "30": 1,
+     "60": 1,
+     "300": 1
+    },
+    "relogins": 0
+   },
+   "v2-sdk": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 1,
+     "30": 1,
+     "60": 1,
+     "300": 1
+    },
+    "relogins": 0
+   }
+  },
+  "C90": {
+   "native": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 151,
+     "30": 151,
+     "60": 151,
+     "300": 151
+    },
+    "relogins": 0
+   },
+   "v2-strict": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 1,
+     "30": 1,
+     "60": 1,
+     "300": 1
+    },
+    "relogins": 0
+   },
+   "v2": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 1,
+     "30": 1,
+     "60": 1,
+     "300": 1
+    },
+    "relogins": 0
+   },
+   "v2-sdk": {
+    "login_ok": true,
+    "logout_sent": true,
+    "status_at_seconds": {
+     "10": 1,
+     "30": 1,
+     "60": 1,
+     "300": 1
+    },
+    "relogins": 0
+   }
+  }
+ },
+ "conclusion": "native ...0001 sessions are refused with status 151 already 10 s after login on C6N and C90; SessionV2 (...0101 login, auth word growing one per second) answers status 1 at 10/30/60/300 s with no re-login and no keepalive (v2-strict). The time-dependent auth word explains the expiry.",
+ "login_socket_kept_open": {
+  "scope": "pyEzvizApi PR #304 hypothesis (\"newer cameras invalidate the session when that socket closes\"): native ...0001 session with the login TCP connection kept open until logout; later commands on new connections (native-keepsock) or on the login connection (native-onesock)",
+  "models": {
+   "C6N": {
+    "native": {
+     "login_ok": true,
+     "logout_sent": true,
+     "outcome_at_seconds": {
+      "10": 151,
+      "30": 151,
+      "60": 151,
+      "300": 151
+     }
+    },
+    "native-keepsock": {
+     "login_ok": true,
+     "logout_sent": true,
+     "outcome_at_seconds": {
+      "10": 151,
+      "30": 151,
+      "60": 151,
+      "300": 151
+     }
+    },
+    "native-onesock": {
+     "login_ok": true,
+     "logout_sent": true,
+     "outcome_at_seconds": {
+      "10": "NativeNetworkError",
+      "30": "NativeNetworkError",
+      "60": "NativeNetworkError",
+      "300": "NativeNetworkError"
+     }
+    }
+   },
+   "C90": {
+    "native": {
+     "login_ok": true,
+     "logout_sent": true,
+     "outcome_at_seconds": {
+      "10": 151,
+      "30": 151,
+      "60": 151,
+      "300": 151
+     }
+    },
+    "native-keepsock": {
+     "login_ok": true,
+     "logout_sent": true,
+     "outcome_at_seconds": {
+      "10": 151,
+      "30": 151,
+      "60": 151,
+      "300": 151
+     }
+    },
+    "native-onesock": {
+     "login_ok": true,
+     "logout_sent": true,
+     "outcome_at_seconds": {
+      "10": "NativeNetworkError",
+      "30": "NativeNetworkError",
+      "60": "NativeNetworkError",
+      "300": "NativeNetworkError"
+     }
+    }
+   }
+  },
+  "conclusion": "Keeping the login connection open does not prevent status 151 (native-keepsock is refused at 10/30/60/300 s exactly like native); commands sent over the login connection get no reply (network error). The time-dependent auth word is the cause; SessionV2 or the same timing on the ...0001 login is required."
+ },
+ "timed_word_0001": {
+  "scope": "R1 correction (branch correzioni-pyezviz): native ...0001 login whose later requests carry the timed auth word (session id + seconds since login), variant native-timed of tools/session_lifetime_check.py; read-only run by the coordinating session",
+  "models": {
+   "C6N": {
+    "native": {
+     "outcome_at_seconds": {
+      "10": 151,
+      "30": 151,
+      "60": 151,
+      "300": 151
+     }
+    },
+    "native-timed": {
+     "outcome_at_seconds": {
+      "10": 1,
+      "30": 1,
+      "60": 1,
+      "300": 1
+     }
+    }
+   },
+   "C90": {
+    "native": {
+     "outcome_at_seconds": {
+      "10": 151,
+      "30": 151,
+      "60": 151,
+      "300": 151
+     }
+    },
+    "native-timed": {
+     "outcome_at_seconds": {
+      "10": 1,
+      "30": 1,
+      "60": 1,
+      "300": 1
+     }
+    }
+   }
+  },
+  "conclusion": "The 151 refusals of native ...0001 sessions come from the frozen auth word, not from the login form: with the timed word the same login answers status 1 at every checkpoint up to 300 s."
+ },
+ "sd_download_timed_keepalive": {
+  "scope": "Read-only microSD check with tools/sd_pyezvizapi_check.py on one H8c (locate, one 10 s clip, one 2 s clip at a file end); media deleted at once; run by the coordinating session",
+  "models": {
+   "H8c": {
+    "locate": "the two incomplete_transfer failures of the checked day are both chunks at the end of their file (about 1 minute long, one of them the whole file)",
+    "clip_10s": {
+     "end_cause": "complete",
+     "eof": true,
+     "keepalives_with_timed_word": "accepted (transfer lasted well beyond 10 s)",
+     "logout_status": 1
+    },
+    "clip_tail_2s": {
+     "end_cause": "complete",
+     "logout_status": 1,
+     "empty_stream": false
+    }
+   }
+  },
+  "conclusion": "No empty_stream at a file end, so diff 3 (earlier start for short chunks) is not needed. The historical incomplete_transfer failures are consistent with keepalives refused for the frozen auth word (R2), now signed with the timed word."
+ }
+}

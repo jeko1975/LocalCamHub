@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-25",
+  "SDK_command": 3201,
+  "wire_GET": "0x113201",
+  "wire_request_family": "0x63000002",
+  "scope": "private_strict_8_byte_microphone_line_configuration_GET",
+  "portable_fake_tests": 10,
+  "synthetic_SDK_ABI_profiles": 8,
+  "synthetic_SDK_ABI_matches": 8,
+  "first_owner_camera_GET": {
+    "count": 1,
+    "status": 1,
+    "returned": 0,
+    "reply_bytes": 8,
+    "raw_or_values_retained": false
+  },
+  "real_SDK_reply_field_comparison": true,
+  "microphone_capture_verified": false,
+  "SET_or_sound_or_SD_transfer_added": false,
+  "HTTP_or_worker_selection_added": false,
+  "SDK_production_default_changed": false,
+  "production_deployed": false,
+  "full_SDK_contract_verified": false,
+  "limits": [
+    "Strict length/returned guards differ from permissive SDK variants",
+    "Channels1..64 are candidate policy, not all hardware",
+    "Reserved GET normalization is never a SET payload",
+    "One sample per C6N/H8c/C90 matched; other firmware/error semantics/C ABI and hardware capture remain unverified"
+  ],
+  "references": [
+    "https://open.hikvision.com/hardware/definitions/NET_DVR_GetDVRConfig_CHANNEL.html",
+    "https://open.hikvision.com/hardware/structures/NET_DVR_AUDIO_INPUT_PARAM.html"
+  ],
+  "source_fake_tests_passed": 10,
+  "source_python_cases": 801,
+  "source_python_skipped": 55,
+  "source_python_failures": 0,
+  "source_node_tests_passed": 36,
+  "isolated_wheel_import_verified": true,
+  "generated_media_retested": false,
+  "real_field_comparison_date": "2026-10-26",
+  "real_field_comparison_evidence": "native-audioinput-field-audit.json"
+}

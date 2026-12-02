@@ -1,0 +1,528 @@
+{
+  "date": "2026-10-23",
+  "scope": "private GET-only candidate; no production route or adapter selection",
+  "first_owner_selected_sample": "sample-01",
+  "motor_or_preset_commands_sent": 0,
+  "configuration_writes_sent": 0,
+  "commands": {
+    "device_info": {
+      "sdk": 1100,
+      "native": "0x1110c2",
+      "size": 180
+    },
+    "disk_config": {
+      "sdk": 1054,
+      "native": "0x111050",
+      "size": 4760
+    },
+    "work_state": {
+      "sdk": "NET_DVR_GetDVRWorkState_V30",
+      "native": "0x111070",
+      "size": 11704,
+      "verified_prefix_bytes": 400
+    }
+  },
+  "samples": [
+    {
+      "sample": "sample-01",
+      "read_only": true,
+      "motion_commands_sent": 0,
+      "device_verified_subset_matches_sdk": true,
+      "device_verified_fields": [
+        "model",
+        "firmware_version_code",
+        "firmware_build_code",
+        "dsp_version_code",
+        "panel_version_code",
+        "hardware_version_code",
+        "disk_count",
+        "analog_channel_count",
+        "first_analog_channel",
+        "ip_channel_count"
+      ],
+      "device_remaining_sdk_normalizations": [
+        "dsp_build",
+        "support_flags",
+        "device_type",
+        "device_class"
+      ],
+      "disk_config_all_4760_bytes_match_after_endian_conversion": true,
+      "work_state_verified_device_disk_prefix": true,
+      "work_state_reference_error": 0,
+      "native_candidate_reads": {
+        "device": true,
+        "disks": true,
+        "work_state": true
+      },
+      "native_stable_fields_match_reference": {
+        "device": true,
+        "disks": true,
+        "work_state": true
+      },
+      "legacy_device_and_work_state_reference_rejected": true
+    },
+    {
+      "sample": "sample-02",
+      "read_only": true,
+      "motion_commands_sent": 0,
+      "device_verified_subset_matches_sdk": true,
+      "device_verified_fields": [
+        "model",
+        "firmware_version_code",
+        "firmware_build_code",
+        "dsp_version_code",
+        "panel_version_code",
+        "hardware_version_code",
+        "disk_count",
+        "analog_channel_count",
+        "first_analog_channel",
+        "ip_channel_count"
+      ],
+      "device_remaining_sdk_normalizations": [
+        "dsp_build",
+        "support_flags",
+        "device_type",
+        "device_class"
+      ],
+      "disk_config_all_4760_bytes_match_after_endian_conversion": true,
+      "work_state_verified_device_disk_prefix": true,
+      "work_state_reference_error": 0,
+      "native_candidate_reads": {
+        "device": true,
+        "disks": true,
+        "work_state": true
+      },
+      "native_stable_fields_match_reference": {
+        "device": true,
+        "disks": true,
+        "work_state": true
+      },
+      "legacy_device_and_work_state_reference_rejected": true
+    },
+    {
+      "sample": "sample-03",
+      "read_only": true,
+      "motion_commands_sent": 0,
+      "device_verified_subset_matches_sdk": true,
+      "device_verified_fields": [
+        "model",
+        "firmware_version_code",
+        "firmware_build_code",
+        "dsp_version_code",
+        "panel_version_code",
+        "hardware_version_code",
+        "disk_count",
+        "analog_channel_count",
+        "first_analog_channel",
+        "ip_channel_count"
+      ],
+      "device_remaining_sdk_normalizations": [
+        "dsp_build",
+        "support_flags",
+        "device_type",
+        "device_class"
+      ],
+      "disk_config_all_4760_bytes_match_after_endian_conversion": true,
+      "work_state_verified_device_disk_prefix": false,
+      "work_state_reference_error": 43,
+      "native_candidate_reads": {
+        "device": true,
+        "disks": true,
+        "work_state": {
+          "error": "RecordingError"
+        }
+      },
+      "native_stable_fields_match_reference": {
+        "device": true,
+        "disks": true
+      },
+      "legacy_device_and_work_state_reference_rejected": true
+    },
+    {
+      "sample": "sample-04",
+      "read_only": true,
+      "motion_commands_sent": 0,
+      "device_verified_subset_matches_sdk": true,
+      "device_verified_fields": [
+        "model",
+        "firmware_version_code",
+        "firmware_build_code",
+        "dsp_version_code",
+        "panel_version_code",
+        "hardware_version_code",
+        "disk_count",
+        "analog_channel_count",
+        "first_analog_channel",
+        "ip_channel_count"
+      ],
+      "device_remaining_sdk_normalizations": [
+        "dsp_build",
+        "support_flags",
+        "device_type",
+        "device_class"
+      ],
+      "disk_config_all_4760_bytes_match_after_endian_conversion": true,
+      "work_state_verified_device_disk_prefix": false,
+      "work_state_reference_error": 43,
+      "native_candidate_reads": {
+        "device": true,
+        "disks": true,
+        "work_state": {
+          "error": "NativeNetworkError"
+        }
+      },
+      "native_stable_fields_match_reference": {
+        "device": true,
+        "disks": true
+      },
+      "legacy_device_and_work_state_reference_rejected": true
+    }
+  ],
+  "unmapped_work_state_sections": [
+    "channels",
+    "client_addresses",
+    "alarms",
+    "audio"
+  ],
+  "no_raw_responses_or_device_identities_stored": true,
+  "images_or_video_written": false,
+  "production_sdk_replaced": false,
+  "full_api_equivalence_verified": 0,
+  "physical_test_policy": "No camera movement, preset changes or motor stop probes without an independently verified exact framing restoration procedure.",
+  "sources": [
+    "https://open.hikvision.com/hardware/definitions/NET_DVR_GetDVRWorkState_V30.html",
+    "https://open.hikvision.com/hardware/structures/NET_DVR_WORKSTATE_V30.html",
+    "https://open.hikvision.com/hardware/structures/NET_DVR_DEVICECFG_V40.html"
+  ],
+  "completion_2026_10_24": {
+    "date": "2026-10-24",
+    "first_sample": "sample-01",
+    "motor_commands_sent": 0,
+    "configuration_writes_sent": 0,
+    "samples": [
+      {
+        "sample": "sample-01",
+        "original_live_payload_bytes": 11704,
+        "reference_original_payload_ok": true,
+        "reference_original_payload_error": 0,
+        "reference_six_slot_comparison_ok": true,
+        "additional_native_address_slots_preserved": false,
+        "native_channel_slots": 64,
+        "mapped_fields_match_reference": {
+          "device": true,
+          "disks": true,
+          "channel_flags": true,
+          "channel_scalars": true,
+          "first_six_ipv4": true,
+          "first_six_ipv6": true,
+          "alarms": true,
+          "display": true,
+          "audio": true
+        },
+        "default_masks_all_client_addresses": true
+      },
+      {
+        "sample": "sample-02",
+        "original_live_payload_bytes": 11704,
+        "reference_original_payload_ok": true,
+        "reference_original_payload_error": 0,
+        "reference_six_slot_comparison_ok": true,
+        "additional_native_address_slots_preserved": false,
+        "native_channel_slots": 64,
+        "mapped_fields_match_reference": {
+          "device": true,
+          "disks": true,
+          "channel_flags": true,
+          "channel_scalars": true,
+          "first_six_ipv4": true,
+          "first_six_ipv6": true,
+          "alarms": true,
+          "display": true,
+          "audio": true
+        },
+        "default_masks_all_client_addresses": true
+      },
+      {
+        "sample": "sample-03",
+        "original_live_payload_bytes": 14776,
+        "reference_original_payload_ok": false,
+        "reference_original_payload_error": 43,
+        "reference_six_slot_comparison_ok": true,
+        "additional_native_address_slots_preserved": true,
+        "native_channel_slots": 64,
+        "mapped_fields_match_reference": {
+          "device": true,
+          "disks": true,
+          "channel_flags": true,
+          "channel_scalars": true,
+          "first_six_ipv4": true,
+          "first_six_ipv6": true,
+          "alarms": true,
+          "display": true,
+          "audio": true
+        },
+        "default_masks_all_client_addresses": true
+      },
+      {
+        "sample": "sample-04",
+        "original_live_payload_bytes": 14776,
+        "reference_original_payload_ok": false,
+        "reference_original_payload_error": 43,
+        "reference_six_slot_comparison_ok": true,
+        "additional_native_address_slots_preserved": true,
+        "native_channel_slots": 64,
+        "mapped_fields_match_reference": {
+          "device": true,
+          "disks": true,
+          "channel_flags": true,
+          "channel_scalars": true,
+          "first_six_ipv4": true,
+          "first_six_ipv6": true,
+          "alarms": true,
+          "display": true,
+          "audio": true
+        },
+        "default_masks_all_client_addresses": true
+      }
+    ],
+    "inventory_read_checks": [
+      {
+        "sample": "sample-01",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 1,
+        "channel_slots": 64,
+        "client_slots_per_channel": 6,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      },
+      {
+        "sample": "sample-02",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 1,
+        "channel_slots": 64,
+        "client_slots_per_channel": 6,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      },
+      {
+        "sample": "sample-03",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 1,
+        "channel_slots": 64,
+        "client_slots_per_channel": 8,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      },
+      {
+        "sample": "sample-04",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "unverified",
+        "error": "RecordingError",
+        "stage": "disk_catalog",
+        "reason": "Lettura diagnostica non confermata dalla telecamera.",
+        "previous_attempt": {
+          "sample": "sample-04",
+          "read_only": true,
+          "sdk_loaded": false,
+          "motor_commands": 0,
+          "status": "unverified",
+          "error": "RecordingError"
+        }
+      },
+      {
+        "sample": "sample-05",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 2,
+        "channel_slots": 64,
+        "client_slots_per_channel": 8,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      },
+      {
+        "sample": "sample-06",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 1,
+        "channel_slots": 64,
+        "client_slots_per_channel": 6,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      },
+      {
+        "sample": "sample-07",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "unverified",
+        "error": "RecordingError",
+        "stage": "work_state",
+        "reason": "Lettura diagnostica non confermata dalla telecamera.",
+        "previous_attempt": {
+          "sample": "sample-07",
+          "read_only": true,
+          "sdk_loaded": false,
+          "motor_commands": 0,
+          "status": "unverified",
+          "error": "RecordingError"
+        }
+      },
+      {
+        "sample": "sample-08",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 1,
+        "channel_slots": 64,
+        "client_slots_per_channel": 8,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      },
+      {
+        "sample": "sample-09",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 2,
+        "channel_slots": 64,
+        "client_slots_per_channel": 8,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      },
+      {
+        "sample": "sample-10",
+        "read_only": true,
+        "sdk_loaded": false,
+        "motor_commands": 0,
+        "status": "verified",
+        "device_info": true,
+        "disk_catalog": true,
+        "work_state": true,
+        "firmware_date_valid": true,
+        "dsp_date_valid": true,
+        "lenses": 2,
+        "channel_slots": 64,
+        "client_slots_per_channel": 8,
+        "addresses_masked": true,
+        "alarm_input_slots": 160,
+        "alarm_output_slots": 96,
+        "audio_slots": 2
+      }
+    ],
+    "sdk_limit_corrected": "V30 rejects 14776-byte replies with error 43; candidate supports both 11704/14776-byte layouts.",
+    "reference_comparison_limit": "For the eight-slot variant only the reference parser receives a six-slot projection; the native output retains eight slots. This is not independent SDK verification of slots seven/eight.",
+    "synthetic_mapping_cases": 204,
+    "unmapped_sections": [
+      "reserved_bytes"
+    ],
+    "full_api_equivalence_verified": 0
+  },
+  "readonly_inventory_followup_20261024": {
+    "scope": "read availability only, no new SDK equivalence claim",
+    "first_sample": "sample-01",
+    "all_writes_and_motor_commands": 0,
+    "remaining_samples": [
+      {
+        "sample": "sample-04",
+        "sections": {
+          "device": {
+            "status": "verified"
+          },
+          "disks": {
+            "status": "verified"
+          },
+          "work_state": {
+            "status": "verified",
+            "channel_slots": 64,
+            "client_slots": 8,
+            "addresses_masked": true
+          }
+        }
+      },
+      {
+        "sample": "sample-07",
+        "sections": {
+          "device": {
+            "status": "verified"
+          },
+          "disks": {
+            "status": "verified"
+          },
+          "work_state": {
+            "status": "verified",
+            "channel_slots": 64,
+            "client_slots": 8,
+            "addresses_masked": true
+          }
+        }
+      }
+    ],
+    "interpretation": "Both previously unverified inventory samples now returned device, disk and eight-slot work-state reads. Earlier intermittent errors are not proof of unsupported hardware."
+  }
+}

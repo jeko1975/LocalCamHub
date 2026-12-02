@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-26",
+  "scope": "Read-only real SDK/native comparison on installed samples",
+  "default_first_channel_only": true,
+  "explicit_second_lens_verified": false,
+  "writes_or_media_transfers": 0,
+  "private_values_or_reply_bytes_saved": false,
+  "sound_or_capture_performed": false,
+  "full_function_contract_verified": false,
+  "production_or_HTTP_worker_selection_changed": false,
+  "SDK_command": 3201,
+  "wire_GET": "0x113201",
+  "matches": [
+    {
+      "family": "C6N",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_equal": true,
+      "ABI_bytes": 8,
+      "equal_field_extents": 3,
+      "equal_reserved_ranges": 1,
+      "report_sha256": "bc3fb495987f874e00f6b3bd22acfcd1d4a8124365aae678b013354a26f312a8",
+      "equal_reserved_bytes": 5
+    },
+    {
+      "family": "H8c",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_equal": true,
+      "ABI_bytes": 8,
+      "equal_field_extents": 3,
+      "equal_reserved_ranges": 1,
+      "report_sha256": "2d0b3f14780bdd6abb38080e331e0be821a6a17e8a00c7713c87b1fe47568f2d",
+      "equal_reserved_bytes": 5
+    },
+    {
+      "family": "C90",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_equal": true,
+      "ABI_bytes": 8,
+      "equal_field_extents": 3,
+      "equal_reserved_ranges": 1,
+      "report_sha256": "a6dcc6bbf2db2c17224728d139eaa0ec8012aafe27b9d0d51c21eddde7085a30",
+      "equal_reserved_bytes": 5
+    }
+  ],
+  "microphone_capture_verified": false,
+  "limits": [
+    "Configuration equality does not prove microphone hardware or audio capture",
+    "Only one installed sample per family; other firmware and error/channel contracts remain incomplete"
+  ]
+}

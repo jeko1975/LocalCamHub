@@ -1,0 +1,52 @@
+[
+ {
+  "name": "NET_DVR_ActivateDevice",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "first request shape compared with the SDK (0x117100, null session, 140-byte RSA DER); transport refuses without _allow_destructive=True and stops before any password byte",
+  "module": "camera_native_session_api.py",
+  "blocker": "reply/key-exchange shape not measured; destructive (initial password), needs owner go-ahead on a factory-reset device"
+ },
+ {
+  "name": "NET_DVR_Login",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_DEVICEINFO 54-byte fill equals the SDK byte for byte on two synthetic patterns; login handshake is the native ...0001 form, not the SDK ...0101 form",
+  "module": "camera_native_session_api.py"
+ },
+ {
+  "name": "NET_DVR_Login_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_DEVICEINFO_V30 80-byte fill equals the SDK (incl. derived byte 65 = reply[69]^0xC0); refusals (4th word high byte < 4 -> 11, reply[73]&0x40 -> 154) as captured",
+  "module": "camera_native_session_api.py"
+ },
+ {
+  "name": "NET_DVR_Login_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_DEVICEINFO_V40 344-byte fill (incl. byte 104 = reply[104]&7), refusals and asynchronous callback (result 1) equal the capture; failure-callback form not measured",
+  "module": "camera_native_session_api.py"
+ },
+ {
+  "name": "NET_DVR_Logout",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x10100 with empty tail, size 32, once; second call -> 47, never-used id -> 17, as captured (auth word/MAC bytes differ by login form)",
+  "module": "camera_native_session_api.py"
+ },
+ {
+  "name": "NET_DVR_Logout_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "same wire and errors as Logout, as captured",
+  "module": "camera_native_session_api.py"
+ },
+ {
+  "name": "NET_DVR_TestDVRAlive",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "one 0x10200 with empty tail on a new connection; ACK -> TRUE, status 0/2 or close -> FALSE/7, unknown id -> 47, as captured",
+  "module": "camera_native_session_api.py"
+ }
+]

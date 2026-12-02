@@ -1,0 +1,797 @@
+{
+ "bodies_sha256": [
+  "5b5624f55b0da8423840279c7aae3d688d107c97d8f8bf830242c33dc07bce93",
+  "184c93ccf8348b1407077ad1a1b75f9785179d9e8f763283c545b7d4369b670c",
+  "ab67311892508548e5c545eda79e247ce93b98f50c4d4aa8e266f1dbb805b952",
+  "b4122522818c1677325ca70070c7e6085190740e9ae223b58b57a9898c6ca4fb",
+  "94b3f07a43b564a85e6ec9ad2b634904989d3bd38d2528855778e1a90e1944b4",
+  "2d8bfee5bd183855d57c12b664b38c807cebb8c3aa8156b3b89974cb42df6fd8"
+ ],
+ "login_gate": [
+  64,
+  16
+ ],
+ "loopback_peer_only": true,
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "rows": {
+  "gated": [
+   {
+    "body": 0,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      65535,
+      "ffffffff"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 0,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      0,
+      "00000000"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 0,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      1,
+      "00000001"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 0,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      2,
+      "00000002"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 1,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      65535,
+      "ffffffff"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 1,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      0,
+      "00000000"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 1,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      1,
+      "00000001"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 1,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      2,
+      "00000002"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 2,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      65535,
+      "ffffffff"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 2,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      0,
+      "00000000"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 2,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      1,
+      "00000001"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 2,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      2,
+      "00000002"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 3,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      65535,
+      "ffffffff"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 3,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      0,
+      "00000000"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 3,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      1,
+      "00000001"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 3,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      2,
+      "00000002"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 4,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      65535,
+      "ffffffff"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 4,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      0,
+      "00000000"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 4,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      1,
+      "00000001"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 4,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      2,
+      "00000002"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 5,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      65535,
+      "ffffffff"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   },
+   {
+    "body": 5,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      0,
+      "00000000"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   },
+   {
+    "body": 5,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      1,
+      "00000001"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   },
+   {
+    "body": 5,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1138969,
+      1660944386,
+      36,
+      2,
+      "00000002"
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   }
+  ],
+  "gated_accepted_lengths": [
+   [
+    4760,
+    "be32"
+   ]
+  ],
+  "plain": [
+   {
+    "body": 0,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 0,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 0,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 0,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "220199157a74f9b5a1435e113600714793ee2b04b687a82689e8729659c09581"
+   },
+   {
+    "body": 1,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 1,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 1,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 1,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2a4bacb76602524f4562caeff3c5103e07845429606d5a7865ca5a1d85040d90"
+   },
+   {
+    "body": 2,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 2,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 2,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 2,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "2c43455f28b14317c1bdb1142a24c2c7428fe4efe20193280638ff06e81438ea"
+   },
+   {
+    "body": 3,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 3,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 3,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 3,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "9eec2ea2e9b2c47567dbdb96e9c43ebb437d47e0fd80398baae350274043b293"
+   },
+   {
+    "body": 4,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 4,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 4,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 4,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "5de28ffaea052bc824b18948ad213d9baba21483fd684a963d0a109b671fe180"
+   },
+   {
+    "body": 5,
+    "channel": 4294967295,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   },
+   {
+    "body": 5,
+    "channel": 0,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   },
+   {
+    "body": 5,
+    "channel": 1,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   },
+   {
+    "body": 5,
+    "channel": 2,
+    "ok": true,
+    "requests": [
+     [
+      1118288,
+      1660944384,
+      32,
+      0,
+      ""
+     ]
+    ],
+    "returned": 4760,
+    "sdk_structure_sha256": "8b31ee88fa3e4a1307f0f76853d42e2f4ba19cebb3a8843c1dd2fa5679464a7f"
+   }
+  ]
+ },
+ "synthetic_only": true
+}

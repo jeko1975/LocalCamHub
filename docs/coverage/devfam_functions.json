@@ -1,0 +1,872 @@
+[
+ {
+  "name": "NET_DVR_AddBlockList",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115006, 508-byte tail) compared byte for byte on 4 synthetic inputs; 28 pointer/length fields must stay zero (picture payloads not serialized) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_AddDataBase",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x11501e, 128-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_AddFaceDBRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115016, 284-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_AdvanceFindSnapPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x11500b, 120-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK; result entries not mapped (see the next-result function) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_AlgoDebugSend",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_vca",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "Needs a handle from AlgoDebugStart (not opened on the bench)."
+ },
+ {
+  "name": "NET_DVR_AlgoDebugStart",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_vca",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "The SDK sends 0x30602 + BE32 channel (also with a callback and a user pointer as third and fourth arguments); a positive ACK gives error 41 (resource allocation) and any reply body (4..128 bytes) 43, after which it resets the connection: the reply that opens the algorithm-debug stream was not found (bench 2026-11-28). Round 11 (2026-11-30): reply status words map like other commands (0 -> 9, 2 -> 2, 3 -> 1, 5 -> 13, 13 -> 23, 23 -> 49, 47 -> 63, 1000 / 1001 passed through); after a positive ACK the 41 stays for every header word, a returned word of 1..1024, blocks 1001 / 1000 or raw bytes after the ACK, a structure (zero, 0x01, callback or buffer pointers) in place of the callback, and with each bit of the second login reply set alone (byte 73 = 0x80 changed the error to 0 once, not reproduced); bodies with their own BE32 size at the head (4..1024 bytes) give 43. Round 12 (2026-11-30): 600 random replies after the request (bodies with or without a size word, header words, a second frame, raw bytes or blocks) and 2800 random multi-byte login patches gave only 41 / 43 (a few error-0 rows were not reproducible). Round 14 (2026-12-01): under the login variants of tools/fn_getset_capture.py (synthetic, PatternLogin mul / complement, complement with byte 78 = 0x31, mul with byte 78 or 86 = 0x80, zero body) and every single bit flipped over the mul and complement bodies (bytes 4..251) it stayed at 41 after the ACK. The error 0 seen with byte 73 bit 7 appears only right after a refused login (byte 73 bit 6 -> 154) in the same process: a state artifact (with that bit alone it is 41). Round 17 (2026-12-01): the 41 does not depend on the channel (0..69, 96, 128, 255, 256, 512, 0xFFFF, 0x10000, 0x7FFFFFFF, -1: the request carries it as BE32 verbatim) nor on the login channel count / first channel (login reply bytes 53 / 54, which land in byChanNum / byStartChan), nor on the device type: byDVRType 0..255 (reply byte 52) and wDevType 0..65535 (reply bytes 66 / 67, mapped black-box onto NET_DVR_DEVICEINFO_V40 bytes 51 / 62..63), one fresh login each, all 41 after the ACK. In one session repeated calls alternate 41 and a -1 with error 0 (no reply -> 10, status 0 -> 9 every time): the error 0 is the SDK leaving the error unset, not a success. Exhausted on the bench."
+ },
+ {
+  "name": "NET_DVR_AlgoDebugStop",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_vca",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "Needs a handle from AlgoDebugStart (not opened on the bench)."
+ },
+ {
+  "name": "NET_DVR_Backup",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "compared_via": "NET_DVR_Backup:1",
+  "evidence": "Request per variant compared byte for byte on synthetic inputs (1: wire 0x1110e0, 1672-byte tail; 2: wire 0x1110e1, 124-byte tail; 3: wire 0x1110e2, 7276-byte tail; 4: wire 0x30d2c, 364-byte tail; 5: wire 0x116118, 196-byte tail) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically."
+ },
+ {
+  "name": "NET_DVR_BackupByName",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "evidence": "request (wire 0x1110e0, 1672-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically."
+ },
+ {
+  "name": "NET_DVR_BackupByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "evidence": "request (wire 0x1110e1, 124-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically."
+ },
+ {
+  "name": "NET_DVR_BackupPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "evidence": "request (wire 0x1110e2, 7276-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically."
+ },
+ {
+  "name": "NET_DVR_ClickKey",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x3030c, 4-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_CloseSmartSearchPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "compared_via": "NET_DVR_SmartSearchPicture",
+  "evidence": "Through NET_DVR_SmartSearchPicture: the SDK sends no packet on close (connection closed), as the native search does (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_CreateEzvizUser",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_misc",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "With the server address 127.0.0.1 at offset 0 of the login structure and the port at 130 or 132 the SDK returned -1 with error 5002 / 7 without connecting: the accepted NET_DVR_EZVIZ_USER_LOGIN_INFO layout was not found (bench 2026-11-27). Round 14 (2026-12-01, tools/loopback_netguard.py with names answered as 127.0.0.1): the port is the WORD at 130 (scan of every even offset 16..598); the SDK connects there and returns -1 / 5002 at once without sending anything, with a TLS or a plain listener, with the server speaking first (an ACK frame, an HTTP 200) and with 300 random fillings of the text fields after 132: the field check behind 5002 was not found."
+ },
+ {
+  "name": "NET_DVR_CreateOpenEzvizUser",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_misc",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "Bench 2026-11-27: the SDK connects with TLS to the server at offset 0 / port at 132 (a self-signed loopback certificate is accepted) and POSTs to the URL at offset 136 a form with cmd=18691 and transferXml whose Content is the base64 of a 36-byte port-8000 request (command 0x610000, client IPv4 and MAC): the login is tunnelled. The tunnel reply format was not found (no reply -> error 73, an HTTP 200 JSON body -> error 11). Round 9 (2026-11-30), HTTP 200 replies to that POST: an XML <Response><ProtocolType>HCNetSDK</ProtocolType><Content>base64 ACK</Content></Response>, JSON with code / result.code / meta.code 200 and the XML in data.transferXml, status 200, or a lone top-level resultCode (\"200\", 200, \"0\", \"401\") -> error 11; a top-level resultCode together with any other key (resultDes, transferXml as XML text, base64 or object, content) made the SDK crash (access violation): it reads resultCode but the accepted reply shape was not found. Round 12 (2026-11-30): 800 random JSON replies (resultCode \"200\" / \"0\" / 200 / 0 / \"10000\" with 1..3 keys of a 32-name vocabulary, string / number / object / list values, each in its own process with the network guard) gave only error 11 or a crash (0xC0000409, stack buffer overrun) depending on the other keys: no accepted reply was found."
+ },
+ {
+  "name": "NET_DVR_DelBlockList",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115008, 8-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_DeleteDataBase",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115021, 76-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_DeleteEzvizUser",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_misc",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "Releases an EZVIZ cloud login (see CreateEzvizUser)."
+ },
+ {
+  "name": "NET_DVR_DeleteFaceDBRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x11501a, 168-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_DeleteOpenEzvizUser",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_misc",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "Releases an EZVIZ open-platform login (see CreateOpenEzvizUser)."
+ },
+ {
+  "name": "NET_DVR_DeleteSnapDBRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115023, 200-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_DetectImage",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.detect_image / detect_image_wire / detect_image_result",
+  "evidence": "Request 0x115003 rebuilt from the 216-byte structure and the picture (field-by-field scans, then 16 structures compared byte for byte for each name, the V50 wire being identical): header bytes 30..31 zero, 144-byte tail (BE32 144, WORDs at 4 and 28 copied, two rectangles at 32 as BE16 thousandths with the PositionRule check, the DWORD at 64, twenty floats at 68 as thousandths without a check - 0.0025, 0.0045, NaN, infinities, the 6.5536 edge, overflows -, the DWORDs at 152 / 156 / 160 as BE32), then the picture (pointer at 184, length at 160; the earlier \"pointer at 160\" was this length; 1 B to 60 kB compared, up to 32 MiB sent on the bench). dwSize other than 216 -> 17, nothing sent. Reply: body with BE32 1112 first (another size word or an empty ACK -> 6; status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49), 30 records of 36 bytes, then the pictures back to back (extra bytes ignored). Result 1712 bytes: the BE32 at 4 and 28 as DWORDs, 30 records of 56 (length and a DWORD as DWORDs, four thousandths as floats, the picture copied to the buffer pointed at +48; record bytes 24..55 not written). Compared byte for byte with a 0xEE-filled result and 64 KiB picture buffers (6 replies: zero, random, pictures in some / all records, extra bytes), pictures and errors included. A body shorter than 1112 bytes or than its pictures is accepted by the SDK, which reads past it; the native side refuses it. (tools/rest_functions_sdk_capture.py section detect_image, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Native replies are limited to 1 MiB (camera_native frame limit): larger picture sets fail as uncertain. A body shorter than its pictures is refused natively (the SDK reads past it). No face-capable device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_DetectImage_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.detect_image / detect_image_wire / detect_image_result (V50 layout)",
+  "evidence": "Request 0x115003 rebuilt from the 216-byte structure and the picture (field-by-field scans, then 16 structures compared byte for byte for each name, the V50 wire being identical): header bytes 30..31 zero, 144-byte tail (BE32 144, WORDs at 4 and 28 copied, two rectangles at 32 as BE16 thousandths with the PositionRule check, the DWORD at 64, twenty floats at 68 as thousandths without a check - 0.0025, 0.0045, NaN, infinities, the 6.5536 edge, overflows -, the DWORDs at 152 / 156 / 160 as BE32), then the picture (pointer at 184, length at 160; the earlier \"pointer at 160\" was this length; 1 B to 60 kB compared, up to 32 MiB sent on the bench). dwSize other than 216 -> 17, nothing sent. Reply: body with BE32 1112 first (another size word or an empty ACK -> 6; status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49), 30 records of 36 bytes, then the pictures back to back (extra bytes ignored). Result 2672 bytes: as DetectImage, records of 88 (length and a DWORD, eight thousandths as floats, 4 bytes copied from record +24, four more floats, the picture copied to the buffer pointed at +80; bytes 60..87 not written). Compared byte for byte with a 0xEE-filled result and 64 KiB picture buffers (6 replies: zero, random, pictures in some / all records, extra bytes), pictures and errors included. A body shorter than 1112 bytes or than its pictures is accepted by the SDK, which reads past it; the native side refuses it. (tools/rest_functions_sdk_capture.py section detect_image, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Native replies are limited to 1 MiB (camera_native frame limit): larger picture sets fail as uncertain. A body shorter than its pictures is refused natively (the SDK reads past it). No face-capable device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FastAddBlockList",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115010, 316-byte tail) compared byte for byte on 4 synthetic inputs; 2 pointer/length fields must stay zero (picture payloads not serialized) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FastAddFaceDBRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115017, 296-byte tail) compared byte for byte on 4 synthetic inputs; 2 pointer/length fields must stay zero (picture payloads not serialized) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindBackgroundPic",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.find_background_pic / background_pic_tail / background_pic_from_reply",
+  "evidence": "Prototype (user, channel, picture buffer, pointer to a DWORD length): the earlier heap corruption was the SDK copying the picture into a buffer whose size it is never given. Request 0x115009 + BE32 channel (any 32-bit value sent). Reply: BE32 picture length S then the picture; S bytes from body offset 4 are copied and S written as the length (an empty body -> TRUE, length 0; trailing bytes ignored); status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. 24 cases compared (wire, result, picture SHA-256, length, the byte after the picture untouched). S beyond the body makes the SDK read past it and 1..3 byte bodies crashed it: both refused natively. (tools/rest_functions_sdk_capture.py section background_pic, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No VCA device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindBlockList",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115004, 140-byte tail) compared byte for byte on 4 synthetic inputs; result entries (blocks 25/27/26, 176-byte entries -> 168-byte structure) decoded like NET_DVR_FindNextBlockList (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindBlockListClose",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "compared_via": "NET_DVR_FindBlockList",
+  "evidence": "Through NET_DVR_FindBlockList: the SDK sends no packet on close (connection closed), as the native search does (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindDataBase",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x11501f, 16-byte tail) compared byte for byte on 4 synthetic inputs; result entries (blocks 25/27/26, 128-byte entries -> 108-byte structure) decoded like NET_DVR_FindNextDataBase (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindDataBaseClose",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "compared_via": "NET_DVR_FindDataBase",
+  "evidence": "Through NET_DVR_FindDataBase: the SDK sends no packet on close (connection closed), as the native search does (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindFaceMatchAlarm",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.face_match_alarm_search / face_match_tail",
+  "evidence": "Shape found by random sampling of the structure and minimisation (round 11): (user, structure) with a start NET_DVR_TIME at 4 and an end one at 28; both validated (year <= 65535, month 1..12, day valid for the month with Gregorian leap years, hour <= 24, minute / second <= 59) and the end not before the start (field by field), any other -> 17 with nothing sent: the earlier 17 were the zero months and days. Request 0x11500c: 0000, the DWORD at 0 and the twelve time DWORDs as BE32, 12 zero bytes; status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. Results: ACK, blocks 27 (BE32 count + 328-byte records whose first BE32 is 328; an L-byte body gives max(1, L // 328) records), block 26 (block 25 and other kinds skipped); each record -> 488 bytes (dwSize 488, a WORD / 1000 as float, BE DWORDs and WORDs reversed, IPv4 text with the bytes reversed, IPv6 text in BSD inet_ntop form, raw text fields, a pair of flag bytes with a default of 1); a size word other than 328 -> 1004 / error 6; final 1003, or 1001 when no block had a nonzero count. 44 request and 73 result cases compared (wire, results, every result byte, final state). Natively refused: an ACK with a body (the SDK then waits forever) and bodies shorter than one record (the SDK reads past the block). (tools/rest_functions_sdk_capture.py section face_match_alarm, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No face-capable device exists to verify it physically; the meaning of the record fields is not known (only their conversion)."
+ },
+ {
+  "name": "NET_DVR_FindFaceMatchAlarmClose",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.face_match_alarm_search (closes its connection)",
+  "evidence": "TRUE with error 0 on every handle FindFaceMatchAlarm returned. Shape found by random sampling of the structure and minimisation (round 11): (user, structure) with a start NET_DVR_TIME at 4 and an end one at 28; both validated (year <= 65535, month 1..12, day valid for the month with Gregorian leap years, hour <= 24, minute / second <= 59) and the end not before the start (field by field), any other -> 17 with nothing sent: the earlier 17 were the zero months and days. Request 0x11500c: 0000, the DWORD at 0 and the twelve time DWORDs as BE32, 12 zero bytes; status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. Results: ACK, blocks 27 (BE32 count + 328-byte records whose first BE32 is 328; an L-byte body gives max(1, L // 328) records), block 26 (block 25 and other kinds skipped); each record -> 488 bytes (dwSize 488, a WORD / 1000 as float, BE DWORDs and WORDs reversed, IPv4 text with the bytes reversed, IPv6 text in BSD inet_ntop form, raw text fields, a pair of flag bytes with a default of 1); a size word other than 328 -> 1004 / error 6; final 1003, or 1001 when no block had a nonzero count. 44 request and 73 result cases compared (wire, results, every result byte, final state). Natively refused: an ACK with a body (the SDK then waits forever) and bodies shorter than one record (the SDK reads past the block). (tools/rest_functions_sdk_capture.py section face_match_alarm, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No face-capable device exists to verify it physically; the meaning of the record fields is not known (only their conversion)."
+ },
+ {
+  "name": "NET_DVR_FindMatchPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.picture_read / picture_request / picture_result",
+  "evidence": "Request: the form learned and compared earlier (test_devfam_sdk_fixtures.json). Reply found with the 1 MiB output and random-content lever: an ACK body of a fixed size whose first BE32 is that size, then the pictures back to back; the SDK writes the result and copies each picture into the caller buffer pointed from the result. Body 84 bytes: the BE32 at 4, 8, 12 and the picture length at 16 become DWORDs of the 96-byte result, picture pointer at 88; another size word or an empty ACK -> error 6. Status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. 12 replies (zero, random, pictures in some / all fields, extra bytes, wrong size words, empty ACK, statuses) compared byte for byte with a 0xEE-filled result and 64 KiB buffers, pictures included; a body shorter than its size or its pictures (the SDK reads past it) is refused natively. (tools/rest_functions_sdk_capture.py section face_pictures, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Native replies are limited to 1 MiB (camera_native frame limit). No face-capable device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindNextBlockList",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "compared_via": "NET_DVR_FindBlockList",
+  "evidence": "Through NET_DVR_FindBlockList: result entries (blocks 25/27/26, 176-byte entries) decoded into the 168-byte structure this call writes, compared on synthetic entries; states 1000 per entry then 1003, 1001 without entries (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindNextDataBase",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "compared_via": "NET_DVR_FindDataBase",
+  "evidence": "Through NET_DVR_FindDataBase: result entries (blocks 25/27/26, 128-byte entries) decoded into the 108-byte structure this call writes, compared on synthetic entries; states 1000 per entry then 1003, 1001 without entries (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindNextFaceMatchAlarm",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.face_match_alarm_search / face_match_records / face_match_view",
+  "evidence": "Shape found by random sampling of the structure and minimisation (round 11): (user, structure) with a start NET_DVR_TIME at 4 and an end one at 28; both validated (year <= 65535, month 1..12, day valid for the month with Gregorian leap years, hour <= 24, minute / second <= 59) and the end not before the start (field by field), any other -> 17 with nothing sent: the earlier 17 were the zero months and days. Request 0x11500c: 0000, the DWORD at 0 and the twelve time DWORDs as BE32, 12 zero bytes; status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. Results: ACK, blocks 27 (BE32 count + 328-byte records whose first BE32 is 328; an L-byte body gives max(1, L // 328) records), block 26 (block 25 and other kinds skipped); each record -> 488 bytes (dwSize 488, a WORD / 1000 as float, BE DWORDs and WORDs reversed, IPv4 text with the bytes reversed, IPv6 text in BSD inet_ntop form, raw text fields, a pair of flag bytes with a default of 1); a size word other than 328 -> 1004 / error 6; final 1003, or 1001 when no block had a nonzero count. 44 request and 73 result cases compared (wire, results, every result byte, final state). Natively refused: an ACK with a body (the SDK then waits forever) and bodies shorter than one record (the SDK reads past the block). (tools/rest_functions_sdk_capture.py section face_match_alarm, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No face-capable device exists to verify it physically; the meaning of the record fields is not known (only their conversion)."
+ },
+ {
+  "name": "NET_DVR_FindNextSmartPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.smart_search_picture / smart_picture_view",
+  "evidence": "After the SmartSearchPicture open (compared), block 27 = BE32 count + 368-byte records (the earlier \"184-byte entries\" were half records; the \"nothing written\" came from a handle closed before FindNext): every complete record of every block 27 is one result (1000), a partial one is ignored, then 1003 - or 1001 when no block 27 had a nonzero count. Each result writes 368 bytes: copies, swapped WORDs, a BE32 made little endian and a union selected by the BE WORD at 76 (0: the full form with a legacy byte folded into a WORD and four BE16 thousandths as floats; 1-2: BE32 + four coordinates; 3-20: four coordinates, 19 with one more WORD; 21-24: nothing). 12 scenarios (every union value 0..24, random fields) compared byte for byte, states included. (tools/rest_functions_sdk_capture.py section smart_picture, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_FindNextSnapPic",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.snap_picture_search / snap_picture_view",
+  "evidence": "After the FindSnapPicture or AdvanceFindSnapPicture open (compared), block 27 = BE32 count + 6196-byte records (the earlier \"3100-byte entries\" were half records; the \"nothing written\" came from a probe that closed the handle before FindNext): every complete record of every block 27 is one result (1000), a partial one is ignored, then 1003 - or 1001 when no block 27 had a nonzero count. Each result writes the nine BE32 words at 0..35 as little-endian DWORDs and copies min(length, 6144) bytes of the picture buffer at 52 (length = the word at 4, written unclamped); bytes 36..51 and the rest of the buffer stay as the caller left them; no other header word changes the copy (each set to 0, 1 and 0xFFFFFFFF). 8 scenarios (lengths 0, 1, 100, 6143..6145, 0x10000, 0xFFFFFFFF, random, partial, two blocks, count zero, short block, Advance opener) compared byte for byte with a 0xEE-filled caller structure, states included. (tools/rest_functions_sdk_capture.py section snap_picture, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_FindSnapPicClose",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "compared_via": "NET_DVR_FindSnapPicture",
+  "evidence": "Through NET_DVR_FindSnapPicture: the SDK sends no packet on close (connection closed), as the native search does (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_FindSnapPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x11500a, 64-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK; result entries not mapped (see the next-result function) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetAddrInfoByServer",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.get_addr_info_by_server / addr_query_request / addr_query_reply / addr_query_output",
+  "evidence": "The earlier 17 were the lengths: the input must be 512 bytes and the output exactly 1152 (type 0), 512 (types 1, 2, 3, 6, 7) or 1024 (types 4, 5), with a server address (and for types 0..5 a client-version suffix) set. Measured with every socket and name lookup of the SDK process held to 127.0.0.1 by tools/loopback_netguard.py (with zero inputs types 6 and 7 tried 0.0.0.0; nothing left the machine). Types 0..5 POST XML to port 80 (queryRegisterServer, queryServerInfo, queryDeviceInfoByNickName / BySerial, checkDeviceInfo), types 6, 7 send the resolve-server binary request to the port at input 64. Input layouts, host check, HTTP framing (2048-byte buffer, Content-Length exact), the text search of the reply (first <tag> to first </tag>, raw), the ret rules (types 0..3 the character after <ret>: 1 -> 164 / 96, 2 -> 97 for types 0, 1; types 4, 5 atoi of the text as status, 1... -> 96), atoi numbers and the output layouts are documented in the module. 342 cases compared (connection target, lookup, request bytes, result, every output byte on a 0xEE canvas). Natively refused although the SDK goes ahead: lenient server forms (127.1, empty for types 6/7 -> 0.0.0.0), values with quotes or angle brackets (sent unescaped), fields that run into the next one; replies with a text longer than its field, running past 2048 bytes (SDK: TRUE with error 11 on a cut body) or with </tag> before <tag> (the SDK crashed). (tools/rest_functions_sdk_capture.py section addr_info, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No reply of a real DDNS / IP server was observed (no network contact is allowed); the XML element names come from the SDK's own parsing, and no element filling the command port of types 2..5 was found among about 4000 names tried."
+ },
+ {
+  "name": "NET_DVR_GetBMPByTime",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_misc",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "The SDK refused locally with error 23 (nothing sent) on the bench login; the byte 0xFF placed at each of the 252 bytes of the second login reply body, one at a time, left it at 23 (byte 73 made the login itself fail with 154): no login capability enabling it was found (bench 2026-11-28). Round 11 (2026-11-30): every bit of login reply bytes 4..251 set alone (byte = 1 << bit, as tools/server_login_gates_capture.py does) left it at 23. Round 12 (2026-11-30): 800000 random argument shapes (2..7 arguments: valid NET_DVR_TIME values, small integers, file names, buffers) all returned -1 / 23 with nothing sent, and 2800 random multi-byte login reply patches left it at 23: no input or login value enabling it was found. Round 14 (2026-12-01): 23 under the login variants of tools/fn_getset_capture.py (synthetic, PatternLogin mul / complement, complement with byte 78 = 0x31, mul with byte 78 or 86 = 0x80, zero body) and every single bit flipped over the mul and complement bodies (bytes 4..251); and with a structure whose DWORD at 0 is 4..4096 (step 4, zero or followed by a valid start / end time) in 8 argument shapes, some with a 76-byte condition and its length: always -1 / 23 with nothing sent. Round 17 (2026-12-01): no other route serves it: -1 / 23 with nothing sent while a PlayBackByTime_V40 handle is open, after its PLAYSTART, with that handle as first argument, during a RealPlaySpecial session on the loopback RTSP fake (with the PsMux data stream flowing) and with that handle as first argument; and under every device type: byDVRType 0..255 (login reply byte 52) and wDevType 0..65535 (reply bytes 66 / 67), one fresh login each (the playback-related capability bits were already covered by the single-bit rounds 11 and 14 over bytes 4..251). Exhausted on the bench: a local refusal not tied to any login value, argument or open stream found."
+ },
+ {
+  "name": "NET_DVR_GetBackupProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.BackupJob",
+  "compared_via": "NET_DVR_BackupByTime",
+  "evidence": "GetBackupProgress = the BE32 value of each 8-byte-headed frame pushed on the backup connection (0, 1, 2, 50, 99, 100 seen; after 100 later frames ignored), 400 on a broken frame or a closed connection (6 scenarios, test_rest_functions_sdk_fixtures.json; native BackupJob compared in test_native_rest_functions.py, 2026-11-27, loopback bench)."
+ },
+ {
+  "name": "NET_DVR_GetBehaviorParamKey",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x10003f, 8-byte tail) compared byte for byte on 4 synthetic inputs; reply (4-byte body -> 4-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetBlockListPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.picture_read / picture_request / picture_result",
+  "evidence": "Request: the form learned and compared earlier (test_devfam_sdk_fixtures.json). Reply found with the 1 MiB output and random-content lever: an ACK body of a fixed size whose first BE32 is that size, then the pictures back to back; the SDK writes the result and copies each picture into the caller buffer pointed from the result. Body 308 bytes: 512 and the BE32 at 4 written at 0 / 4 of the 512-byte result, then 10 records of 48 (body records of 28 at 28 + 28 k): two picture lengths at +0 / +4, pointers at +32 / +40; another size word or an empty ACK -> TRUE with every length 0. Status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. 12 replies (zero, random, pictures in some / all fields, extra bytes, wrong size words, empty ACK, statuses) compared byte for byte with a 0xEE-filled result and 64 KiB buffers, pictures included; a body shorter than its size or its pictures (the SDK reads past it) is refused natively. (tools/rest_functions_sdk_capture.py section face_pictures, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Native replies are limited to 1 MiB (camera_native frame limit). No face-capable device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetDVRIPByResolveSvr",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_resolve.get_dvr_ip_by_resolve_server",
+  "evidence": "Request (LE32 size, 8 zero bytes, command 1, LE32 name length + name cut to 32 bytes, LE32 serial length + serial, 4 zero bytes) compared byte for byte for 7 name/serial shapes; the same request as the _EX form; the binary reply decoded like the SDK: status byte 12 = 1 (every other of 0..255 -> error 9), IPv4 at 17..20 as dotted text, missing bytes as zero; size word big endian or too large -> 9. (tools/rest_functions_sdk_capture.py section resolve_server, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic data, 2026-11-27)",
+  "blocker": "After a failed binary exchange the SDK POSTs /deviceService/queryDeviceInfoBySerial.do (XML with the serial) on a second connection; that HTTP reply format is not measured, the native side stops with error 9 instead."
+ },
+ {
+  "name": "NET_DVR_GetDVRIPByResolveSvr_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_resolve.get_dvr_ip_by_resolve_server",
+  "evidence": "As GetDVRIPByResolveSvr plus the LE16 port at reply offset 21..22 written to *dwPort (reply lengths 0..40 compared). (tools/rest_functions_sdk_capture.py section resolve_server, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic data, 2026-11-27)",
+  "blocker": "HTTP fallback not reproduced (see GetDVRIPByResolveSvr)."
+ },
+ {
+  "name": "NET_DVR_GetDVRNAMEByResolveSvr",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_resolve.get_dvr_name_by_resolve_server",
+  "evidence": "Request (command 2, LE32 4 + IPv4; 0.0.0.0 for text that is not an address) compared for 5 addresses; reply: status 3 (every other -> error 29), name from offset 17 to its NUL or the end, at most 32 bytes (lengths 0..40, 48, 64 compared). (tools/rest_functions_sdk_capture.py section resolve_server, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic data, 2026-11-27)",
+  "blocker": "For a 32-byte name the SDK output was not NUL-terminated (adjacent memory followed); the native side returns the 32 bytes."
+ },
+ {
+  "name": "NET_DVR_GetDialParam",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x111302, 8-byte tail) compared byte for byte on 4 synthetic inputs; reply (292-byte body -> 532-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetFaceMatchPic",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.picture_read / picture_request / picture_result",
+  "evidence": "Request: the form learned and compared earlier (test_devfam_sdk_fixtures.json). Reply found with the 1 MiB output and random-content lever: an ACK body of a fixed size whose first BE32 is that size, then the pictures back to back; the SDK writes the result and copies each picture into the caller buffer pointed from the result. Body 32 bytes: 48 and the two picture lengths (body 4 / 8) written at 0 / 4 / 8 of the 48-byte result, pointers at 32 / 40; another size word or an empty ACK -> TRUE with both lengths 0. Status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. 12 replies (zero, random, pictures in some / all fields, extra bytes, wrong size words, empty ACK, statuses) compared byte for byte with a 0xEE-filled result and 64 KiB buffers, pictures included; a body shorter than its size or its pictures (the SDK reads past it) is refused natively. (tools/rest_functions_sdk_capture.py section face_pictures, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Native replies are limited to 1 MiB (camera_native frame limit). No face-capable device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetInquireFaceDBProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.DbSearch.progress",
+  "evidence": "Through InquireFaceDBRecord: After the positive ACK of the open request the connection stays open; the progress (the DWORD the call writes, TRUE) is 0 after the open, the first BE32 word of each kind-2 block (unclamped: 150 and 0xFFFFFFFF reported as such; a kind-2 block without a word ignored), 100 after a kind-1 block and fixed from then on, 400 when the device closes the connection before kind 1; kinds 0 / 3 / 4 / 5 ignored; no packet is sent by the call; unknown handle -> 17 (7 scenarios per open function, 4 open functions, compared on a socket pair). (tools/rest_functions_sdk_capture.py section db_progress, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Result records carried by other block kinds are not decoded (not measured); a block size word below 8 or above 64 KiB stops the native reader."
+ },
+ {
+  "name": "NET_DVR_GetInquireSnapDBProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.DbSearch.progress",
+  "evidence": "Through InquireSnapDBRecord: After the positive ACK of the open request the connection stays open; the progress (the DWORD the call writes, TRUE) is 0 after the open, the first BE32 word of each kind-2 block (unclamped: 150 and 0xFFFFFFFF reported as such; a kind-2 block without a word ignored), 100 after a kind-1 block and fixed from then on, 400 when the device closes the connection before kind 1; kinds 0 / 3 / 4 / 5 ignored; no packet is sent by the call; unknown handle -> 17 (7 scenarios per open function, 4 open functions, compared on a socket pair). (tools/rest_functions_sdk_capture.py section db_progress, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "As GetInquireFaceDBProgress."
+ },
+ {
+  "name": "NET_DVR_GetLinkAddr",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_preview_ext.link_address",
+  "evidence": "GetLinkAddr(handle, kind, output) with the fake device on 127.0.0.2 and the SDK on 127.0.0.1: kind 1 on a preview handle (two handles) and kind 2 on a playback handle write the LOCAL IPv4 address of the link as text + NUL (the rest of the output untouched) and return TRUE; the other kind, an unknown or stopped handle -> 12; kinds 0 / 4 or a NULL output -> 17. Native: the address of the transport socket, compared on a loopback connection to 127.0.0.2. (tools/rest_functions_sdk_capture.py section link_addr, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Kind 3 corrupted the SDK heap on the bench and is not reproduced; IPv6 links not measured."
+ },
+ {
+  "name": "NET_DVR_GetPatrolLimitAngle",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100099, 8-byte tail) compared byte for byte on 4 synthetic inputs; reply (56-byte body -> 36-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetPatrolTrack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100093, 8-byte tail) compared byte for byte on 6 synthetic inputs; reply (100-byte body -> 79-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetPicUploadProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_upload.PicUpload.progress",
+  "evidence": "0 while waiting, 100 after the answering frame, 0 after a closed connection. (tools/rest_functions_sdk_capture.py section pic_upload, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic JPEG-shaped file, 2026-11-27)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_GetPicUploadState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_upload.PicUpload.state",
+  "evidence": "2 while waiting for the device; 1 after a status-1 or status-0 frame answering the data; 4 after the device closes the connection (12 scenarios compared on a socket pair). (tools/rest_functions_sdk_capture.py section pic_upload, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic JPEG-shaped file, 2026-11-27)",
+  "blocker": "On an unknown handle the SDK returned 2 with error 0 (no handle check); the native state exists only on an upload object."
+ },
+ {
+  "name": "NET_DVR_GetPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.get_picture_to_file",
+  "evidence": "Same 0x111149 request as GetPicture_V30 (the device file name, no NUL), compared; on a positive reply the SDK creates or truncates the local file and writes the body verbatim (1, 1024 and 70000 bytes; an empty ACK -> empty file; a set returned word ignored); status 13 / 0 / 2 / closed -> 23 / 9 / 2 / 9 with an existing file left untouched; a missing local folder -> 34 after sending; no local name -> 17 with nothing sent. 20 scenarios compared file for file. (tools/rest_functions_sdk_capture.py section picture_file, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "An empty device file name was sent and answered by the SDK; the native side keeps the 1..200-byte names measured for GetPicture_V30."
+ },
+ {
+  "name": "NET_DVR_GetPictureModel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.picture_model",
+  "evidence": "Request 0x11501c (the DWORDs at structure offsets 0 and 4 as BE32 + 28 zero bytes) compared; reply body = BE32 first length, BE32 second length, 20 bytes not copied, then the two data blocks: the SDK writes the two lengths (LE) at output 0 and 4 for any body (shorter than 8 bytes -> zero lengths) and copies the blocks to the caller buffers whose pointers sit at output 32 and 40; output 8..31 untouched; status 13 / 0 -> 23 / 9 with the output untouched (14 replies compared through caller buffers). (tools/rest_functions_sdk_capture.py section picture_model, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "A body shorter than its two lengths is completed with zero bytes by the SDK (from its own receive buffer) and huge lengths crashed it: the native side refuses such bodies. The meaning of the 20 skipped bytes is not known."
+ },
+ {
+  "name": "NET_DVR_GetPicture_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.get_picture_v30",
+  "evidence": "Request 0x111149 + the device file name (17 and 200 bytes, no NUL) and 10 synthetic replies (body copied verbatim with its length; longer than the buffer or empty -> 43; status 13 -> 23; status 0 -> 9) compared with the SDK (test_devfam_picture_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetPicture_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.get_picture_v50 / picture_v50_tail / picture_v50_from_reply",
+  "evidence": "NET_DVR_PIC_PARAM is a pointer structure: file name pointer at 0, picture buffer at 8, its size at 16, optional length pointer at 24 (NULL name or buffer, or size 0 -> 17 with nothing sent: the earlier 17; the faults of 0x01 fills were those pointers). Request: GetPicture_V30's 0x111149 with the name as typed (empty and 201-byte names sent). Reply: 1..size bytes copied and the length written -> TRUE; empty body -> 43 (length 0); a body over the buffer -> 43 (length written, nothing copied); status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. 19 cases compared (wire, result, picture SHA-256, length). Natively the reserved bytes 32..63 are zero (0xFF in byte 32 with bytes 48..55 gave 17). (tools/rest_functions_sdk_capture.py section picture_v50, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_GetPositionLimitAngle",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100097, 8-byte tail) compared byte for byte on 4 synthetic inputs; reply (56-byte body -> 36-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetPositionRule",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.get_position_rule / position_rule_view",
+  "evidence": "Request 0x100067 (tail BE32 channel + BE32 position, from the devfam capture). Reply body = the SetPositionRule wire from its size word on (1908 bytes, BE32 1908 first); the SDK writes the 3236-byte structure: copies inverse of the Set ones, each coordinate WORD as the nearest float32 of WORD / 1000, each grid bit as a 0 / 1 byte, 28 byte runs left untouched (the native view leaves them zero and lists them in POSITION_RULE_UNTOUCHED). 17 bodies (the 14 captured Set wires and 3 random bodies) compared byte for byte, untouched runs included; empty ACK / shorter -> 6, longer -> 43, status 13 / 0 -> 23 / 9. (tools/rest_functions_sdk_capture.py section position_rule_get, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "The untouched bytes keep the caller buffer in the SDK; the native view returns them as zero."
+ },
+ {
+  "name": "NET_DVR_GetPositionRule_V41",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.get_position_rule / position_rule_view (form v41)",
+  "evidence": "Same request and reply body as GetPositionRule; the SDK writes every byte of the 5172-byte V41 structure (V41 layout, no head constants, the third head byte and the last byte of rule 8 zero): 17 bodies compared byte for byte; errors as GetPositionRule (6 / 43 / 23 / 9). (tools/rest_functions_sdk_capture.py section position_rule_get, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_GetSceneMode",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x1000b9, 4-byte tail) compared byte for byte on 4 synthetic inputs; reply (4-byte body -> 4-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetSearchFaceDBProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.DbSearch.progress",
+  "evidence": "Through SearchFaceDB: After the positive ACK of the open request the connection stays open; the progress (the DWORD the call writes, TRUE) is 0 after the open, the first BE32 word of each kind-2 block (unclamped: 150 and 0xFFFFFFFF reported as such; a kind-2 block without a word ignored), 100 after a kind-1 block and fixed from then on, 400 when the device closes the connection before kind 1; kinds 0 / 3 / 4 / 5 ignored; no packet is sent by the call; unknown handle -> 17 (7 scenarios per open function, 4 open functions, compared on a socket pair). (tools/rest_functions_sdk_capture.py section db_progress, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "As GetInquireFaceDBProgress."
+ },
+ {
+  "name": "NET_DVR_GetSearchSnapDBProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.DbSearch.progress",
+  "evidence": "Through SearchSnapDB: After the positive ACK of the open request the connection stays open; the progress (the DWORD the call writes, TRUE) is 0 after the open, the first BE32 word of each kind-2 block (unclamped: 150 and 0xFFFFFFFF reported as such; a kind-2 block without a word ignored), 100 after a kind-1 block and fixed from then on, 400 when the device closes the connection before kind 1; kinds 0 / 3 / 4 / 5 ignored; no packet is sent by the call; unknown handle -> 17 (7 scenarios per open function, 4 open functions, compared on a socket pair). (tools/rest_functions_sdk_capture.py section db_progress, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "As GetInquireFaceDBProgress."
+ },
+ {
+  "name": "NET_DVR_GetSmsContent",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x111309, 4-byte tail) compared byte for byte on 4 synthetic inputs; reply (176-byte body -> 172-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetSmsListInfo",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.get_sms_list / sms_list_tail / sms_list_result",
+  "evidence": "The earlier 17 / 189 came from the argument shape: on the private login the call is (user, start time, end time, list structure) and it is sent once the structure holds a buffer pointer at +16 (NULL -> 17, nothing sent). Request 0x111307, header bytes 30..31 zero, 16-byte tail: the first 8 bytes of each time (WORD swapped to big endian, 6 bytes copied). Reply: BE32 count at 4 (bytes 0..3 and 8..15 ignored), records of 20 bytes; the SDK writes 32 and the count at 0 / 4 of the structure, returns FALSE with error 0 when the buffer size at +24 is not larger than 20 x count, else copies each record (BE32 -> DWORD, 8 bytes, swapped WORD, 6 bytes) and returns TRUE; empty body -> count 0; status 0 / 2 / 13 / 23 / 47 -> 9 / 2 / 23 / 49 / 63. 17 cases (times, counts 0..50, extra bytes, buffer sizes on both sides of the limit, statuses, NULL buffer) compared byte for byte, the untouched bytes of the structure included. Records fewer than the count (the SDK reads past them) or a 1..7-byte body are refused natively. (tools/rest_functions_sdk_capture.py section sms_list, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No 3G / dial-up device exists to verify it physically; the ISAPI-login path (189 without a request) was not needed."
+ },
+ {
+  "name": "NET_DVR_GetT1TestStatus",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_t1.T1Test.status",
+  "evidence": "2 while running; 3 after a BE32 size word below 5 (0..4) or a closed connection; frames with a size word of 5 or more (16-byte headers, blocks, 8-byte size/value pairs) are consumed and leave it at 2; error 12 after stop or on an unknown handle (17 scenarios compared on a socket pair). (tools/rest_functions_sdk_capture.py section t1_test, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic data, 2026-11-27)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_GetVCADrawMode",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100046, 4-byte tail) compared byte for byte on 4 synthetic inputs; reply (12-byte body -> 12-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetVCAVersion",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100034, 4-byte tail) compared byte for byte on 4 synthetic inputs; reply (20-byte body -> 12-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_GetVcaDevWorkState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x111240, 0-byte tail) compared byte for byte on 1 synthetic inputs; reply (1000-byte body -> 2739-byte structure, error 6 shorter / 43 longer) decoded like the SDK (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_InquireFaceDBRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115018, 204-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_InquireSnapDBRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115022, 156-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_LockPanel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x111060, 0-byte tail) compared byte for byte on 1 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_PicControl",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x11131b, 4-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_PicUpload",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_upload.PicUpload",
+  "evidence": "Parameter size word scan: only LE32 80 accepted (others 17; missing file 35). Request 0x11131a with an 80-byte tail compared byte for byte on 4 parameter patterns (copies, two swapped WORDs, a reversed DWORD, the file size BE32 at 16); after a status-1 reply the SDK sends BE32 (size + 4) + the file, compared; status 0 / 2 / 13 / closed -> 9 / 2 / 23 / 9. Native PicUpload behind _allow_write. (tools/rest_functions_sdk_capture.py section pic_upload, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic JPEG-shaped file, 2026-11-27)",
+  "blocker": "NET_DVR_UploadClose answered error 12 for these handles, so the SDK close is not measured (close() only drops the connection); answers other than status 0/1 after the data were not measured (state stays 2); one file size measured."
+ },
+ {
+  "name": "NET_DVR_PlaybackRequest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "compared_via": "NET_DVR_PlaybackRequest:1",
+  "evidence": "Request per variant compared byte for byte on synthetic inputs (1: wire 0x30101, 152-byte tail; 2: wire 0x30102, 104-byte tail); the 4-byte client tick count (GetTickCount, ms, BE32) of NET_DVR_PlaybackRequest:1, NET_DVR_PlaybackRequest:2 is written natively and excluded from the comparison (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically."
+ },
+ {
+  "name": "NET_DVR_PreviewRequest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts)",
+  "evidence": "request (wire 0x30000, 48-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open); 3 pointer/length fields must stay zero (picture payloads not serialized) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically."
+ },
+ {
+  "name": "NET_DVR_SearchFaceDB",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x11501b, 328-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SearchNextInfo",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "compared_via": "NET_DVR_SmartSearch_V40",
+  "evidence": "Through NET_DVR_SmartSearch_V40: result entries (blocks 25/27/26, 112-byte entries) decoded into the 53-byte structure this call writes, compared on synthetic entries; states 1000 per entry then 1003, 1001 without entries (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SearchSnapDB",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115024, 348-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SendSms",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x111308, 172-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SendT1TestData",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_t1.T1Test.send",
+  "evidence": "TRUE for a 16-byte buffer and NOTHING sent on any connection; length 0 -> 17; error 12 after stop; the native send returns the same and sends nothing. (tools/rest_functions_sdk_capture.py section t1_test, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic data, 2026-11-27)",
+  "blocker": "The SDK sent nothing on the bench, so where test data would go (if anywhere) is not measured."
+ },
+ {
+  "name": "NET_DVR_SetBehaviorParamKey",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x10003e, 12-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SetDialParam",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.set_dial_param / dial_param_wire",
+  "evidence": "The earlier 17 was the size check: (user, dial request, NET_DVR_DIALPARAM) with dwSize 532, the size GetDialParam writes (anything else -> 17, nothing sent; a login-byte 0xFF scan changed nothing). Request 0x111303: the GetDialParam request form then a 292-byte body that is the GetDialParam reply rebuilt from the structure (01 24 01 00, copies, swapped WORDs, IPv4 text as %d.%d.%d.%d with 0..255, IPv6 text as inet_pton, invalid text -> zeros, zero bytes at 168 and 192); empty ACK -> TRUE, ACK with a body -> 43, status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. 27 cases (structures produced by GetDialParam from random replies, random copies, address texts, sizes, replies) compared byte for byte; write behind _allow_write. Address texts that are not empty or well formed (which the SDK parses leniently) are refused natively. (tools/rest_functions_sdk_capture.py section dial_param_set, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No 3G / dial-up device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SetNakedDataRecvCallBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.NakedDataListener / naked_frame",
+  "evidence": "Round 12, measured with tools/loopback_netguard.py: the SDK binds its listener to the PC's LAN address (the earlier blocker); the guard moves every bind to 127.0.0.1 and blocks outbound traffic. Any type opens one TCP listener (UDP is ignored); each connection carries one message (LE32 size word, then the rest) and is ended after it: size 0..3 or above 0x2000000 -> ended at once, 4 -> waits then ends without delivery, otherwise the first <size> bytes (size word included) go to the callback (first argument 1, sender IPv4 text, data, length, 0) for type 1 only; extra bytes are dropped; a size above the bytes sent keeps the connection open. Stop / SetNakedDataRecvCallBack on an unknown handle -> FALSE / 17. 28 connection cases compared (callbacks: sender, length, SHA-256; connection ended or open) against the native listener on 127.0.0.1. (tools/rest_functions_sdk_capture.py section naked_data, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "The parameter field that would choose the listen address was not found (the SDK uses the LAN address; natively the caller names it, 127.0.0.1 by default); no device sending raw data exists to verify it."
+ },
+ {
+  "name": "NET_DVR_SetPatrolLimitAngle",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100096, 64-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SetPatrolTrack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100092, 108-byte tail) compared byte for byte on 6 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SetPositionLimitAngle",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100096, 64-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SetPositionRule",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.position_rule_wire / set_position_rule",
+  "evidence": "Request 0x100066 (header bytes 30..31 zero, 1916-byte tail) rebuilt from a 3236-byte structure: 108-byte head and 8 rules (392 bytes in, 216 on the wire) - name, BE32 and WORD copies, two rectangles of four floats as BE16 thousandths by the SDK's rule (w = WORD(int(f32(x * 1000))); when w <= 6553 the digit WORD(int(f32(x * 10000))) - 10 w rounds it up when >= 5; found on DetectImage, 288 values), the first rectangle whose w or h is negative or above 65.535 sent as zeros with every rectangle after it, 56 copied bytes, a BE32, the 160-byte area grid as 20 bytes (OR of byte i << i, as SmartSearch_V40) and one byte; the last byte of rule 8 lies past the structure and is zero. Field-by-field scans from a zero structure, then 14 structures (zero, 12 with chosen and random floats - the 0.0045 / 0.0235 near ties included -, one raw random) compared byte for byte; write behind _allow_write; status 13 / 0 -> 23 / 9 (devfam replies). (tools/rest_functions_sdk_capture.py section position_rule, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetPositionRule_V41",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.position_rule_wire / set_position_rule (form v41)",
+  "evidence": "The SetPositionRule wire from the V41 structure (5172 bytes): rules 620 bytes apart, the 56 copied bytes from seven 8-byte pieces 32 bytes apart, the BE32 at +388, the grid at +392..+551, the last byte at +612, the third head byte not copied; field-by-field scans from a zero structure, then 14 V41-shaped structures compared byte for byte, coordinates included (the thousandths rule of SetPositionRule). (tools/rest_functions_sdk_capture.py section position_rule, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetRegisterCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_devfam_misc",
+  "evidence": "Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).",
+  "blocker": "Round 13 (2026-11-30): called once per accepted StartServer registration with the registration ID, two structure pointers and the user pointer (compared: when it is called, the ID, the user pointer). The first structure copies message bytes 199..230 and 247..298 (compared) but bytes 32..47 are message bytes 231..246 transformed as one 16-byte block - every input byte changes all 16, an all-zero block gives 88f2db1c...; neither MD5 / SHA nor AES with an obvious key - so the structure is not reproduced and the function stays not done."
+ },
+ {
+  "name": "NET_DVR_SetSceneMode",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x1000b8, 8-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SetVCADrawMode",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x100045, 16-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SmartSearchPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca",
+  "evidence": "request (wire 0x1110ce, 376-byte tail) compared byte for byte on 26 synthetic inputs; handle returned on a positive ACK; result entries not mapped (see the next-result function); union selected by input byte(s) 148, 149: values 0, 1, 2, 3 learned and compared; other values leave the union zero (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_SmartSearch_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "evidence": "request (wire 0x1110c1, 832-byte tail) compared byte for byte on 24 synthetic inputs; result entries (blocks 25/27/26, 112-byte entries -> 53-byte structure) decoded like NET_DVR_SearchNextInfo; union selected by input byte(s) 76: values 0 learned and compared (value 0: 6144-byte byte grid sent as 768 bytes, OR of byte << bit, compared on random and 0/1 grids); values 1, 2, 3 refused natively (NotMeasured): 7/73/4 request bytes not explained by byte copies; other values leave the union zero (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically.",
+  "blocker": "Union values 1, 2, 3 are refused natively before any send: their request bytes are byte copies on a zeroed union, but some depend on other fields (not explained by byte copies on random inputs)."
+ },
+ {
+  "name": "NET_DVR_StartPanelKey",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x90005, 0-byte tail) compared byte for byte on 1 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_StartRecvNakedDataListen",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.NakedDataListener / naked_frame",
+  "evidence": "Round 12, measured with tools/loopback_netguard.py: the SDK binds its listener to the PC's LAN address (the earlier blocker); the guard moves every bind to 127.0.0.1 and blocks outbound traffic. Any type opens one TCP listener (UDP is ignored); each connection carries one message (LE32 size word, then the rest) and is ended after it: size 0..3 or above 0x2000000 -> ended at once, 4 -> waits then ends without delivery, otherwise the first <size> bytes (size word included) go to the callback (first argument 1, sender IPv4 text, data, length, 0) for type 1 only; extra bytes are dropped; a size above the bytes sent keeps the connection open. Stop / SetNakedDataRecvCallBack on an unknown handle -> FALSE / 17. 28 connection cases compared (callbacks: sender, length, SHA-256; connection ended or open) against the native listener on 127.0.0.1. (tools/rest_functions_sdk_capture.py section naked_data, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "The parameter field that would choose the listen address was not found (the SDK uses the LAN address; natively the caller names it, 127.0.0.1 by default); no device sending raw data exists to verify it."
+ },
+ {
+  "name": "NET_DVR_StartServer",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.RegisterServer / register_frame / register_reply",
+  "evidence": "Round 13, fake device connecting to StartServer(127.0.0.1, port, 0) under tools/loopback_netguard.py: one message per connection (LE32 size word, then the rest), at most 1 s (nothing, partial or size 4 -> reset after 1 s); accepted when the size is 32..1 MiB, byte 4 >= 3, byte 5 >= 32, bytes 8..11 = 00 01 00 00 and, from 191 bytes on, the BE32 at 187 fits the bytes after 191; anything else is reset at once. Accepted: the register callback is called and a 60-byte answer sent (size word echoed, 03 20 03, byte 7 | 0x80, 00 01 00 00, bytes 12..15, 00 00 00 03, bytes 20..27, a constant, the BE32 registration ID, a constant), then the connection is reset (the reset can discard the answer on the client: the earlier unexplained resets). The alternating 0 / 1 was the registration ID the SDK assigns. 69 connection cases compared (answer bytes with the SDK's ID, callback or not, connection end) against camera_native_devfam_misc.RegisterServer on 127.0.0.1. StopServer: TRUE; on an unknown handle TRUE with error 12. UDP mode never answered (not reproduced). (tools/rest_functions_sdk_capture.py section register_server, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "TCP mode only (the UDP mode never answered); the meaning of the message fields and of the answer constants is not known; no device using active registration exists to verify it."
+ },
+ {
+  "name": "NET_DVR_StartT1Test",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_t1.T1Test",
+  "evidence": "Request 0x118000 with no tail compared; status 1 (empty or with a body) opens the session and the connection stays open; status 0 / 2 / 13 / closed -> 9 / 2 / 23 / 9; unknown user 47. Native T1Test behind _allow_control. (tools/rest_functions_sdk_capture.py section t1_test, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic data, 2026-11-27)",
+  "blocker": "What the device does during a T1 factory test and any status other than 2 / 3 are not measured; no physical check."
+ },
+ {
+  "name": "NET_DVR_StopBackup",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.BackupJob",
+  "compared_via": "NET_DVR_BackupByTime",
+  "evidence": "StopBackup sends nothing, closes the backup connection, TRUE once then error 12 (6 scenarios, test_rest_functions_sdk_fixtures.json; native BackupJob compared in test_native_rest_functions.py, 2026-11-27, loopback bench)."
+ },
+ {
+  "name": "NET_DVR_StopPanelKey",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x90006, 0-byte tail) compared byte for byte on 1 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_StopRecvNakedDataListen",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.NakedDataListener / naked_frame",
+  "evidence": "Round 12, measured with tools/loopback_netguard.py: the SDK binds its listener to the PC's LAN address (the earlier blocker); the guard moves every bind to 127.0.0.1 and blocks outbound traffic. Any type opens one TCP listener (UDP is ignored); each connection carries one message (LE32 size word, then the rest) and is ended after it: size 0..3 or above 0x2000000 -> ended at once, 4 -> waits then ends without delivery, otherwise the first <size> bytes (size word included) go to the callback (first argument 1, sender IPv4 text, data, length, 0) for type 1 only; extra bytes are dropped; a size above the bytes sent keeps the connection open. Stop / SetNakedDataRecvCallBack on an unknown handle -> FALSE / 17. 28 connection cases compared (callbacks: sender, length, SHA-256; connection ended or open) against the native listener on 127.0.0.1. (tools/rest_functions_sdk_capture.py section naked_data, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "The parameter field that would choose the listen address was not found (the SDK uses the LAN address; natively the caller names it, 127.0.0.1 by default); no device sending raw data exists to verify it."
+ },
+ {
+  "name": "NET_DVR_StopSearchDB",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face.DbSearch.stop",
+  "evidence": "On a handle of InquireFaceDBRecord, SearchFaceDB, InquireSnapDBRecord or SearchSnapDB whose connection is still held: sends nothing, resets the connection, TRUE (before, during and after the progress blocks, also after the device closed), then error 12 on the same handle; the progress call afterwards returns FALSE (the earlier blocker came from handles whose connection the fake device had already dropped). (tools/rest_functions_sdk_capture.py section db_progress, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "The progress call on a stopped handle returned FALSE with error 0, 12 or 17 depending on the other handles in the SDK table; the native object raises without an SDK error code."
+ },
+ {
+  "name": "NET_DVR_StopServer",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc.RegisterServer.stop",
+  "evidence": "Round 13, fake device connecting to StartServer(127.0.0.1, port, 0) under tools/loopback_netguard.py: one message per connection (LE32 size word, then the rest), at most 1 s (nothing, partial or size 4 -> reset after 1 s); accepted when the size is 32..1 MiB, byte 4 >= 3, byte 5 >= 32, bytes 8..11 = 00 01 00 00 and, from 191 bytes on, the BE32 at 187 fits the bytes after 191; anything else is reset at once. Accepted: the register callback is called and a 60-byte answer sent (size word echoed, 03 20 03, byte 7 | 0x80, 00 01 00 00, bytes 12..15, 00 00 00 03, bytes 20..27, a constant, the BE32 registration ID, a constant), then the connection is reset (the reset can discard the answer on the client: the earlier unexplained resets). The alternating 0 / 1 was the registration ID the SDK assigns. 69 connection cases compared (answer bytes with the SDK's ID, callback or not, connection end) against camera_native_devfam_misc.RegisterServer on 127.0.0.1. StopServer: TRUE; on an unknown handle TRUE with error 12. UDP mode never answered (not reproduced). (tools/rest_functions_sdk_capture.py section register_server, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "TCP mode only (the UDP mode never answered); the meaning of the message fields and of the answer constants is not known; no device using active registration exists to verify it."
+ },
+ {
+  "name": "NET_DVR_StopTT1Test",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_t1.T1Test.stop",
+  "evidence": "Sends nothing, closes the T1 connection, TRUE once then error 12 (also on an unknown handle). (tools/rest_functions_sdk_capture.py section t1_test, test_rest_functions_sdk_fixtures.json, loopback bench, synthetic data, 2026-11-27)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_UnLockPanel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x111061, 0-byte tail) compared byte for byte on 1 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_UpdateBlockList",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115007, 508-byte tail) compared byte for byte on 4 synthetic inputs; 30 pointer/length fields must stay zero (picture payloads not serialized) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_UpdateDataBase",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x11501e, 128-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_UpdateFaceDBRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_face",
+  "evidence": "request (wire 0x115019, 284-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_VcalibUpgrade",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.VcalibUpgrade",
+  "evidence": "VcalibUpgrade(user, channel, local file): 0x111163 with no tail (its reply ignored: status 13 / 0 / closed all go on), then 0x30b02 + BE32 channel (0, 1, 0x12345678) compared; status 13 / 0 / 2 / closed -> 23 / 9 / 2 / 9; after the ACK BE32 (size + 4) + the file, compared; device block kind 1 -> GetUpgradeState 1 / progress 100, kinds 0 / 2 / 3 -> 3 / 0, closed -> 4 / 0, none -> 2 / 0; CloseUpgradeHandle TRUE, then the state call -> 12; missing file 35, empty file 39 with nothing sent. Native VcalibUpgrade behind _allow_destructive (18 scenarios). (tools/rest_functions_sdk_capture.py section vcalib_upgrade, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "What the device does with the calibration file is not measured (no physical check); result blocks longer than 64 bytes are not read."
+ },
+ {
+  "name": "NET_DVR_VerifyCalibration",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_vca.verify_calibration / verify_calibration_tail / verify_calibration_result",
+  "evidence": "Prototype (user, command, channel, input, input size, output, output size): the earlier 'pointer bits on the wire' were the channel and the arbitrary write came from the missing output arguments. Input / output size 0 and commands other than 1..3 -> 17. Command 1: 0x100084 + BE32 channel + the floats at input 0 and 4 as WORD thousandths; commands 2 / 3: 0x100085 + BE32 channel + input byte 0 + three zero bytes + the floats at 4..16 as WORD thousandths + the float at 20 as a BE32 thousandths rounded half up. Replies: exactly 8 bytes (command 1, four BE16 thousandths -> four floats) or 4 (commands 2 / 3, a BE32 thousandths made a float first -> one float); shorter -> 6, longer -> 43; status 0 / 2 / 13 / 23 -> 9 / 2 / 23 / 49. 122 cases compared (wire, result, output bytes). The output size is not checked by the SDK (16 bytes go into a 3-byte output); the native side returns the floats. (tools/rest_functions_sdk_capture.py section verify_calibration, test_rest_functions_sdk_fixtures.json, compared in test_native_devfam_replies.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "No calibration-capable device exists to verify it physically."
+ },
+ {
+  "name": "NET_DVR_ZeroTurnOver",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_devfam_misc",
+  "evidence": "request (wire 0x1110c6, 8-byte tail) compared byte for byte on 4 synthetic inputs (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device of this family exists to verify it physically."
+ }
+]

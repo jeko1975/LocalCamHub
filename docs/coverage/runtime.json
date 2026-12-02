@@ -1,0 +1,296 @@
+[
+ {
+  "name": "NET_DVR_Cleanup",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "second Cleanup -> FALSE/3 and SetConnectTime after Cleanup -> 3, as captured (test_runtime_sdk_fixtures.json after_cleanup)",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_EnableRelogon",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "results for (0,0),(1,0),(0,1) equal the capture (setters)",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_GetErrorMsg",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "argument is output-only (measured); known/\"Unknown Error\" partition of 0..1099 and 22 higher ranges equals the capture; texts are own words, vendor texts not copied (fixture stores SHA-256 prefixes only)",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_GetLastError",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "thread-local; codes 7/9/10 (connect fail, close, silence), 17, 47, 3 reproduced as captured (error_routes, invalid_handles)",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_GetLastErrorModelCode",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "signature not established; not called on the SDK",
+  "module": "camera_native_runtime.py",
+  "blocker": "module-level error codes have no native source"
+ },
+ {
+  "name": "NET_DVR_GetLocalIP",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "returns <=16 addresses and bind flag 0 like the SDK; addresses are machine specific and only the shape was captured",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_GetLocalIPv6",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "same shape as GetLocalIP; values machine specific, not compared",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_GetOverlayFontPath",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "not exported in the public header; signature unknown",
+  "module": "camera_native_runtime.py",
+  "blocker": "local OSD font for SDK rendering; no native consumer"
+ },
+ {
+  "name": "NET_DVR_GetSDKAbility",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "12 DWORDs (2048,4096,4096,2048,512x6,0,10) equal the capture",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_GetSDKBuildVersion",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x06010904 equals the capture",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_GetSDKLocalCfg",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "types 0..14,16..22 sizes and default bytes equal the capture; 15 and 23..39 fail with 17 as captured",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_GetSDKLocalConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "512-byte block, earlier error kept, as captured",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_GetSDKState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "21 DWORDs, first = open logins (0/1/0 before, during, after a bench login)",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_GetSDKVersion",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x00060001 equals the capture; 0 after Cleanup",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_Init",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Init/Cleanup lifecycle; calls after Cleanup fail with 3, second Cleanup fails, GetSDKVersion 0 after Cleanup (test_runtime_sdk_fixtures.json after_cleanup)",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_IsSupport",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "exported; CPU/display feature probe not captured (machine specific)",
+  "module": "camera_native_runtime.py",
+  "blocker": "no native need; result depends on the local graphics stack"
+ },
+ {
+  "name": "NET_DVR_LoadAdditionalLib",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "loads vendor components; signature not established",
+  "module": "camera_native_runtime.py",
+  "blocker": "nothing to load in pure Python; no replacement needed beyond not calling it"
+ },
+ {
+  "name": "NET_DVR_LoadAllCom",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "loads vendor components; signature not established",
+  "module": "camera_native_runtime.py",
+  "blocker": "nothing to load in pure Python; no replacement needed beyond not calling it"
+ },
+ {
+  "name": "NET_DVR_ReleaseSDKMemPool",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "vendor memory pool; not called",
+  "module": "camera_native_runtime.py",
+  "blocker": "Python memory is not pooled by the runtime; no equivalent needed"
+ },
+ {
+  "name": "NET_DVR_SetCapturePictureMode",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0/1 accepted, 2 and 99 -> 17, as captured",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_SetConnectTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "every DWORD accepted (0 .. 0xFFFFFFFF) as captured; native sockets clamp the effective value to 0.3..75 s",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_SetDVRMessage",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Windows message-window notification API; not called",
+  "module": "camera_native_runtime.py",
+  "blocker": "legacy HWND callback model; native code uses Python callbacks (SetExceptionCallBack_V30 equivalent)"
+ },
+ {
+  "name": "NET_DVR_SetDevXmlLen",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "signature not established",
+  "module": "camera_native_runtime.py",
+  "blocker": "meaning of the length limit not measured"
+ },
+ {
+  "name": "NET_DVR_SetExceptionCallBack_V30",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "registration result equals the capture (NULL accepted); dispatch implemented and loopback-tested, SDK dispatch timing not measured",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_SetLogPrint",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0/1 accepted as captured",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_SetLogPrintAction",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "signature not established; not called",
+  "module": "camera_native_runtime.py",
+  "blocker": "debug-print routing of the vendor logger"
+ },
+ {
+  "name": "NET_DVR_SetLogToFile",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "levels 0..5 and 99 accepted as on the SDK; file is this project's rotating log (5 MiB x 3), not the SDK file format",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_SetNetworkEnvironment",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0/1 accepted, others -> 17; success keeps an earlier error, as captured",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_SetOverlayFontPath",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "not in the public header; signature unknown",
+  "module": "camera_native_runtime.py",
+  "blocker": "local OSD font for SDK rendering; no native consumer"
+ },
+ {
+  "name": "NET_DVR_SetReconnect",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "every interval accepted as captured; reconnect itself is driven by native callers",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_SetRecvTimeOut",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "every DWORD accepted as captured; effective native value clamped to 1..60 s",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_SetSDKInitCfg",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "values stored before Init; no DLL/crypto library is loaded natively, so paths are not used",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_SetSDKLocalCfg",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "accepts exactly the measured block size for the measured types; effect of each block on the SDK not measured",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_SetSDKLocalConfig",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "accepts a 512-byte block (measured size); effect not measured",
+  "module": "camera_native_runtime.py",
+  "blocker": "no SDK comparison of the effect: local Python semantics only"
+ },
+ {
+  "name": "NET_DVR_SetSDKSecretKey",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "not called; key semantics unknown",
+  "module": "camera_native_runtime.py",
+  "blocker": "secret-key storage of the vendor SDK not established"
+ },
+ {
+  "name": "NET_DVR_SetShowMode",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "display/overlay mode for vendor rendering; not called",
+  "module": "camera_native_runtime.py",
+  "blocker": "no native rendering path"
+ },
+ {
+  "name": "NET_DVR_SetSimAbilityPath",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "not called; signature unknown",
+  "module": "camera_native_runtime.py",
+  "blocker": "simulated ability files are a vendor test feature"
+ },
+ {
+  "name": "NET_DVR_SetValidIP",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "index 0 accepted, 15/16/99 -> 17 on this machine (index must be below the local address count), as captured",
+  "module": "camera_native_runtime.py"
+ },
+ {
+  "name": "NET_DVR_SetValidIPv6",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "same bounds as SetValidIP, as captured",
+  "module": "camera_native_runtime.py"
+ }
+]

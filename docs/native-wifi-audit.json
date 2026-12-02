@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-24",
+  "scope": "private GET-only candidate",
+  "first_sample": "sample-01",
+  "samples": [
+    {
+      "sample": "sample-01",
+      "scan_reply_matches_sdk": true,
+      "selected_profile_fields_match_sdk": true,
+      "status_reply_matches_sdk": true,
+      "workmode_reference_empty_unverified": true,
+      "native_reads": {
+        "scan_ok": true,
+        "profile_ok": true,
+        "status_ok": true,
+        "duplicate_ssid_groups": [
+          2,
+          2,
+          5
+        ],
+        "current_ssid_visible_in_scan": true,
+        "wifi_key_excluded": true,
+        "bssid_available": false,
+        "ap_selection_verified": false
+      }
+    },
+    {
+      "sample": "sample-02",
+      "scan_reply_matches_sdk": true,
+      "selected_profile_fields_match_sdk": true,
+      "status_reply_matches_sdk": true,
+      "workmode_reference_empty_unverified": true,
+      "native_reads": {
+        "scan_ok": true,
+        "profile_ok": true,
+        "status_ok": true,
+        "duplicate_ssid_groups": [
+          2,
+          2
+        ],
+        "current_ssid_visible_in_scan": true,
+        "wifi_key_excluded": true,
+        "bssid_available": false,
+        "ap_selection_verified": false
+      }
+    },
+    {
+      "sample": "sample-03",
+      "scan_reply_matches_sdk": true,
+      "selected_profile_fields_match_sdk": true,
+      "status_reply_matches_sdk": true,
+      "workmode_reference_empty_unverified": true,
+      "native_reads": {
+        "scan_ok": true,
+        "profile_ok": true,
+        "status_ok": true,
+        "duplicate_ssid_groups": [
+          2
+        ],
+        "current_ssid_visible_in_scan": true,
+        "wifi_key_excluded": true,
+        "bssid_available": false,
+        "ap_selection_verified": false
+      }
+    },
+    {
+      "sample": "sample-04",
+      "scan_reply_matches_sdk": true,
+      "selected_profile_fields_match_sdk": true,
+      "status_reply_matches_sdk": true,
+      "workmode_reference_empty_unverified": true,
+      "native_reads": {
+        "scan_ok": true,
+        "profile_ok": true,
+        "status_ok": true,
+        "duplicate_ssid_groups": [],
+        "current_ssid_visible_in_scan": true,
+        "wifi_key_excluded": true,
+        "bssid_available": false,
+        "ap_selection_verified": false
+      }
+    }
+  ],
+  "synthetic_status_error_field_verified": true,
+  "wifi_keys_or_ssids_in_this_audit": false,
+  "network_changes_sent": 0,
+  "roaming_requested": {
+    "default_enabled": false,
+    "configurable_interval": true,
+    "minimum_improvement": true,
+    "cooldown": true
+  },
+  "automatic_roaming_implemented": false,
+  "scheduled_monitoring_implemented": false,
+  "blocking_gap": "Verified camera Wi-Fi APIs provide SSID/channel/strength but no AP BSSID or verified target-AP selection. ONVIF Dot11 status/scan requests rejected on first sample. No blind reconnect or camera reboot.",
+  "network_context": "Owner reports Deco X20/X50 and Ubiquiti managed only by mobile app. No shared controller configured.",
+  "production_sdk_replaced": false,
+  "sources": [
+    "https://open.hikvision.com/hardware/structures/NET_DVR_WIFI_CFG_EX.html",
+    "https://www.tp-link.com/us/support/faq/3480/",
+    "https://help.ui.com/hc/en-us/articles/221321728-Understanding-and-Implementing-Minimum-RSSI"
+  ],
+  "blocked_selector_study": {
+    "all_writes_blocked": true,
+    "channel_parameters": [
+      -1,
+      0,
+      1,
+      6,
+      11
+    ],
+    "wire_commands": [
+      "0x20142"
+    ],
+    "tail_sizes": [
+      240
+    ],
+    "channel_parameter_changes_payload": false
+  }
+}

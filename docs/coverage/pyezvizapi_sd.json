@@ -1,0 +1,34 @@
+[
+ {
+  "name": "NET_DVR_GetFileByTime_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "2026-11-27 bench (tools/sd_improvements_sdk_capture.py, test_sd_improvements_sdk_fixtures.json, 20 download scripts): end block 21 after header alone -> SDK position 100 with a 40-byte file; header + 100 bytes -> 100 with 140 bytes; end without header -> 100 with 0 bytes; close before block 21 -> 200, error 9; unknown block, empty media block, 16-byte control frame skipped; repeated header written twice. camera_native_sd_improvements.StreamReceiver classifies each script (0 mismatches; six deliberate stricter refusals listed in STRICTER). Same 64-byte OPEN tail as production and as pyEzvizApi lan_playback_body (test).",
+  "module": "camera_native_sd_improvements.receive_by_time",
+  "blocker": "Candidate, not wired into production; no physical transfer yet (procedure in docs/integration/pyezvizapi-sd.md)."
+ },
+ {
+  "name": "NET_DVR_GetDownloadPos",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Bench: 0 until block 21, then 100; 200 (error 9) when the connection closes first; the four words in front of IMKH (advertised bytes/seconds/frames, as read by pyEzvizApi PR #420) do not change it (exact, double and seconds-only adverts held 3 s: position stayed 0). TransferReport.end_cause gives the same split: complete/empty_stream/short_stream/end_before_header (SDK 100) vs connection_lost (SDK 200).",
+  "module": "camera_native_sd_improvements.TransferReport",
+  "blocker": "Client-side report; the SDK sends no request for it."
+ },
+ {
+  "name": "NET_DVR_FindNextFile_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Bench (9 search scripts): the SDK passes duplicate, reversed and out-of-range records through unchanged, tolerates a record-count mismatch and records without block 25, returns 1001 for 25+26 only, 1004 after a close before 26, and FindFile_V30 fails with error 9 on ACK status 0. SearchReceiver (production rules of camera_native.Session.files) agrees except three deliberate stricter refusals (SEARCH_STRICTER); catalog_anomalies counts what the SDK passes through.",
+  "module": "camera_native_sd_improvements.SearchReceiver",
+  "blocker": "Candidate diagnostic only."
+ },
+ {
+  "name": "NET_DVR_Logout",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Bench: NET_DVR_Logout returns TRUE for reply status 1, 0, 2, 151 and for a closed connection, sending one 0x10100. close_releasing records acknowledged/refused/no_reply as a diagnostic (pyEzvizApi sd_session.py@57be4a4f requires status 1: stricter than the SDK, not adopted as a failure) and also sends the logout after a cancellation, which camera_native.Session.close skips (loopback test).",
+  "module": "camera_native_sd_improvements.close_releasing",
+  "blocker": "Production fix proposed as a diff (camera_native.Session.close), not applied."
+ }
+]

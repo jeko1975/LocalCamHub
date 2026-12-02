@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-26",
+  "SDK_command": 1040,
+  "wire_GET": "0x110040",
+  "matches": [
+    {
+      "family": "C6N",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 116,
+      "normalized_field_extents_equal": 81,
+      "independent_wire_SDK_field_extents_equal": 81,
+      "independent_flags_equal": 16,
+      "reserved_ranges_equal": 5,
+      "report_sha256": "e1aec18ba5dee5bf11f77e01f6a13965249bce3d105ed1ea79a8f8975ce1dbfd"
+    },
+    {
+      "family": "H8c",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 116,
+      "normalized_field_extents_equal": 81,
+      "independent_wire_SDK_field_extents_equal": 81,
+      "independent_flags_equal": 16,
+      "reserved_ranges_equal": 5,
+      "report_sha256": "b9f63f1644f5e0d2722d5c67af018585307a0c26198bf642bc045a2f0fa4809f"
+    },
+    {
+      "family": "C90",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 116,
+      "normalized_field_extents_equal": 81,
+      "independent_wire_SDK_field_extents_equal": 81,
+      "independent_flags_equal": 16,
+      "reserved_ranges_equal": 5,
+      "report_sha256": "06503abce30a85697da48a646f3bd19e852f1c32436896361fcd505684ace59e"
+    }
+  ],
+  "scope": "Read-only default-first-channel comparison of four28-byte records plus sizeDWORD",
+  "second_record_reserved_not_an_active_stream_claim": true,
+  "explicit_second_lens_verified": false,
+  "hardware_codec_effects_or_media_continuity_verified": false,
+  "physical_writes_capture_sound_or_media_transfers": 0,
+  "private_values_retained": false,
+  "full_function_contract_verified": false,
+  "production_or_HTTP_worker_selection_changed": false,
+  "limits": [
+    "One installed sample per family, not all firmware/channel/error modes",
+    "GET-normalized bytes must not be used as a SET payload",
+    "Configured codec values do not prove hardware, encoding effects or SD video completeness"
+  ]
+}

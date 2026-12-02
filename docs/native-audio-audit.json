@@ -1,0 +1,142 @@
+{
+  "status": "private_codec_and_send_only_candidate_disabled_by_default",
+  "reference_sdk": "HCNetSDK V6.1.9.4 build20220412 Windows x64",
+  "reference_dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+  "verification_date": "2026-10-24",
+  "production_gate": "SDK retained; no production controller, HTTP route or worker opt-in changed.",
+  "implemented": [
+    "G.711 mu-law PCM16 little-endian encoding and decoding",
+    "G.711 A-law PCM16 little-endian encoding and decoding",
+    "Strict measured Windows x64 frame sizes: 640 PCM bytes and 320 G.711 bytes",
+    "Bounded incremental framing with explicit truncation errors and abort cleanup",
+    "Read current camera audio compression without fallback defaults",
+    "Private disabled-by-default send-only G.711 forwarding candidate: start, exact 160-byte packets and TCP close",
+    "Strict G.711 8 kHz preflight, 60-second upper deadline, no retries after uncertainty and deterministic cleanup"
+  ],
+  "reference_comparison": {
+    "reference_sdk": "HCNetSDK V6.1.9.4 build20220412 Windows x64",
+    "synthetic_only": true,
+    "network_calls": 0,
+    "audio_output_calls": 0,
+    "encoder_handle_null": true,
+    "decoder_handle_null": true,
+    "pcm_frame_bytes": 640,
+    "results": [
+      {
+        "law": "mulaw",
+        "encode_values": 65536,
+        "encode_mismatches": 0,
+        "first_differences": [],
+        "encode_sha256": "90c29de505fb68e766118303bd552a16005dcf810873698bee1d8f3b247ce28c",
+        "decode_values": 256,
+        "decode_matches": true,
+        "decode_processed": 256,
+        "decode_bytes": 512,
+        "decode_sha256": "3dab54339e520bb2c924826e3b72a917a2b612e9fd12fc867500f1d983a75827"
+      },
+      {
+        "law": "alaw",
+        "encode_values": 65536,
+        "encode_mismatches": 0,
+        "first_differences": [],
+        "encode_sha256": "38488f6fd710f4686360edc4d38639f96c491595ef93f8eb8d62d5e07ca6ce7b",
+        "decode_values": 256,
+        "decode_matches": true,
+        "decode_processed": 256,
+        "decode_bytes": 512,
+        "decode_sha256": "e04788d110e58ff8c70c93b8480190d973e3b67876b6119abbaec766cc75c174"
+      }
+    ],
+    "release_encoder": true,
+    "release_decoder": true
+  },
+  "tests": {
+    "isolated_synthetic_cases": 29,
+    "codec_cases": 15,
+    "voice_cases": 14,
+    "requires_sdk": false,
+    "requires_camera": false
+  },
+  "important_reference_differences": [
+    "The measured Windows x64 codec input frame is 640 bytes, unlike the 320-byte legacy Windows 32-bit declaration.",
+    "This reference DLL returns NULL codec handles with error 0; encoding, decoding and release still succeed. Do not turn that observation into a cross-version handle contract.",
+    "Negative mu-law magnitude uses ones complement. The generic abs(sample) formula differs at 127 quantization boundaries; exhaustive comparison verified the candidate correction.",
+    "On the first camera, blocking GetCurrentAudioCompress transport caused the SDK to return TRUE with default G722/16k values. A successful native GET reported AAC/16k and matched the actual reference read. The candidate rejects failed/unconfirmed GETs instead of presenting a fabricated format as a measured value."
+  ],
+  "limitations": [
+    "Send-only start/data/close was compared against a completely synthetic SDK loopback device, not an actual speaker or physical voice acknowledgement.",
+    "The first owner camera reports AAC/16k: native G.711 forwarding is explicitly rejected for this configuration. AAC encoding/decoding remains missing.",
+    "No receive/callback, sound-card, microphone, speaker, browser talk, resampling or pacing implementation.",
+    "No production integration or HTTP/worker enable path. Private Python transmission gate defaults off.",
+    "G.722, G.726, AAC and remaining codecs are unimplemented by these modules.",
+    "No full C ABI or entire SDK API contract equivalence claimed. SDK remains in production.",
+    "A future physical voice test needs separate coordination/authorization for audible output, beginning with the first owner camera. None was performed here."
+  ],
+  "sources": [
+    "https://open.hikvision.com/hardware/v2/%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89/NET_DVR_EncodeG711Frame.html",
+    "https://open.hikvision.com/hardware/v2/%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89/NET_DVR_EncodeG711Frame_Linux.html",
+    "https://open.hikvision.com/hardware/structures/NET_DVR_COMPRESSION_AUDIO.html",
+    "https://open.hikvision.com/hardware/definitions/NET_DVR_GetCurrentAudioCompress.html",
+    "https://open.hikvision.com/hardware/v2/%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89/NET_DVR_StartVoiceCom_MR_V30.html",
+    "https://open.hikvision.com/hardware/v2/%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89/NET_DVR_VoiceComSendData.html",
+    "https://open.hikvision.com/hardware/v2/%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89/NET_DVR_StopVoiceCom.html"
+  ],
+  "first_camera_compression_read": {
+    "sample": "first_owner_camera",
+    "native_get": true,
+    "reference_fields_match": true,
+    "codec_code": 7,
+    "sample_rate_code": 1,
+    "candidate_send_supported": false,
+    "writes": 0,
+    "audio_start": 0,
+    "audio_data_sent": 0,
+    "camera_streams_opened": 0,
+    "codec": "AAC",
+    "sample_rate_hz": 16000,
+    "all_selected_fields_match_sdk": true
+  },
+  "send_only_loopback_reference": {
+    "synthetic_device_only": true,
+    "physical_camera_login": false,
+    "laws": [
+      "mulaw",
+      "alaw"
+    ],
+    "voice_channels": [
+      1,
+      2
+    ],
+    "start_requests_compared": 4,
+    "encoded_160_byte_packets_compared": 12,
+    "stop_connection_closures_observed": 4,
+    "stop_socket_result": "Windows connection reset 10054; no extra application packet observed",
+    "real_audio_commands_forwarded": 0,
+    "request_start_command": "0x111030",
+    "request_start_tail": "network-order uint32 voice channel minus one",
+    "audio_data_prefix": "network-order uint32 one",
+    "compression_get_command": "0x110044",
+    "compression_get_tail": "network-order uint32 voice channel minus one, byte one, 31 zero bytes",
+    "receive_callback_implemented": false
+  },
+  "sdk_api_evidence": {
+    "NET_DVR_InitG711Encoder": "Measured reference frame size; local candidate initializes immutable codec/framing state. No cross-version handle/C ABI equivalence.",
+    "NET_DVR_EncodeG711Frame": "Both laws: all 65,536 PCM16 inputs matched the x64 reference, plus strict x64 frame conversion.",
+    "NET_DVR_ReleaseG711Encoder": "Reference NULL-handle release succeeded; local candidate cleanup is deterministic, no C resource contract equivalence.",
+    "NET_DVR_InitG711Decoder": "Measured reference initialization; local candidate decode is stateless. No cross-version handle/C ABI equivalence.",
+    "NET_DVR_DecodeG711Frame": "All 256 codewords per law matched x64 reference PCM16 output.",
+    "NET_DVR_ReleaseG711Decoder": "Reference NULL-handle release succeeded; local candidate cleanup is deterministic, no C resource contract equivalence.",
+    "NET_DVR_GetCurrentAudioCompress": "Private native GET on first camera matched selected fields of the genuine SDK response; failed GET never fabricates defaults.",
+    "NET_DVR_StartVoiceCom_MR_V30": "Private disabled-by-default G.711 send-only candidate: 4 blocked start requests matched 2 laws/2 channels against a synthetic SDK device. No actual speaker test or receive callback.",
+    "NET_DVR_VoiceComSendData": "12 synthetic valid 160-byte G.711 SDK packets matched prefix and payload. No actual camera send, pacing or receive support.",
+    "NET_DVR_StopVoiceCom": "4 synthetic SDK session stops caused connection reset 10054 without an additional application packet. Native candidate closes its bounded socket; exact TCP close mode and full SDK stop/error contract equivalence are not claimed."
+  },
+  "deadline_contract": "Operation-enforced deadline, at most 60 seconds. No background auto-close timer: caller must exit/close its context even when inactive. Send-only Wire idle limit equals the selected duration, avoiding the default 8-second read-idle failure.",
+  "review_followup_20261024": {
+    "fixed": "Send-only stream expired after default 8-second Wire read-idle despite successful sends.",
+    "native_core_changed": false,
+    "real_wire_regression": "Real Wire.check/send/close with fake socket and patched clock: sends stay active from t+1 through t+29; t+30 rejects data and closes.",
+    "response_validation": "Compression GET rejects nonzero returned word; START requires empty positive acknowledgement with checksum word one and returned word zero.",
+    "physical_camera_operations": 0
+  }
+}

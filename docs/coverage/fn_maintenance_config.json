@@ -1,0 +1,636 @@
+[
+ {
+  "name": "NET_DVR_FindDVRLog",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "request tails and local refusals equal the SDK for 188 synthetic argument sets (modes, types, Gregorian/24:00 time checks, start<=stop, bOnlySmart -> 0x111001, V50 condition bytes) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FindDVRLog_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "request tails and local refusals equal the SDK for 188 synthetic argument sets (modes, types, Gregorian/24:00 time checks, start<=stop, bOnlySmart -> 0x111001, V50 condition bytes) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FindDVRLog_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "request tails and local refusals equal the SDK for 188 synthetic argument sets (modes, types, Gregorian/24:00 time checks, start<=stop, bOnlySmart -> 0x111001, V50 condition bytes) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FindNextLog",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "NET_DVR_LOG/_V30/_V50 outputs equal the SDK (sha256) for 18 random entries; end codes 1001/1003 and status 13/0/2 -> 23/9/2 as measured; 1002 is never returned (synchronous read) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FindNextLog_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "NET_DVR_LOG/_V30/_V50 outputs equal the SDK (sha256) for 18 random entries; end codes 1001/1003 and status 13/0/2 -> 23/9/2 as measured; 1002 is never returned (synchronous read) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FindNextLog_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "NET_DVR_LOG/_V30/_V50 outputs equal the SDK (sha256) for 18 random entries; end codes 1001/1003 and status 13/0/2 -> 23/9/2 as measured; 1002 is never returned (synchronous read) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FindLogClose",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "handle lifecycle as measured: after close the next call fails; native LogSearch.close (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FindLogClose_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_logs",
+  "evidence": "handle lifecycle as measured: after close the next call fails; native LogSearch.close (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetConfigFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "request 0x20a00; reply body copied as measured (43 when the buffer is smaller, status 0/2/3/13 -> 9/2/1/23, closed -> 9, missing folder -> 34) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetConfigFile_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "request 0x20a00; reply body copied as measured (43 when the buffer is smaller, status 0/2/3/13 -> 9/2/1/23, closed -> 9, missing folder -> 34) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetConfigFile_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "request 0x20a00; reply body copied as measured (43 when the buffer is smaller, status 0/2/3/13 -> 9/2/1/23, closed -> 9, missing folder -> 34) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetConfigFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "request 0x20a01 + BE32 length immediately followed by the file bytes (stream sha256 equal), ACK -> TRUE, status 13 -> 23, length 0 -> 17; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetConfigFile_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "request 0x20a01 + BE32 length immediately followed by the file bytes (stream sha256 equal), ACK -> TRUE, status 13 -> 23, length 0 -> 17; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_AdapterUpgrade",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "0x111163 then 0x30b01, stream BE32(len+4)+file equal (sha256), end-block kind 1 -> state 1/100, others -> 3; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_Upgrade",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_fn_files",
+  "evidence": "type 1 = adapter form (compared); type 0: 0x113028 + 0x11124c compared, legacy fallback on status 13 (0x111163 + 0x30b00, compared); types 2..5 -> 17 (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the newer form after an acknowledged 0x11124c (0x11124d + stream) is not measured: native refuses before sending the file"
+ },
+ {
+  "name": "NET_DVR_Upgrade_V40",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_fn_files",
+  "evidence": "type 1 = adapter form (compared); type 0: 0x113028 + 0x11124c compared, legacy fallback on status 13 (0x111163 + 0x30b00, compared); types 2..5 -> 17 (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the newer form after an acknowledged 0x11124c (0x11124d + stream) is not measured: native refuses before sending the file"
+ },
+ {
+  "name": "NET_DVR_GetUpgradeState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "states 2/0 while running, 1/100 after end block kind 1, 3 otherwise; step 0/sub 0 on the legacy form, as measured (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetUpgradeProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "states 2/0 while running, 1/100 after end block kind 1, 3 otherwise; step 0/sub 0 on the legacy form, as measured (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetUpgradeStep",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "states 2/0 while running, 1/100 after end block kind 1, 3 otherwise; step 0/sub 0 on the legacy form, as measured (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_CloseUpgradeHandle",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_files",
+  "evidence": "no wire traffic on close (measured); the native upgrade holds no handle after it returns (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_UploadFile_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "request command and tail form equal for 30 upload types (name36/name64/size/input forms); stream BE32 length + file and end-block states compared for type 3; other types refused before sending data (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetUploadState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "states (2, 99) after the data, (1, 100) after end block kind 1, (3, 99) otherwise, as measured for type 3 (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_UploadClose",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_files",
+  "evidence": "no wire traffic on close (measured) (test_fn_maintenance_sdk_fixtures.json); SDK measured: first call TRUE (error 0), second FALSE with 12, bad handle FALSE with 12, nothing sent to the device after the start and the connection not closed by the SDK within 5 s of the call (case stop_contracts, test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the native transfer runs to completion in one call and holds no handle afterwards, so there is no native handle on which to compare the stop/close contract (kept client_side_python_equivalent)"
+ },
+ {
+  "name": "NET_DVR_StartDownload",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "request of 37 types and the data flow equal the SDK: start reply BE32 total (4..512-byte body, 1024 -> 43, status 13 -> 23, 0 -> 9), type-20 data appended, end 21/22/25, 23/24/26 ignored, others -> 4, close -> 3, file bytes equal; replayed on every type: type 23 refused (the SDK wrote no data), 25/26/29 reset progress on end 22; empty start reply refused (the SDK crashes on data after it) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetDownloadState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "state and progress = received*100//total (not capped) after every scripted stream equal the SDK; bad handle -> 12 (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StopDownload",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_files",
+  "evidence": "no wire traffic on stop (only the start request was recorded); the native download closes its connection when it returns (test_fn_maintenance_sdk_fixtures.json); SDK measured: first call TRUE (error 0), second FALSE with 12, bad handle FALSE with 12, nothing sent to the device after the start and the connection not closed by the SDK within 5 s of the call (case stop_contracts, test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the native transfer runs to completion in one call and holds no handle afterwards, so there is no native handle on which to compare the stop/close contract (kept client_side_python_equivalent)"
+ },
+ {
+  "name": "NET_DVR_DownloadControl",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_files",
+  "evidence": "local contract on a StartDownload handle: kind 1 (speed limit) TRUE for input lengths 2/4/8 without wire traffic, kinds 0 and 2..11 and 0xFFFFFFFF -> 12, bad handle -> 12; a NULL output buffer crashed the SDK; the native download sends no speed limit either (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetDownloadStateInfo",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_fn_files",
+  "evidence": "local argument checks only (StartDownloadFile: 17 for every structure tried) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "on StartDownload handles FALSE with error 0 for every dwSize 0..2096 (step 4), with the data flow open and after device blocks of kind 0..63 with two 64-byte payloads; 12 on StartDownloadFile handles and on GetFileByTime/_V40 and GetFileByName handles; no TRUE form found. EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation Round 18 (2026-12-01, section download_state_info, test_native_files_closing.py): the exact-buffer lever does not open it. With output buffers ending on a guard page (dwSize 4..260 step 4, 512..4096) at five moments of an active type-1 transfer (progress 2 -> 100, state 2 then 1): never a read or write past the structure, always FALSE with error 0; with dwSize 140 only, the SDK zeroes exactly those 140 bytes (dwSize included, also in a 1024-byte buffer) and still returns FALSE / 0, the same on all 37 StartDownload types; after StopDownload and on an unknown handle FALSE / 12 with nothing written. The structure is 140 bytes but its content was never filled: still no TRUE form, no honest native result."
+ },
+ {
+  "name": "NET_DVR_StartDownloadFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "416-byte structure: LE32 dwSize = 416 (0/4/412/415/417/420/1024 -> 17), byte 4 mode, byte 5 = 1 (0/2 -> 17), byte 6 file number, byte 7 extra, NUL-terminated path at 8 (found through the ISAPI login mode: a 0x01-filled 416-byte structure answered 35 instead of 17, then one-byte perturbation; mapped on the private login); modes 1 (local file) and 2 accepted, others -> 17; mode 1 with an empty path or a missing folder -> 35; request 0x11124a + BE32 file number (10 number/extra pairs); start reply status 1 with a 0..32-byte body (33/36/64 -> 43), total = BE32 at body offset 28 (zero-padded), header-only 0 -> 9, 2 -> 2, 3 -> 1, 13 -> 23, 23 -> 49, close -> 9; flow: kind-20 blocks appended, kind 5 -> success (nothing after it written), close -> 3, any other kind (11 kinds, before or after data) stops the writing with the state left at 2; file bytes, state and progress equal on 61 scripted streams (start_download_file / FileTransfer) (case file_transfer) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "mode 2 (no local file) is accepted by the SDK but where it puts the data was not found: refused natively; a block of another kind ends the native run (the SDK keeps waiting)"
+ },
+ {
+  "name": "NET_DVR_GetDownloadFileProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "GetDownloadFileProgress(handle) returns the value: ((received * 100) mod 2**32) // total as a signed LONG, 0 when total is 0; equal on 61 scripted streams, 9 totals (0, 1, 3, 1000, 2048, 2049, 4096, 2**31, 2**32-1) and 46/42/25 MB transfers (wrap 6, no wrap 83, signed -1778384896); after StopDownloadFile or a bad handle -1 with error 12 (case file_transfer) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetDownloadFileState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "GetDownloadFileState(handle) returns 2 while running, 1 after kind 5, 3 after a closed connection; -1 with error 12 after stop or on a bad handle; equal on 61 scripted streams (case file_transfer) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StopDownloadFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "SDK measured: first call TRUE (error 0), second FALSE with 12, bad handle FALSE with 12, nothing sent to the device after the start and the connection not closed by the SDK within 5 s of the call; FileTransfer.stop gives the same results (TRUE, then FALSE 12; progress/state -1 with 12 afterwards) and sends nothing (it closes its connection at once) (case stop_contracts, test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetUploadResult",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "GetUploadResult(handle, out, size) on a type-3 UploadFile_V40 handle, sizes 0..1096 and 4096: 384 and 652 -> TRUE, buffer zeroed; other sizes >= 500 -> TRUE, 240 zero bytes; below 500 -> 17; same after end block 1, 2 or none (upload_result) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the content was always zero on the bench: what device data fills it is unknown; sizes above 1096 other than 4096 are refused as unmeasured"
+ },
+ {
+  "name": "NET_DVR_UploadFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "legacy UploadFile(lUserID, dwType, sFileName), types 0..63 with four file contents: the result depends on the type only; type 25 sends 0x11619f without a tail and without reading the file, streams nothing; GetUploadState 2/0, after end block 1 -> 1/0, block 2 -> 3/0; status 13 -> 23, 0 -> 9, close -> 9; 26 types -> 35, the others -> 17 locally (legacy_upload behind _allow_destructive) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "what type 25 uploads on a real device is unknown (no data is sent); end-block kinds other than 1 and 2 refused as unmeasured"
+ },
+ {
+  "name": "NET_DVR_UploadSend",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "UploadSend(handle, NET_DVR_SEND_PARAM_IN*, out): data = QWORD pointer at 0, length = DWORD at 8 (fields 12..127 without effect, 29 perturbations); on the upload connection BE32 length + data per call, before the file stream, equal the SDK for 27 UploadFile_V40 types, lengths 0/1/100/1000 and two calls (upload_send_frame, upload_with_sends behind _allow_destructive) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "type 25 -> 12, types 43/46 stream another form (refused natively); the order relative to the file stream was measured with UploadSend issued right after the start"
+ },
+ {
+  "name": "NET_DVR_StartUploadFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "416-byte structure: LE32 dwSize = 416 (0/4/412/415/417/420/1024 -> 17), byte 4 mode, byte 5 = 1 (0/2 -> 17), byte 6 file number, byte 7 extra, NUL-terminated path at 8 (found through the ISAPI login mode: a 0x01-filled 416-byte structure answered 35 instead of 17, then one-byte perturbation; mapped on the private login); only mode 1 accepted; an empty path, missing folder or missing file -> 35; request 0x111249 + 36-byte tail (BE32 number, extra byte, 0, the file bytes 22..23 / 24..27 read LE written BE16/BE32 with zeros past the end of the file, 20 zeros, BE32 size) equal for 11 contents x 3 number/extra pairs; start reply must be the bodyless status 1 (bodies 1/4/32 -> 43, 0 -> 9, 2 -> 2, 3 -> 1, 13 -> 23, 23 -> 49, close -> 9); device-driven flow: each kind-3 block (payload 0/4/8/16 bytes, ignored) -> BE32 (4 + n) + the next n <= 1024 bytes, an empty file one 4-byte chunk, nothing once sent; kind 5 -> success, 4 -> failed, close -> failed, other kinds (6 tried) stall the SDK with state 2; chunks, stream bytes and final values equal on 18 flows (start_upload_file behind _allow_destructive) (case file_transfer) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "what the file number selects on a real device is unknown (the tail carries the WAVE channels/sample rate, as StartUploadAudio); blocks outside the measured flow end the native run"
+ },
+ {
+  "name": "NET_DVR_GetUploadFileProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "GetUploadFileProgress(handle) returns ((sent * 100) mod 2**32) // size (0 for an empty file); equal on 18 flows and a 45,000,000-byte upload (43,000 chunks -> 2, not 97); -1 with error 12 after stop or on a bad handle (case file_transfer) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetUploadFileState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "GetUploadFileState(handle) returns 2 while running, 1 after kind 5, 3 after kind 4 or a closed connection, 2 after an unmeasured kind; -1 with error 12 after stop or on a bad handle; equal on 18 flows (case file_transfer) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StopUploadFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "SDK measured: first call TRUE (error 0), second FALSE with 12, bad handle FALSE with 12, nothing sent to the device after the start and the connection not closed by the SDK within 5 s of the call; FileTransfer.stop gives the same results (TRUE, then FALSE 12; progress/state -1 with 12 afterwards) and sends nothing (it closes its connection at once) (case stop_contracts, test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_CloseUploadHandle",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_upload.PicUpload.close_upload_handle",
+  "evidence": "CloseUploadHandle closes PicUpload handles (the family it belongs to; StartUploadFile, UploadFile_V40, legacy UploadFile and StartDownload handles -> 12, rounds 1-9). Round 18: on a PicUpload handle in every phase (waiting for the answer to the data, after a status-1 or status-0 answer, after the device closed, right after the open) the SDK returns TRUE, sends nothing and resets the upload connection; afterwards the handle is gone: a second close -> 12, GetPicUploadState / Progress -> -1 / 12, UploadClose -> 12; the SDK also resets the connection itself right after the answer to the data. Native PicUpload.close_upload_handle replayed on a socket pair per phase: same results, same errors, same connection end (reset, before or after the close). (tools/rest_functions_sdk_capture.py section close_upload_handle, test_rest_functions_sdk_fixtures.json, compared in test_native_files_closing.py, loopback bench, synthetic data, 2026-12-01)",
+  "blocker": "Only PicUpload handles are closed by it (as in the SDK); no device verified it physically."
+ },
+ {
+  "name": "NET_DVR_Upgrade_V50",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_fn_files",
+  "evidence": "dwUpgradeType LE32 at 0, file name pointer at 8; types 0/1 send the Upgrade_V40 sequences and stream (compared), type >= 2 and NULL -> 17; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "newer form after an acknowledged 0x11124c (0x11124d): only the first 1024-byte chunk (BE32 1028 + file[40:1064]) was seen, then the SDK stopped (state 2/0), also with a synthetic digicap.dav file and with any second device block of kind 0..63 (exploration run); refused natively before 0x11124d"
+ },
+ {
+  "name": "NET_DVR_StopUpgrade",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_fn_files",
+  "evidence": "local checks only (StopUpgrade: 17 for every value) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "StopUpgrade(lUserID, struct*) needs dwSize 56 (else 17; a zero DWORD at 4 is sent too: the 17 once recorded for it was the previous call's), then sends 0x1119cb (tail rebuilt by stop_upgrade_tail: BE32 56, DWORDs 4/8 as BE32, bytes 12..55 as given); no reply made it TRUE: ACK -> 12, any body (4 bytes..1 MB) -> 43, header-only statuses map to errors (table in the fixture, e.g. 0->9, 2->2, 3->1, 13->23, 23->49); NULL crashed the SDK; after a successful StartUpgrade on the same login the result is the same; with the ACK it returns FALSE and sets error 12, any body (with any returned word) -> 43; tunnel-shaped bodies (descriptor LE/BE, ResponseStatus XML), an echo of the 56-byte structure and progress words -> 43; ACK followed by an end block or by closing the connection -> 12; round 6: sent while the StartUpgrade connection was still open: ACK -> 17, body -> 43, 13 -> 23, nothing arrived on the StartUpgrade connection; round 7, ISAPI login mode (byLoginMode 1, loopback HTTP fake: sessionLogin/capabilities + sessionLogin with a sessionID): StopUpgrade answers 189 without any request; round 8 (2026-11-28), ISAPI login again: StopUpgrade(lUserID, 56-byte structure) answers 189 without any HTTP request; round 9 (2026-11-30): no StartUpgrade handle exists on the ISAPI login (StartUpgrade sends the private 0x1119cb frame to the HTTP port and fails with 9), so StopUpgrade cannot be tried on one. EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation Round 18 (2026-12-01, section stop_upgrade_transfer, test_native_files_closing.py): sent while an Upgrade_V40 type-1 transfer of a synthetic 8 MiB file is in progress (the fake device reading it slowly), it goes out on its own connection with the usual tail (DWORD at 4 = 0 or 1) and returns FALSE with ACK -> 12, no reply -> 10, 0 -> 9, 13 -> 23 (the last error primed to 17 before); the transfer goes on untouched (state 2, bytes still flowing) - CloseUpgradeHandle is what stops it, resetting the transfer connection. Still no TRUE form."
+ },
+ {
+  "name": "NET_DVR_StartUpgrade",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_files",
+  "evidence": "StartUpgrade(lUserID, struct*, out, len): only dwSize 56 accepted (0..4096 scanned, others 6; NULL 17); request 0x1119cb, 56-byte tail (BE32 56, DWORDs at 4 and 8 as BE32, 44 zeros) equal the SDK on zero/0xFF/random structures; replies status 1 (with or without body) -> handle, 13 -> 23, 0 -> 9, 2 -> 2, 23 -> 49, close -> 9; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the meaning of the two DWORDs and of the returned handle is unknown (GetUpgradeState on it -> 12); a block after the ACK crashed the SDK"
+ },
+ {
+  "name": "NET_DVR_GetDVRWorkState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "request 0x40000; NET_DVR_WORKSTATE view of the 796-byte reply equal on 3 random + all-0xFF bodies (generated map) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetUpnpNatState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "request 0x11610d; 12-port view (BE words, dotted IPv4, IPv6 text) equal on random bodies; reserved bytes untouched as by the SDK (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetRtspConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "request 0x20c02 (dwCommand not sent); 60-byte reply with BE32 size word, view equal on random bodies (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetRtspConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x20c03 tail equal for 3 random structures; dwSize != 60 or length < 60 -> 17; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetVideoEffect",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x30007 + BE32 channel; 4-byte reply mapped to 1..10 equal for all 256 byte values (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetVideoEffect",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x30008 tail equal for values 0..299, 0xFFFF, 0xFFFFFFFF and 4 position sets; behind _allow_write (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_CustomConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x215000 tail (BE32 command + input) equal; reply body copied (43 when too small, 13 -> 23, 0 -> 9); behind _allow_write (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StartManualRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x11601c/0x11601d tails equal (stream id, channel, record type; dwSize sent as given; reserved bytes not sent, perturbation checked); behind _allow_write (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StopManualRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x11601c/0x11601d tails equal (stream id, channel, record type; dwSize sent as given; reserved bytes not sent, perturbation checked); behind _allow_write (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StartEmailTest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x111081; progress = kind of the last complete 8-byte block, 400 after close, status 13/0 -> 23/9, as measured on 12 reply scripts (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetEmailTestProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x111081; progress = kind of the last complete 8-byte block, 400 after close, status 13/0 -> 23/9, as measured on 12 reply scripts (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StopEmailTest",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_device",
+  "evidence": "no request is sent on stop (measured); native closes the connection (test_fn_maintenance_sdk_fixtures.json); SDK measured: first call TRUE (error 0), second FALSE with 12, bad handle FALSE with 12, nothing sent to the device after the start and the connection not closed by the SDK within 5 s of the call (case stop_contracts, test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the native transfer runs to completion in one call and holds no handle afterwards, so there is no native handle on which to compare the stop/close contract (kept client_side_python_equivalent)"
+ },
+ {
+  "name": "NET_DVR_StopNetworkFlowTest",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_device",
+  "evidence": "no request is sent on stop (measured); native closes the connection (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StartNetworkFlowTest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "0x111145 tail equal (dwSize always 20, reserved not sent); NET_DVR_FLOW_INFO per block equal for 6 scripts; NULL parameter -> 17 (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StartGetDevState",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "poll 0x111070 every dwTimeout ms; reply body (<= 2048 bytes, zero-padded) -> NET_DVR_WORKSTATE_V40 (490,264 bytes) by a byte map with zero unmapped bytes, checked on zero/0xFF/random bodies and on 0/4/300/564/568/572-byte bodies; status 13 or close -> NULL; larger bodies refused (11,704 gave another structure, 11,712 NULL) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_StopGetDevState",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_device",
+  "evidence": "stops the poll thread; no wire traffic on stop (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetSadpInfoList",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "request 0x1110e6; NET_DVR_SADP_INFO_LIST (dwSize 244,748, LE16 count, 256 x 956-byte entries) from the 256-byte wire entries by a byte map with zero unmapped bytes (IPv4/IPv6 texts, swapped words, strings), checked on zero/0xFF/random entries and two entries; more than 256 entries refused (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "raw layer-2 SADP discovery (multicast) is not part of this function and is not available on the Windows server"
+ },
+ {
+  "name": "NET_DVR_UpdateSadpInfo",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "request 0x1110e7 tail (360 bytes) equal the SDK: base64 of the credential C string (first 12 bytes) at 0..127, NET_DVR_SADP_INFO map with zero unmapped bytes checked on random/0xFF bodies and 10 credential lengths; only the positive ACK accepted; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "device replies other than the positive ACK not measured (refused as uncertain)"
+ },
+ {
+  "name": "NET_DVR_GetDeviceStatus",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "dwCommand 1618: request 0x1119b1; 140-byte reply (first BE32 140) -> 140-byte output by the generated view; bytes 48:52 = (float)BE32 / 1000.0f LE, equal on random and 0xFF bodies (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "other dwCommand values answered 17 without a request; the lpStatusList words were not recorded"
+ },
+ {
+  "name": "NET_DVR_CommandDevice",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_runtime",
+  "evidence": "round 11 ter (2026-12-01), last error primed before every call: the SDK returns FALSE and leaves the last error unchanged (12 stays 12, 17 stays 17, 3 after Cleanup) for every dwCommand 0..65535 (in 1024 / out 4096 bytes, also 0/0, 4/4, 1024/65536), any user id (valid, -1, unknown, no login), NULL buffers, with and without the ISAPI login bit (byte 102 | 0x10); nothing is sent and buffers placed right before a guard page are never read or written. The earlier \"error 0 / 17 / 43\" results were last errors left by previous calls. RuntimeExtras.command_device() returns FALSE with the last error unchanged and sends nothing (case device_controls, rows uid_bad, uid_unknown, null_buffers, primed_17, scan_0_65535). Earlier rounds: full dwCommand scan 0..65535 (lUserID, dwCommand, in 1024 bytes, out 4096): every call 12 (order error) or 17 without any request; with login-info byte 102 bit 0x10 set (ISAPI capability) every dwCommand/length tried -> 43 without a request: accepted form not found; with the bit and a 65,536-byte output every dwCommand 0..65535 -> FALSE with error 0 (43 with a small output and input), still no request; fifth pass: ISAPI request lines and XML as input with dwCommand 0/1/2/3/100/1000, for every bit of login bytes 100..105 on top of the ISAPI bit: FALSE with error 0, no request; round 6: with the alarm channel armed (ISAPI bit), on the user id and on the alarm handle, dwCommand 0/1/2/3/100: FALSE, error 0, nothing sent on either connection; round 7, ISAPI login mode (byLoginMode 1, loopback HTTP fake: sessionLogin/capabilities + sessionLogin with a sessionID): dwCommand 0..15, 100, 1000, 0x117000/1 with ISAPI request lines or XML: FALSE, error 0, no HTTP request. EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_RemoteControl",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "dwCommand scan 0..65535 (1024-byte input): 25 commands send one request, 7000 answers TRUE locally; for 22 of them the request (wire command, family, header channel, tail) equals the SDK on zero/0xFF/random structures (index-pattern map, zero unmapped bytes; header channel constant or the LE16 at structure offset 4 for 4175/20004, 0 for 23000) and the replies ACK/0/2/13/close give the SDK result (20005: 13 -> TRUE, others 7); behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "commands 3213 (one tail byte derived from the input), 3402 (index patterns refused) and 6138 (147 tail bytes unmapped) are not reproduced; commands answering 17 to a 1024-byte input were not rescanned with other lengths; meaning of the commands unknown; a status-1 reply with a body is refused as unmeasured"
+ },
+ {
+  "name": "NET_DVR_GetAlarmSubscribe",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_fn_device",
+  "evidence": "after SetupAlarmChan_V41 (0x111020) both fail locally with 23 (no request) on the synthetic login (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "request measured and rebuilt (alarm_subscribe_request: login-info byte 102 bit 0x10 needed, else 23; 0x117000 \"GET /ISAPI/Event/notification/subscribeEvent/0\" on the armed connection); answer = alarm-channel block 166 whose BE32 at payload offset 8 is mapped to the error when not 1; the success form (status 1) was not found: the SDK waits and fails with 10; kind-166 payloads with status 1 of 12..256 bytes, with the request prefix, an XML length and the XML in several layouts, all left the SDK waiting; 38 more layouts (16..32-byte header with status 1 at 8, XML length BE/LE at every other DWORD, XML after) also left the SDK waiting; round 7, ISAPI login mode (byLoginMode 1, loopback HTTP fake: sessionLogin/capabilities + sessionLogin with a sessionID): the alarm channel is GET /ISAPI/Event/notification/alertStream; Get/Set on the alarm handle and on the user id (subscription 0/1, length 0 and an XML body), also with a multipart alertStream answer: FALSE, error 0, no request; round 8 (2026-11-28), ISAPI login again: SetupAlarmChan_V50 with a SubscribeEvent XML sends POST /ISAPI/Event/notification/subscribeEvent (without it GET alertStream), for dwSize 0/20/148/152/256/280; on that handle Get/SetAlarmSubscribe (length 0 and the XML) answered FALSE with error 0 and sent nothing, also with a SubscribeEventResponse carrying an id and with a multipart alertStream; round 9 (2026-11-30): kind-166 replies carrying ResponseStatus (statusCode 1), SubscribeEventResponse (id 1) or SubscribeEvent XML in 8 layouts (status 1 at payload offset 8, XML after a 12-byte BE/LE descriptor, a tunnel block, with/without NUL): all left the SDK waiting (error 10 after about 4.5 s); a status-1 166 block followed by a second block of kind 160..175, 1..5, 20..27, 1000, 1001 with the XML: waiting, except a second 166 whose BE32 at offset 8 is taken as the error; round 10 (2026-11-30): with login byte 102 bit 0x10 set, every other bit of login bytes 40..120 flipped alone: same request and outcome, except byte 73 bit 6 (login refused, 154) and byte 100 bit 5, with which SetupAlarmChan_V41 arms with 0x111021 (156-byte tail) instead of 0x111020 and the 0x117000 request follows on that connection; there too a tunnel, frame, ACK or kind-166 reply with SubscribeEvent, SubscribeEventResponse or ResponseStatus XML (9 forms) left the SDK waiting (error 10). EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation Round 19 (2026-12-01, section alarm_subscribe_status of tools/rest_functions_sdk_capture.py, test_native_alarm_subscribe.py): the answer rule is now measured and rebuilt (camera_native_fn_device.alarm_subscribe_error): a kind-166 block is read only when its payload has at least 28 bytes (12..27 bytes: the SDK keeps waiting, error 10), status 1 keeps it waiting too and a second kind-166 block is then read the same way; every other status 0..1199 ends the call with a mapped SDK error (3 -> 1, 7 -> 4, 13 -> 23, 39 / 100 / 955 -> 0, 71 -> 1103, ...; table ALARM_SUBSCRIBE_ERRORS), larger values pass through, the same for Get and Set (length 0). Success still not found: after the status-1 block, follow-up blocks of every kind 0..255 (with or without the XML, also kind + kind+1 pairs), 1600 structured status-1 payloads (words 0..7 from lengths, command codes and small values in both byte orders; XML, length-prefixed XML, an HTTP 200 response, the STDXML response prefix) and 24 payloads mirroring the request block left the SDK waiting; Set with any nonzero length 1..65536 (two XML forms, JSON, zeros) -> 43 locally without a request."
+ },
+ {
+  "name": "NET_DVR_SetAlarmSubscribe",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_fn_device",
+  "evidence": "after SetupAlarmChan_V41 (0x111020) both fail locally with 23 (no request) on the synthetic login (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "with the capability bit: length 0 sends 0x117001 \"PUT .../subscribeEvent/0\" on the armed connection (rebuilt), any nonzero length -> 43 locally without a request; success form not found (as GetAlarmSubscribe); round 7, ISAPI login mode (byLoginMode 1, loopback HTTP fake: sessionLogin/capabilities + sessionLogin with a sessionID): the alarm channel is GET /ISAPI/Event/notification/alertStream; Get/Set on the alarm handle and on the user id (subscription 0/1, length 0 and an XML body), also with a multipart alertStream answer: FALSE, error 0, no request; round 8 (2026-11-28), ISAPI login again: as GetAlarmSubscribe, on the SetupAlarmChan_V50 subscription handle: FALSE, error 0, no request; round 9 (2026-11-30): the same 24 kind-166 replies with the XML forms for Set (length 0): all left the SDK waiting (error 10); round 10 (2026-11-30): on the 0x111021 arming (login byte 100 bit 5) the 0x117001 request follows on that connection; the same 9 reply forms left the SDK waiting (error 10). EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation Round 19 (2026-12-01, section alarm_subscribe_status of tools/rest_functions_sdk_capture.py, test_native_alarm_subscribe.py): the answer rule is now measured and rebuilt (camera_native_fn_device.alarm_subscribe_error): a kind-166 block is read only when its payload has at least 28 bytes (12..27 bytes: the SDK keeps waiting, error 10), status 1 keeps it waiting too and a second kind-166 block is then read the same way; every other status 0..1199 ends the call with a mapped SDK error (3 -> 1, 7 -> 4, 13 -> 23, 39 / 100 / 955 -> 0, 71 -> 1103, ...; table ALARM_SUBSCRIBE_ERRORS), larger values pass through, the same for Get and Set (length 0). Success still not found: after the status-1 block, follow-up blocks of every kind 0..255 (with or without the XML, also kind + kind+1 pairs), 1600 structured status-1 payloads (words 0..7 from lengths, command codes and small values in both byte orders; XML, length-prefixed XML, an HTTP 200 response, the STDXML response prefix) and 24 payloads mirroring the request block left the SDK waiting; Set with any nonzero length 1..65536 (two XML forms, JSON, zeros) -> 43 locally without a request."
+ },
+ {
+  "name": "NET_DVR_ActivateDevice",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "two 0x117100 packets: header (client IPv4, zero session, auth word 0x28282FB1) and AES-128-ECB(challenge or zero key, password) equal for 3 cases; dwSize != 128 -> 17; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_FormatDisk_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "NET_DVR_FORMAT_HDD LE32 at offset 4 -> BE32 tail of 0x30c00 for 64 one-byte perturbations, 8 disk values and 3 random structures; NULL -> 17; progress as FormatDisk; behind _allow_destructive (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetFormatProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_device",
+  "evidence": "(disk, position, state) for 49 scripted streams equal the SDK: start (-1,0,0); block 28 BE32 disk/position state 0; 29 -> position 100 state 1 (later blocks ignored); other kinds or close -> state 2; status 13 -> 23 (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_CloseFormatHandle",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_device",
+  "evidence": "no wire traffic on close (only 0x30c00 recorded); the native format holds no handle after it returns (test_fn_maintenance_sdk_fixtures.json); SDK measured: first call TRUE (error 0), second FALSE with 12, bad handle FALSE with 12, nothing sent to the device after the start and the connection not closed by the SDK within 5 s of the call (case stop_contracts, test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "the native transfer runs to completion in one call and holds no handle afterwards, so there is no native handle on which to compare the stop/close contract (kept client_side_python_equivalent)"
+ },
+ {
+  "name": "NET_DVR_GetSTDConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_std",
+  "evidence": "XML data type: dwCommand -> ISAPI request line table (611/611/595 commands of 0..15999) sent through the STDXML tunnel, tails equal for conditions 1, 2, 37; XML reply copied with NUL, 43/23/9 as measured (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetSTDConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_std",
+  "evidence": "XML data type: dwCommand -> ISAPI request line table (611/611/595 commands of 0..15999) sent through the STDXML tunnel, tails equal for conditions 1, 2, 37; XML reply copied with NUL, 43/23/9 as measured (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetSTDAbility",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_std",
+  "evidence": "XML data type: dwCommand -> ISAPI request line table (611/611/595 commands of 0..15999) sent through the STDXML tunnel, tails equal for conditions 1, 2, 37; XML reply copied with NUL, 43/23/9 as measured (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_STDControl",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_std",
+  "evidence": "XML data type, 9 commands whose request the native rule rebuilds; other commands send command-specific bodies (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_GetLastErrorModelCode",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "FALSE with module/error 0, last error unchanged (measured) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetLogPrintAction",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "TRUE for every value tried, last error reset (measured); routed to the native logger flag (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetSimAbilityPath",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "NULL -> 17, paths -> TRUE with the last error unchanged (measured); simulated abilities never used (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetShowMode",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "0/1 -> TRUE, others -> 17 (measured); no native render path to apply it to (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetDVRMessage",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "TRUE (measured); native code dispatches Python callbacks instead of window messages (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_ReleaseSDKMemPool",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "TRUE (measured); nothing pooled or loaded natively (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_LoadAllCom",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "TRUE (measured); nothing pooled or loaded natively (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_LoadAdditionalLib",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "NULL -> 17 (measured); a library path is refused natively (nothing is ever loaded) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetDevXmlLen",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "SetDevXmlLen(lUserID, length): -1 -> 17, unknown user -> 47, else TRUE with the last error unchanged; effect measured: when length & 0xFFFF == 0 GetSTDConfig, SetSTDConfig, STDControl and GetSTDAbility fail locally with 23 without a request (13 lengths); kept per user and checked by camera_native_fn_std (dev_xml_len) (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_SetSDKSecretKey",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_fn_runtime",
+  "evidence": "SetSDKSecretKey(type, key): no login -> FALSE (12); with a login type < 0 -> 17, type 0 with a key of any length -> TRUE (error unchanged), NULL key -> FALSE, type >= 1 -> 12; no request sent; the key is kept in memory only (test_fn_maintenance_sdk_fixtures.json)"
+ },
+ {
+  "name": "NET_DVR_IsSupport",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_fn_runtime",
+  "evidence": "SDK answered 0x1FF on the bench PC (local graphics stack); native reports 0 (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "measured 0x1FF (error 0, case runtime_settings and local): capability bits of the vendor CPU/graphics render stack; the native client has no render path, so no equivalent value exists (is_support() returns 0); the value is stable on the bench, but it describes this PC's CPU and DirectDraw capabilities for the vendor renderer: returning 0x1FF natively would claim a render path that does not exist. EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation Round 11 ter (2026-12-01): before NET_DVR_Init and after NET_DVR_Cleanup the SDK returns 0xFFFFFFFF with last error 3; 0x1FF after Init and after a login: is_support() now reproduces the not-initialised result (case local, row IsSupport_after_cleanup); the initialised value stays a property of this PC's CPU / graphics stack."
+ },
+ {
+  "name": "NET_DVR_GetOverlayFontPath",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_fn_runtime",
+  "evidence": "every signature tried crashed the SDK (access violation) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "GetOverlayFontPath(buffer, length) -> FALSE, error 0, buffer untouched (no font set); the one-argument and (id, buffer) forms crashed; SetOverlayFontPath crashed for every form, so a set font cannot be read back; fifth pass: even the (buffer, length) form crashed in 21 of 24 fresh processes (with and without a login); it returned FALSE, error 0, buffer untouched in 3: no stable result to reproduce. EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation Round 11 ter (2026-12-01): output buffers of 16..1,024 bytes right before a PAGE_NOACCESS guard page: the SDK writes to an unrelated address, away from the guard, so the fault is not a buffer-length rule (one fresh process per form)."
+ },
+ {
+  "name": "NET_DVR_SetOverlayFontPath",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_fn_runtime",
+  "evidence": "every signature tried crashed the SDK (access violation) (test_fn_maintenance_sdk_fixtures.json)",
+  "blocker": "SDK crashed for every form tried ((path), (path, length), NULL): accepted form unknown; local OSD rendering only; ten more forms (user/zero + path, path + output, inline structures): the crashes move with the values left in unused argument registers (uninitialised render state); the forms that did not crash returned FALSE, error 0. EXHAUSTED AT THE BENCH (rounds 1-10, 2026-11-30): call-form, size, perturbation, login-capability, SDK-state, ISAPI-login-mode and reply scripting probes listed above found no accepted form or stable, honest native result; a further step needs a real device trace or vendor documentation Round 11 ter (2026-12-01): one fresh process per form, three runs each ((path) and (path, length) with the path right before a guard page, a 4 KiB path buffer, Set then Get, after LoadAllCom, after SetShowMode, after a login): the same form alternates FALSE / error 0 and access violations reading 0xFFFFFFFFFFFFFFFF or writing to unrelated addresses, never at the guard page: uninitialised internal state, not the argument size or the call order."
+ }
+]

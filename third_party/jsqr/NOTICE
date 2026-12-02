@@ -1,0 +1,11 @@
+jsQR 1.4.0
+Authors listed by upstream package.json: Cosmo Wolfe and Jefff Nelson; jsQR contributors
+Upstream: https://github.com/cozmo/jsQR
+Pinned revision: 8e6a036beafa7053dd44b1b76ac578d22b1b3311
+Source: https://github.com/cozmo/jsQR/blob/8e6a036beafa7053dd44b1b76ac578d22b1b3311/dist/jsQR.js
+License: Apache-2.0; see LICENSE in this directory.
+The distributed JavaScript is byte-identical to upstream; no modifications.
+SHA-256 (site/jsqr.js): 3325b0888fa4745c4e6940897d8c4f426fbaae76901fcbfe1871a04e90a51655
+SHA-256 (LICENSE): c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+Used only inside the browser to decode a user-selected QR photograph locally.
+No photographs or decoded provisioning secrets are uploaded.

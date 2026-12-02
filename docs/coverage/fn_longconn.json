@@ -1,0 +1,45 @@
+[
+ {
+  "name": "NET_DVR_GET_FORM_DATA",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_longconn",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x112206, 4-byte start structure (dwSize only, constant tail)): start request equal to the SDK; item = a string (its length up to the first NUL, the whole item without one) -> 1792-byte structure holding the length and a pointer at 96 to an SDK copy of the bytes, compared with the pointer fields at 0 and the bytes read through the pointer; equal to the SDK on 12 items; two blocks in one session in order; statuses 1000/1002/23 as the generic survey; one item per block"
+ },
+ {
+  "name": "NET_DVR_SET_FORM_DATA",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_longconn",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "bulk codec: every Get/Set*Config shape refused; the SDK sends this identifier through NET_DVR_StartRemoteConfig (long connection, start request recorded): its block replies and GetNextRemoteConfig output are not measured (camera_native_remote_config has no measured form) (start command 0x112205, in-buffer 4) Round 11 ter (2026-12-01): measured further in docs/coverage/fn_longconn.json (send form: 88-byte structure, content still refused with 17).; round 11 ter: a long-connection SET (start command 0x112205, 4-byte start structure, constant 10-byte tail); NET_DVR_SendRemoteConfig with any data type 0..11: a buffer below 88 bytes returns TRUE and sends nothing, 88 bytes and more (8..65,536, dwSize set or not) return 17 with nothing sent, also with the GET structure's form (dwSize 88, a pointer at 8 to a count / string pointer / length block, 568 and 1 at 16 / 20, the block inline at 88) and with each of bytes 4..87 at 1 or 0xFF: the accepted structure content was not found; round 11 ter bis (guard page): the buffer placed right before a PAGE_NOACCESS page with only k bytes readable. Data types 0..10 and 12..63 (and 100, 255, 256, 1000, 65535, 65536, 0xFFFFFFFF), declared sizes 88..65,536: 17 with k = 0, no fault, nothing sent, so the SDK refuses them before reading the buffer. Type 11: below 88 bytes TRUE with nothing sent; from 88 bytes it reads exactly the first 4 bytes (dwSize) and answers 17, for every dwSize 0..4,096 and 8,192, 16,384, 32,768, 65,535, 65,536, 1 MiB, 0xFFFFFFFF (five one-off outcomes did not repeat). Login: every bit of the second login reply flipped alone (bytes 4..251; byte 73 bit 6 only makes the login fail), byte 52 (byDVRType) 0..255, byte 51 0..255, and wDevType (bytes 66 / 67) on every value 0..1,023, each high byte with low bytes 0/1/2/3/0x30/0x80/0xFF and the first 200 values of six equal ranges, one fresh login each, types 0 and 11: always 17 with nothing sent. EXHAUSTED AT THE BENCH (round 11 ter, 2026-12-01): every data type is refused before or right after dwSize under every login tried; a further step needs a real device trace or vendor documentation"
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_longconn",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x106303, 224-byte start structure (learned map, 224-byte tail)): start request equal to the SDK; every item gives the same 528-byte structure (all zero): the SDK copies nothing from the item (items of 1..1024 bytes, zero, random, all-0xFF); equal to the SDK on 10 items; two blocks in one session in order; statuses 1000/1002/23 as the generic survey; one item per block"
+ },
+ {
+  "name": "NET_DVR_GET_REC_PASSBACK_TASK_EXECUTABLE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_longconn",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x11602f, constant start tail): start request equal to the SDK; item = a fixed 78-byte head -> 332-byte structure (learned map; 0 validated head bytes held at accepted values); longer items: the extra bytes are ignored; shorter ones are read past by the SDK and refused natively; equal to the SDK on 11 items; two blocks in one session in order; statuses 1000/1002/23 as the generic survey; one item per block; the SDK also accepts an item one byte short and reads past it: refused natively"
+ },
+ {
+  "name": "NET_DVR_GET_FIGURE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_longconn",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x116404, constant start tail): start request equal to the SDK; item = BE32 length at 0, then the bytes from 4 -> 16-byte structure holding the length and a pointer at 8 to an SDK copy of the bytes, compared with the pointer fields at 0 and the bytes read through the pointer; equal to the SDK on 11 items; two blocks in one session in order; statuses 1000/1002/23 as the generic survey; one item per block; the SDK also accepts an item one byte short and reads past it: refused natively"
+ },
+ {
+  "name": "NET_DVR_GET_NOTICE_VIDEO_DATA",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_longconn",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x126031, 260-byte start structure (learned map, 260-byte tail)): start request equal to the SDK; item = BE32 length at 4, then the bytes from 72 -> 2097412-byte structure holding the length and a pointer at 8 to an SDK copy of the bytes, compared with the pointer fields at 0 and the bytes read through the pointer; first head word accepted per byte (0: 255, 1: 184, 2: 0, 3: 0 values); equal to the SDK on 11 items; two blocks in one session in order; statuses 1000/1002/23 as the generic survey; one item per block; the SDK also accepts an item one byte short and reads past it: refused natively"
+ }
+]

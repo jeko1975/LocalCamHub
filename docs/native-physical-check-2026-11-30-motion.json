@@ -1,0 +1,48 @@
+{
+ "title": "Native motion write, read-only parity and restore on a second C6N",
+ "date": "2026-11-30",
+ "tool": "tools/native_physical_check.py check",
+ "authorization": "owner, through the coordinating session",
+ "camera": {
+  "model": "CS-C6N-R200-8H8WFL",
+  "firmware": "5.3.8 (2026-04-29)",
+  "note": "not the other C6N"
+ },
+ "group": "motion",
+ "field": "sensitivity",
+ "change": "+1 then restore",
+ "dry_run": {
+  "read_parity": true,
+  "restore_roundtrip_exact": true,
+  "native_view_diff_count": 5
+ },
+ "write": {
+  "apply": "camera_native_piccfg_set",
+  "command": "SET1003",
+  "write_verified_native": true,
+  "write_verified_sdk": true,
+  "after_write_changed_outside_field": [],
+  "after_write_sdk_bytes_equal_expected": true
+ },
+ "restore": {
+  "native_restore_wire_equal": true,
+  "native_restore_bytes_equal_sdk": true,
+  "sdk_restore_used": false,
+  "final_sdk_bytes_equal_backup": true,
+  "final_wire_equal_backup": true,
+  "final_sdk_read_equal_initial": true
+ },
+ "relrec": {
+  "byRelRecordChan0_before_after": [
+   1,
+   1
+  ],
+  "byEnableHandleMotion_before_after": [
+   1,
+   1
+  ],
+  "get1002_sha256_equal_before_after": true,
+  "conclusion": "SET1003 does not clear the motion-linked recording on the 8H8WFL; the defect stays specific to the 1Q5WFL (RELREC_CLEARED_BY_SET1003 unchanged)"
+ },
+ "retained": "full result and backup kept outside the repository by the coordinating session; no address, serial or credential here"
+}

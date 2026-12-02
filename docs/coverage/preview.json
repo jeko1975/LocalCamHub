@@ -1,0 +1,666 @@
+[
+ {
+  "name": "NET_DVR_CaptureJPEGPicture",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "File variant over the SDK-compared 0x30009 request: decoded JPEG written to a NEW file; the file export itself was not called on the bench.",
+  "module": "camera_native_preview.capture_jpeg_file",
+  "blocker": "File export not captured; physical check pending."
+ },
+ {
+  "name": "NET_DVR_CaptureJPEGPicture_NEW",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x30009 + channel BE32 + wPicSize BE16 + wPicQuality BE16 equal to the SDK on 12 cases; the SDK returns the reply body verbatim, the native call additionally requires a fully decodable JPEG (an empty ACK, accepted by the SDK, is refused) (test_preview_sdk_capture_fixtures.json). ONVIF/HTTP path of camera_snapshot unchanged.",
+  "module": "camera_native_preview.capture_jpeg",
+  "blocker": "No real camera reply observed: replies are the shapes the SDK accepted from the synthetic peer; physical read-only check needs the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_CaptureJPEGPicture_WithAppendData",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "Append data carries thermometry/depth data: the sampled C6N/H8c/C90 answered no thermal capability root (camera-capability-audit.json: BasicCapability, NetworkSetting, PTZAbility, RecordAbility, EventAbility, VcaDevAbility only).",
+  "module": "",
+  "blocker": "Needs a thermal device to implement and verify."
+ },
+ {
+  "name": "NET_DVR_ClosePreview",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Asynchronous preview API (PreviewRequest family) not exercised on the bench; wire form unknown."
+ },
+ {
+  "name": "NET_DVR_GetNPQStat",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "NPQ transport (UDP based) not implemented: only TCP preview exists."
+ },
+ {
+  "name": "NET_DVR_MakeKeyFrame",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x90100 + channel BE32 equal to the SDK on 8 cases; status 1 accepted, statuses 0/2 and close refused with the measured SDK errors 9/2/9 (test_preview_sdk_capture_fixtures.json). Behind _allow_control=True.",
+  "module": "camera_native_preview.make_key_frame",
+  "blocker": "No real camera reply observed: replies are the shapes the SDK accepted from the synthetic peer; physical read-only check needs the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_MakeKeyFrameSub",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x90101 + channel BE32 equal to the SDK on 8 cases; same reply outcomes as MakeKeyFrame (test_preview_sdk_capture_fixtures.json). Behind _allow_control=True.",
+  "module": "camera_native_preview.make_key_frame(sub=True)",
+  "blocker": "No real camera reply observed: replies are the shapes the SDK accepted from the synthetic peer; physical read-only check needs the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_Preview",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Asynchronous preview API not exercised on the bench; wire form unknown."
+ },
+ {
+  "name": "NET_DVR_PreviewOne",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Asynchronous preview API not exercised on the bench; wire form unknown."
+ },
+ {
+  "name": "NET_DVR_PreviewRequest",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Asynchronous preview API not exercised on the bench; wire form unknown."
+ },
+ {
+  "name": "NET_DVR_RealPlay",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Legacy NET_DVR_CLIENTINFO link word (bit 31 = sub stream, low bits = transport, TCP only) mapped onto the SDK-compared OPEN; the legacy export was not called on the bench.",
+  "module": "camera_native_preview.real_play_v30",
+  "blocker": "Legacy entry point not captured; physical check pending."
+ },
+ {
+  "name": "NET_DVR_RealPlayPause",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Not exercised on the bench; wire form unknown."
+ },
+ {
+  "name": "NET_DVR_RealPlayRestart",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Not exercised on the bench; wire form unknown."
+ },
+ {
+  "name": "NET_DVR_RealPlaySpecial",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Not exercised on the bench; semantics and wire form unknown."
+ },
+ {
+  "name": "NET_DVR_RealPlay_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "As NET_DVR_RealPlay, with callback/user; mapped onto the SDK-compared OPEN; not called on the bench.",
+  "module": "camera_native_preview.real_play_v30",
+  "blocker": "Legacy entry point not captured; physical check pending."
+ },
+ {
+  "name": "NET_DVR_RealPlay_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30000 serializer (channel, stream type main/sub/third, passback) equal to the SDK on 7 synthetic cases in test_preview_sdk_capture_fixtures.json; reply outcomes, raw stream pass-through as NET_DVR_STREAMDATA, 5 s heartbeat 0x30006 and stop measured on the bench; loopback tests in test_native_preview.py. TCP only.",
+  "module": "camera_native_preview.real_play",
+  "blocker": "No real camera reply observed: replies are the shapes the SDK accepted from the synthetic peer; physical read-only check needs the owner go-ahead. UDP (0x30001), multicast, RTP, NPQ and play window/decoding are not implemented."
+ },
+ {
+  "name": "NET_DVR_SaveRealData",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Raw received stream (IMKH header + data) to a NEW file, bounded, exclusive create; loopback tests. On the bench the SDK SaveRealData returned FALSE (error 0) without a play window, so the file layout is not SDK-compared.",
+  "module": "camera_native_preview.RealPlay.save_real_data",
+  "blocker": "SDK file layout not observable on the bench; physical check pending."
+ },
+ {
+  "name": "NET_DVR_SaveRealData_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "As SaveRealData; only the raw stream (trans_type None) is offered, PS/TS/RTP/MP4 conversion is refused.",
+  "module": "camera_native_preview.RealPlay.save_real_data",
+  "blocker": "Conversions not implemented; SDK file layout not compared."
+ },
+ {
+  "name": "NET_DVR_SetESCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Not exercised on the bench; its handle semantics are unverified, so it is not mapped onto the ES demuxer."
+ },
+ {
+  "name": "NET_DVR_SetESRealPlayCallBack",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "MPEG-PS demux (ISO/IEC 13818-1) of the received stream into PES packets with PTS/DTS and PSM stream type; loopback and synthetic PS tests. PES granularity, no NET_DVR_PACKET_INFO_EX frame aggregation, size or frame type.",
+  "module": "camera_native_preview_client.PsDemuxer",
+  "blocker": "ES callback of the SDK not captured; frame aggregation/fields differ."
+ },
+ {
+  "name": "NET_DVR_SetNPQNotifyParam",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "NPQ transport not implemented."
+ },
+ {
+  "name": "NET_DVR_SetPreviewResponseCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Asynchronous preview API not exercised on the bench; wire form unknown."
+ },
+ {
+  "name": "NET_DVR_SetRealDataCallBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Late callback on the bench received later data only, as NET_DVR_STREAMDATA, no header replay (test_preview_sdk_capture_fixtures.json); native set_data_callback matches.",
+  "module": "camera_native_preview.RealPlay.set_data_callback",
+  "blocker": "No real camera reply observed: replies are the shapes the SDK accepted from the synthetic peer; physical read-only check needs the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_SetRealDataCallBackEx",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Same Python callback shape as SetRealDataCallBack; the Ex export itself was not called on the bench.",
+  "module": "camera_native_preview.RealPlay.set_data_callback",
+  "blocker": "Ex variant not captured; physical check pending."
+ },
+ {
+  "name": "NET_DVR_SetRealPlaySecretKey",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Stream decryption not implemented; encrypted stream format unmeasured."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Standard (RTP) repackaging of the private stream not implemented. The application gets standard streams from the camera RTSP through MediaMTX (camera_feeds.py), not from port 8000."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBackEx",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "As SetStandardDataCallBack."
+ },
+ {
+  "name": "NET_DVR_SpringJPEGPicture",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native implementation.",
+  "module": "",
+  "blocker": "Not exercised on the bench; semantics and wire form unknown."
+ },
+ {
+  "name": "NET_DVR_StopRealPlay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "SDK sends no packet and closes the stream socket (0.02 s after the call) in test_preview_sdk_capture_fixtures.json; native stop does the same.",
+  "module": "camera_native_preview.RealPlay.stop",
+  "blocker": "No real camera reply observed: replies are the shapes the SDK accepted from the synthetic peer; physical read-only check needs the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_StopSaveRealData",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Closes the bounded save file; loopback tests.",
+  "module": "camera_native_preview.RealPlay.stop_save_real_data",
+  "blocker": "SDK behaviour not observable on the bench (SaveRealData refused)."
+ },
+ {
+  "name": "NET_DVR_ZeroMakeKeyFrame",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zero channel: see NET_DVR_ZeroStartPlay.",
+  "module": "",
+  "blocker": "Needs a DVR/NVR with zero channel."
+ },
+ {
+  "name": "NET_DVR_ZeroStartPlay",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zero channel (DVR/NVR composite output): no zero-channel node in the BasicCapability of any sampled camera (camera-capability-audit.json).",
+  "module": "",
+  "blocker": "Needs a DVR/NVR with zero channel."
+ },
+ {
+  "name": "NET_DVR_ZeroStopPlay",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zero channel: see NET_DVR_ZeroStartPlay.",
+  "module": "",
+  "blocker": "Needs a DVR/NVR with zero channel."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native reader. SDK request captured on the bench (test_preview_sdk_capture_fixtures.json): word 0x20210, family 0x63000002, tail 00000001; reply structure unmeasured.",
+  "module": "",
+  "blocker": "Reply structure and camera support unmeasured; needs a read-only physical check after the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_SET_COMPRESSCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_SET_PU_STREAMCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_PU_STREAMCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native reader. SDK request captured on the bench (test_preview_sdk_capture_fixtures.json): word 0x100086, family 0x63000002, tail 00000001; reply structure unmeasured.",
+  "module": "",
+  "blocker": "Reply structure and camera support unmeasured; needs a read-only physical check after the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG_EX",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native reader. SDK request captured on the bench (test_preview_sdk_capture_fixtures.json): word 0x20218, family 0x63000002, tail 00000001; reply structure unmeasured.",
+  "module": "",
+  "blocker": "Reply structure and camera support unmeasured; needs a read-only physical check after the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_SET_COMPRESSCFG_EX",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG_V30",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Native GET1040 reader camera_native_compresscfg_v30 (earlier SDK comparisons, see native-compresscfg-field-audit.json); this run reconfirmed the SDK request word 0x110040 + channel tail, family 0x63000002.",
+  "module": "camera_native_compresscfg_v30",
+  "blocker": "Owned by the encoding settings group under physical test."
+ },
+ {
+  "name": "NET_DVR_SET_COMPRESSCFG_V30",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Guarded SET1041 in camera_native_compresscfg_set (see native-compresscfg-set-audit.json).",
+  "module": "camera_native_compresscfg_set",
+  "blocker": "Owned by the encoding settings group under physical test."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG_AUD",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native reader. SDK request captured on the bench (test_preview_sdk_capture_fixtures.json): word 0x110042, family 0x63000000, tail empty; reply structure unmeasured.",
+  "module": "",
+  "blocker": "Reply structure and camera support unmeasured; needs a read-only physical check after the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_SET_COMPRESSCFG_AUD",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_INPUT_EFFECT",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Native GET1286 reader camera_native_video_input_effect (248-byte profile compared with the SDK earlier); this run reconfirmed request word 0x111166 + channel tail, family 0x63000002.",
+  "module": "camera_native_video_input_effect",
+  "blocker": "Physical read pending."
+ },
+ {
+  "name": "NET_DVR_SET_VIDEO_INPUT_EFFECT",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native reader. SDK request captured on the bench (test_preview_sdk_capture_fixtures.json): word 0x111a18, family 0x63000002, tail 00000001; reply structure unmeasured.",
+  "module": "",
+  "blocker": "Reply structure and camera support unmeasured; needs a read-only physical check after the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_SET_VIDEO_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_ALL_VIDEO_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. The SDK raised an access violation for a generic GetDVRConfig call (needs an input structure).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_MULTI_STREAM_COMPRESSIONCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_SET_MULTI_STREAM_COMPRESSIONCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_FISHEYE_STREAM_STATUS",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Fisheye stream status: no fisheye node in the capability answers of the sampled cameras (camera-capability-audit.json).",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_GET_ROI_DETECT_NUM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ROI_DETECT",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_SET_ROI_DETECT",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_STREAMING_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_STREAMENCRYPTION",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_SET_STREAMENCRYPTION",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_STREAMENCRYPTION_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_RESOLUTION_SWITCH_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_RESOLUTION_SWITCH",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_SET_RESOLUTION_SWITCH",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_SET_START_VIDEOAUDIO",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_STREAM_ATTACHINFO_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Covered in docs/coverage/bulk_config.json (camera_native_stream_cfg.get_stream_attach_info, round 21 2026-12-01): request 0x115096, family 0x63000002, channel BE16 at 30:32 plus BE32 tail; reply accepted when its BE16 size word is >= 132; equal to the SDK on 50 replies.",
+  "module": "camera_native_stream_cfg.get_stream_attach_info",
+  "blocker": "Only byStreamWithVca is filled by the SDK; no device verified it physically."
+ },
+ {
+  "name": "NET_DVR_SET_STREAM_ATTACHINFO_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Covered in docs/coverage/bulk_config.json (camera_native_bulk_config SetDVRConfig): request and serialization byte-identical to the SDK on the loopback bench.",
+  "module": "camera_native_bulk_config",
+  "blocker": "No physical check; field meaning and camera-side validation unknown."
+ },
+ {
+  "name": "NET_DVR_GET_DEFAULT_VIDEO_EFFECT",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_SET_VIDEO_EFFECT",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_STREAM_CABAC",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native reader. SDK request captured on the bench (test_preview_sdk_capture_fixtures.json): word 0x116114, family 0x63000002, tail 00000001; reply structure unmeasured.",
+  "module": "",
+  "blocker": "Reply structure and camera support unmeasured; needs a read-only physical check after the owner go-ahead."
+ },
+ {
+  "name": "NET_DVR_SET_STREAM_CABAC",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_PREVIEW_SWITCH_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_SET_PREVIEW_SWITCH_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_SET_VIDEO_IMAGE_DB_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation (write).",
+  "module": "",
+  "blocker": "Write serializer and measured ACK missing; writes stay behind private gates when added."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CFG_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_STREAM_TRANS_STATUS",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. The SDK raised an access violation for a generic GetDVRConfig call (needs an input structure).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_SOURCE_RESOLUTION_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Input-source resolution of decoders/video-wall controllers: no such device on the owner network.",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_SOURCE_RESOLUTION_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Input-source resolution of decoders/video-wall controllers: no such device on the owner network.",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_SOURCE_RESOLUTION_CFG_LIST",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Input-source resolution of decoders/video-wall controllers: no such device on the owner network.",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_SET_INPUT_SOURCE_RESOLUTION_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Input-source resolution of decoders/video-wall controllers: no such device on the owner network.",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_SET_INPUT_SOURCE_RESOLUTION_CFG_LIST",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Input-source resolution of decoders/video-wall controllers: no such device on the owner network.",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEOINTERCOM_STREAM",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Video-intercom stream configuration: no intercom device on the owner network.",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_SET_VIDEOINTERCOM_STREAM",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Video-intercom stream configuration: no intercom device on the owner network.",
+  "module": "",
+  "blocker": "Needs a device of that family."
+ },
+ {
+  "name": "NET_DVR_GET_NOTICE_VIDEO_DATA",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "No native implementation. GetDVRConfig refused it locally with SDK error 17 without sending: it belongs to another API (GetDeviceConfig/STDConfig).",
+  "module": "",
+  "blocker": "Wire form not captured."
+ }
+]

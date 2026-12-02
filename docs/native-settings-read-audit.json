@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-25",
+  "source_scope": "five_private_GET_only_extensions",
+  "functions": [
+    "NET_DVR_GET_AUDIOOUT_VOLUME",
+    "NET_DVR_GET_RECORDCFG_V30",
+    "NET_DVR_GET_COMPRESSCFG_V30",
+    "NET_DVR_GET_PICCFG_V30",
+    "NET_DVR_GET_CCDPARAMCFG"
+  ],
+  "portable_fake_tests": 66,
+  "SDK_behavior_evidence": "Prior bounded synthetic comparisons; not a new full SDK contract proof",
+  "new_source_code_calls_live_hardware": false,
+  "installed_camera_sample_reads": "GET1067: C6N/H8c/C90 real whole-ABI default-profile matches; GET1004: C6N/H8c matches, C90 SDK23/native13 with no payload; other readers retain separately scoped evidence; GET3237: C6N/H8c/C90 whole68 ABI matches, without sound or SET; GET1040: C6N/H8c/C90 whole116 ABI plus direct raw-field matches, no encoding or capture",
+  "SDK_production_default_changed": false,
+  "http_or_worker_opt_in_added": false,
+  "SET_or_sound_or_motion_operations_added": false,
+  "full_SDK_contracts_verified": 0,
+  "real_SD_incomplete_transfer_failures_fixed": 0,
+  "limits": [
+    "GET normalization is not a SET payload",
+    "Full SDK ABI/errors/channel modes and other firmware remain incomplete",
+    "Configured flags do not certify physical hardware support or recording completeness"
+  ],
+  "modules": {
+    "camera_native_audioout_volume": "b3d581cde774fb4dd0cc5216efe51c6dfff0f1fc181a64bd5cf4617f1ff24ab0",
+    "camera_native_recordcfg_v30": "472d68434df1fe405536fce30c3e04670ebf82b9958eec7f38ef50eeba24c912",
+    "camera_native_compresscfg_v30": "186f541af6b6f92826bbf36037d8ee84154e7e8530e7fa55cbc7958ecc34c70a",
+    "camera_native_piccfg_v30": "66c8914fd68395093fdda398ee1c9561542807e3ec63d039349524cf432aa194",
+    "camera_native_ccdparamcfg": "bf85f111bcc532f7db7bd97b1f8a980db1e2eac14a25d023540774495550b409"
+  },
+  "source_full_suite": "passed",
+  "source_python_tests": 791,
+  "source_node_tests": 36,
+  "CCD_real_SDK_read_comparison": "native-ccdparamcfg-field-audit.json",
+  "recordcfg_real_SDK_read_comparison": "native-recordcfg-field-audit.json",
+  "audioout_real_SDK_read_comparison": "native-audioout-volume-field-audit.json",
+  "compresscfg_real_SDK_read_comparison": "native-compresscfg-field-audit.json"
+}

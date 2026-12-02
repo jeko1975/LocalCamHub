@@ -1,0 +1,166 @@
+{
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "loopback_peer_only": true,
+ "synthetic_only": true,
+ "no_camera_contacted": true,
+ "date": "2026-11-30",
+ "channels": {
+  "1": {
+   "get_requests": [
+    {
+     "size": 32,
+     "family": 1660944386,
+     "command": 1118358,
+     "channel_be16": 1,
+     "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "tail_len": 0
+    }
+   ],
+   "get_ok": true,
+   "get_structure_sha256": "f91de4ddd09d92d1d301e7835f87b22508611b89cc6309b70931ef7d0b8d03bc",
+   "get_structure_len": 152,
+   "set_requests": [
+    {
+     "size": 184,
+     "family": 1660944386,
+     "command": 1118357,
+     "channel_be16": 1,
+     "tail_sha256": "d8d71e4a8f52421b55541e653f06ba4c12212db9fbbdc07f7eb1bfe7e6672b3b",
+     "tail_len": 152
+    }
+   ],
+   "set_ok": true
+  },
+  "2": {
+   "get_requests": [
+    {
+     "size": 32,
+     "family": 1660944386,
+     "command": 1118358,
+     "channel_be16": 2,
+     "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "tail_len": 0
+    }
+   ],
+   "get_ok": true,
+   "get_structure_sha256": "f91de4ddd09d92d1d301e7835f87b22508611b89cc6309b70931ef7d0b8d03bc",
+   "get_structure_len": 152,
+   "set_requests": [
+    {
+     "size": 184,
+     "family": 1660944386,
+     "command": 1118357,
+     "channel_be16": 2,
+     "tail_sha256": "d8d71e4a8f52421b55541e653f06ba4c12212db9fbbdc07f7eb1bfe7e6672b3b",
+     "tail_len": 152
+    }
+   ],
+   "set_ok": true
+  },
+  "3": {
+   "get_requests": [
+    {
+     "size": 32,
+     "family": 1660944386,
+     "command": 1118358,
+     "channel_be16": 3,
+     "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "tail_len": 0
+    }
+   ],
+   "get_ok": true,
+   "get_structure_sha256": "f91de4ddd09d92d1d301e7835f87b22508611b89cc6309b70931ef7d0b8d03bc",
+   "get_structure_len": 152,
+   "set_requests": [
+    {
+     "size": 184,
+     "family": 1660944386,
+     "command": 1118357,
+     "channel_be16": 3,
+     "tail_sha256": "d8d71e4a8f52421b55541e653f06ba4c12212db9fbbdc07f7eb1bfe7e6672b3b",
+     "tail_len": 152
+    }
+   ],
+   "set_ok": true
+  },
+  "4": {
+   "get_requests": [
+    {
+     "size": 32,
+     "family": 1660944386,
+     "command": 1118358,
+     "channel_be16": 4,
+     "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "tail_len": 0
+    }
+   ],
+   "get_ok": true,
+   "get_structure_sha256": "f91de4ddd09d92d1d301e7835f87b22508611b89cc6309b70931ef7d0b8d03bc",
+   "get_structure_len": 152,
+   "set_requests": [
+    {
+     "size": 184,
+     "family": 1660944386,
+     "command": 1118357,
+     "channel_be16": 4,
+     "tail_sha256": "d8d71e4a8f52421b55541e653f06ba4c12212db9fbbdc07f7eb1bfe7e6672b3b",
+     "tail_len": 152
+    }
+   ],
+   "set_ok": true
+  },
+  "13": {
+   "get_requests": [
+    {
+     "size": 32,
+     "family": 1660944386,
+     "command": 1118358,
+     "channel_be16": 13,
+     "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "tail_len": 0
+    }
+   ],
+   "get_ok": true,
+   "get_structure_sha256": "f91de4ddd09d92d1d301e7835f87b22508611b89cc6309b70931ef7d0b8d03bc",
+   "get_structure_len": 152,
+   "set_requests": [
+    {
+     "size": 184,
+     "family": 1660944386,
+     "command": 1118357,
+     "channel_be16": 13,
+     "tail_sha256": "d8d71e4a8f52421b55541e653f06ba4c12212db9fbbdc07f7eb1bfe7e6672b3b",
+     "tail_len": 152
+    }
+   ],
+   "set_ok": true
+  },
+  "33": {
+   "get_requests": [
+    {
+     "size": 32,
+     "family": 1660944386,
+     "command": 1118358,
+     "channel_be16": 33,
+     "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "tail_len": 0
+    }
+   ],
+   "get_ok": true,
+   "get_structure_sha256": "f91de4ddd09d92d1d301e7835f87b22508611b89cc6309b70931ef7d0b8d03bc",
+   "get_structure_len": 152,
+   "set_requests": [
+    {
+     "size": 184,
+     "family": 1660944386,
+     "command": 1118357,
+     "channel_be16": 33,
+     "tail_sha256": "d8d71e4a8f52421b55541e653f06ba4c12212db9fbbdc07f7eb1bfe7e6672b3b",
+     "tail_len": 152
+    }
+   ],
+   "set_ok": true
+  }
+ },
+ "DLL_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27"
+}

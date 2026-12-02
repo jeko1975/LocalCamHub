@@ -1,0 +1,434 @@
+[
+ {
+  "name": "NET_DVR_CaptureJPEGPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_preview.capture_jpeg_file",
+  "evidence": "CaptureJPEGPicture(user, channel, JPEGPARA 0xFF/0, file): the same 0x30009 request as the native capture (compared); for a JPEG reply the SDK file and the native file are byte-identical; status 0 / 2 / 13 / closed -> 9 / 2 / 23 / 9 for both with no file written (an existing file left alone by the SDK); missing folder -> 34. (tools/rest_functions_sdk_capture.py section file_outputs, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Deliberate native protections: the SDK writes any body verbatim (a non-JPEG text, an empty ACK -> empty file) and overwrites an existing file, where the native side requires a decodable JPEG and a new file. Status 13 -> 23 for both (also for CaptureJPEGPicture_NEW, with or without a body)."
+ },
+ {
+  "name": "NET_DVR_GetFileByName_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.get_file_by_name_v50",
+  "evidence": "Input shape found black-box: pointers to the device file name (offset 0) and the local file (offset 8); either NULL -> 17; a nonzero byte 16 -> 7 with nothing sent; bytes 17.. ignored (0x01 / 0xFF fills, same request). The SDK then sends the OPEN 0x30101 of GetFileByName byte for byte (names of 1, 13, 32 and 33 bytes; a 100-byte name cut to 99), the busy reply gives 5 for both forms, and a whole download (PLAYSTART, GetDownloadPos 0 -> 100, StopGetFile) wrote the same file (header + media, same SHA-256) as GetFileByName. Native: get_file_by_name with the V50 checks. (tools/rest_functions_sdk_capture.py section file_by_name_v50, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Names over 32 bytes are refused natively like GetFileByName (catalog limit); the form selected by byte 16 is not measured; a NULL structure crashed the SDK."
+ },
+ {
+  "name": "NET_DVR_InsertRecordLabel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.insert_record_label",
+  "evidence": "On a PlayBackByTime_V40 handle the SDK sends 0x111156 (GUID v4 token, Windows byte order, + RECORD_LABEL fields) and 0x111154 (token + 20 zero bytes) back to back on the playback connection and returns TRUE at once whatever the device answers to either (ACK, status 0/2/13/23, bodies of 16..200 bytes, silence, a closed connection: 21 cases); it zeroes the first 64 bytes of NET_DVR_LABEL_IDENTIFY. Native: the same two tails for the same token (compared), nothing read back, TRUE and 64 zero bytes; behind _allow_write. (tools/rest_functions_sdk_capture.py section record_label, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Whether the device stored the label is not visible to the SDK (no reply is read); how replies arriving later on the media connection are handled by the native playback reader was not measured."
+ },
+ {
+  "name": "NET_DVR_PlayBackControl",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_session.Transfer.control",
+  "evidence": "PlayBackControl(handle, code, DWORD in, DWORD* out) next to the SDK-compared PlayBackControl_V40 on the same playback stream for PLAYSTART, PLAYPAUSE, PLAYRESTART, PLAYSETPOS 50, PLAYFAST, PLAYSLOW, PLAYNORMAL, PLAYGETPOS: the same results, the same output DWORD (0 for start, 50 for the position) and the same wire requests (0x30103, 0x30107, 0x30108 with a zero BE32 tail; none for the others). (tools/rest_functions_sdk_capture.py section legacy_entry_points, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_PlayBackSaveData",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_session.Transfer.save",
+  "evidence": "On a PlayBackByTime handle, PlayBackSaveData before PLAYSTART then StopPlayBackSave: the SDK file is the system header followed by the whole media as sent (6184 bytes); the native Transfer.save on the same header + media writes the same file (SHA-256 equal). Saving after the stream had passed gave the 40-byte header only (header first, as native); an unknown handle -> 12. (tools/rest_functions_sdk_capture.py section file_outputs, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_RealPlay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_preview.real_play_v30",
+  "evidence": "NET_DVR_RealPlay(user, CLIENTINFO): NET_DVR_CLIENTINFO {lChannel, lLinkMode, hPlayWnd NULL, sMultiCastIP NULL}: with transport 0 (TCP) the SDK sends OPEN 0x30000 with the tail channel BE32, stream type BE32 (1 when bit 31 of lLinkMode is set, 0 otherwise), 00 00 00 01, 0 BE32 - byte for byte the native open_tail(legacy_link(channel, mode)) for channels 1, 2, 3, 64 and both stream bits; the stream then follows the SDK-compared RealPlay_V40 path. Transports 1 / 3 (UDP / RTP: 0x30001), 2 (multicast: 0x30002 + 0x110000) and 4 (RTSP: 0x20c04) are refused natively before sending. (tools/rest_functions_sdk_capture.py section realplay_legacy, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Only TCP is offered natively for the legacy entry points (the SDK returned a handle at once for the other transports too; RealPlay_V40 UDP is in camera_native_preview_ext)."
+ },
+ {
+  "name": "NET_DVR_RealPlaySpecial",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_preview_ext.real_play_special",
+  "evidence": "Native RTSP session SDK-compared on the loopback RTSP fake (2026-12-01, tools/loopback_netguard.py), 20 cases: link 0 and 4, no auth, Basic, Digest with and without qop / opaque, credentials in the URL, explicit and default port, trailing slash, absolute control, two tracks, Session with and without timeout, heartbeats, a closed 0x20c04 reply, DESCRIBE 404, refused Basic / Digest, SETUP / PLAY 454, no server: RealPlaySpecialSession sends the same DESCRIBE, SETUP, PLAY, HEARTBEAT (every 5 s) and TEARDOWN texts byte for byte (Digest responses included), ends with the same SDK error (401, 404, 427, 436, 7) and feeds SetESCallBack the same callbacks; the 0x20c04 query goes out with the measured tail, its reply ignored as by the SDK. The data callback (section ps_mux, 16 streams of which 6 random with SPS, I / P / B frames, NAL pieces of 5120 bytes, audio, PSM / system headers, PTS not multiple of 90) receives from PsMux the same blocks as from the SDK, same type, size and SHA-256: IMKH 0301, pack header with SCR = PTS in ms and frame counter, the SDK PSM on I frames (wall-clock time, SPS picture size, IMKH audio fields), one PES per NAL with the measured stuffing flags. (tools/rest_functions_sdk_capture.py section rtsp_special, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "The PSM time is the local wall clock of the PC in whole seconds at the first I frame (the comparison injects the SDK's own value). Unmeasured shapes raise EsShapeError / PsMuxShapeError and stop the delivery: slice types 3/4/8/9 or above 9, frames without a slice, a PSM after a PES before the start, packs over 18100 bytes (a 20000-byte NAL stopped the SDK delivery), RTP channels other than 0, other SDP / IMKH / SPS forms."
+ },
+ {
+  "name": "NET_DVR_RealPlay_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_preview.real_play_v30",
+  "evidence": "NET_DVR_RealPlay_V30(user, CLIENTINFO, callback, user, blocked=1): NET_DVR_CLIENTINFO {lChannel, lLinkMode, hPlayWnd NULL, sMultiCastIP NULL}: with transport 0 (TCP) the SDK sends OPEN 0x30000 with the tail channel BE32, stream type BE32 (1 when bit 31 of lLinkMode is set, 0 otherwise), 00 00 00 01, 0 BE32 - byte for byte the native open_tail(legacy_link(channel, mode)) for channels 1, 2, 3, 64 and both stream bits; the stream then follows the SDK-compared RealPlay_V40 path. Transports 1 / 3 (UDP / RTP: 0x30001), 2 (multicast: 0x30002 + 0x110000) and 4 (RTSP: 0x20c04) are refused natively before sending. In blocked mode the other transports failed with 9 / 6 / 7 on the bench ACK. (tools/rest_functions_sdk_capture.py section realplay_legacy, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Only TCP is offered natively; the callback and user arguments follow the native RealPlay callback."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_alarm.MessageCallbacks.set_v30",
+  "evidence": "SetDVRMessageCallBack_V30 (void callback) set instead of the SDK-compared V31 on the alarm bench (SetupAlarmChan_V41, the same synthetic pushes: V1 / V30 / alarm-host frames, three V40 types, a heartbeat): TRUE; for each push the same command (0x1100, 0x4000, 0x1105, 0x4007), the same length, the same buffer bytes and the same user pointer as V31, the alarmer differing only in the login id (byte 8) and the device port (LE16 at 102) of each run, the V40 buffer only in its pAlarmData pointer (152..159); no call for the heartbeat - the native V31 slot serves V30 (void return). (tools/rest_functions_sdk_capture.py section message_callback_v30, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetESCallBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_preview_ext.EsDelivery",
+  "evidence": "Set on a RealPlaySpecial handle (2026-12-01, loopback RTSP fake under tools/loopback_netguard.py: DESCRIBE with an SDP a=Media_header IMKH of system format 2 / H.264, SETUP interleaved=0-1, PLAY, then one MPEG-PS pack per $-interleaved RTP packet): TRUE, and the callback (handle, type, buffer, size, user 0x1234) received exactly what EsDelivery returns for the same packs in 22 streams, 316 callbacks with the same type, size and SHA-256: 8 random streams of 20 packs (video with 1..4 PES, SEI / SPS / PPS / AUD prefixes, slice types 0..12 and 30 on NAL 1 / 5, system header / PSM before, between or after the PES, stuffing 0..3, PTS present or not; audio packs) and fixed streams for each rule: type 0 with the 40-byte IMKH on registration; packs before registration dropped; pack i delivered when pack i+1 arrives, the last held (also after TEARDOWN / stop); a video pack as one callback holding, for every start-code unit, the payloads of the PES at or after it (1 PES twice, with a PSM three times, 5 PES measured); type 1 for slice_type 2/7, 3 for 0/5, 2 otherwise or without a slice (NAL types 0..31); an audio pack twice as type 0x0A, from byte 252 when its PES has no PTS (nothing at 252 bytes or less). (tools/rest_functions_sdk_capture.py section es_callback, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "Native scope is the measured shapes only: complete packs (a pack split over two RTP packets made the SDK deliver nothing; refused natively), PES headers 80 00 00 / 80 80 05, the measured system header and PSM bytes, 4-byte start codes, single-PES audio packs; anything else raises EsShapeError and the session delivers nothing more. The RTSP session itself is RealPlaySpecialSession (sdk_compared too). On RealPlay_V40 TCP / UDP preview handles the SDK returned TRUE but never called it (FALSE / 12 on playback and unknown handles; section handle_calls and test_stream_sdk_fixtures.json)."
+ },
+ {
+  "name": "NET_DVR_SetPlayDataCallBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_session.Transfer(on_data=...)",
+  "evidence": "Called next to the SDK-compared SetPlayDataCallBack_V40 on the same playback-by-time stream: TRUE, the same 4 calls (type 1 header, then type 2 data), the same bytes (SHA-256 equal); the legacy form passes the user DWORD (0x55) where V40 passes the user pointer. (tools/rest_functions_sdk_capture.py section legacy_entry_points, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": "The native on_data callback has no user argument (Python closures carry it)."
+ },
+ {
+  "name": "NET_DVR_SetRealDataCallBackEx",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_preview.RealPlay.set_data_callback",
+  "evidence": "Called next to the SDK-compared SetRealDataCallBack on the same TCP preview stream (IMKH + 8 PS packs): TRUE, the same 9 calls with data type 2, the same bytes (SHA-256 equal) and the user DWORD 0x55 passed back - the native set_data_callback compared for SetRealDataCallBack serves both. (tools/rest_functions_sdk_capture.py section legacy_entry_points, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_StopPlayBackSave",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_session.Transfer.stop_save",
+  "evidence": "After PlayBackSaveData: TRUE and the file closed and kept (the saved file compared through PlayBackSaveData); a second stop and a stop without any save -> FALSE with error 12, as the native stop_save (SaveNotActive, sdk_error 12). (tools/rest_functions_sdk_capture.py section file_outputs, test_rest_functions_sdk_fixtures.json, compared in test_native_p1_rest.py, loopback bench, synthetic data, 2026-11-28)",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_ClientAudioStart",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_voicecom",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE; local capture only, no network packet. Native: ClientAudio.start(audio) without callback.",
+  "blocker": "Not SDK-compared: Local microphone capture with no network packet: nothing on the wire or in a file to compare; its only consumer (AddDVR/DelDVR broadcast) belongs to the nvr_storage family."
+ },
+ {
+  "name": "NET_DVR_ClientAudioStart_V30",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_voicecom",
+  "evidence": "Prototype from open.hikvision.com. test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE, TRUE again while running; callback buffers of 13..576 bytes (~200/s, format not identified, not plain PCM). Native: ClientAudio.start(audio, callback) delivers PCM frames.",
+  "blocker": "Not SDK-compared: The SDK callback buffers (13..576 bytes, ~200/s) are not plain PCM and their format was not identified; the native callback delivers PCM, so the payloads cannot be compared."
+ },
+ {
+  "name": "NET_DVR_ClientAudioStop",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_voicecom",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE after a start, FALSE with error 12 before any start; reproduced by ClientAudio.stop().",
+  "blocker": "Not SDK-compared: Only the return codes exist (TRUE after a start, 12 before) and they are reproduced; no wire or file output to compare."
+ },
+ {
+  "name": "NET_DVR_EncodeG722Frame",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_g7221_external",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalEncoder.encode_call (1280 -> 80).",
+  "blocker": "Not SDK-compared: Needs the external G.722.1 (Siren 7) codec, not installed: bit-exactness against the SDK capture cannot be run here."
+ },
+ {
+  "name": "NET_DVR_GetNPQStat",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_preview_ext.py",
+  "evidence": "SDK on a TCP preview handle: FALSE, error 0, nothing sent; native get_npq_stat returns False likewise. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: The SDK returns FALSE with error 0 and sends nothing on every bench preview handle (NPQ transport not opened): only that FALSE exists to compare; the statistics structure is never written."
+ },
+ {
+  "name": "NET_DVR_GetPlayBackPos",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_playback_session.Transfer.position",
+  "evidence": "Client-side progress as GetDownloadPos; PLAYGETPOS sent no request on the bench.",
+  "blocker": "Not SDK-compared: No device request (PLAYGETPOS sent nothing); the SDK value comes from its own player (50 right after PLAYSETPOS 50 in section legacy_entry_points), the native value from the received bytes: not comparable."
+ },
+ {
+  "name": "NET_DVR_InitG711Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_audio",
+  "evidence": "Measured: no-argument init, NULL handle, decoder stateless; native decode needs no handle.",
+  "blocker": "Not SDK-compared: Returns only a NULL handle: no data to compare (the G.711 decode itself carries the comparison)."
+ },
+ {
+  "name": "NET_DVR_InitG711Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_audio",
+  "evidence": "Measured this run: in_frame_size 640, NULL handle, error 0; native G711Frames/encode_frame.",
+  "blocker": "Not SDK-compared: Returns only a NULL handle and the 640-byte frame size: no data to compare beyond that (encode carries it)."
+ },
+ {
+  "name": "NET_DVR_InitG722Decoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_g7221_external",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalDecoder.",
+  "blocker": "Not SDK-compared: As EncodeG722Frame: the external G.722.1 codec is not installed."
+ },
+ {
+  "name": "NET_DVR_InitG722Encoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_g7221_external",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Init reports in_frame_size 1280; equivalent: G7221ExternalEncoder (start + H handshake).",
+  "blocker": "Not SDK-compared: As EncodeG722Frame: the external G.722.1 codec is not installed."
+ },
+ {
+  "name": "NET_DVR_InitG726Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_g726",
+  "evidence": "Init(void**) returns the module pointer; native G726Decoder() starts from the ITU reset state (= SDK new handle with byReset=1).",
+  "blocker": "Not SDK-compared: Returns the module pointer only: no data to compare (the G.726 decode carries the comparison)."
+ },
+ {
+  "name": "NET_DVR_InitG726Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_g726",
+  "evidence": "Init(void**) returns the module pointer; native G726Encoder() starts from the ITU reset state (= SDK new handle with byReset=1).",
+  "blocker": "Not SDK-compared: Returns the module pointer only: no data to compare (the G.726 encode carries the comparison)."
+ },
+ {
+  "name": "NET_DVR_PlayBackCaptureFile",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "evidence": "SDK: client-side (error 12 without a renderer, nothing sent; earlier bench). render_client.capture_playback_file writes the last decoded frame (local FFmpeg) to a NEW file.",
+  "blocker": "Not SDK-compared: Needs the SDK renderer: error 12 without a play window, nothing sent; no SDK file to compare."
+ },
+ {
+  "name": "NET_DVR_PlaybackGetNPQStat",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.handle_call",
+  "evidence": "On a playback handle without a window: 0 with error 0 and the structure untouched; NULL structure -> 0/17; preview and unknown handles -> 0/12; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: On a playback handle 0 with error 0 and the structure untouched: no statistics to compare."
+ },
+ {
+  "name": "NET_DVR_PlaybackSetNPQNotifyParam",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.handle_call",
+  "evidence": "On a playback handle: 0/17 with a zeroed structure and with NULL; preview and unknown handles -> 0/12; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: On a playback handle 0/17 for any structure: no accepted form to compare."
+ },
+ {
+  "name": "NET_DVR_ReleaseG711Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_audio",
+  "evidence": "Release of the NULL handle succeeds; native objects need no release.",
+  "blocker": "Not SDK-compared: Releases the NULL handle: no output to compare."
+ },
+ {
+  "name": "NET_DVR_ReleaseG711Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_audio",
+  "evidence": "Release of the NULL handle succeeds; native objects need no release.",
+  "blocker": "Not SDK-compared: Releases the NULL handle: no output to compare."
+ },
+ {
+  "name": "NET_DVR_ReleaseG722Decoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_g7221_external",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalDecoder.close.",
+  "blocker": "Not SDK-compared: As EncodeG722Frame: the external G.722.1 codec is not installed."
+ },
+ {
+  "name": "NET_DVR_ReleaseG722Encoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_g7221_external",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalEncoder.close (Q, then kill).",
+  "blocker": "Not SDK-compared: As EncodeG722Frame: the external G.722.1 codec is not installed."
+ },
+ {
+  "name": "NET_DVR_ReleaseG726Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_g726",
+  "evidence": "Native decoder objects are garbage collected; no C resource.",
+  "blocker": "Not SDK-compared: No output to compare (native objects need no release)."
+ },
+ {
+  "name": "NET_DVR_ReleaseG726Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_g726",
+  "evidence": "Native encoder objects are garbage collected; no C resource.",
+  "blocker": "Not SDK-compared: No output to compare (native objects need no release)."
+ },
+ {
+  "name": "NET_DVR_SaveRealData",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_preview.RealPlay.save_real_data",
+  "evidence": "Raw received stream (IMKH header + data) to a NEW file, bounded, exclusive create; loopback tests. On the bench the SDK SaveRealData returned FALSE (error 0) without a play window, so the file layout is not SDK-compared.",
+  "blocker": "Not SDK-compared: Not comparable on the bench: SaveRealData returned FALSE (error 0) on TCP preview handles with and without a hidden play window, before and after the IMKH header, leaving an empty file; an existing file was truncated to 0 bytes and the call failed with 34 (section file_outputs). There is no SDK file to compare the native raw save with (it needs the SDK renderer)."
+ },
+ {
+  "name": "NET_DVR_SaveRealData_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_preview.RealPlay.save_real_data",
+  "evidence": "As SaveRealData; only the raw stream (trans_type None) is offered, PS/TS/RTP/MP4 conversion is refused.",
+  "blocker": "Not SDK-compared: As SaveRealData: FALSE (error 0) and an empty file for trans types 0..3 with a hidden window (section file_outputs)."
+ },
+ {
+  "name": "NET_DVR_SetAlarmSetupResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_alarm_listen.py",
+  "evidence": "SDK: TRUE for any argument, never called, nothing sent; native SetupResponseCallbacks stores it. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: The SDK returned TRUE for any argument and never called it; prototype not found publicly: nothing to compare."
+ },
+ {
+  "name": "NET_DVR_SetESRealPlayCallBack",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_preview_client.PsDemuxer",
+  "evidence": "MPEG-PS demux (ISO/IEC 13818-1) of the received stream into PES packets with PTS/DTS and PSM stream type; loopback and synthetic PS tests. PES granularity, no NET_DVR_PACKET_INFO_EX frame aggregation, size or frame type.",
+  "blocker": "Not SDK-compared: The SDK accepted it but never delivered an ES packet on the bench (stream bench, with and without a window), so the native PS demux has no SDK output to compare with."
+ },
+ {
+  "name": "NET_DVR_SetNPQNotifyParam",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_preview_ext.py",
+  "evidence": "As GetNPQStat: FALSE, error 0, nothing sent. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: As GetNPQStat: FALSE, error 0, nothing sent on the bench handles."
+ },
+ {
+  "name": "NET_DVR_SetPlayBackESCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "evidence": "SDK: client-side (TRUE, nothing sent; earlier bench). render_client.es_adapter demuxes the playback stream into PES packets; loopback test.",
+  "blocker": "Not SDK-compared: TRUE and nothing sent; no ES packet was delivered by the SDK on the bench: nothing to compare."
+ },
+ {
+  "name": "NET_DVR_SetPlayBackSecretKey",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.handle_call",
+  "evidence": "On a playback handle without a play window: returns 0 with error 0 for key types 0..3, 16/32-byte keys, length 0 and a NULL key; -1/12 on preview and unknown handles; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: Without a play window the SDK returned 0 with error 0 for every key form; the key only feeds its renderer: nothing on the wire to compare."
+ },
+ {
+  "name": "NET_DVR_SetPlaybackResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_playback_rest.PlaybackResponseCallbacks",
+  "evidence": "Bench: TRUE for any arguments (a callback, NULL, an unknown user id, -1, none), nothing sent; never called back, also after an accepted PlaybackRequest and when set on its handle. Native PlaybackResponseCallbacks stores the callback and returns TRUE. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: TRUE for any arguments, nothing sent, never called: nothing to compare."
+ },
+ {
+  "name": "NET_DVR_SetPreviewResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.py",
+  "evidence": "SDK returned TRUE for any argument and sent nothing; native PreviewResponseCallbacks stores the callback. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: TRUE for any argument, nothing sent, never called: nothing to compare."
+ },
+ {
+  "name": "NET_DVR_SetRealPlaySecretKey",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.handle_call",
+  "evidence": "On TCP and UDP preview handles, a playback handle (all without a play window, the only mode the native side has) and an unknown handle: -1 with error 12 for key types 0..3, 16- and 32-byte keys, key length 0 and a NULL key; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: As SetPlayBackSecretKey on preview handles: renderer-only, nothing on the wire."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.handle_call",
+  "evidence": "On TCP and UDP preview handles, a playback handle (all without a play window, the only mode the native side has) and an unknown handle: FALSE with error 12; nothing sent, never called. handle_call returns the same. On an RTSP (dwLinkMode 4) handle the SDK returned TRUE but no RTSP data plane exists natively (rtsp_data_plane section: nothing delivered). (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: FALSE/12 on bench handles without a window and never called (also on RTSP handles): no standard data to compare."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBackEx",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.handle_call",
+  "evidence": "As SetStandardDataCallBack: FALSE/12 on TCP and UDP preview handles, a playback handle (all without a play window, the only mode the native side has) and an unknown handle. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: As SetStandardDataCallBack."
+ },
+ {
+  "name": "NET_DVR_SetVoiceComClientVolume",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_voicetalk",
+  "evidence": "On MR_V30 callback-mode handles the SDK returned FALSE, error 0, nothing sent; native set_client_volume refuses the same way.",
+  "blocker": "Not SDK-compared: On MR_V30 callback handles FALSE / 0 and nothing sent (reproduced); with SDK-played audio it acts on the PC sound card, which the native side does not drive."
+ },
+ {
+  "name": "NET_DVR_SetVoiceResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_voicecom.py",
+  "evidence": "Bench: TRUE for any arguments (a callback, NULL, an unknown user id), nothing sent; after a VoiceRequest the callback was never called (1 s). The native side has nothing to call back either (voice_request returns the outcome directly). (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Not SDK-compared: TRUE for any arguments, never called after a VoiceRequest: nothing to compare."
+ },
+ {
+  "name": "NET_DVR_StartListen",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_alarm.py",
+  "evidence": "AlarmListener/ListenRegistry: explicit bind address, authorised sources, bounds; start/stop result codes compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs) (V30: same port 17, unknown handle 17, stopped 12; V1: twice 12).",
+  "blocker": "Not SDK-compared: Start/stop result codes compared; the device push form in listen mode was not found (the SDK reset the connection for the arming-frame and control-header forms), so delivered alarms cannot be compared."
+ },
+ {
+  "name": "NET_DVR_StartVoiceCom",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_voicecom",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): GET (channel 1) and 0x30500 with a zero tail identical; same 164-byte send packets. test_native_voicecom.py",
+  "blocker": "Not SDK-compared: Start requests and the send stream compared; the legacy receive form is unexplained (the legacy callback got block[4:164]), so received audio cannot be compared."
+ },
+ {
+  "name": "NET_DVR_StartVoiceCom_MR",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_voicetalk",
+  "evidence": "Legacy start 0x30500 (4 zero bytes) and G.711 send stream identical to the SDK capture on the loopback fake.",
+  "blocker": "Not SDK-compared: Start and G.711 send stream compared; receive not implemented (legacy block[4:164] unexplained)."
+ },
+ {
+  "name": "NET_DVR_StopListen",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_alarm.py",
+  "evidence": "AlarmListener/ListenRegistry: explicit bind address, authorised sources, bounds; start/stop result codes compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs) (V30: same port 17, unknown handle 17, stopped 12; V1: twice 12).",
+  "blocker": "Not SDK-compared: As StartListen: result codes compared, push form not found."
+ },
+ {
+  "name": "NET_DVR_StopListen_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_alarm.py",
+  "evidence": "AlarmListener/ListenRegistry: explicit bind address, authorised sources, bounds; start/stop result codes compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs) (V30: same port 17, unknown handle 17, stopped 12; V1: twice 12).",
+  "blocker": "Not SDK-compared: As StartListen: result codes compared, push form not found."
+ },
+ {
+  "name": "NET_DVR_StopSaveRealData",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_preview.RealPlay.stop_save_real_data",
+  "evidence": "Closes the bounded save file; loopback tests.",
+  "blocker": "Not SDK-compared: After the failed SaveRealData the SDK stop returned FALSE / 12 (also twice): no SDK save to stop (section file_outputs)."
+ }
+]

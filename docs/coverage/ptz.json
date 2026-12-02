@@ -1,0 +1,674 @@
+[
+ {
+  "name": "NET_DVR_FocusOnePush",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x113003, family 0x63000002, channel at 30:32, tail BE32 channel; channels 1-2 equal. No focus capability is declared by the cameras. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport behind _allow_motion, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GetPTZCruise",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x30210, channel at 30:32, tail BE32 channel + BE32 route; the 128-byte reply is copied unchanged to NET_DVR_CRUISE_RET (2 routes equal); routes 0/33 forwarded by the SDK are refused natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport read-only, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GetPTZCtrl",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the GetPTZCtrl_Other request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_GetPTZCtrl_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x30201, tail BE32 channel; channels 1-2 equal. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport behind _allow_motion, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GetPTZProtocol",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x111080, no tail; reply 4008 bytes (BE32 size, 200 entries, dwPtzNum) -> NET_DVR_PTZCFG with dwSize 4016: 2 replies equal except byRes, which the SDK leaves untouched and native zeroes; dwPtzNum > 200 refused natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport read-only, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GetPTZProtocol_Ex",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x4055d, tail BE32 channel; reply 4008 bytes with dwPtzNum before the entries; the SDK copies dwPtzNum entries and zeroes the rest (1 reply equal); with dwPtzNum > 200 the SDK output is incoherent and native refuses it. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport read-only, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GetPtzPosition",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x100091, tail BE32 channel + position id byte + 3 zero bytes; the 84-byte BE reply equals NET_DVR_PTZ_POSITION after byte swap (2 cases); id 258 rejected locally by the SDK (17) and natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport read-only, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_PTZControl",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the PTZControl_Other request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_PTZControlWithSpeed",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the PTZControlWithSpeed_Other request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_PTZControlWithSpeed_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device, OPEN 0x30000 answered, synthetic stream): the SDK sends the PTZControlWithSpeed_Other request for the preview channel ON THE PREVIEW SOCKET, returns TRUE at once and reads no reply (no reply, status 0 and a closed stream all gave TRUE; reply bytes reached the data callback); after StopRealPlay error 12 without traffic. Native: open_preview_handle (camera_native_preview) + RealPlay.send_control: same tail, size, command word, family and bytes 30:32 for preview channels 1 and 2. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Deliberate difference: a start (dwStop=0, RUN_SEQ, RUN_CRUISE) is bounded; its stop goes on the preview socket and is then confirmed on the independent emergency socket (the SDK keeps moving). Camera handling of commands on the stream socket not observed."
+ },
+ {
+  "name": "NET_DVR_PTZControlWithSpeed_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30200 family; wire 0x30203, speeds 1..7 equal; the SDK also forwards speed 0 and 8, refused natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Loopback: real native login on TCP 127.0.0.1, bounded pulse plus emergency stop (test_native_ptz.py, test_native_ptz_api.py).",
+  "module": "camera_native_ptz.py, camera_native_ptz_api.py",
+  "blocker": "Physical: the first owner camera rejected the legacy stop in October 2026 (ptz-snapshot-audit.json); production keeps ONVIF. No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_PTZControl_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device, OPEN 0x30000 answered, synthetic stream): the SDK sends the PTZControl_Other request for the preview channel ON THE PREVIEW SOCKET, returns TRUE at once and reads no reply (no reply, status 0 and a closed stream all gave TRUE; reply bytes reached the data callback); after StopRealPlay error 12 without traffic. Native: open_preview_handle (camera_native_preview) + RealPlay.send_control: same tail, size, command word, family and bytes 30:32 for preview channels 1 and 2. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Deliberate difference: a start (dwStop=0, RUN_SEQ, RUN_CRUISE) is bounded; its stop goes on the preview socket and is then confirmed on the independent emergency socket (the SDK keeps moving). Camera handling of commands on the stream socket not observed."
+ },
+ {
+  "name": "NET_DVR_PTZControl_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30200 family; all 52 accepted direction/aux commands, start and stop, channels 1-2 (dwStop=1 is the bitwise complement); commands outside that set (0,1,8,17,30,99) are forwarded by the SDK but refused natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Loopback: real native login on TCP 127.0.0.1, bounded pulse plus emergency stop (test_native_ptz.py, test_native_ptz_api.py).",
+  "module": "camera_native_ptz.py, camera_native_ptz_api.py",
+  "blocker": "Physical: the first owner camera rejected the legacy stop in October 2026 (ptz-snapshot-audit.json); production keeps ONVIF. No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_PTZCruise",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the PTZCruise_Other request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_PTZCruise_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device, OPEN 0x30000 answered, synthetic stream): the SDK sends the PTZCruise_Other request for the preview channel ON THE PREVIEW SOCKET, returns TRUE at once and reads no reply (no reply, status 0 and a closed stream all gave TRUE; reply bytes reached the data callback); after StopRealPlay error 12 without traffic. Native: open_preview_handle (camera_native_preview) + RealPlay.send_control: same tail, size, command word, family and bytes 30:32 for preview channels 1 and 2. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Deliberate difference: a start (dwStop=0, RUN_SEQ, RUN_CRUISE) is bounded; its stop goes on the preview socket and is then confirmed on the independent emergency socket (the SDK keeps moving). Camera handling of commands on the stream socket not observed."
+ },
+ {
+  "name": "NET_DVR_PTZCruise_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30200 family; FILL/DWELL/SPEED/CLE/RUN/STOP_SEQ with documented ranges equal; RUN_SEQ is a bounded run followed by STOP_SEQ; out-of-range route/point/value forwarded by the SDK are refused natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Loopback: real native login on TCP 127.0.0.1, bounded pulse plus emergency stop (test_native_ptz.py, test_native_ptz_api.py).",
+  "module": "camera_native_ptz.py, camera_native_ptz_api.py",
+  "blocker": "Physical: the first owner camera rejected the legacy stop in October 2026 (ptz-snapshot-audit.json); production keeps ONVIF. No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_PTZPreset",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the PTZPreset_Other request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_PTZPreset_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device, OPEN 0x30000 answered, synthetic stream): the SDK sends the PTZPreset_Other request for the preview channel ON THE PREVIEW SOCKET, returns TRUE at once and reads no reply (no reply, status 0 and a closed stream all gave TRUE; reply bytes reached the data callback); after StopRealPlay error 12 without traffic. Native: open_preview_handle (camera_native_preview) + RealPlay.send_control: same tail, size, command word, family and bytes 30:32 for preview channels 1 and 2. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Deliberate difference: a start (dwStop=0, RUN_SEQ, RUN_CRUISE) is bounded; its stop goes on the preview socket and is then confirmed on the independent emergency socket (the SDK keeps moving). Camera handling of commands on the stream socket not observed."
+ },
+ {
+  "name": "NET_DVR_PTZPreset_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30200 family; SET/CLE/GOTO_PRESET (8/9/39) with index 1..300 equal; the SDK forwards index 0/301 and commands 7/40, refused natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Loopback: real native login on TCP 127.0.0.1, bounded pulse plus emergency stop (test_native_ptz.py, test_native_ptz_api.py).",
+  "module": "camera_native_ptz.py, camera_native_ptz_api.py",
+  "blocker": "Physical: the first owner camera rejected the legacy stop in October 2026 (ptz-snapshot-audit.json); production keeps ONVIF. No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_PTZSelZoomIn",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the PTZSelZoomIn_EX request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_PTZSelZoomIn_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x30290, tail BE32 channel + NET_DVR_POINT_FRAME as five BE32; 2 requests equal; a rectangle outside 0..255 is forwarded by the SDK but refused natively. 3D positioning (PTZZoomIn node) is not declared by the cameras. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport behind _allow_motion, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_PTZTrack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the PTZTrack_Other request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_PTZTrack_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device, OPEN 0x30000 answered, synthetic stream): the SDK sends the PTZTrack_Other request for the preview channel ON THE PREVIEW SOCKET, returns TRUE at once and reads no reply (no reply, status 0 and a closed stream all gave TRUE; reply bytes reached the data callback); after StopRealPlay error 12 without traffic. Native: open_preview_handle (camera_native_preview) + RealPlay.send_control: same tail, size, command word, family and bytes 30:32 for preview channels 1 and 2. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Deliberate difference: a start (dwStop=0, RUN_SEQ, RUN_CRUISE) is bounded; its stop goes on the preview socket and is then confirmed on the independent emergency socket (the SDK keeps moving). Camera handling of commands on the stream socket not observed."
+ },
+ {
+  "name": "NET_DVR_PTZTrack_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30200 family; commands 34,35,36,44,45,46 equal; RUN_CRUISE is a bounded run followed by STOP_CRUISE; 37/43/47 refused natively. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Loopback: real native login on TCP 127.0.0.1, bounded pulse plus emergency stop (test_native_ptz.py, test_native_ptz_api.py).",
+  "module": "camera_native_ptz.py, camera_native_ptz_api.py",
+  "blocker": "Physical: the first owner camera rejected the legacy stop in October 2026 (ptz-snapshot-audit.json); production keeps ONVIF. No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_ResetLens",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x113004, tail BE32 channel, no header channel; channels 1-2 equal. No lens capability is declared by the cameras. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport behind _allow_motion, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_SetPtzPosition",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x100090, tail BE32 channel + id + NET_DVR_PTZ_POSITION in BE (2 cases equal); native write behind _allow_write with fresh GET/revision, one SET and re-read. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport behind _allow_write, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_TransPTZ",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device): the SDK sends the TransPTZ_Other request for the preview channel on a NEW connection and reads its reply; the stream type does not change it; after StopRealPlay error 12 without traffic. Native: open_preview_handle/attach_preview_handle map lRealHandle to a live camera_native_preview.RealPlay and send the same request (tail, size, command word, family, bytes 30:32 equal for preview channels 1 and 2). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Same bounded-start deviation as the _Other variant."
+ },
+ {
+  "name": "NET_DVR_TransPTZ_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Live preview handle (NET_DVR_RealPlay_V40 on the fake device, OPEN 0x30000 answered, synthetic stream): the SDK sends the TransPTZ_Other request for the preview channel ON THE PREVIEW SOCKET, returns TRUE at once and reads no reply (no reply, status 0 and a closed stream all gave TRUE; reply bytes reached the data callback); after StopRealPlay error 12 without traffic. Native: open_preview_handle (camera_native_preview) + RealPlay.send_control: same tail, size, command word, family and bytes 30:32 for preview channels 1 and 2. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_api.Handles.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; motion on real hardware not allowed. Deliberate difference: a start (dwStop=0, RUN_SEQ, RUN_CRUISE) is bounded; its stop goes on the preview socket and is then confirmed on the independent emergency socket (the SDK keeps moving). Camera handling of commands on the stream socket not observed."
+ },
+ {
+  "name": "NET_DVR_TransPTZ_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "wire 0x30601, tail BE32 2 + BE32 channel + raw code; 3 requests (channels 1-2, 1/3/7 bytes) equal. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27); compared by test_native_ptz_sdk_contract.py: command word, size, family word, channel at header 30:32 and tail (auth word and bytes 24:30 excluded). Native transport behind _allow_motion, one send never retried, only status 1 / fourth word 0 / no data accepted (the form the SDK accepts); loopback tests in test_native_ptz_api.py.",
+  "module": "camera_native_ptz_api.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GET_DECODERCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 400 bytes (error 17 below); wire 0x20230, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 64 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_DECODERCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 400 (other values: error 17); wire 0x20231, channel at 30:32 (family 0x63000002), tail BE32 channel + 64-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_SET_PTZPOS",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30291, channel-less 8-byte BE body; 3 SDK SETs equal (config.set_packet) and the October comparison on four samples. Write goes through camera_native_ptz.PTZ.set_position behind _allow_motion with revision check. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz.py, camera_native_ptz_config.py",
+  "blocker": "Physical: acknowledged without observed movement on the first camera (October); multi-lens SET refused (no channel field). No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GET_PTZPOS",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30292, family 0x63000002, channel at 30:32 (native read now sends it too), tail BE32 channel; 6 replies -> ABI equal. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz.py, camera_native_ptz_config.py",
+  "blocker": "Physical: in October the value did not follow ONVIF motion on the first camera; telemetry meaning unverified."
+ },
+ {
+  "name": "NET_DVR_GET_PTZSCOPE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x30293, channel at 30:32, plain 12-byte BE reply -> NET_DVR_PTZSCOPE equal (6 replies). test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GET_CRUISE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x1100e0, no tail and no channel on the wire; only a 196-byte reply with BE32 size 196 is accepted; the SDK maps its first 148 bytes to NET_DVR_CRUISE_PARA (dwSize 148) and ignores the rest (2 replies equal). Native requires lChannel 1 because the SDK does not transmit it. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_SET_CRUISE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x1100e1, no tail: BE32 size 196 + BE fields of NET_DVR_CRUISE_PARA + 48 zero bytes (2 SETs equal; with lChannel 2 the SDK sends the same, native refuses). Write behind _allow_write and _allow_motion with revision check and re-read. test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GET_DECODERCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 784 bytes (error 17 below); wire 0x110070, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 112 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_DECODERCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 784 (other values: error 17); wire 0x110071, channel at 30:32 (family 0x63000002), tail BE32 channel + 112-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_SET_ZERO_ZOOM",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zero-channel zoom belongs to DVR/NVR zero-channel output; the owner has IP cameras only. SetDVRConfig with a zero buffer is rejected locally by the SDK (17).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_GET_ZERO_ZOOM",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zero-channel zoom belongs to DVR/NVR zero-channel output; the owner has IP cameras only (no zero channel in BasicCapability). Request measured: wire 0x1110c8, reply 72 bytes.",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_SET_PTZ_CTRL_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 72 (other values: error 17); wire 0x11152b, channel at 30:32 (family 0x63000002), tail BE32 channel + 72-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_CTRL_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 72 bytes (error 17 below); wire 0x11152c, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 72 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_STATUS",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDeviceConfig count 1, condition 4 bytes (the channel), output 80 bytes; wire 0x11152e, no header channel (family 0x63000000); accepted reply item: BE32 size 80, structure, BE32 status copied to the status list. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_GET_PRESETCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDeviceConfig count 1, condition 20 bytes (dwSize + channel + zeros), output 48 bytes; wire 0x11301b, channel at 30:32 (family 0x63000002); accepted reply item: BE32 size 44, structure, BE32 status copied to the status list. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_GET_PTZCRUISECFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDeviceConfig count 1, condition 20 bytes (dwSize + channel + zeros), output 1576 bytes; wire 0x11301c, channel at 30:32 (family 0x63000002); accepted reply item: BE32 size 1448, structure, BE32 status copied to the status list. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_GET_PRESET_NUM",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 20 bytes (error 17 below); wire 0x11301d, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 20 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_GET_PTZCRUISE_NUM",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 20 bytes (error 17 below); wire 0x11301e, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 20 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_POINT",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 8 bytes (error 17 below); wire 0x113031, channel at 30:32 (family 0x63000002); accepted reply: none-sized body of 4 bytes. View learned byte/bit-wise on random bodies and checked on 2005 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_PTZ_POINT",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with two float32 values (other values: error 17); wire 0x113032, channel at 30:32 (family 0x63000002), tail BE32 channel + 4-byte body; serialization learned on random structures (bit maps included) and checked on 4536 fresh inputs, 0 mismatches. Guarded write: _allow_write and _allow_motion, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_GET_WIPERINFO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "No wiper on the C6N/H8c/C90 and no wiper node in PTZAbility of samples 01-03 in docs/camera-capability-audit.json lists only PTZControl, Patrol, channelNO, controlType, dwellTime, patrolNum, presetNum, speed (sample-04 did not answer). Request measured: wire 0x11302d, reply 44 bytes BE16 size.",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_SET_WIPERINFO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "No wiper on the cameras (PTZAbility of samples 01-03 in docs/camera-capability-audit.json lists only PTZControl, Patrol, channelNO, controlType, dwellTime, patrolNum, presetNum, speed (sample-04 did not answer)).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_GET_PTZOSDCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 132 bytes (error 17 below); wire 0x11303e, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 132 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_PTZOSDCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 132 (other values: error 17); wire 0x11303f, channel at 30:32 (family 0x63000002), tail BE32 channel + 132-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_GET_POWEROFFMEMCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 132 bytes (error 17 below); wire 0x113049, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 132 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_POWEROFFMEMCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 132 (other values: error 17); wire 0x11304a, channel at 30:32 (family 0x63000002), tail BE32 channel + 132-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write and _allow_motion, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_GET_LIMITCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDeviceConfig count 1, condition 72 bytes (dwSize + channel + zeros), output 128 bytes; wire 0x11304b, channel at 30:32 (family 0x63000002); accepted reply item: BE32 size 128, structure, BE32 status copied to the status list. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_LIMITCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDeviceConfig count 1, condition 72 bytes with dwSize = 128 (other values: error 17); wire 0x11304c, channel at 30:32 (family 0x63000002), tail 204-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write and _allow_motion, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_GET_PTZLOCKCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 128 bytes (error 17 below); wire 0x11305d, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 128 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_PTZLOCKCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 128 (other values: error 17); wire 0x11305e, channel at 30:32 (family 0x63000002), tail BE32 channel + 128-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_GET_PTZLOCKINFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x11305c, item of 4 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 136-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "module": "camera_native_bulk_remote.read_list",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_PARKACTION_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x11330d, channel at 30:32, tail BE32 channel; only a 144-byte reply with BE16 size + 2 zero bytes is accepted; 2 replies -> ABI equal. ParkAction is not declared by the cameras (PTZAbility of samples 01-03 in docs/camera-capability-audit.json lists only PTZControl, Patrol, channelNO, controlType, dwellTime, patrolNum, presetNum, speed (sample-04 did not answer)). test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_SET_PTZ_PARKACTION_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x11330e, channel at 30:32, tail BE32 channel + BE16 size form of the 144-byte structure (3 SETs, channels 1-2, equal). Write behind _allow_write and _allow_motion (a park action moves the head). test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_SET_PRESET_NAME",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire 0x113412, channel at 30:32, tail BE32 channel + BE16 size form of NET_DVR_PRESET_NAME (3 SETs, channels 1-2, equal). test_ptz_sdk_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "The guarded write refuses to send: GET_PRESET_NAME has no measured form, so no revision check or re-read is possible. No physical verification; camera reply shape for this command not observed; motion on real hardware not allowed."
+ },
+ {
+  "name": "NET_DVR_GET_PRESET_NAME",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "GetDVRConfig: request, reply length and view byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF). Raw offset-based bytes. Reply 104 bytes whose first DWORD must be zero (any nonzero byte there: SDK error 6).",
+  "module": "camera_native_bulk_config",
+  "blocker": "no physical check; field meaning and camera-side validation unknown"
+ },
+ {
+  "name": "NET_DVR_GET_FOCUSING_POSITION_STATE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "No motorized focus declared (PTZAbility of samples 01-03 in docs/camera-capability-audit.json lists only PTZControl, Patrol, channelNO, controlType, dwellTime, patrolNum, presetNum, speed (sample-04 did not answer)). Request measured: wire 0x11340c, reply 36 bytes.",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_CAPABILITIES",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/PTZCtrl/channels/{channel}/capabilities\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (channel at 30:32). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_GET_POSITION",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/Compass/channels/{channel}/workMode\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (channel at 30:32). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_SET_POSITION",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "SetSTDConfig structure mode (byDataType 0): structure size 132, request 'PUT /ISAPI/Compass/channels/{channel}/workMode' and the XML the SDK builds from the structure byte-identical to the native renderer on zero, index and random structures (loopback bench, channels 1/2/13). XML mode (byDataType 1) also compared.",
+  "module": "camera_native_bulk_config.write_struct",
+  "blocker": "no physical check; GET structure mode not reproduced"
+ },
+ {
+  "name": "NET_DVR_GET_ZOOMLINKAGE_CAPABILITIES",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zoom linkage needs an optical zoom; none declared (PTZAbility of samples 01-03 in docs/camera-capability-audit.json lists only PTZControl, Patrol, channelNO, controlType, dwellTime, patrolNum, presetNum, speed (sample-04 did not answer)).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_GET_ZOOMLINKAGE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zoom linkage needs an optical zoom; none declared (PTZAbility of samples 01-03 in docs/camera-capability-audit.json lists only PTZControl, Patrol, channelNO, controlType, dwellTime, patrolNum, presetNum, speed (sample-04 did not answer)).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_SET_ZOOMLINKAGE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Zoom linkage needs an optical zoom; none declared (PTZAbility of samples 01-03 in docs/camera-capability-audit.json lists only PTZControl, Patrol, channelNO, controlType, dwellTime, patrolNum, presetNum, speed (sample-04 did not answer)).",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_GET_PARKLAMP_STATE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Parking-space lamp state of ITS parking cameras; the audit lists only Basic/Network/PTZ/Record/Event/Vca abilities.",
+  "module": "camera_native_ptz_config.py",
+  "blocker": "Not applicable to the owner devices; nothing implemented beyond the identifier table."
+ },
+ {
+  "name": "NET_DVR_GET_DECODERCFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 1040 bytes (error 17 below); wire 0x110070, channel at 30:32 (family 0x63000002); accepted reply: dword-sized body of 112 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_DECODERCFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 1040 (other values: error 17); wire 0x110071, no header channel (family 0x63000000), tail BE32 channel + 112-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ },
+ {
+  "name": "NET_DVR_GET_PTZTRACKSTATUS",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/PTZCtrl/channels/{channel}/trackStatus\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (channel at 30:32). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_GET_PTZABSOLUTEEX_CAPABILITIES",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/PTZCtrl/channels/{channel}/absoluteEx/capabilities\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (channel at 30:32). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_GET_PTZABSOLUTEEX",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/PTZCtrl/channels/{channel}/absoluteEx\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (channel at 30:32). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_SET_PTZABSOLUTEEX",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "SetSTDConfig structure mode (byDataType 0): structure size 160, request 'PUT /ISAPI/PTZCtrl/channels/{channel}/absoluteEx' and the XML the SDK builds from the structure byte-identical to the native renderer on zero, index and random structures (loopback bench, channels 1/2/13). XML mode (byDataType 1) also compared.",
+  "module": "camera_native_bulk_config.write_struct",
+  "blocker": "no physical check; GET structure mode not reproduced"
+ },
+ {
+  "name": "NET_DVR_GET_CRUISE_CAPABILITIES",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/PTZCtrl/channels/{channel}/cruise/capabilities\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (channel at 30:32). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_GET_CRUISE_INFO",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/PTZCtrl/channels/{channel}/cruise\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (channel at 30:32). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_NOTIFICATION",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Call shape found black-box: NET_DVR_GetSTDConfig with a 4-byte channel condition sends one ISAPI \"GET /ISAPI/Event/triggers/facedetection-{channel}/notifications\" through 0x117000 (8 zero bytes + block); native request equal to the SDK for channels 1 and 2 (family 0x63000000, no header channel). read_xml returns the ISAPI payload after the measured tunnel descriptor. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); test_native_ptz_std.py.",
+  "module": "camera_native_ptz_std.py",
+  "blocker": "The SDK converts the XML reply into its structure; that conversion was not measured, so native returns the XML document, not the SDK output buffer. No physical verification."
+ },
+ {
+  "name": "NET_DVR_SET_PTZ_NOTIFICATION",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "SetSTDConfig XML mode (byDataType 1): request 'PUT /ISAPI/Event/triggers/facedetection-{channel}/notifications' and XML body passthrough byte-identical to the SDK on the loopback bench, channels 1/2/13. Structure mode not reproduced.",
+  "module": "camera_native_bulk_config.read_xml/write_xml",
+  "blocker": "structure mode (byDataType 0) XML schema conversion not reproduced; no physical check"
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_LIMIT_ALARM_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: GetDVRConfig with an output buffer of 136 bytes (error 17 below); wire 0x125009, no header channel (family 0x63000000); accepted reply: word-sized body of 56 bytes. View learned byte/bit-wise on random bodies and checked on 6 fresh random, all-0xFF and all-zero bodies, 0 mismatches; returned as SDK ABI bytes (structure not public). test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: only ABI bytes are returned; other reply sizes the SDK accepts are refused."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_LIMIT_ALARM_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Call shape found black-box: SetDVRConfig with dwSize = 136 (other values: error 17); wire 0x125010, no header channel (family 0x63000000), tail 56-byte body; serialization learned on random structures (bit maps included) and checked on 8 fresh inputs, 0 mismatches. Guarded write: _allow_write, fresh GET equal to the revision, one send never retried, re-read compared. test_ptz_sdk_extended_fixtures.json (original SDK V6.1.9.4, loopback fake device, synthetic inputs, 2026-11-27; tools/ptz_sdk_capture_extended.py); compared by test_native_ptz_measured.py.",
+  "module": "camera_native_ptz_measured.py",
+  "blocker": "No physical verification; camera replies for this request not observed. Field meaning not public: the caller passes SDK ABI bytes."
+ }
+]

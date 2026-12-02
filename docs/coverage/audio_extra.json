@@ -1,0 +1,314 @@
+[
+ {
+  "name": "NET_DVR_StartVoiceCom_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): GET 0x110044 and 0x111030 requests identical (channels 1, 2); G.711 send packets BE32 1 + 160 and AAC BE32 length + ADTS LC/16k/mono as sent by the SDK; callback shapes in both bNeedCBNoEncData modes, decoded device PCM byte-identical to camera_native_audio; G.726 refused with SDK error 610 like the SDK. test_native_voicecom.py",
+  "module": "camera_native_voicecom",
+  "blocker": "Local audio goes through a caller AudioDevice (no sound card in the runtime); SDK-G.722 talk refused (no native codec in this module); SDK burst pacing (~6 packets/125 ms) not reproduced (native 40 ms frames)."
+ },
+ {
+  "name": "NET_DVR_StartVoiceCom",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): GET (channel 1) and 0x30500 with a zero tail identical; same 164-byte send packets. test_native_voicecom.py",
+  "module": "camera_native_voicecom",
+  "blocker": "Device audio is not played: the legacy receive form is unexplained (the MR legacy callback got block[4:164])."
+ },
+ {
+  "name": "NET_DVR_SetVoiceDataCallBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Prototype from open.hikvision.com (BOOL (LONG lVoiceComHandle, BOOL bNeedCBNoEncData, fVoiceDataCallBack, void*)). test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE on V30 and MR_V30 handles, later data to the new callback, mode switch on V30 handles only, FALSE/error 12 on an unknown handle. test_native_voicecom.py",
+  "module": "camera_native_voicecom",
+  "blocker": "No physical test (loopback bench only)."
+ },
+ {
+  "name": "NET_DVR_SetVoiceComClientVolume",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE on a StartVoiceCom_V30 handle; the native sound-card equivalent forwards the 16-bit value to AudioDevice.set_volume (callback-mode handles unchanged: FALSE, error 0, in camera_native_voicetalk).",
+  "module": "camera_native_voicecom",
+  "blocker": "The SDK effect on the PC output level is not measurable byte for byte."
+ },
+ {
+  "name": "NET_DVR_ClientAudioStart",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE; local capture only, no network packet. Native: ClientAudio.start(audio) without callback.",
+  "module": "camera_native_voicecom",
+  "blocker": "Its only consumer is the broadcast pair AddDVR/DelDVR (nvr_storage family, not applicable)."
+ },
+ {
+  "name": "NET_DVR_ClientAudioStart_V30",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Prototype from open.hikvision.com. test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE, TRUE again while running; callback buffers of 13..576 bytes (~200/s, format not identified, not plain PCM). Native: ClientAudio.start(audio, callback) delivers PCM frames.",
+  "module": "camera_native_voicecom",
+  "blocker": "Callback payload format differs from the SDK (unidentified SDK format)."
+ },
+ {
+  "name": "NET_DVR_ClientAudioStop",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "test_voicecom_sdk_fixtures.json (tools/voicecom_sdk_capture.py, SDK V6.1.9.4, loopback fake device; mic data measured and discarded): TRUE after a start, FALSE with error 12 before any start; reproduced by ClientAudio.stop().",
+  "module": "camera_native_voicecom",
+  "blocker": "No physical test (loopback bench only)."
+ },
+ {
+  "name": "NET_DVR_StartUploadAudio",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "test_audio_transfer_sdk_fixtures.json (tools/audio_transfer_sdk_capture.py, SDK V6.1.9.4, loopback fake device, synthetic WAVs): start tail identical; on each device kind-3 block the SDK sends BE32 (4+n) + next <=1024 file bytes; native stream byte-identical on the loopback peer; other kinds stop the upload. test_native_audio_transfer.py",
+  "module": "camera_native_audio_files",
+  "blocker": "Write-class (_allow_write=True). No completion message from the device identified; no physical test (would replace a camera prompt)."
+ },
+ {
+  "name": "NET_DVR_StartDownloadAudio",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "test_audio_transfer_sdk_fixtures.json (tools/audio_transfer_sdk_capture.py, SDK V6.1.9.4, loopback fake device, synthetic WAVs): start tail identical; kind-20 block payloads appended in order, other kind first -> empty file; native data identical to the SDK file. test_native_audio_transfer.py",
+  "module": "camera_native_audio_files",
+  "blocker": "No end-of-file message and no total-size source identified (result marked complete_confirmed=False)."
+ },
+ {
+  "name": "NET_DVR_GetAudioProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "test_audio_transfer_sdk_fixtures.json (tools/audio_transfer_sdk_capture.py, SDK V6.1.9.4, loopback fake device, synthetic WAVs): upload floor(100*sent/size) at every chunk; download 0; -1/error 12 after stop or unknown handle.",
+  "module": "camera_native_audio_files",
+  "blocker": "No physical test (loopback bench only)."
+ },
+ {
+  "name": "NET_DVR_StopAudioOperate",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "test_audio_transfer_sdk_fixtures.json (tools/audio_transfer_sdk_capture.py, SDK V6.1.9.4, loopback fake device, synthetic WAVs): closes the transfer connection, no application packet; TRUE once then FALSE/error 12.",
+  "module": "camera_native_audio_files",
+  "blocker": "No physical test (loopback bench only)."
+ },
+ {
+  "name": "NET_DVR_VoiceRequest",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No public prototype found.",
+  "module": "",
+  "blocker": "open.hikvision.com/hardware/definitions/NET_DVR_VoiceRequest.html answers 404 (2026-11-27) and public web searches give no prototype; vendor headers are not used; without the signature it cannot be called on the bench."
+ },
+ {
+  "name": "NET_DVR_SetVoiceResponseCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No public prototype found.",
+  "module": "",
+  "blocker": "open.hikvision.com/hardware/definitions/NET_DVR_SetVoiceResponseCallBack.html answers 404 (2026-11-27); no public prototype; cannot be measured without the callback signature."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOCHAN_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size 56 (u32 word) and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_VOICE_PROMPTION_CFG_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result no_single_request.",
+  "module": "",
+  "blocker": "GetDVRConfig refuses it locally (SDK error 17, nothing sent): needs another SDK entry point (GetDeviceConfig/STDConfig condition structure not documented)."
+ },
+ {
+  "name": "NET_DVR_GET_VOICE_PROMPTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result no_single_request.",
+  "module": "",
+  "blocker": "GetDVRConfig refuses it locally (SDK error 17, nothing sent): needs another SDK entry point (GetDeviceConfig/STDConfig condition structure not documented)."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_NAME",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): The SDK returns TRUE with 0 bytes and an untouched buffer for replies of 0..364 bytes (error 43 from 365): native read returns b'' the same way. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_VOICEBROADCAST_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result no_single_request.",
+  "module": "",
+  "blocker": "GetDVRConfig refuses it locally (SDK error 17, nothing sent): needs another SDK entry point (GetDeviceConfig/STDConfig condition structure not documented)."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_ACTIVATION_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): Size 288 (BE32 word); the SDK also accepted 287/289, native accepts only 288 (fail closed). test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_MIX_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size 96 (u16 word) and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_MIX_AUDIOOUT_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size 80 (u16 word) and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOIN_VOLUME_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size 52 (u16 word) and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_DIACRITICAL_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size 68 (u16 word) and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOOUT_VOLUME_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size 52 (u16 word) and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result no_single_request.",
+  "module": "",
+  "blocker": "GetDVRConfig refuses it locally (SDK error 17, nothing sent): needs another SDK entry point (GetDeviceConfig/STDConfig condition structure not documented)."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result no_single_request.",
+  "module": "",
+  "blocker": "GetDVRConfig refuses it locally (SDK error 17, nothing sent): needs another SDK entry point (GetDeviceConfig/STDConfig condition structure not documented)."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size 40 (u16 word) and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "No physical read."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIOCHAN_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): Byte map plus IPv4/IPv6 text parsing reproduces the SDK body (sha256) on the SDK view of three synthetic GET replies; non-canonical address text refused. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ },
+ {
+  "name": "NET_DVR_SET_VOICE_PROMPTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result structure_size_unknown.",
+  "module": "",
+  "blocker": "SetDVRConfig refuses every dwSize up to 65520 (error 17) or no GET gives the structure size."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_NAME",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result structure_size_unknown.",
+  "module": "",
+  "blocker": "SetDVRConfig refuses every dwSize up to 65520 (error 17) or no GET gives the structure size."
+ },
+ {
+  "name": "NET_DVR_SET_VOICEBROADCAST_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result structure_size_unknown.",
+  "module": "",
+  "blocker": "SetDVRConfig refuses every dwSize up to 65520 (error 17) or no GET gives the structure size."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_ACTIVATION_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size n/a and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ },
+ {
+  "name": "NET_DVR_SET_MIX_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size n/a and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ },
+ {
+  "name": "NET_DVR_SET_MIX_AUDIOOUT_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size n/a and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIOIN_VOLUME_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size n/a and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_DIACRITICAL_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size n/a and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIOOUT_VOLUME_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size n/a and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_EFFECTIVE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): capture result structure_size_unknown.",
+  "module": "",
+  "blocker": "SetDVRConfig refuses every dwSize up to 65520 (error 17) or no GET gives the structure size."
+ },
+ {
+  "name": "NET_DVR_SET_VIDEO_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "test_audio_config_sdk_capture_fixtures.json (tools/audio_config_sdk_capture.py, SDK V6.1.9.4, loopback fake peer, synthetic bodies): request form, reply size n/a and byte map verified on random bodies and all-0xFF. test_native_audio_config.py",
+  "module": "camera_native_audio_config",
+  "blocker": "Writes need _allow_write=True; no physical read/write."
+ }
+]

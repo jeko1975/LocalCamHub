@@ -1,0 +1,24 @@
+[archive]
+; Funzione disattivata finche’ non viene configurata e attivata dal server.
+enabled = false
+directory =
+times = 09:00,17:00
+; 0=lunedi, 6=domenica
+weekdays = 0,1,2,3,4
+max_gb = 100
+live_max_gb = 100
+; Recupero iniziale; poi solo video nuovi, senza riscaricare quelli ruotati.
+initial_days = 7
+; Chiavi delle telecamere microSD scelte dal pannello; vuoto = nessuna, * = tutte (legacy).
+sd_cameras =
+
+; Registrazione RTSP continua opzionale, indipendente dalla copia SD.
+live_enabled = false
+live_format = mp4
+; Identificativi dei canali selezionati dal pannello; vuoto = nessuno.
+live_cameras =
+
+; Ottimizzazione dei soli nuovi segmenti continui, disattivata inizialmente.
+live_motion_cameras =
+live_motion_sensitivity = 60
+live_motion_padding = 15

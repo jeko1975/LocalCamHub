@@ -1,0 +1,19 @@
+{
+ "date": "2026-11-27",
+ "scope": "read-only physical read of the talk codec (wire GET of NET_DVR_GetCurrentAudioCompress) on every owner camera allowed that day; one login, one GET per lens, logout",
+ "cameras_answered": 10,
+ "cameras_not_answered": 1,
+ "channels_by_family": {
+  "C90": {
+   "aac/16000 Hz": 10
+  },
+  "C6N": {
+   "aac/16000 Hz": 3
+  },
+  "H8c": {
+   "aac/16000 Hz": 2
+  }
+ },
+ "g7221_codec_0_selected": false,
+ "conclusion": "every answered channel uses AAC at 16 kHz; none selects codec 0 (the SDK \"G722\", Siren 7): the G.722.1 path is not used by the owner cameras."
+}

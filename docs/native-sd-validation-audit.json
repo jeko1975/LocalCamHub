@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-25",
+  "scope": "private_source_received_AV_validation_and_preservation",
+  "official_sdk_default_preserved": true,
+  "http_or_worker_opt_in_added": false,
+  "production_selected": false,
+  "production_deployed": false,
+  "full_sdk_API_equivalence_verified": false,
+  "source_frame_completeness_proven": false,
+  "physical_camera_media_transfers": 0,
+  "independent_frozen_tests": 33,
+  "ported_source_verification": "passed",
+  "tested_synthetic_codecs": [
+    "h264",
+    "aac"
+  ],
+  "admitted_but_not_model_certified_codecs": [
+    "hevc"
+  ],
+  "proofs": [
+    "explicit_end_required",
+    "original_duration_gate_unchanged",
+    "all_admitted_received_AV_streams_preserved",
+    "bounded_full_decode",
+    "same_object_final_validation_hash_size_and_publication",
+    "same_size_mutation_rejected",
+    "cancellation_and_access_revocation",
+    "unrelated_replacement_preserved"
+  ],
+  "limits": [
+    "no_physical_by_name_or_new_by_time_verification",
+    "missing_original_frames_not_proven",
+    "post_EOF_not_inspected",
+    "real_short_SD_downloads_unresolved_and_not_retried",
+    "extra_full_output_decode_cost_unmeasured_on_all_models",
+    "complete_SDK_modes_errors_callbacks_and_ABI_missing"
+  ],
+  "private_hooks": {
+    "sd_recordings._download": [
+      "raw_provider",
+      "full_validator",
+      "probe_runner",
+      "process_memory_bytes",
+      "preserve_av_streams"
+    ],
+    "native_recordings.download_raw": [
+      "session_factory"
+    ]
+  },
+  "public_defaults_changed": false,
+  "source_integration": "private_helpers_only",
+  "source_python_tests": 703,
+  "source_node_tests": 36,
+  "generated_media_tests_enabled": true,
+  "source_default_behavior_regressions_passed": true,
+  "packaging": {
+    "required_private_modules": 9,
+    "module_closure_verified": true,
+    "vendor_sdk_dlls_in_wheel": 0,
+    "real_ini_files_in_wheel": 0,
+    "windows_compiled_sdk_gate_verified": true,
+    "request_flags_cannot_select_candidate": true,
+    "private_package_deployed": false
+  }
+}

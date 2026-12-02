@@ -1,0 +1,2024 @@
+[
+ {
+  "name": "NET_DVR_AdapterUpgrade",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_CloseFormatHandle",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_CloseUpgradeHandle",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_CloseUploadHandle",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_DownloadControl",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_DownloadLogo",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "logo of a decoder display channel; the audited cameras declare no decoder/display channels; local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "no device of this class on the owner network; device-side protocol not captured"
+ },
+ {
+  "name": "NET_DVR_FindDVRLog",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FindDVRLog_Matrix",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "matrix-controller log search; no matrix device on the owner network and no matrix node in the BasicCapability of the 4 audited samples (docs/camera-capability-audit.json); local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "no device of this class on the owner network; device-side protocol not captured"
+ },
+ {
+  "name": "NET_DVR_FindDVRLog_V30",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FindDVRLog_V50",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FindLogClose",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FindLogClose_V30",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FindNextLog",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FindNextLog_MATRIX",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "matrix-controller log iteration; no matrix device on the owner network (docs/camera-capability-audit.json); local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "no device of this class on the owner network; device-side protocol not captured"
+ },
+ {
+  "name": "NET_DVR_FindNextLog_V30",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FindNextLog_V50",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_FormatDisk",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance.format_disk",
+  "evidence": "request (wire 0x30c00, tail) equal to the SDK request on the loopback bench; local invalid-argument check equal to the SDK (error 17/47). Sender needs _allow_destructive=True, single attempt, exercised only on a loopback fake camera. Format progress channel not modelled."
+ },
+ {
+  "name": "NET_DVR_FormatDisk_V50",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetConfigFile",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetConfigFile_EX",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetConfigFile_V30",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetDVRWorkState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetDVRWorkState_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "module": "camera_native_maintenance.Maintenance.work_state (camera_native_diagnostics)",
+  "evidence": "existing native decoder of both measured layouts with loopback tests; local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "not re-compared with the SDK in this run"
+ },
+ {
+  "name": "NET_DVR_GetDownloadFileProgress",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetDownloadFileState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetDownloadState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetDownloadStateInfo",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetEmailTestProgress",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetFormatProgress",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetSadpInfoList",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK; these take a login user id (SDK error 47 without a session), raw layer-2 SADP discovery is not available on the Windows server"
+ },
+ {
+  "name": "NET_DVR_GetUpgradeProgress",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetUpgradeState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetUpgradeStep",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetUploadFileProgress",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetUploadFileState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetUploadResult",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GetUploadState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_LogoSwitch",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "logo switch of a decoder display channel; the audited cameras declare no decoder/display channels; local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "no device of this class on the owner network; device-side protocol not captured"
+ },
+ {
+  "name": "NET_DVR_OpticalUpgrade",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "firmware upgrade of optical transceiver modules; the C6N/H8c/C90 have no optical port (no such node in the audited BasicCapability/NetworkSetting); local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "no device of this class on the owner network; device-side protocol not captured"
+ },
+ {
+  "name": "NET_DVR_RebootDVR",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance.reboot",
+  "evidence": "request (wire 0x30900, tail) equal to the SDK request on the loopback bench; local invalid-argument check equal to the SDK (error 17/47). Sender needs _allow_destructive=True, single attempt, exercised only on a loopback fake camera."
+ },
+ {
+  "name": "NET_DVR_RestoreConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance.restore_config",
+  "evidence": "request (wire 0x30700, tail) equal to the SDK request on the loopback bench; local invalid-argument check equal to the SDK (error 17/47). Sender needs _allow_destructive=True, single attempt, exercised only on a loopback fake camera."
+ },
+ {
+  "name": "NET_DVR_SaveConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance.save_config",
+  "evidence": "request (wire 0x30800, tail) equal to the SDK request on the loopback bench; local invalid-argument check equal to the SDK (error 17/47). Sender needs _allow_destructive=True, single attempt, exercised only on a loopback fake camera."
+ },
+ {
+  "name": "NET_DVR_SetConfigFile",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_SetConfigFile_EX",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_ShutDownDVR",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance.shutdown",
+  "evidence": "request (wire 0x30a00, tail) equal to the SDK request on the loopback bench; local invalid-argument check equal to the SDK (error 17/47). Sender needs _allow_destructive=True, single attempt, exercised only on a loopback fake camera."
+ },
+ {
+  "name": "NET_DVR_StartDVRRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance.start_dvr_record",
+  "evidence": "request (wire 0x30d00, tail) equal to the SDK request on the loopback bench; local invalid-argument check equal to the SDK (error 17/47). Sender needs _allow_write=True, single attempt, exercised only on a loopback fake camera."
+ },
+ {
+  "name": "NET_DVR_StartDownload",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StartDownloadFile",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StartEmailTest",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StartGetDevState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "",
+  "evidence": "not probed locally (first argument is a structure pointer; an integer -1 crashed the SDK (access violation))",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StartManualRecord",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StartNetworkFlowTest",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StartUpgrade",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StartUploadFile",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopDVRRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance.stop_dvr_record",
+  "evidence": "request (wire 0x30d01, tail) equal to the SDK request on the loopback bench; local invalid-argument check equal to the SDK (error 17/47). Sender needs _allow_write=True, single attempt, exercised only on a loopback fake camera."
+ },
+ {
+  "name": "NET_DVR_StopDownload",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopDownloadFile",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopEmailTest",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopGetDevState",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopManualRecord",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopNetworkFlowTest",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopUpgrade",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_StopUploadFile",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_UpdateSadpInfo",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK; these take a login user id (SDK error 47 without a session), raw layer-2 SADP discovery is not available on the Windows server"
+ },
+ {
+  "name": "NET_DVR_Upgrade",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_Upgrade_V40",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_Upgrade_V50",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_UploadClose",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error unchanged)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_UploadFile",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_UploadFile_V40",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_UploadLogo",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "logo for a decoder display channel; the audited cameras declare no decoder/display channels; local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "no device of this class on the owner network; device-side protocol not captured"
+ },
+ {
+  "name": "NET_DVR_UploadLogo_NEW",
+  "kind": "function",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "logo for a decoder display channel; the audited cameras declare no decoder/display channels; local invalid-argument check equal to the SDK (error 17/47)",
+  "blocker": "no device of this class on the owner network; device-side protocol not captured"
+ },
+ {
+  "name": "NET_DVR_UploadSend",
+  "kind": "function",
+  "status": "not_done",
+  "module": "camera_native_maintenance.LOCAL_CONTRACT",
+  "evidence": "local invalid-argument check equal to the SDK (error 12)",
+  "blocker": "device-side protocol (request, replies, handle lifetime) not captured from the SDK"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICECFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 100 -> wire 0x20000, reply 132 bytes -> SDK structure 132 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_DEVICECFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 101 -> wire 0x20001, SDK structure 132 bytes -> body 132 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 102 -> wire 0x20100, reply 264 bytes -> SDK structure 376 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_NETCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20101), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_TIMECFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 118 -> wire 0x20500, reply 24 bytes -> SDK structure 24 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_TIMECFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 119 -> wire 0x20501, SDK structure 24 bytes -> body 24 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20800), but the SDK transforms bytes beyond copy/constant/zero-default (388 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20801), but the SDK transforms bytes beyond copy/constant/zero-default (17 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_ZONEANDDST",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 128 -> wire 0x90009, reply 68 bytes -> SDK structure 68 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_ZONEANDDST",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 129 -> wire 0x9000a, SDK structure 68 bytes -> body 68 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_FTPCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 134 -> wire 0x20002, reply 96 bytes -> SDK structure 108 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_FTPCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20003), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_PASSWORD_MANAGE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x20008) but no reply body length was accepted by the SDK ({'result': 'no_size_boundary', 'error_at_max': 6})"
+ },
+ {
+  "name": "NET_DVR_SET_PASSWORD_MANAGE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SECURITY_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 6): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_SECURITY_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_EX",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20802), but the SDK transforms bytes beyond copy/constant/zero-default (375 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_EX",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20803), but the SDK transforms bytes beyond copy/constant/zero-default (16 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_NETAPPCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 222 -> wire 0x20110, reply 680 bytes -> SDK structure 692 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_NETAPPCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20111), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_NTPCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 224 -> wire 0x20112, reply 80 bytes -> SDK structure 80 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_NTPCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 225 -> wire 0x20113, SDK structure 80 bytes -> body 80 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_DDNSCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x20114), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_DDNSCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x20115) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_EMAILCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x20116), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_EMAILCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x20117) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_OTHER",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 244 -> wire 0x20108, reply 44 bytes -> SDK structure 68 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_NETCFG_OTHER",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x20109), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_EMAILPARACFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 250 -> wire 0x90400, reply 344 bytes -> SDK structure 344 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_EMAILPARACFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 251 -> wire 0x90401, SDK structure 344 bytes -> body 344 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_DDNSCFG_EX",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x2011a), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_DDNSCFG_EX",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x2011b) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_AP_INFO_LIST",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "module": "camera_native_wifi.Wifi.scan",
+  "evidence": "existing native read with loopback tests (earlier owner-run sample comparisons are not part of this run)",
+  "blocker": "SDK view not reproduced in this capture: the original SDK crashed (process exit 3221226356) while handling a synthetic reply; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_WIFI_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x20142) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_CFG",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "module": "camera_native_wifi.Wifi.profile",
+  "evidence": "existing native read with loopback tests (earlier owner-run sample comparisons are not part of this run)",
+  "blocker": "SDK view not reproduced in this capture: request and sizes captured (wire 0x20141), but the SDK transforms bytes beyond copy/constant/zero-default (19 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_SET_WIFI_WORKMODE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 308 -> wire 0x20144, SDK structure 8 bytes -> body 8 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_WORKMODE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 309 -> wire 0x20143, reply 8 bytes -> SDK structure 8 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_STATUS",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "module": "camera_native_wifi.Wifi.status",
+  "evidence": "existing native read with loopback tests (earlier owner-run sample comparisons are not part of this run)",
+  "blocker": "SDK view not reproduced in this capture: request captured (wire 0x20145) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 365, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_TIMECORRECT",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1000 -> wire 0x110000, reply 492 bytes -> SDK structure 1956 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_NETCFG_V30",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x110001), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V30",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x110030), but the SDK transforms bytes beyond copy/constant/zero-default (14460 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V30",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x110031), but the SDK transforms bytes beyond copy/constant/zero-default (3479 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_DDNSCFG_V30",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x110140), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_DDNSCFG_V30",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x110141) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_EMAILCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1012 -> wire 0x1100b0, reply 660 bytes -> SDK structure 564 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_EMAILCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 1013 -> wire 0x1100b1, SDK structure 564 bytes -> body 660 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x110000), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_NETCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_HDCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1054 -> wire 0x111050, reply 4760 bytes -> SDK structure 4760 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_HDCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 1055 -> wire 0x111051, SDK structure 4760 bytes -> body 4760 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICESTATECFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1096 -> wire 0x1110b9, reply 584 bytes -> SDK structure 2504 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICECFG_V40",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "module": "camera_native_diagnostics.Diagnostics.device_info",
+  "evidence": "existing native read with loopback tests (earlier owner-run sample comparisons are not part of this run)",
+  "blocker": "SDK view not reproduced in this capture: request and sizes captured (wire 0x1110c2), but the SDK transforms bytes beyond copy/constant/zero-default (2 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_SET_DEVICECFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x1110c3) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_SNMPCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1112 -> wire 0x1110d5, reply 244 bytes -> SDK structure 244 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_SNMPCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 1113 -> wire 0x1110d6, SDK structure 244 bytes -> body 244 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_SNMPCFG_V30",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x1110d5), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_SNMPCFG_V30",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_MULTI",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x110000), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_NETCFG_MULTI",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_MULTI_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x110000), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_NETCFG_MULTI_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_DIALSTATUS",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1172 -> wire 0x111304, reply 132 bytes -> SDK structure 608 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_GET_SMSRELATIVEPARA",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "SMS parameters of cellular devices; no cellular module declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "request captured (wire 0x111305) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 493, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_SMSRELATIVEPARA",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "SMS parameters of cellular devices; no cellular module declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_NETWORK_BONDING",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1254 -> wire 0x111159, reply 280 bytes -> SDK structure 1000 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_NETWORK_BONDING",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x111160), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_LINK_STATUS",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1256 -> wire 0x111144, reply 7720 bytes -> SDK structure 23080 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_GET_STORAGE_SERVER_SWITCH",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x111170) but no reply body length was accepted by the SDK ({'result': 'no_size_boundary', 'error_at_max': 6})"
+ },
+ {
+  "name": "NET_DVR_SET_STORAGE_SERVER_SWITCH",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_VCS_USER_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "video-conference (VCS) users; not a camera feature, not declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "request and sizes captured (wire 0x1119b9), but the SDK transforms bytes beyond copy/constant/zero-default (64 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_SET_VCS_USER_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "video-conference (VCS) users; not a camera feature, not declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "request and sizes captured (wire 0x1119ba), but the SDK transforms bytes beyond copy/constant/zero-default (64 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_DEV_NETINFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_DEV_NETINFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_AUTO_REBOOT_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 1710 -> wire 0x1119d5, reply 20 bytes -> SDK structure 20 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_AUTO_REBOOT_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 1711 -> wire 0x1119d6, SDK structure 20 bytes -> body 20 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_DISP_ROUTE_LIST",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "decoder display routes; no decoder/display output declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SMSRELATIVEPARA_V50",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "SMS parameters of cellular devices; no cellular module declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "request captured (wire 0x111305) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 493, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_SMSRELATIVEPARA_V50",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "SMS parameters of cellular devices; no cellular module declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_SELF_CHECK_STATE",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x1111a3) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 309, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_PIN",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 3221 -> wire 0x113018, reply 44 bytes -> SDK structure 44 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_GET_IPADDR_FILTERCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 3232 -> wire 0x113021, reply 1048 bytes -> SDK structure 1048 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_IPADDR_FILTERCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 3233 -> wire 0x113022, SDK structure 1048 bytes -> body 1048 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_LOGO_OVERLAYCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x113023) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 365, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_LOGO_OVERLAYCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_IPV6_LIST",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_FUZZY_UPGRADE",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x113028) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 365, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_ACCESS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x113035) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 753, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_GBT28181_ACCESS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_CHANINFO_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_GBT28181_CHANINFO_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_EZVIZ_ACCESS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and reply size captured (wire 0x113420), but the SDK rejected the index-pattern bodies (content validation); layout not learned"
+ },
+ {
+  "name": "NET_DVR_SET_EZVIZ_ACCESS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x113421) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_NETWORK_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_MACFILTER_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_MACFILTER_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_MACFILTER_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_ENCRYPT_DEVICE_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_FTP_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_FTPUPLOAD_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_FTPUPLOAD_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_DDNS_COUNTRY_ABILITY",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICECFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x1110c2), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_DEVICECFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_HDCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x111050), but the SDK accepted an empty reply or reported no structure size: layout not learnable on the bench"
+ },
+ {
+  "name": "NET_DVR_SET_HDCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V51",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the original SDK crashed (process exit 3221226356) while handling a synthetic reply; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V51",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V52",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V52",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SINGLE_SECURITY_QUESTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_SINGLE_SECURITY_QUESTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SECURITY_QUESTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_SECURITY_QUESTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUDSTORAGE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_CLOUDSTORAGE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_SET_TIMESIGN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_TIMESIGN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x11353b) but no reply body length was accepted by the SDK ({'result': 'no_size_boundary', 'error_at_max': 6})"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_NET_USING_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_FTPCFG_SECOND",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 6103 -> wire 0x116103, reply 96 bytes -> SDK structure 108 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_FTPCFG_SECOND",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x116104), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_HDCFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 6122 -> wire 0x111050, reply 4760 bytes -> SDK structure 4760 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_HDCFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 6123 -> wire 0x111051, SDK structure 4760 bytes -> body 4760 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_QOS_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 6132 -> wire 0x116125, reply 136 bytes -> SDK structure 136 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_QOS_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 6133 -> wire 0x116126, SDK structure 136 bytes -> body 136 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_HTTPS_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 6134 -> wire 0x116127, reply 132 bytes -> SDK structure 132 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_HTTPS_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.write",
+  "evidence": "SDK 6135 -> wire 0x116128, SDK structure 132 bytes -> body 132 bytes; request form and serialization equal to HCNetSDK V6.1.9.4 on synthetic inputs (loopback capture 2026-11-27). Destructive-class: sender needs _allow_destructive=True and was exercised only on a loopback fake camera; never sent to a real camera."
+ },
+ {
+  "name": "NET_DVR_GET_CERT",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_POS_FILTER_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "POS text overlay filters of NVR/DVR POS integration; not declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "request and sizes captured (wire 0x116303), but the SDK transforms bytes beyond copy/constant/zero-default (899 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_SET_POS_FILTER_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "POS text overlay filters of NVR/DVR POS integration; not declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "request and sizes captured (wire 0x116302), but the SDK transforms bytes beyond copy/constant/zero-default (899 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_FTPCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 0): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_FTPCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the original SDK crashed (process exit 3221226356) while handling a synthetic reply; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_USER_RIGHT_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_USER_RIGHT_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_MAX_MACHINE_NUM_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "N+1 hot-spare NVR clustering; the owner has no NVR (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "request captured (wire 0x116214) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 41, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_MAX_MACHINE_NUM_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "N+1 hot-spare NVR clustering; the owner has no NVR (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_N_PLUS_ONE_DEVICE_INFO",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "N+1 hot-spare NVR clustering; the owner has no NVR (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_ONLINE_USER_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 6241 -> wire 0x11602d, reply 257 bytes -> SDK structure 520 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified. Secret-bearing: read needs _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_GET_USERCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the original SDK crashed (process exit 3221226356) while handling a synthetic reply; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_USERCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 6361 -> wire 0x11617a, reply 257 bytes -> SDK structure 548 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_SET_WIFI_DHCP_ADDR_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and sizes captured (wire 0x11617b), but the SDK transforms bytes beyond copy/constant/zero-default (0 unmapped bytes or random-check mismatch)"
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_CLIENT_LIST_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_LAN_ENCODE",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x116500) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 365, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_SERVICE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_GBT28181_SERVICE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_SERVICE_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_URL",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_URL_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_CLOUD_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_CFG_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_UPLOADSTRATEGY",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_CLOUD_UPLOADSTRATEGY",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CLOUDSTORAGE_UPLOADSTRATEGY_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SEARCH_LOG_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_IPADDR_FILTERCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_IPADDR_FILTERCFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_UPGRADE_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 6779 -> wire 0x111163, reply 64 bytes -> SDK structure 64 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_GET_BOOT_LOGO_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x11905d) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 365, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_BOOT_LOGO_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_STREAM_DST_COMPRESSIONINFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the original SDK crashed (process exit 1) while handling a synthetic reply; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_STREAM_DST_COMPRESSIONINFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_TRANS_STATUS",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_maintenance_config.read",
+  "evidence": "SDK 9104 -> wire 0x11a005, reply 80 bytes -> SDK structure 80 bytes; request form and byte view equal to HCNetSDK V6.1.9.4 on 3 random synthetic bodies + all-0xFF (loopback capture 2026-11-27). Field meaning and camera behaviour not verified."
+ },
+ {
+  "name": "NET_DVR_GET_FC_PORT_REMARKS",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "fibre-channel port remarks (storage devices); no FC port declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_SET_FC_PORT_REMARKS",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "fibre-channel port remarks (storage devices); no FC port declared (docs/camera-capability-audit.json, 4 samples)",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_PORT_REMARKS_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_PUBLISH_UPGRADE_PROGRESS",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_CURRENT_VALID_PORT",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x110000) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 492, 'verdicts': {'none': 6, 'u32': 0, 'u16': 6}})"
+ },
+ {
+  "name": "NET_DVR_SET_ONLINE_UPGRADE",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_ONLINEUPGRADE_SERVER",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 17): another API or input structure is needed; not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SIP_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x125001) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 377, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_SIP_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_IP_VIEW_DEVCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x125003) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 81, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_SET_IP_VIEW_DEVCFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SECURITYMODE",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and reply size captured (wire 0x120004), but the SDK rejected the index-pattern bodies (content validation); layout not learned"
+ },
+ {
+  "name": "NET_DVR_SET_PRIVILEGE_PASSWORD",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_OPERATION_TIME_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x126004) but no reply body length was accepted by the SDK ({'result': 'no_size_boundary', 'error_at_max': 6})"
+ },
+ {
+  "name": "NET_DVR_SET_OPERATION_TIME_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "the SDK structure size is unknown because the matching GET was not captured"
+ },
+ {
+  "name": "NET_DVR_GET_SERVER_DEVICE_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x126021) but no reply body length was accepted by the SDK ({'result': 'boundary_not_accepted', 'wire_size': 849, 'verdicts': {'none': 43, 'u32': 43, 'u16': 43}})"
+ },
+ {
+  "name": "NET_DVR_GET_SIP_CFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request and reply size captured (wire 0x125001), but the SDK rejected the index-pattern bodies (content validation); layout not learned"
+ },
+ {
+  "name": "NET_DVR_SET_SIP_CFG_V50",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "SET request and serialization captured (wire 0x125002) and equal on random structures, but the GET is not verified, so text fields (addresses, names) are unconfirmed; not generated"
+ },
+ {
+  "name": "NET_DVR_GET_DIAL_SWITCH_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "request captured (wire 0x120200) but no reply body length was accepted by the SDK ({'result': 'no_size_boundary', 'error_at_max': 6})"
+ },
+ {
+  "name": "NET_DVR_GET_DEV_LOGIN_RET_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "GetDVRConfig/SetDVRConfig emitted no single request on the bench (SDK error 0): another API or input structure is needed; not captured"
+ }
+]

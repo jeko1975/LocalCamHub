@@ -1,0 +1,969 @@
+[
+ {
+  "name": "NET_DVR_AlarmJoinedRecord",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native equivalent.",
+  "module": "",
+  "blocker": "Prototype/callback typedef not found in the public references read (open.hikvision.com page returned 404 for V51/AlarmSetupRequest); not captured."
+ },
+ {
+  "name": "NET_DVR_AlarmSetupRequest",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native equivalent.",
+  "module": "",
+  "blocker": "Prototype/callback typedef not found in the public references read (open.hikvision.com page returned 404 for V51/AlarmSetupRequest); not captured."
+ },
+ {
+  "name": "NET_DVR_CloseAlarmChan",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends nothing on the wire (measured); native close shuts the connection; test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_CloseAlarmChan_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends nothing on the wire (measured); native close shuts the connection; test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_GetAlarmOut",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request 0x30402 without tail; reply (<=4 bytes) big-endian word -> Output[4], longer -> error 43; test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_GetAlarmOut_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request 0x111010 without tail; reply bitmap (<=16 bytes, LSB first) -> Output[96], longer replies -> error 43, statuses 0/2/13 -> 9/2/23; test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_SetAlarmOut",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request 0x30401 tail (port, state) big endian, compared for 7 port/state pairs; statuses -> 9/2/23; native write gated by _allow_write=True and limited to documented values; test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_SetAlarmSetupResponseCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native equivalent.",
+  "module": "",
+  "blocker": "Prototype/callback typedef not found in the public references read (open.hikvision.com page returned 404 for V51/AlarmSetupRequest); not captured."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native adapter for the legacy callback shapes (MessageCallbacks covers V30/V31/V50).",
+  "module": "",
+  "blocker": "Legacy callback typedefs not checked against a public reference and not captured."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessCallBack_EX",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native adapter for the legacy callback shapes (MessageCallbacks covers V30/V31/V50).",
+  "module": "",
+  "blocker": "Legacy callback typedefs not checked against a public reference and not captured."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessCallBack_NEW",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native adapter for the legacy callback shapes (MessageCallbacks covers V30/V31/V50).",
+  "module": "",
+  "blocker": "Legacy callback typedefs not checked against a public reference and not captured."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native adapter for the legacy callback shapes (MessageCallbacks covers V30/V31/V50).",
+  "module": "",
+  "blocker": "Legacy callback typedefs not checked against a public reference and not captured."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack_V30",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Same global slot as V31 in MessageCallbacks.set_v30 (void callback); the V30 setter itself was not exercised in the capture. Not verified on any camera.",
+  "module": "camera_native_alarm.py",
+  "blocker": "V30 setter not captured separately."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack_V31",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Global callback; measured that it is not called once a V50 slot is set; callback argument shape (lCommand, NET_DVR_ALARMER, buffer, length, user) compared, ALARMER bytes identical; test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Index range 0..15 (others: error 17) and fan-out to every set slot compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack_V51",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "No native equivalent.",
+  "module": "",
+  "blocker": "Prototype/callback typedef not found in the public references read (open.hikvision.com page returned 404 for V51/AlarmSetupRequest); not captured."
+ },
+ {
+  "name": "NET_DVR_SetupAlarmChan",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Arming request (control 0x111020, 32 bytes, no tail), reply-status errors and callback buffers compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.; login gates (2026-11-30, tools/alarm_login_gates_capture.py, every bit of the second login reply set alone): byte 64 bit 2 -> 0x111020 with a 20-byte tail, byte 100 bit 5 -> 0x111021 with a 156-byte tail; those forms were not measured field by field and are refused natively before any I/O (ArmingNotMeasured, test_native_alarm.LoginGates)",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_SetupAlarmChan_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same arming request as V41/V50, reply statuses 0/2/13 -> SDK errors 9/2/23, closed/silent -> 10; pushes compared byte for byte with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.; login gates (2026-11-30, tools/alarm_login_gates_capture.py, every bit of the second login reply set alone): byte 64 bit 2 -> 0x111020 with a 20-byte tail, byte 100 bit 5 -> 0x111021 with a 156-byte tail; those forms were not measured field by field and are refused natively before any I/O (ArmingNotMeasured, test_native_alarm.LoginGates)",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_SetupAlarmChan_V41",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Arming request identical for null/default/all-fields NET_DVR_SETUPALARM_PARAM (the SDK sent no parameters to the synthetic device); ABI serializer kept for parity; compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.; login gates (2026-11-30, tools/alarm_login_gates_capture.py, every bit of the second login reply set alone): byte 64 bit 2 -> 0x111020 with a 20-byte tail, byte 100 bit 5 -> 0x111021 with a 156-byte tail; those forms were not measured field by field and are refused natively before any I/O (ArmingNotMeasured, test_native_alarm.LoginGates)",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_SetupAlarmChan_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same request with and without SubscribeEvent XML (not transmitted to the synthetic device); compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs). Not verified on any camera.; login gates (2026-11-30, tools/alarm_login_gates_capture.py, every bit of the second login reply set alone): byte 64 bit 2 -> 0x111020 with a 20-byte tail, byte 100 bit 5 -> 0x111021 with a 156-byte tail; those forms were not measured field by field and are refused natively before any I/O (ArmingNotMeasured, test_native_alarm.LoginGates)",
+  "module": "camera_native_alarm.py"
+ },
+ {
+  "name": "NET_DVR_StartListen",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "AlarmListener/ListenRegistry: explicit bind address, authorised sources, bounds; start/stop result codes compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs) (V30: same port 17, unknown handle 17, stopped 12; V1: twice 12).",
+  "module": "camera_native_alarm.py",
+  "blocker": "Device-push form in listen mode not found: the SDK reset the connection for the arming-frame and control-header forms; parsing needs _allow_unmeasured_push_form=True."
+ },
+ {
+  "name": "NET_DVR_StartListen_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "AlarmListener/ListenRegistry: explicit bind address, authorised sources, bounds; start/stop result codes compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs) (V30: same port 17, unknown handle 17, stopped 12; V1: twice 12).",
+  "module": "camera_native_alarm.py",
+  "blocker": "Device-push form in listen mode not found: the SDK reset the connection for the arming-frame and control-header forms; parsing needs _allow_unmeasured_push_form=True."
+ },
+ {
+  "name": "NET_DVR_StopListen",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "AlarmListener/ListenRegistry: explicit bind address, authorised sources, bounds; start/stop result codes compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs) (V30: same port 17, unknown handle 17, stopped 12; V1: twice 12).",
+  "module": "camera_native_alarm.py",
+  "blocker": "Device-push form in listen mode not found: the SDK reset the connection for the arming-frame and control-header forms; parsing needs _allow_unmeasured_push_form=True."
+ },
+ {
+  "name": "NET_DVR_StopListen_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "AlarmListener/ListenRegistry: explicit bind address, authorised sources, bounds; start/stop result codes compared with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs) (V30: same port 17, unknown handle 17, stopped 12; V1: twice 12).",
+  "module": "camera_native_alarm.py",
+  "blocker": "Device-push form in listen mode not found: the SDK reset the connection for the arming-frame and control-header forms; parsing needs _allow_unmeasured_push_form=True."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMINCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x20410 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMINCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x20410.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMOUTCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x20420 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMOUTCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x20420.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_EXCEPTIONCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x20900 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_EXCEPTIONCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x20900.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_EVENTCOMPCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x20212 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_EVENTCOMPCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x20212.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMINCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire GET/SET words, channel tail, ABI<->wire conversion (integers, bitmaps, dropped reserved bytes) compared on 8 random synthetic structures per direction with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); SET gated by _allow_write=True. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py"
+ },
+ {
+  "name": "NET_DVR_SET_ALARMINCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire GET/SET words, channel tail, ABI<->wire conversion (integers, bitmaps, dropped reserved bytes) compared on 8 random synthetic structures per direction with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); SET gated by _allow_write=True. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py"
+ },
+ {
+  "name": "NET_DVR_GET_ALARMOUTCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire GET/SET words, channel tail, ABI<->wire conversion (integers, bitmaps, dropped reserved bytes) compared on 8 random synthetic structures per direction with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); SET gated by _allow_write=True. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py"
+ },
+ {
+  "name": "NET_DVR_SET_ALARMOUTCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire GET/SET words, channel tail, ABI<->wire conversion (integers, bitmaps, dropped reserved bytes) compared on 8 random synthetic structures per direction with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); SET gated by _allow_write=True. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py"
+ },
+ {
+  "name": "NET_DVR_GET_EXCEPTIONCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire GET/SET words, channel tail, ABI<->wire conversion (integers, bitmaps, dropped reserved bytes) compared on 8 random synthetic structures per direction with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); SET gated by _allow_write=True. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py"
+ },
+ {
+  "name": "NET_DVR_SET_EXCEPTIONCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Wire GET/SET words, channel tail, ABI<->wire conversion (integers, bitmaps, dropped reserved bytes) compared on 8 random synthetic structures per direction with test_alarm_sdk_fixtures.json (tools/alarm_sdk_capture.py, 2026-11-27, loopback fake device, synthetic inputs); SET gated by _allow_write=True. Not verified on any camera.",
+  "module": "camera_native_alarm_config.py"
+ },
+ {
+  "name": "NET_DVR_SET_ALARMIN_PARAM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x11122d.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_PARAM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x11122d (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMOUT_PARAM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x11122f.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMOUT_PARAM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x11122f (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_RS485CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "alarm devices on an RS-485 bus; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_RS485CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "alarm devices on an RS-485 bus; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_CAMCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x111238.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_CAMCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x111238 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMIN_PARAM_V50",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x11122d.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_PARAM_V50",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x11122d (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_PRIOR_ALARM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x1111cd.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_PRIOR_ALARM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x1111cd (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_TAMPER_ALARMIN_PARAM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x1111ce.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_TAMPER_ALARMIN_PARAM",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x1111ce (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_SCHED_CAPTURECFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x111146 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_SCHED_CAPTURECFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x111146.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_SUBBOARD_EXCEPTION",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "DVR/NVR sub-board exceptions; the owner has no DVR/NVR.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_POINT_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "alarm-host zone points; the owner has no alarm control panel.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_POINT_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "alarm-host zone points; the owner has no alarm control panel.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_CAPTRUE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x111297 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_CAPTRUE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x111297.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_EMERGENCE_ALARM_PRODUCT_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "emergency-alarm (help point) products; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_LAMP_CFG_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "external alarm lamp products; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_LAMP_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "external alarm lamp products; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_LAMP_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "external alarm lamp products; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_EMERGENCE_ALARM_RESPONSE_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "emergency-alarm (help point) products; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_PARAM_LIST",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_TRIGGER",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMIN_TRIGGER",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_CONSULT_TRIGGER",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_CONSULT_TRIGGER",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_PARAM_LIST_V50",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_SCHEDULE_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALL_ALARM_RS485CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "alarm devices on an RS-485 bus; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALL_ALARM_POINT_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "alarm-host zone points; the owner has no alarm control panel.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMCTRL_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMCTRL_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMCTRL_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_ALARMINCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_GBT28181_ALARMINCFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_RELATE",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_RELATE",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_EVENT_TRIGGERS_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_GROUP_SCHEDULE_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_VANDALPROOFALARM_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "vandal-proof (tamper sensor) alarm hardware; not declared by the cameras (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_VANDALPROOFALARM_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "vandal-proof (tamper sensor) alarm hardware; not declared by the cameras (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ANR_ARMING_HOST",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "NVR automatic network replenishment hosts; the owner has no NVR.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_PANORAMA_LINKAGE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "panoramic/PTZ linkage of multi-sensor products; not declared by the cameras (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_PANORAMA_LINKAGE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "panoramic/PTZ linkage of multi-sensor products; not declared by the cameras (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_SIGN_ABNORMAL_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "traffic sign/signal monitoring products; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_SIGN_ABNORMAL_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "traffic sign/signal monitoring products; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_POWER_SUPPLY_CABINET_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "power-supply cabinet equipment; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_POWER_SUPPLY_CABINET_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "power-supply cabinet equipment; docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list.",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_SOFTIO_TRIGGER",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_SOFTIO_TRIGGER",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_SOFTIO_SCHEDULE_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_SOFTIO_SCHEDULE",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_SOFTIO_SCHEDULE",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_TRIGGEREX_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_TRIGGEREX_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_PROCESS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_PROCESS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMLIST",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_IP_ALARM_GROUP_NUM",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "IP-channel alarm inputs/outputs of an NVR/DVR; the owner has IP cameras only (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_IP_ALARM_IN",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "IP-channel alarm inputs/outputs of an NVR/DVR; the owner has IP cameras only (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_IP_ALARM_OUT",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "IP-channel alarm inputs/outputs of an NVR/DVR; the owner has IP cameras only (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_EXCEPTIONCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x110120 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_EXCEPTIONCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x110120.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMINCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x110050 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMINCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x110050.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_DENSEFOG_EVENT_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "dense-fog detection products; not declared by the cameras (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_DENSEFOG_EVENT_TRIGGER",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "dense-fog detection products; not declared by the cameras (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_TEMPERTURE_SCHEDULE_CAPABILITIES",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "thermometry schedules; the cameras are not thermal (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_TEMPERTURE_SCHEDULE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "thermometry schedules; the cameras are not thermal (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_SET_TEMPERTURE_SCHEDULE",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "thermometry schedules; the cameras are not thermal (docs/camera-capability-audit.json: the owner's C6N/H8c/C90 declare EventAbility AlarmIn/AlarmOut/ExceptionAlarm, MotionDetectAlarmSupport, no RS-232/RS-485 port list).",
+  "module": "",
+  "blocker": "Device class not owned; not captured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_STATUS",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMOUT_STATUS",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_SCHEDULE_PUBLISH_PROGRESS",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig refuses it locally (error 17, no request): it belongs to GetDeviceConfig/STDConfig with an input structure.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_LINKAGE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig dereferences a null input for it: it needs an input structure; not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARM_LINKAGE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_BUTTON_DOWN_ALARM_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x125011 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_BUTTON_DOWN_ALARM_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x125011.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_SET_ALARMSOUNDMODE",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "SET conversion not measured; the matching GET sends wire word 0x120007.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMSOUNDMODE",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "NET_DVR_GetDVRConfig sends wire word 0x120007 (measured on the loopback bench); structure conversion not measured.",
+  "module": "",
+  "blocker": "No native codec: structure layout and conversion not measured."
+ }
+]

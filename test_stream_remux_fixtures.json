@@ -1,0 +1,300 @@
+{
+ "_comment": "Synthetic golden fixtures for camera_native_stream_remux / camera_native_rtp. No camera bytes. Entries marked source=pyEzvizApi are the synthetic Apache-2.0 fixtures of RenierM26/pyEzvizApi PR #287 (tests/fixtures/stream/*.hex @ 57be4a4fd27bbd50237cf7ceeecd2d9c2f34f772), see third_party/pyezvizapi/NOTICE.",
+ "interleaved": {
+  "expected": [
+   [
+    "rtsp",
+    "525453502f312e3020323030204f4b0d0a435365713a20330d0a436f6e74656e742d4c656e6774683a20340d0a0d0a626f6479"
+   ],
+   [
+    "rtp",
+    0,
+    "8060006400015f90112233441800046742001e000468ce06e2"
+   ],
+   [
+    "rtp",
+    1,
+    "80c80000000000000000000000000000000000000000000000000000"
+   ]
+  ],
+  "hex": "525453502f312e3020323030204f4b0d0a435365713a20330d0a436f6e74656e742d4c656e6774683a20340d0a0d0a626f6479240000198060006400015f90112233441800046742001e000468ce06e22401001c80c80000000000000000000000000000000000000000000000000000"
+ },
+ "ps_full_syntax": {
+  "expected_frames": [
+   {
+    "codec": "h264",
+    "dts": 3600,
+    "frame_type": "I",
+    "kind": "video",
+    "pes_count": 3,
+    "pts": 7200,
+    "sdk_packet_type": 1,
+    "sha256": "6561a221d0cc3f812d3b0a1d079d73c086fb31b4968d9f6ec09669ef50b490ed",
+    "size": 65,
+    "stream_id": 224
+   },
+   {
+    "codec": "g711a",
+    "dts": null,
+    "frame_type": null,
+    "kind": "audio",
+    "pes_count": 1,
+    "pts": 3600,
+    "sdk_packet_type": 10,
+    "sha256": "b8c5f61ec21c39c91dc7de26d0e134cb2f2aaac29a0c0049a5e948258cd58eb6",
+    "size": 160,
+    "stream_id": 192
+   },
+   {
+    "codec": null,
+    "dts": null,
+    "frame_type": null,
+    "kind": "private",
+    "pes_count": 1,
+    "pts": null,
+    "sdk_packet_type": 11,
+    "sha256": "3b9aa142fefa44aab83ab1c0909f6929fd53656b895ec2fc0e47d412ea62ba54",
+    "size": 4,
+    "stream_id": 189
+   },
+   {
+    "codec": "h264",
+    "dts": 7200,
+    "frame_type": "P",
+    "kind": "video",
+    "pes_count": 1,
+    "pts": 14400,
+    "sdk_packet_type": 3,
+    "sha256": "5797d4f6cccfcd633ce09d0938f0adacc8c2a6b308b4185605159bc4d5ca38e1",
+    "size": 27,
+    "stream_id": 224
+   },
+   {
+    "codec": "h264",
+    "dts": null,
+    "frame_type": "B",
+    "kind": "video",
+    "pes_count": 1,
+    "pts": 10800,
+    "sdk_packet_type": 2,
+    "sha256": "30e964a650ba5334c287b0a7609d886b0f1f4eca3db9a6895be4dc02d59a2ab9",
+    "size": 16,
+    "stream_id": 224
+   }
+  ],
+  "hex": "000001ba4400040004010ffffffaffff000001bb000c87ffff04e17fe0e100c0c020000001bc00128001000000081be0000090c000001e98d371000001e0002b84c00a31000138411100011c21000000016742001e0000000168ce06e20000000165888421a00001020304000001e0002180000005060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122000001e000088000002324252627000001c000a88480052100011c21d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5000001bd000780000070726976000001be0006ffffffffffff000001bf000470327032000001ba440004e104010ffffff8000001e0002884c00a3100017081110001384100000001419a02000102030405060708090a0b0c0d0e0f10111213000001ba4400055184010ffffff8000001e0001884800521000154610000000101a800000000000000000000000001b9",
+  "packets": [
+   [
+    0,
+    16,
+    186
+   ],
+   [
+    16,
+    34,
+    187
+   ],
+   [
+    34,
+    58,
+    188
+   ],
+   [
+    58,
+    107,
+    224
+   ],
+   [
+    107,
+    146,
+    224
+   ],
+   [
+    146,
+    160,
+    224
+   ],
+   [
+    160,
+    334,
+    192
+   ],
+   [
+    334,
+    347,
+    189
+   ],
+   [
+    347,
+    359,
+    190
+   ],
+   [
+    359,
+    369,
+    191
+   ],
+   [
+    369,
+    383,
+    186
+   ],
+   [
+    383,
+    429,
+    224
+   ],
+   [
+    429,
+    443,
+    186
+   ],
+   [
+    443,
+    473,
+    224
+   ],
+   [
+    473,
+    477,
+    185
+   ]
+  ],
+  "sha256": "f46ae1af79ad59d12e5fa521b3a3ace456141726c68d4f0547c91733d67c39d3"
+ },
+ "ps_unbounded_video": {
+  "expected_frames": [
+   {
+    "codec": "h264",
+    "dts": null,
+    "frame_type": "I",
+    "kind": "video",
+    "pes_count": 1,
+    "pts": 24576,
+    "sdk_packet_type": 1,
+    "sha256": "fd0c5f3b46a53e40469cbf085b1db8d7d786150325f783ea2551ffae28244f0d",
+    "size": 49,
+    "stream_id": 224
+   },
+   {
+    "codec": null,
+    "dts": null,
+    "frame_type": null,
+    "kind": "audio",
+    "pes_count": 1,
+    "pts": 0,
+    "sdk_packet_type": 10,
+    "sha256": "736ea64e2223b33e50383367013d998e4442c226b96a80da6516ee24a99d85c3",
+    "size": 8,
+    "stream_id": 192
+   },
+   {
+    "codec": "h264",
+    "dts": null,
+    "frame_type": "P",
+    "kind": "video",
+    "pes_count": 1,
+    "pts": null,
+    "sdk_packet_type": 3,
+    "sha256": "5797d4f6cccfcd633ce09d0938f0adacc8c2a6b308b4185605159bc4d5ca38e1",
+    "size": 27,
+    "stream_id": 224
+   }
+  ],
+  "hex": "000001ba4400040004010ffffff8000001e00000808005210001c0010000000165888421a0000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627000001c000108480052100010001d5d5d5d5d5d5d5d5000001ba4400047084010ffffff8000001e0000080000000000001419a02000102030405060708090a0b0c0d0e0f10111213"
+ },
+ "pyezvizapi_mpeg_ps_h264": {
+  "expected_frames": [
+   {
+    "codec": "h264",
+    "dts": null,
+    "frame_type": "I",
+    "kind": "video",
+    "pes_count": 1,
+    "pts": null,
+    "sdk_packet_type": 1,
+    "sha256": "0de5d10997846adda3ca90cfad9284e1fbe244eb8cb4740509c3e07c5ba21c7b",
+    "size": 25,
+    "stream_id": 224
+   },
+   {
+    "codec": null,
+    "dts": null,
+    "frame_type": null,
+    "kind": "audio",
+    "pes_count": 1,
+    "pts": null,
+    "sdk_packet_type": 10,
+    "sha256": "941d3c5e3a9b5e9029b4e76b71bb5caa322b24111a1d932a57ebc6509ccb98ae",
+    "size": 4,
+    "stream_id": 192
+   }
+  ],
+  "hex": "000001ba4400040004010001fff8000001e0001c800000000000016742001e0000000168ce06e20000000165888421a0000001c00007800000aacc0001",
+  "licence": "Apache-2.0",
+  "sha256": "acd07afebd3b1cdc2a269489f747ca48bf3e37c95032a71937efe8702ae95dc9",
+  "source": "pyEzvizApi tests/fixtures/stream/mpeg_ps_h264.hex"
+ },
+ "pyezvizapi_x80_idmx_hevc": {
+  "expected_annexb_hex": "0000000140017670730000000142017370730000000126016964722d6672616d65",
+  "expected_codec": "hevc",
+  "expected_units": 1,
+  "hex": "110000008060120000015f90556677884001767073110000008060120100015f905566778842017370731700000080e0120200015f905566778826016964722d6672616d65",
+  "licence": "Apache-2.0",
+  "sha256": "997cdecebf9eb8366efb01833b79d8a2c19ff0a5f7d1743119a05167d457c036",
+  "source": "pyEzvizApi tests/fixtures/stream/x80_idmx_hevc.hex"
+ },
+ "rtp_aac_hbr": {
+  "channels": 1,
+  "expected": [
+   {
+    "adts_hex": "fff16040023ffc00010203040506070809",
+    "timestamp": 48000
+   },
+   {
+    "adts_hex": "fff16040037ffc0a0b0c0d0e0f101112131415161718191a1b1c1d",
+    "timestamp": 49024
+   }
+  ],
+  "packet_hex": "80e100010000bb80112233440020005000a0000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d",
+  "sample_rate": 16000
+ },
+ "rtp_h264": {
+  "expected_units": [
+   {
+    "annexb_hex": "000000016742001e0000000168ce06e20000000165888421a0000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324252627",
+    "complete": true,
+    "key": true,
+    "timestamp": 90000
+   },
+   {
+    "annexb_hex": "00000001419a02000102030405060708090a0b0c0d0e0f10111213",
+    "complete": true,
+    "key": false,
+    "timestamp": 93600
+   }
+  ],
+  "packets_hex": [
+   "8060006400015f90112233441800046742001e000468ce06e2",
+   "8060006500015f90112233447c85888421a000010203040506070809",
+   "8060006600015f90112233447c050a0b0c0d0e0f101112131415161718",
+   "a0e0006700015f90112233447c45191a1b1c1d1e1f2021222324252627000003",
+   "80e0006800016da011223344419a02000102030405060708090a0b0c0d0e0f10111213"
+  ]
+ },
+ "rtp_h265": {
+  "expected_units": [
+   {
+    "annexb_hex": "0000000140010c01ffff00000001420101016000000000014401c172b4000000012601000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d",
+    "complete": true,
+    "key": true,
+    "timestamp": 1000
+   }
+  ],
+  "packets_hex": [
+   "80610007000003e8112233446001000640010c01ffff000642010101600000054401c172b4",
+   "80610008000003e811223344620193000102030405060708090a0b0c0d",
+   "80e10009000003e8112233446201530e0f101112131415161718191a1b1c1d"
+  ]
+ }
+}

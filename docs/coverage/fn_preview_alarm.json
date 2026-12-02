@@ -1,0 +1,514 @@
+[
+ {
+  "name": "NET_DVR_RealPlay_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Transports added: dwLinkMode 1/3 (OPEN 0x30001, 52-byte reply with the device UDP port at 50:52, punch datagram 55 from a new local port, datagrams delivered verbatim, TCP heartbeat 0x30006 every 5 s) and 2 (OPEN 0x30002, GET 0x110000 group at offset 340, port at reply bytes 46:48) compared; link 4 RTSP request texts compared (data plane not delivered by the SDK); link 5 refused locally (17). (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "RTP-over-RTSP data plane not measured; multicast data only checked with loopback unicast (no multicast datagram was sent)."
+ },
+ {
+  "name": "NET_DVR_RealPlayPause",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "SDK: TRUE, no packet, the data callback keeps receiving (display-only); unknown handle -> 12. Native real_play_pause sets a display flag only. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_RealPlayRestart",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "SDK: TRUE, no packet; unknown handle -> 12. Native real_play_restart. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_RealPlaySpecial",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "SDK sends the 0x20c04 RTSP-port query and DESCRIBEs the caller sURL (credentials kept), handle returned at once. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27) RTSP mode 4 data plane, 44 bench cases: the SDK follows only a SETUP reply with server_port (an interleaved reply makes it stop after SETUP, error 424), connects to that port and writes the session number BE32; synthetic RTP carrying MPEG-PS packs or H.264 NAL units (with sprop-parameter-sets and an IMKH v1.1 media header), framed with $, 16/32-bit lengths or raw, SSRC 0x11223344 or 0x55667788, with or without a reply before the data, delayed, a late SetRealDataCallBack, or as UDP to the client port (no UDP socket is bound) reached neither the data callback (given to RealPlay_V40 and set again late) nor the standard callback. (test_rest_functions_sdk_fixtures.json sections passive_requests / rtsp_data_plane, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "RTSP data plane of the SDK: no framing of synthetic RTP tried on the bench reached a callback (see evidence); the application uses RTSP through MediaMTX."
+ },
+ {
+  "name": "NET_DVR_Preview",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x30300 + one BE32 argument; status 1 TRUE, 0/2/23/body/closed -> 9/2/49/43/9. Native preview_local behind _allow_control. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "Meaning of the argument and effect on a device local output not documented publicly; no physical check."
+ },
+ {
+  "name": "NET_DVR_PreviewOne",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x3030d + one BE32 argument; same reply outcomes as NET_DVR_Preview. Native preview_one. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "As NET_DVR_Preview."
+ },
+ {
+  "name": "NET_DVR_ClosePreview",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x111424 + one BE32 argument; same reply outcomes. Native close_preview. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "As NET_DVR_Preview."
+ },
+ {
+  "name": "NET_DVR_PreviewRequest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Prototype (lUserID, value, request, five output buffers): request 0x30000 with a 48-byte tail compared byte for byte on synthetic inputs; the 4-byte client tick count (GetTickCount, ms, BE32) is written natively and excluded from the comparison; three pointer/length fields must stay zero. A zeroed request without the value argument is refused locally (17). Native preview_request builds the packet through camera_native_devfam.. After the empty positive ACK the SDK returns TRUE (not a handle), resets the connection at once, opens no TCP/UDP socket and delivers no media; its only output is the request token = the client tick of the request, written little endian at offset 148 of the first output buffer. Body 43, status 0/2/13/closed 9/2/23/9. Native send_preview_request (behind _allow_control) returns that token. (test_rest_functions_sdk_fixtures.json sections passive_requests / rtsp_data_plane, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "Where a device sends media after this request (passive/platform mode) is not measured; no physical check."
+ },
+ {
+  "name": "NET_DVR_SetPreviewResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "SDK returned TRUE for any argument and sent nothing; after a PreviewRequest it was never called back. Native PreviewResponseCallbacks stores the callback. (test_fn_preview_alarm_sdk_fixtures.json, test_rest_functions_sdk_fixtures.json section response_callbacks, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "Nothing to deliver: the SDK never called it on the bench, also after an accepted PreviewRequest."
+ },
+ {
+  "name": "NET_DVR_GetNPQStat",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK on a TCP preview handle: FALSE, error 0, nothing sent; native get_npq_stat returns False likewise. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "NPQ transport itself (byNPQMode) not explored."
+ },
+ {
+  "name": "NET_DVR_SetNPQNotifyParam",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "As GetNPQStat: FALSE, error 0, nothing sent. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "NPQ transport not explored."
+ },
+ {
+  "name": "NET_DVR_SetRealPlaySecretKey",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "On TCP and UDP preview handles, a playback handle (all without a play window, the only mode the native side has) and an unknown handle: -1 with error 12 for key types 0..3, 16- and 32-byte keys, key length 0 and a NULL key; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.handle_call",
+  "blocker": "No stream decryption natively: the answer with a decrypting play window (PlayCtrl) is not reproduced; with a hidden local window the SDK still answered -1/12 on the synthetic stream."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "On TCP and UDP preview handles, a playback handle (all without a play window, the only mode the native side has) and an unknown handle: FALSE with error 12; nothing sent, never called. handle_call returns the same. On an RTSP (dwLinkMode 4) handle the SDK returned TRUE but no RTSP data plane exists natively (rtsp_data_plane section: nothing delivered). (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.handle_call",
+  "blocker": "RTSP handles (the only kind where the SDK accepted it) do not exist natively."
+ },
+ {
+  "name": "NET_DVR_SetStandardDataCallBackEx",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "As SetStandardDataCallBack: FALSE/12 on TCP and UDP preview handles, a playback handle (all without a play window, the only mode the native side has) and an unknown handle. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.handle_call",
+  "blocker": "RTSP handles (the only kind where the SDK accepted it) do not exist natively."
+ },
+ {
+  "name": "NET_DVR_SetESCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "TRUE on TCP and UDP preview handles, FALSE/12 on playback and unknown handles; never called back, also for a PS stream with a program stream map (H.264) and synthetic H.264 NAL units. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "The SDK never delivered an ES packet on the bench, so the NET_DVR_PACKET_INFO_EX it passes is not measured; a callback that is never called would not be an honest equivalent."
+ },
+ {
+  "name": "NET_DVR_SpringJPEGPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x11130c, tail channel BE32, 00 14 01 00, wPicSize BE16, wPicQuality BE16, 12 zero bytes; empty ACK -> TRUE with 0 bytes, every body tried -> 43. Native spring_jpeg_picture. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.py",
+  "blocker": "No reply form carrying a picture was found; capture_jpeg covers device JPEGs."
+ },
+ {
+  "name": "NET_DVR_SaveRealData",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK re-checked with an IMKH media header: FALSE, error 0, empty file created, no SYSHEAD callback. Native writes the raw stream. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview.py",
+  "blocker": "SDK file layout not observable on the bench."
+ },
+ {
+  "name": "NET_DVR_SaveRealData_V30",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "As SaveRealData. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview.py",
+  "blocker": "SDK file layout not observable on the bench."
+ },
+ {
+  "name": "NET_DVR_OpenSound",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: SoundMixer.open_sound: exclusive mode, only this handle audible (G.711 PES decoded to PCM16). Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_CloseSound",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: SoundMixer.close_sound. Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_Volume",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: SoundMixer.volume: WORD 0..0xFFFF linear gain on the decoded PCM. Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_SetAudioMode",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: SoundMixer.set_audio_mode: 1 exclusive, 2 shared. Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_ClientSetVideoEffect",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: VideoEffects.set: brightness/contrast/saturation/hue 1..10 per handle, FFmpeg eq/hue filter (mapping not pixel-identical to PlayCtrl). Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_ClientGetVideoEffect",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: VideoEffects.get (default 6,6,6,6). Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_RigisterDrawFun",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: draw_frame: callback(handle, PIL ImageDraw, user) on a decoded frame instead of a GDI DC on a window. Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_RigisterPlayBackDrawFun",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: draw_frame on playback frames. Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_SetPlayerBufNumber",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: DecodeSettings.set_buffer_number (1..50). Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_ThrowBFrame",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "Client-side only in the SDK (no device traffic). Python equivalent: DecodeSettings.throw_b_frame -> FFmpeg -skip_frame bidir. Loopback tests: test_native_fn_preview_alarm."
+ },
+ {
+  "name": "NET_DVR_GetRealPlayOsdTime",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window PlayCtrl answered error 502 (no decodable frame in the synthetic stream).",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12, NET_DVR_TIME left untouched, on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. For a frame time OsdClock gives a PTS-anchored approximation (not the camera OSD). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_GetPlayBackOsdTime",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window PlayCtrl answered error 502 (no decodable frame in the synthetic stream).",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12, NET_DVR_TIME left untouched, on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. For a frame time OsdClock gives a PTS-anchored approximation (not the camera OSD). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_GetRealPlayerIndex",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window the SDK returned PlayCtrl port 0.",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): -1 with error 12 on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_GetPlayBackPlayerIndex",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window the SDK returned PlayCtrl port 0 on the playback handle.",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): -1 with error 12 on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_RefreshPlay",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window: FALSE/12 on the preview handle, FALSE/502 on the playback handle.",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12 on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_RealPlaySurfaceChanged",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window still -1/12 (no Direct3D surface).",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): -1 with error 12 (window argument NULL or a window) on every handle; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_PlayBackSurfaceChanged",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window -1/12 on the playback handle.",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): 0 with error 0 on the playback handle, -1 with error 12 on the preview and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_RenderPrivateData",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window TRUE on the preview handle (PlayCtrl overlay).",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12 for the argument sets tried on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. private_data() extracts the private-stream (0xBD) PES without drawing (content not decoded). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_RenderPrivateDataEx",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "Windowed PlayCtrl path not reproduced (no play window natively): with a hidden local window TRUE for (1, 1, 1) and FALSE/501 for (2, 0, 0) on the preview handle.",
+  "evidence": "Bench, handle opened without a play window (hPlayWnd NULL, the only mode the native side has): FALSE with error 12 for the argument sets tried on preview, playback and unknown handles; nothing sent. camera_native_render_client.windowless (and its named wrapper) returns the same value and error for native preview, playback and unknown handles. private_data() extracts the private-stream (0xBD) PES without drawing (content not decoded). (test_rest_functions_sdk_fixtures.json section client_render_windowless, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_PlayBackByNameLocDisplay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Plays on the device local video output; no physical check.",
+  "evidence": "(lUserID, name): 0x30301 + the name bytes up to the NUL (0..1000 bytes and an unterminated 8 KiB buffer sent whole, no padding); one short connection per call; status 1 TRUE, body 43, status 0/2/13/closed -> 9/2/23/9; NULL 17, unknown user 47. Native loc_display_by_name behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_PlayBackByTimeLocDisplay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Plays on the device local video output; no physical check.",
+  "evidence": "(lUserID, channel, start, stop): the same 0x30301 with channel BE32 + start + stop (six BE32 words each); refused locally (17) unless the dates are real Gregorian dates (29 February only in leap years), hour 0..24, minute and second 0..59 and stop >= start in time order; any year and any channel sent; replies as by name. Structure-pointer shapes refused (17). Native loc_display_by_time (datetime inputs, stop >= start) behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_PlayControlLocDisplay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Meaning of the codes not documented publicly; no physical check.",
+  "evidence": "(lUserID, code): codes 5, 6, 7, 8, 18, 19 send 0x30303, 0x30304, 0x30306, 0x30305, 0x30308, 0x30307 with no tail; every other code 0..255 and the large values tried are refused locally (17); extra arguments change nothing; replies as by name. Native loc_display_control behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_StopLocDisplayPlay",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "No physical check.",
+  "evidence": "(lUserID): 0x3030b, no tail; replies as PlayBackByNameLocDisplay; unknown user 47. Native stop_loc_display behind _allow_control. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)"
+ },
+ {
+  "name": "NET_DVR_StartListen_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Push form measured: LE size (>=12, else reset after 4 bytes), LE selector word (high 16 bits), 124-byte header (version, name, serial, IPv4 LE, port, MAC), records; the SDK reads exactly size bytes, delivers and resets. Native PushListener/PushListenRegistry: records of selectors 3/0x12/0x81 and pass-through 4/0x14/0x98/0xa3/0xa4 byte-identical; NET_DVR_ALARMER identical except bytes 364..365 (per connection). (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": "Other delivered selectors (2, 5, 0x18, 0x19, 0x1e, 0x20..0x23, 0x80, 0x8c, 0x92, 0xf5) not converted natively; no physical device push observed."
+ },
+ {
+  "name": "NET_DVR_StartListen",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Same push form; V1 uses the global callbacks (PushListenRegistry.start_v1). (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": "Push measured with the V30 listener only."
+ },
+ {
+  "name": "NET_DVR_SetDVRMessCallBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Callback (lCommand, device IP text, pAlarmInfo, len) measured; shares the global slot with V30/V31 (last set wins), a V50 slot overrides. Native LegacyCallbacks.set_mess. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetDVRMessCallBack_EX",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Callback (lCommand, lUserID, pAlarmInfo, len). Native set_mess_ex. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetDVRMessCallBack_NEW",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Callback (lCommand, IP, pAlarmInfo, len, device port). Native set_mess_new. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Callback (lCommand, IP, pAlarmInfo, len, dwUser). Native set_message. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetDVRMessageCallBack_V51",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Indexes 0..15 (-1/16 -> 17), fan-out to every set slot, like V50. Native set_v51. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_AlarmSetupRequest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x111020 + 32 zero bytes (parameter bytes not sent), TRUE on ACK then the SDK closes the connection; body 43, 0/2 -> 9/2, closed 10, NULL 17. Native alarm_setup_request behind _allow_arming. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": "Response callback never called on the bench; device behaviour unverified."
+ },
+ {
+  "name": "NET_DVR_SetAlarmSetupResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "SDK: TRUE for any argument, never called, nothing sent; native SetupResponseCallbacks stores it. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_AlarmJoinedRecord",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x111208 + four BE32 arguments; 0/2/13/body/closed -> 9/2/23/43/10. Native alarm_joined_record behind _allow_control. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": "Argument meaning not documented publicly."
+ },
+ {
+  "name": "NET_DVR_SetupAlarmChan_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Automatic re-arming measured: 35 s silence -> exception 0x8006 and new arming, success 0x8016; refused re-arm retried every 5 s, closed every 10 s; heartbeats keep the channel. Native ReArmingAlarmChannel (opt-in). (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_alarm_listen.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SerialStart",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Receive path measured: frames (BE 8+n, BE type 20) + data reach the callback whole (0..70,000 bytes), V1 gets dwUser; types 0..63 other than 20 dropped. Native SerialChannel reader. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_serial.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SerialStart_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Receive path: V40 callback lChannel = dwSerialType (bySerialNum unused). Native reader passes the serial type. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_serial.py",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_GetTransparentParam",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_serial.py",
+  "evidence": "Prototype found black-box: (lUserID, lpInBuf, dwInSize, lpOutBuf, dwOutSize). 0xff1111 + the input verbatim (0, 1, 16, 100, 4096, 70000 bytes); the reply body is copied to lpOutBuf (empty ACK -> 0 bytes, TRUE); body longer than dwOutSize -> 43, status 0/2/13/closed -> 9/2/23/9, dwOutSize 0 or NULL output -> 17, unknown user 47. Native get_transparent_param compared in test_native_rest_functions.py. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Content of the transparent parameters is device-specific (opaque bytes); no physical check."
+ },
+ {
+  "name": "NET_DVR_SetTransparentParam",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_serial.py",
+  "evidence": "Prototype found black-box: (lUserID, lpInBuf, dwInSize). 0xff2222 + the input verbatim (1..70000 bytes; size 0 or NULL -> 17, nothing sent); only the empty positive ACK is TRUE, any body -> 43, status 0/2/13/closed -> 9/2/23/9. Native set_transparent_param behind _allow_write, compared in test_native_rest_functions.py. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Opaque device-specific write; no physical check."
+ },
+ {
+  "name": "NET_DVR_SetTransparentDataCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_preview_ext.set_transparent_data_callback",
+  "evidence": "Prototype (lPlayHandle, callback, user). TRUE on TCP and UDP preview handles; then callback(handle, 2, buffer, length, user) received every byte of the stream verbatim from the moment it was set (IMKH header included, as data type 2; received == sent). FALSE/12 on playback and unknown handles and on login / SerialStart / VoiceRequest values. Native: the handle's data callback delivers the same bytes the same way. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Chunk boundaries follow the receive calls on both sides (not compared); no physical check."
+ },
+ {
+  "name": "NET_DVR_VoiceRequest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "module": "camera_native_voicecom.py",
+  "evidence": "Prototype found black-box: (lUserID, lpRequest). 0x111030 on a short connection with a 32-byte tail (byte 0, 27 zero bytes, the LE WORD at offset 148 sent big endian, 2 zero bytes; index patterns, a 0..255 sweep of byte 0 and random inputs); TRUE on the empty ACK, body -> 43, status 0/2/13/closed -> 9/2/23/9, NULL -> 17; one connection per call, no audio flows on it. Native voice_request behind _allow_audio_output. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Passive/platform voice mode: what a device does after the request is not measured; no physical check."
+ },
+ {
+  "name": "NET_DVR_SetVoiceResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_voicecom.py",
+  "evidence": "Bench: TRUE for any arguments (a callback, NULL, an unknown user id), nothing sent; after a VoiceRequest the callback was never called (1 s). The native side has nothing to call back either (voice_request returns the outcome directly). (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "blocker": "Nothing to deliver: the SDK never called it on the bench; what a device would send in passive voice mode is not measured."
+ },
+ {
+  "name": "NET_DVR_PlayBackByTime_NEW",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "6 arguments: OPEN 0x3010c, 60-byte tail channel, start, stop (BE32 words), arg5, arg6 (the earlier \"varying\" bytes); 0/2/closed -> 9/2/9. Native play_back_by_time_new. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "START/media after this OPEN not measured."
+ },
+ {
+  "name": "NET_DVR_ClosePlayBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "(lUserID, value): 0x111430 + value BE32; 0/2/23/body/closed -> 9/2/49/43/9, unknown user 47. Native close_play_back behind _allow_control. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Meaning of the value not documented publicly."
+ },
+ {
+  "name": "NET_DVR_InsertRecordLabel",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "On the playback connection 0x111156 (random GUID v4 token, Windows byte order, + RECORD_LABEL fields) then 0x111154 (token + 20 zero bytes); insert_label_tails is byte-identical for the same token. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "How the SDK reads the replies on the media connection (and fills NET_DVR_LABEL_IDENTIFY) not measured; write-class, no sender offered."
+ },
+ {
+  "name": "NET_DVR_SetPlayBackESCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "SDK: client-side (TRUE, nothing sent; earlier bench). render_client.es_adapter demuxes the playback stream into PES packets; loopback test."
+ },
+ {
+  "name": "NET_DVR_PlayBackCaptureFile",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "module": "camera_native_render_client.py",
+  "blocker": "",
+  "evidence": "SDK: client-side (error 12 without a renderer, nothing sent; earlier bench). render_client.capture_playback_file writes the last decoded frame (local FFmpeg) to a NEW file."
+ }
+]

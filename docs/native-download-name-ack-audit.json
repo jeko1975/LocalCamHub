@@ -1,0 +1,72 @@
+{
+  "scope": "Synthetic-only by-name OPEN ACK and START subset; no transport integration",
+  "physical_camera_calls": 0,
+  "configuration_writes": 0,
+  "production_changes": 0,
+  "SDK_default_preserved": true,
+  "SDK_calls": {
+    "GetFileByName": 2,
+    "PlayBackControl_V40_START": 1,
+    "StopGetFile": 1
+  },
+  "positive_reference": {
+    "ACK_bytes": 16,
+    "header_words": [
+      16,
+      687865856,
+      1,
+      0
+    ],
+    "handle_created": true,
+    "START_ok": true,
+    "START_command": "0x30103",
+    "START_tail_hex": "00000000",
+    "START_ACK_sent": false,
+    "media_sent": false,
+    "StopGetFile_ok": true,
+    "stop_application_packets_observed": 0,
+    "stop_transport_reset_errno": 10054
+  },
+  "negative_reference": {
+    "ACK_bytes": 44,
+    "header_words": [
+      44,
+      973078528,
+      18,
+      0
+    ],
+    "body": "24zero bytes plus network-order40",
+    "handle_created": false,
+    "SDK_error": 5,
+    "retry_or_busy_semantics_mapped": false
+  },
+  "candidate": {
+    "parse_open_ack": "Exact16-byte success profile returns True; exact44-byte negative profile raises DownloadNameRejected; every other profile raises DownloadNameError",
+    "start_request": "0x30103 plus4zero bytes only; caller must obtain positive OPEN before any future transport",
+    "STOP_implemented": false,
+    "transport_implemented": false,
+    "media_or_EOF_implemented": false,
+    "resume_range_implemented": false
+  },
+  "tests_passed": 15,
+  "base_sha256": {
+    "PrivateBase": {
+      "camera_native_download_name.py": "57ea7706774fa6d29c30b5dcdbb2fce32b6515e02d66edfcbd5cfaf8d13df775",
+      "test_native_download_name.py": "351b0a55cb2764f227c8c662a2c783f84faf38115911165d43813e4987665e6b",
+      "camera_native.py": "c957c164fc869dd9f906d721461ebd21c4c94bb6c988b363181a904aaf2f1ba3"
+    },
+    "LocalCamHub": {
+      "camera_native_download_name.py": "57ea7706774fa6d29c30b5dcdbb2fce32b6515e02d66edfcbd5cfaf8d13df775",
+      "test_native_download_name.py": "351b0a55cb2764f227c8c662a2c783f84faf38115911165d43813e4987665e6b",
+      "camera_native.py": "b58b96117b560af6676bf2d4382460ef08afd21ee62258b68442d8cde42594e3"
+    }
+  },
+  "limits": [
+    "Synthetic handle success does not establish real-camera by-name support",
+    "Only two literal ACK profiles accepted; other lengths or metadata remain unmapped",
+    "No data stream was supplied, so full transfer/STOP/EOF lifecycle is unverified",
+    "Observed reset10054 is cleanup evidence only, not an invented STOP packet",
+    "START zero input is not an offset/resume API",
+    "Existing0x30102 production transfer and SDK gates unchanged"
+  ]
+}

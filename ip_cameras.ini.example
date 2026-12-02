@@ -1,0 +1,19 @@
+; Copia di esempio senza credenziali. Non versionare il file reale.
+[ip_cameras]
+version = 1
+
+[camera:esempio]
+label = Telecamera di esempio
+host =
+port = 554
+username =
+password =
+paths = /Streaming/Channels/102, /Streaming/Channels/202
+enabled = false
+mode = compatible
+model =
+note = Completare dal pannello sul server
+; Facoltativo, solo nell'ini (il pannello non lo mostra e non lo cambia): impronta SHA-256
+; del certificato TLS della porta 8443, 64 esadecimali, anche a coppie con i due punti.
+; Valore fittizio:
+; tls_sha256 = 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef

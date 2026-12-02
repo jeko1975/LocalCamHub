@@ -1,0 +1,2300 @@
+{
+ "audio_content_stored": false,
+ "camera_contacted": false,
+ "captured_on": "2026-11-27",
+ "client_audio": {
+  "callback_v30": {
+   "0": {
+    "count": 409,
+    "equals_pushed_audio": [
+     "adts:[('channels', 1), ('id_protection', 1), ('object_type', 2), ('raw_blocks', 0), ('sample_index', 5)]",
+     "adts:[('channels', 3), ('id_protection', 3), ('object_type', 3), ('raw_blocks', 0), ('sample_index', 2)]",
+     "adts:[('channels', 3), ('id_protection', 3), ('object_type', 3), ('raw_blocks', 2), ('sample_index', 2)]",
+     "adts:[('channels', 3), ('id_protection', 3), ('object_type', 3), ('raw_blocks', 3), ('sample_index', 2)]",
+     "adts:[('channels', 3), ('id_protection', 5), ('object_type', 3), ('raw_blocks', 3), ('sample_index', 2)]",
+     "adts:[('channels', 7), ('id_protection', 15), ('object_type', 4), ('raw_blocks', 3), ('sample_index', 15)]"
+    ],
+    "median_gap_s": 0.0,
+    "sizes": [
+     13,
+     69,
+     80,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     129,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     138,
+     142,
+     143,
+     145,
+     146,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     157,
+     159,
+     160,
+     161,
+     164,
+     166,
+     167,
+     170,
+     171,
+     184,
+     576
+    ]
+   }
+  },
+  "start": {
+   "error": 0,
+   "result": true
+  },
+  "start_v30": {
+   "error": 0,
+   "result": true
+  },
+  "start_v30_again": {
+   "error": 0,
+   "result": true
+  },
+  "stop": {
+   "error": 0,
+   "result": true
+  },
+  "stop_before_start": {
+   "error": 12,
+   "result": false
+  },
+  "stop_v30": {
+   "error": 0,
+   "result": true
+  }
+ },
+ "generated_by": "tools/voicecom_sdk_capture.py",
+ "loopback_peer_only": true,
+ "mr_set_callback": [
+  {
+   "bNeedCBNoEncData": 0,
+   "callback_after": {
+    "1": {
+     "count": 25,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "callback_before": {
+    "1": {
+     "count": 24,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "codec": "mulaw",
+   "error": 0,
+   "function": "NET_DVR_StartVoiceCom_MR_V30 + NET_DVR_SetVoiceDataCallBack",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "result": true,
+   "set_callback_invalid_handle": null,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": 1,
+   "callback_after": {
+    "1": {
+     "count": 26,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "callback_before": {
+    "1": {
+     "count": 25,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "codec": "mulaw",
+   "error": 0,
+   "function": "NET_DVR_StartVoiceCom_MR_V30 + NET_DVR_SetVoiceDataCallBack",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "result": true,
+   "set_callback_invalid_handle": null,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": 1,
+   "callback_after": {
+    "1": {
+     "count": 25,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      80
+     ]
+    }
+   },
+   "callback_before": {
+    "1": {
+     "count": 26,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      80
+     ]
+    }
+   },
+   "codec": "g726",
+   "error": 0,
+   "function": "NET_DVR_StartVoiceCom_MR_V30 + NET_DVR_SetVoiceDataCallBack",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "result": true,
+   "set_callback_invalid_handle": null,
+   "stop": true
+  }
+ ],
+ "note": "PC microphone data sent by the SDK was measured (sizes, timing, prefixes, ADTS header fields) and discarded; device-side audio was synthetic codec silence.",
+ "reference_dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "set_callback_invalid_handle": {
+  "error": 12,
+  "result": false
+ },
+ "voicecom": [
+  {
+   "bNeedCBNoEncData": false,
+   "callback": {
+    "0": {
+     "count": 147,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.0,
+     "sizes": [
+      160
+     ]
+    },
+    "1": {
+     "count": 79,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "channel": 1,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "mulaw",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": 8347.8,
+    "bytes_total": 23616,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": null,
+    "max_gap_s": 0.141,
+    "median_gap_s": 0.0,
+    "min_gap_s": 0.0,
+    "packets": 144,
+    "prefixes": [
+     1
+    ],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.125,
+      164
+     ],
+     [
+      0.125,
+      164
+     ],
+     [
+      0.125,
+      164
+     ],
+     [
+      0.125,
+      164
+     ],
+     [
+      0.125,
+      164
+     ],
+     [
+      0.125,
+      164
+     ],
+     [
+      0.266,
+      164
+     ],
+     [
+      0.266,
+      164
+     ],
+     [
+      0.266,
+      164
+     ],
+     [
+      0.266,
+      164
+     ],
+     [
+      0.266,
+      164
+     ],
+     [
+      0.266,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.511,
+      164
+     ],
+     [
+      0.511,
+      164
+     ],
+     [
+      0.511,
+      164
+     ],
+     [
+      0.512,
+      164
+     ],
+     [
+      0.512,
+      164
+     ],
+     [
+      0.512,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.774,
+      164
+     ],
+     [
+      0.775,
+      164
+     ],
+     [
+      0.775,
+      164
+     ],
+     [
+      0.775,
+      164
+     ]
+    ],
+    "sizes": [
+     164
+    ],
+    "stream_seconds": 2.829,
+    "unparsed": []
+   },
+   "start_error": 0,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": false,
+   "callback": {
+    "0": {
+     "count": 147,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.0,
+     "sizes": [
+      160
+     ]
+    },
+    "1": {
+     "count": 77,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "channel": 1,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "alaw",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": 8333.1,
+    "bytes_total": 23616,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": null,
+    "max_gap_s": 0.143,
+    "median_gap_s": 0.0,
+    "min_gap_s": 0.0,
+    "packets": 144,
+    "prefixes": [
+     1
+    ],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      984
+     ],
+     [
+      0.143,
+      164
+     ],
+     [
+      0.143,
+      328
+     ],
+     [
+      0.143,
+      164
+     ],
+     [
+      0.143,
+      164
+     ],
+     [
+      0.143,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.407,
+      164
+     ],
+     [
+      0.407,
+      328
+     ],
+     [
+      0.407,
+      164
+     ],
+     [
+      0.407,
+      164
+     ],
+     [
+      0.407,
+      164
+     ],
+     [
+      0.517,
+      164
+     ],
+     [
+      0.517,
+      164
+     ],
+     [
+      0.517,
+      164
+     ],
+     [
+      0.517,
+      328
+     ],
+     [
+      0.517,
+      164
+     ],
+     [
+      0.658,
+      164
+     ],
+     [
+      0.658,
+      164
+     ],
+     [
+      0.658,
+      164
+     ],
+     [
+      0.658,
+      164
+     ],
+     [
+      0.658,
+      164
+     ],
+     [
+      0.658,
+      164
+     ],
+     [
+      0.783,
+      164
+     ],
+     [
+      0.783,
+      164
+     ],
+     [
+      0.783,
+      164
+     ],
+     [
+      0.783,
+      164
+     ],
+     [
+      0.783,
+      328
+     ],
+     [
+      0.908,
+      164
+     ],
+     [
+      0.908,
+      328
+     ],
+     [
+      0.908,
+      164
+     ],
+     [
+      0.908,
+      164
+     ],
+     [
+      0.908,
+      164
+     ],
+     [
+      1.035,
+      328
+     ],
+     [
+      1.035,
+      164
+     ]
+    ],
+    "sizes": [
+     164
+    ],
+    "stream_seconds": 2.834,
+    "unparsed": []
+   },
+   "start_error": 0,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": false,
+   "callback": {
+    "1": {
+     "count": 1,
+     "equals_pushed_audio": [],
+     "median_gap_s": null,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "channel": 1,
+   "codec": "g726",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": false,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": null,
+    "bytes_total": 0,
+    "first_packet_after_start_s": null,
+    "g722_unit_words_first40": null,
+    "max_gap_s": null,
+    "median_gap_s": null,
+    "min_gap_s": null,
+    "packets": 0,
+    "prefixes": [],
+    "recv_chunks_first40": [],
+    "sizes": [],
+    "stream_seconds": null,
+    "unparsed": []
+   },
+   "start_error": 610
+  },
+  {
+   "bNeedCBNoEncData": false,
+   "callback": {
+    "0": {
+     "count": 74,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.062,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "channel": 1,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "g722",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": 4060.5,
+    "bytes_total": 11808,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": [
+     1,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "max_gap_s": 1.696,
+    "median_gap_s": 1.696,
+    "min_gap_s": 1.696,
+    "packets": 2,
+    "prefixes": [
+     1
+    ],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      164
+     ],
+     [
+      0.061,
+      164
+     ],
+     [
+      0.061,
+      164
+     ],
+     [
+      0.14,
+      164
+     ],
+     [
+      0.201,
+      164
+     ],
+     [
+      0.201,
+      164
+     ],
+     [
+      0.264,
+      164
+     ],
+     [
+      0.326,
+      164
+     ],
+     [
+      0.326,
+      164
+     ],
+     [
+      0.404,
+      164
+     ],
+     [
+      0.466,
+      164
+     ],
+     [
+      0.466,
+      164
+     ],
+     [
+      0.53,
+      164
+     ],
+     [
+      0.577,
+      164
+     ],
+     [
+      0.577,
+      164
+     ],
+     [
+      0.653,
+      164
+     ],
+     [
+      0.715,
+      164
+     ],
+     [
+      0.715,
+      164
+     ],
+     [
+      0.778,
+      164
+     ],
+     [
+      0.84,
+      164
+     ],
+     [
+      0.84,
+      164
+     ],
+     [
+      0.902,
+      164
+     ],
+     [
+      0.965,
+      164
+     ],
+     [
+      0.965,
+      164
+     ],
+     [
+      1.029,
+      164
+     ],
+     [
+      1.091,
+      164
+     ],
+     [
+      1.091,
+      164
+     ],
+     [
+      1.154,
+      164
+     ],
+     [
+      1.2,
+      164
+     ],
+     [
+      1.2,
+      164
+     ],
+     [
+      1.262,
+      164
+     ],
+     [
+      1.323,
+      164
+     ],
+     [
+      1.323,
+      164
+     ],
+     [
+      1.385,
+      164
+     ],
+     [
+      1.448,
+      164
+     ],
+     [
+      1.448,
+      164
+     ],
+     [
+      1.509,
+      164
+     ],
+     [
+      1.572,
+      328
+     ],
+     [
+      1.633,
+      164
+     ],
+     [
+      1.696,
+      164
+     ]
+    ],
+    "sizes": [
+     164
+    ],
+    "stream_seconds": 2.908,
+    "unparsed": [
+     {
+      "t": 0.061,
+      "unparsed_bytes": 164
+     },
+     {
+      "t": 0.061,
+      "unparsed_bytes": 164
+     },
+     {
+      "t": 0.14,
+      "unparsed_bytes": 164
+     }
+    ]
+   },
+   "start_error": 0,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": false,
+   "callback": {
+    "0": {
+     "count": 45,
+     "equals_pushed_audio": [
+      "adts:[('channels', 1), ('id_protection', 1), ('object_type', 2), ('raw_blocks', 0), ('sample_index', 8)]"
+     ],
+     "median_gap_s": 0.077,
+     "sizes": [
+      13,
+      216,
+      218,
+      223,
+      226,
+      230,
+      236,
+      237,
+      238,
+      239,
+      241,
+      245,
+      252,
+      253,
+      255,
+      256,
+      257,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      268,
+      269,
+      270,
+      276,
+      285,
+      287,
+      291,
+      299,
+      300,
+      303,
+      304,
+      307,
+      312,
+      340,
+      346
+     ]
+    }
+   },
+   "channel": 1,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "aac",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": [
+     13,
+     346
+    ],
+    "adts_headers": [
+     {
+      "channels": 1,
+      "id_protection": 1,
+      "object_type": 2,
+      "raw_blocks": 0,
+      "sample_index": 8
+     }
+    ],
+    "bytes_per_second": 4006.6,
+    "bytes_total": 11563,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": null,
+    "max_gap_s": 0.093,
+    "median_gap_s": 0.077,
+    "min_gap_s": 0.0,
+    "packets": 44,
+    "prefixes": [],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      17
+     ],
+     [
+      0.077,
+      230
+     ],
+     [
+      0.17,
+      289
+     ],
+     [
+      0.248,
+      307
+     ],
+     [
+      0.326,
+      264
+     ],
+     [
+      0.389,
+      267
+     ],
+     [
+      0.468,
+      266
+     ],
+     [
+      0.545,
+      257
+     ],
+     [
+      0.607,
+      243
+     ],
+     [
+      0.683,
+      265
+     ],
+     [
+      0.761,
+      486
+     ],
+     [
+      0.84,
+      261
+     ],
+     [
+      0.916,
+      240
+     ],
+     [
+      0.977,
+      272
+     ],
+     [
+      1.056,
+      241
+     ],
+     [
+      1.134,
+      249
+     ],
+     [
+      1.195,
+      222
+     ],
+     [
+      1.258,
+      268
+     ],
+     [
+      1.336,
+      256
+     ],
+     [
+      1.4,
+      220
+     ],
+     [
+      1.477,
+      227
+     ],
+     [
+      1.556,
+      234
+     ],
+     [
+      1.556,
+      249
+     ],
+     [
+      1.619,
+      269
+     ],
+     [
+      1.696,
+      242
+     ],
+     [
+      1.775,
+      240
+     ],
+     [
+      1.822,
+      274
+     ],
+     [
+      1.901,
+      280
+     ],
+     [
+      1.978,
+      304
+     ],
+     [
+      2.04,
+      344
+     ],
+     [
+      2.12,
+      350
+     ],
+     [
+      2.182,
+      311
+     ],
+     [
+      2.259,
+      274
+     ],
+     [
+      2.259,
+      273
+     ],
+     [
+      2.336,
+      268
+     ],
+     [
+      2.382,
+      303
+     ],
+     [
+      2.462,
+      291
+     ],
+     [
+      2.525,
+      272
+     ],
+     [
+      2.603,
+      260
+     ],
+     [
+      2.683,
+      259
+     ]
+    ],
+    "sizes": [
+     17,
+     220,
+     222,
+     227,
+     230,
+     234,
+     240,
+     241,
+     242,
+     243,
+     245,
+     249,
+     256,
+     257,
+     259,
+     260,
+     261,
+     264,
+     265,
+     266,
+     267,
+     268,
+     269,
+     272,
+     273,
+     274,
+     280,
+     289,
+     291,
+     295,
+     303,
+     304,
+     307,
+     308,
+     311,
+     316,
+     344,
+     350
+    ],
+    "stream_seconds": 2.886,
+    "unparsed": []
+   },
+   "start_error": 0,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": true,
+   "callback": {
+    "0": {
+     "count": 25,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.124,
+     "sizes": [
+      1188,
+      1920
+     ]
+    },
+    "1": {
+     "count": 37,
+     "equals_pushed_audio": [
+      "equals_native_g711_decode"
+     ],
+     "median_gap_s": 0.081,
+     "sizes": [
+      640
+     ]
+    }
+   },
+   "channel": 1,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "mulaw",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": 8295.0,
+    "bytes_total": 23616,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": null,
+    "max_gap_s": 0.141,
+    "median_gap_s": 0.0,
+    "min_gap_s": 0.0,
+    "packets": 144,
+    "prefixes": [
+     1
+    ],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      328
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.141,
+      164
+     ],
+     [
+      0.141,
+      164
+     ],
+     [
+      0.141,
+      164
+     ],
+     [
+      0.141,
+      164
+     ],
+     [
+      0.141,
+      164
+     ],
+     [
+      0.141,
+      164
+     ],
+     [
+      0.28,
+      164
+     ],
+     [
+      0.28,
+      164
+     ],
+     [
+      0.28,
+      164
+     ],
+     [
+      0.28,
+      164
+     ],
+     [
+      0.28,
+      164
+     ],
+     [
+      0.28,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      328
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.403,
+      164
+     ],
+     [
+      0.527,
+      164
+     ],
+     [
+      0.527,
+      164
+     ],
+     [
+      0.527,
+      164
+     ],
+     [
+      0.527,
+      164
+     ],
+     [
+      0.527,
+      164
+     ],
+     [
+      0.527,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.651,
+      492
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.651,
+      164
+     ],
+     [
+      0.791,
+      164
+     ],
+     [
+      0.791,
+      164
+     ],
+     [
+      0.791,
+      164
+     ],
+     [
+      0.791,
+      164
+     ],
+     [
+      0.791,
+      164
+     ],
+     [
+      0.791,
+      164
+     ],
+     [
+      0.915,
+      164
+     ],
+     [
+      0.915,
+      492
+     ]
+    ],
+    "sizes": [
+     164
+    ],
+    "stream_seconds": 2.847,
+    "unparsed": []
+   },
+   "start_error": 0,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": true,
+   "callback": {},
+   "channel": 1,
+   "codec": "g726",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": false,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": null,
+    "bytes_total": 0,
+    "first_packet_after_start_s": null,
+    "g722_unit_words_first40": null,
+    "max_gap_s": null,
+    "median_gap_s": null,
+    "min_gap_s": null,
+    "packets": 0,
+    "prefixes": [],
+    "recv_chunks_first40": [],
+    "sizes": [],
+    "stream_seconds": null,
+    "unparsed": []
+   },
+   "start_error": 610
+  },
+  {
+   "bNeedCBNoEncData": false,
+   "callback": {
+    "0": {
+     "count": 66,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.0,
+     "sizes": [
+      160
+     ]
+    },
+    "1": {
+     "count": 40,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "callback_after_set": {
+    "0": {
+     "count": 14,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.123,
+     "sizes": [
+      1188,
+      1920
+     ]
+    },
+    "1": {
+     "count": 19,
+     "equals_pushed_audio": [
+      "equals_native_g711_decode"
+     ],
+     "median_gap_s": 0.081,
+     "sizes": [
+      640
+     ]
+    }
+   },
+   "channel": 1,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "mulaw",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": 8309.6,
+    "bytes_total": 23616,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": null,
+    "max_gap_s": 0.14,
+    "median_gap_s": 0.0,
+    "min_gap_s": 0.0,
+    "packets": 144,
+    "prefixes": [
+     1
+    ],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      328
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.14,
+      164
+     ],
+     [
+      0.14,
+      164
+     ],
+     [
+      0.14,
+      328
+     ],
+     [
+      0.14,
+      164
+     ],
+     [
+      0.14,
+      164
+     ],
+     [
+      0.278,
+      164
+     ],
+     [
+      0.278,
+      164
+     ],
+     [
+      0.278,
+      164
+     ],
+     [
+      0.278,
+      164
+     ],
+     [
+      0.278,
+      164
+     ],
+     [
+      0.278,
+      164
+     ],
+     [
+      0.404,
+      164
+     ],
+     [
+      0.404,
+      164
+     ],
+     [
+      0.404,
+      164
+     ],
+     [
+      0.404,
+      164
+     ],
+     [
+      0.404,
+      164
+     ],
+     [
+      0.404,
+      164
+     ],
+     [
+      0.529,
+      164
+     ],
+     [
+      0.529,
+      164
+     ],
+     [
+      0.529,
+      164
+     ],
+     [
+      0.529,
+      164
+     ],
+     [
+      0.529,
+      164
+     ],
+     [
+      0.529,
+      164
+     ],
+     [
+      0.654,
+      164
+     ],
+     [
+      0.654,
+      164
+     ],
+     [
+      0.654,
+      164
+     ],
+     [
+      0.654,
+      164
+     ],
+     [
+      0.654,
+      164
+     ],
+     [
+      0.654,
+      164
+     ],
+     [
+      0.778,
+      164
+     ],
+     [
+      0.778,
+      164
+     ],
+     [
+      0.778,
+      164
+     ],
+     [
+      0.778,
+      164
+     ],
+     [
+      0.778,
+      164
+     ],
+     [
+      0.778,
+      164
+     ]
+    ],
+    "sizes": [
+     164
+    ],
+    "stream_seconds": 2.842,
+    "unparsed": []
+   },
+   "set_callback": {
+    "bNeedCBNoEncData": 1,
+    "error": 0,
+    "result": true
+   },
+   "start_error": 0,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": false,
+   "callback": {
+    "0": {
+     "count": 147,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.0,
+     "sizes": [
+      160
+     ]
+    },
+    "1": {
+     "count": 76,
+     "equals_pushed_audio": [
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "channel": 2,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "alaw",
+   "function": "NET_DVR_StartVoiceCom_V30",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000010100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x111030",
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": 8318.4,
+    "bytes_total": 23616,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": null,
+    "max_gap_s": 0.14,
+    "median_gap_s": 0.0,
+    "min_gap_s": 0.0,
+    "packets": 144,
+    "prefixes": [
+     1
+    ],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.139,
+      164
+     ],
+     [
+      0.139,
+      164
+     ],
+     [
+      0.139,
+      164
+     ],
+     [
+      0.14,
+      328
+     ],
+     [
+      0.14,
+      164
+     ],
+     [
+      0.265,
+      164
+     ],
+     [
+      0.265,
+      164
+     ],
+     [
+      0.265,
+      164
+     ],
+     [
+      0.265,
+      164
+     ],
+     [
+      0.265,
+      164
+     ],
+     [
+      0.265,
+      164
+     ],
+     [
+      0.405,
+      164
+     ],
+     [
+      0.405,
+      164
+     ],
+     [
+      0.405,
+      164
+     ],
+     [
+      0.405,
+      164
+     ],
+     [
+      0.405,
+      164
+     ],
+     [
+      0.405,
+      164
+     ],
+     [
+      0.53,
+      164
+     ],
+     [
+      0.53,
+      164
+     ],
+     [
+      0.53,
+      164
+     ],
+     [
+      0.53,
+      164
+     ],
+     [
+      0.53,
+      164
+     ],
+     [
+      0.53,
+      164
+     ],
+     [
+      0.656,
+      164
+     ],
+     [
+      0.656,
+      164
+     ],
+     [
+      0.656,
+      164
+     ],
+     [
+      0.656,
+      164
+     ],
+     [
+      0.656,
+      164
+     ],
+     [
+      0.656,
+      164
+     ],
+     [
+      0.78,
+      164
+     ],
+     [
+      0.78,
+      328
+     ],
+     [
+      0.78,
+      164
+     ],
+     [
+      0.78,
+      164
+     ],
+     [
+      0.78,
+      164
+     ]
+    ],
+    "sizes": [
+     164
+    ],
+    "stream_seconds": 2.839,
+    "unparsed": []
+   },
+   "start_error": 0,
+   "stop": true
+  },
+  {
+   "bNeedCBNoEncData": null,
+   "callback": {
+    "0": {
+     "count": 147,
+     "equals_pushed_audio": [],
+     "median_gap_s": 0.0,
+     "sizes": [
+      160
+     ]
+    },
+    "1": {
+     "count": 79,
+     "equals_pushed_audio": [
+      "False",
+      "True"
+     ],
+     "median_gap_s": 0.041,
+     "sizes": [
+      160
+     ]
+    }
+   },
+   "channel": null,
+   "client_volume": {
+    "error": 0,
+    "result": true
+   },
+   "codec": "mulaw",
+   "function": "NET_DVR_StartVoiceCom",
+   "handle_ok": true,
+   "requests": [
+    {
+     "command": "0x110044",
+     "size": 68,
+     "tail_hex": "000000000100000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "command": "0x30500",
+     "size": 36,
+     "tail_hex": "00000000"
+    }
+   ],
+   "seconds": 3.0,
+   "send": {
+    "aac_frame_lengths_range": null,
+    "adts_headers": [],
+    "bytes_per_second": 8341.9,
+    "bytes_total": 23616,
+    "first_packet_after_start_s": 0.0,
+    "g722_unit_words_first40": null,
+    "max_gap_s": 0.143,
+    "median_gap_s": 0.0,
+    "min_gap_s": 0.0,
+    "packets": 144,
+    "prefixes": [
+     1
+    ],
+    "recv_chunks_first40": [
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.0,
+      164
+     ],
+     [
+      0.124,
+      164
+     ],
+     [
+      0.124,
+      164
+     ],
+     [
+      0.124,
+      164
+     ],
+     [
+      0.124,
+      164
+     ],
+     [
+      0.124,
+      328
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.267,
+      164
+     ],
+     [
+      0.268,
+      164
+     ],
+     [
+      0.392,
+      164
+     ],
+     [
+      0.392,
+      492
+     ],
+     [
+      0.392,
+      164
+     ],
+     [
+      0.392,
+      164
+     ],
+     [
+      0.516,
+      164
+     ],
+     [
+      0.516,
+      492
+     ],
+     [
+      0.516,
+      164
+     ],
+     [
+      0.516,
+      164
+     ],
+     [
+      0.644,
+      164
+     ],
+     [
+      0.644,
+      164
+     ],
+     [
+      0.644,
+      164
+     ],
+     [
+      0.644,
+      164
+     ],
+     [
+      0.645,
+      164
+     ],
+     [
+      0.645,
+      164
+     ],
+     [
+      0.77,
+      164
+     ],
+     [
+      0.77,
+      164
+     ],
+     [
+      0.77,
+      328
+     ],
+     [
+      0.77,
+      164
+     ],
+     [
+      0.77,
+      164
+     ],
+     [
+      0.897,
+      164
+     ],
+     [
+      0.897,
+      164
+     ],
+     [
+      0.897,
+      164
+     ],
+     [
+      0.897,
+      164
+     ]
+    ],
+    "sizes": [
+     164
+    ],
+    "stream_seconds": 2.831,
+    "unparsed": []
+   },
+   "start_error": 0,
+   "stop": true
+  }
+ ]
+}

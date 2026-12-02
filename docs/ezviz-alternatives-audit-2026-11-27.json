@@ -1,0 +1,419 @@
+{
+ "date": "2026-11-27",
+ "models": {
+  "C6N": {
+   "results": {
+    "config ccd_ex": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config ccd_lens_select": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config isp_camera": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config motion_track": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config preset_name": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config preset_num": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config ptz_ctrl_info": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config record_legacy": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config rule_cfg": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config track_cfg": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config vca_ctrl": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "isapi connect_mode lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi event_capabilities_json lens1": {
+     "gap": "motion_push",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi image_channel_1_json lens1": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi motion_detection_1 lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi ptz_presets_1 lens1": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi ptz_status_1 lens1": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi record_track_101 lens1": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi record_tracks_json lens1": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi services_switch lens1": {
+     "gap": "control",
+     "names": [
+      "servicesSwitch"
+     ],
+     "outcome": "answered_json"
+    },
+    "isapi smart_capabilities lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi smart_capabilities_json lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi system_capabilities_json lens1": {
+     "gap": "refused_commands",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi wireless_ap_list_1 lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi wireless_ap_list_2 lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    }
+   },
+   "runs": 1
+  },
+  "C90": {
+   "results": {
+    "config ccd_ex": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config ccd_lens_select": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config isp_camera": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config motion_track": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config preset_name": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config preset_num": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config ptz_ctrl_info": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config record_legacy": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config rule_cfg": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config track_cfg": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config vca_ctrl": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "isapi connect_mode lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi event_capabilities_json lens1": {
+     "gap": "motion_push",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi image_channel_1_json lens1": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi image_channel_2 lens2": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi image_channel_2_json lens2": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi motion_detection_1 lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi ptz_presets_1 lens1": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi ptz_status_1 lens1": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi record_track_101 lens1": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi record_track_201 lens2": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi record_tracks_json lens1": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi services_switch lens1": {
+     "gap": "control",
+     "names": [
+      "servicesSwitch"
+     ],
+     "outcome": "answered_json"
+    },
+    "isapi smart_capabilities lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi smart_capabilities_json lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi system_capabilities_json lens1": {
+     "gap": "refused_commands",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi wireless_ap_list_1 lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi wireless_ap_list_2 lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    }
+   },
+   "runs": 1
+  },
+  "H8c": {
+   "results": {
+    "config ccd_ex": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config ccd_lens_select": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config isp_camera": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "refused_status"
+    },
+    "config motion_track": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config preset_name": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config preset_num": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config ptz_ctrl_info": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config record_legacy": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config rule_cfg": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config track_cfg": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "config vca_ctrl": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "refused_status13"
+    },
+    "isapi connect_mode lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi event_capabilities_json lens1": {
+     "gap": "motion_push",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi image_channel_1_json lens1": {
+     "gap": "c90_lens2_image",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi motion_detection_1 lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi ptz_presets_1 lens1": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi ptz_status_1 lens1": {
+     "gap": "ptz",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi record_track_101 lens1": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi record_tracks_json lens1": {
+     "gap": "c90_recording",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi services_switch lens1": {
+     "gap": "control",
+     "names": [
+      "servicesSwitch"
+     ],
+     "outcome": "answered_json"
+    },
+    "isapi smart_capabilities lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "wire_refused"
+    },
+    "isapi smart_capabilities_json lens1": {
+     "gap": "vca",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi system_capabilities_json lens1": {
+     "gap": "refused_commands",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi wireless_ap_list_1 lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    },
+    "isapi wireless_ap_list_2 lens1": {
+     "gap": "wifi_ap",
+     "names": [],
+     "outcome": "unrecognised_reply"
+    }
+   },
+   "runs": 1
+  }
+ },
+ "raw_data": "none recorded",
+ "scope": "read-only LAN alternatives probe, native path only, owner go-ahead",
+ "tool": "tools/ezviz_alternatives_check.py"
+}

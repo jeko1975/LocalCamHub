@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-26",
+  "scope": "Read-only real SDK/native comparison on installed samples",
+  "default_first_channel_only": true,
+  "explicit_second_lens_verified": false,
+  "writes_or_media_transfers": 0,
+  "private_values_or_reply_bytes_saved": false,
+  "sound_or_capture_performed": false,
+  "full_function_contract_verified": false,
+  "production_or_HTTP_worker_selection_changed": false,
+  "SDK_command": 1004,
+  "wire_GET": "0x110020",
+  "matches": [
+    {
+      "family": "C6N",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_equal": true,
+      "ABI_bytes": 508,
+      "equal_field_extents": 141,
+      "equal_reserved_ranges": 64,
+      "report_sha256": "3bc7926f93ef5df688429b7fc5007cdde9f7742f11f61eb2c1056c0c20a9a9ae"
+    },
+    {
+      "family": "H8c",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_equal": true,
+      "ABI_bytes": 508,
+      "equal_field_extents": 141,
+      "equal_reserved_ranges": 64,
+      "report_sha256": "3340587b12a1b0730153f2dcb3312c3bd1ddf8866bb0ad96eeb80f619c5a5726"
+    }
+  ],
+  "C90": {
+    "SDK_ok": false,
+    "SDK_error": 23,
+    "SDK_report_sha256": "33095ea0303738f4f44c2870f8276ca05a42c185b4ecaf305fd9a70447375564",
+    "separate_native_status": 13,
+    "native_payload_bytes": 0,
+    "parse_verified": false,
+    "native_report_sha256": "d4a8c448f044d7e1f39fdda340f1eff09d08572ef3ba47f40ad9c92a07610393"
+  },
+  "limits": [
+    "C90 sample supplied no comparable data for this legacy configuration API",
+    "No conclusion about C90 recording availability or SD playback follows",
+    "Read flags do not prove recording effect, retention or video completeness"
+  ]
+}

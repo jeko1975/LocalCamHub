@@ -1,0 +1,557 @@
+{
+ "dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "input_struct_size": 72,
+ "json_text": "{\"servicesSwitch\":{\"hiksdk\":1,\"web\":0,\"rtsp\":1}}",
+ "output_struct_size": 72,
+ "replies": {
+  "empty/out16": {
+   "error": 0,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 1,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "empty/out4096": {
+   "error": 0,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 1,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "empty_descriptor/out16": {
+   "error": 0,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 1,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "empty_descriptor/out4096": {
+   "error": 0,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 1,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "json_fmt1/out16": {
+   "error": 43,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 48,
+   "status_text": ""
+  },
+  "json_fmt1/out4096": {
+   "error": 0,
+   "out_hex": "7b227365727669636573537769746368223a7b2268696b73646b223a312c22776562223a302c2272747370223a317d7d",
+   "out_nonzero_upto": 48,
+   "result": 1,
+   "returned_size": 48,
+   "status_text": ""
+  },
+  "returned_nonzero/out16": {
+   "error": 43,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 146,
+   "status_text": ""
+  },
+  "returned_nonzero/out4096": {
+   "error": 0,
+   "out_hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c446576696365496e666f2076657273696f6e3d22322e302220786d6c6e733d22687474703a2f2f7777772e68696b766973696f6e2e636f6d2f76657232302f584d4c536368656d61223e3c6d6f64656c3e53594e2d313c2f6d6f64656c3e3c2f446576696365496e666f3e",
+   "out_nonzero_upto": 146,
+   "result": 1,
+   "returned_size": 146,
+   "status_text": ""
+  },
+  "status_xml_fmt1/out16": {
+   "error": 43,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 296,
+   "status_text": ""
+  },
+  "status_xml_fmt1/out4096": {
+   "error": 0,
+   "out_hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c526573706f6e73655374617475732076657273696f6e3d22322e302220786d6c6e733d22687474703a2f2f7777772e68696b766973696f6e2e636f6d2f76657232302f584d4c536368656d61223e3c7265717565737455524c3e2f49534150492f53797374656d2f646576696365496e666f3c2f7265717565737455524c3e3c737461747573436f64653e343c2f737461747573436f64653e3c737461747573537472696e673e496e76616c6964204f7065726174696f6e3c2f737461747573537472696e673e3c737562537461747573436f64653e6e6f74537570706f72743c2f737562537461747573436f64653e3c2f526573706f6e73655374617475733e",
+   "out_nonzero_upto": 296,
+   "result": 1,
+   "returned_size": 296,
+   "status_text": ""
+  },
+  "wire_status13/out16": {
+   "error": 23,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "wire_status13/out4096": {
+   "error": 23,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "wire_status2/out16": {
+   "error": 2,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "wire_status2/out4096": {
+   "error": 2,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "wire_status23/out16": {
+   "error": 49,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "wire_status23/out4096": {
+   "error": 49,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 0,
+   "status_text": ""
+  },
+  "xml_fmt0/out16": {
+   "error": 43,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 146,
+   "status_text": ""
+  },
+  "xml_fmt0/out4096": {
+   "error": 0,
+   "out_hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c446576696365496e666f2076657273696f6e3d22322e302220786d6c6e733d22687474703a2f2f7777772e68696b766973696f6e2e636f6d2f76657232302f584d4c536368656d61223e3c6d6f64656c3e53594e2d313c2f6d6f64656c3e3c2f446576696365496e666f3e",
+   "out_nonzero_upto": 146,
+   "result": 1,
+   "returned_size": 146,
+   "status_text": ""
+  },
+  "xml_fmt1/out16": {
+   "error": 43,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 146,
+   "status_text": ""
+  },
+  "xml_fmt1/out4096": {
+   "error": 0,
+   "out_hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c446576696365496e666f2076657273696f6e3d22322e302220786d6c6e733d22687474703a2f2f7777772e68696b766973696f6e2e636f6d2f76657232302f584d4c536368656d61223e3c6d6f64656c3e53594e2d313c2f6d6f64656c3e3c2f446576696365496e666f3e",
+   "out_nonzero_upto": 146,
+   "result": 1,
+   "returned_size": 146,
+   "status_text": ""
+  },
+  "xml_no_prefix/out16": {
+   "error": 43,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 134,
+   "status_text": ""
+  },
+  "xml_no_prefix/out4096": {
+   "error": 0,
+   "out_hex": "6e3d22312e302220656e636f64696e673d225554462d38223f3e3c446576696365496e666f2076657273696f6e3d22322e302220786d6c6e733d22687474703a2f2f7777772e68696b766973696f6e2e636f6d2f76657232302f584d4c536368656d61223e3c6d6f64656c3e53594e2d313c2f6d6f64656c3e3c2f446576696365496e666f3e",
+   "out_nonzero_upto": 134,
+   "result": 1,
+   "returned_size": 134,
+   "status_text": ""
+  },
+  "xml_zero_prefix/out16": {
+   "error": 43,
+   "out_hex": "",
+   "out_nonzero_upto": 0,
+   "result": 0,
+   "returned_size": 146,
+   "status_text": ""
+  },
+  "xml_zero_prefix/out4096": {
+   "error": 0,
+   "out_hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c446576696365496e666f2076657273696f6e3d22322e302220786d6c6e733d22687474703a2f2f7777772e68696b766973696f6e2e636f6d2f76657232302f584d4c536368656d61223e3c6d6f64656c3e53594e2d313c2f6d6f64656c3e3c2f446576696365496e666f3e",
+   "out_nonzero_upto": 146,
+   "result": 1,
+   "returned_size": 146,
+   "status_text": ""
+  }
+ },
+ "requests": {
+  "NET_DVR_STDXMLConfig/delete_no_body": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117003",
+     "tail_hex": "00000000000000000000002c000000200100000044454c455445202f49534150492f53796e7468657469632f746573742f310d0a"
+    }
+   ],
+   "result": 1,
+   "url": "DELETE /ISAPI/Synthetic/test/1\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_capabilities": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002c0000002001000000474554202f49534150492f53797374656d2f6361706162696c69746965730d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/capabilities\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_device_info": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002a0000001e01000000474554202f49534150492f53797374656d2f646576696365496e666f0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/deviceInfo\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_device_info/encrypt": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002a0000001e01000000474554202f49534150492f53797374656d2f646576696365496e666f0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/deviceInfo\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_device_info_no_crlf": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002a0000001e01000000474554202f49534150492f53797374656d2f646576696365496e666f0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/deviceInfo"
+  },
+  "NET_DVR_STDXMLConfig/get_event_triggers": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "0000000000000000000000270000001b01000000474554202f49534150492f4576656e742f74726967676572730d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/Event/triggers\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_image_channel": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "0000000000000000000000290000001d01000000474554202f49534150492f496d6167652f6368616e6e656c732f310d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/Image/channels/1\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_json_query": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "0000000000000000000000440000003801000000474554202f49534150492f455a56495a2f4950432f53797374656d2f73657276696365735377697463683f666f726d61743d6a736f6e0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/EZVIZ/IPC/System/servicesSwitch?format=json\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_storage": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002c0000002001000000474554202f49534150492f436f6e74656e744d676d742f53746f726167650d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/ContentMgmt/Storage\r\n"
+  },
+  "NET_DVR_STDXMLConfig/get_streaming_channel": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002f0000002301000000474554202f49534150492f53747265616d696e672f6368616e6e656c732f3130310d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/Streaming/channels/101\r\n"
+  },
+  "NET_DVR_STDXMLConfig/lowercase_get": {
+   "body": "",
+   "error": 17,
+   "packets": [],
+   "result": 0,
+   "url": "get /ISAPI/System/deviceInfo\r\n"
+  },
+  "NET_DVR_STDXMLConfig/post_with_body": {
+   "body": "{\"synthetic\":1}",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117002",
+     "tail_hex": "0000000000000000000000280000001c01000000504f5354202f49534150492f53796e7468657469632f746573740d0a0000001b0000000f010000007b2273796e746865746963223a317d"
+    }
+   ],
+   "result": 1,
+   "url": "POST /ISAPI/Synthetic/test\r\n"
+  },
+  "NET_DVR_STDXMLConfig/put_no_body": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117001",
+     "tail_hex": "0000000000000000000000270000001b01000000505554202f49534150492f53796e7468657469632f746573740d0a"
+    }
+   ],
+   "result": 1,
+   "url": "PUT /ISAPI/Synthetic/test\r\n"
+  },
+  "NET_DVR_STDXMLConfig/put_with_body": {
+   "body": "<Color version=\"2.0\"><brightnessLevel>50</brightnessLevel></Color>",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117001",
+     "tail_hex": "00000000000000000000002f0000002301000000505554202f49534150492f496d6167652f6368616e6e656c732f312f636f6c6f720d0a0000004e00000042010000003c436f6c6f722076657273696f6e3d22322e30223e3c6272696768746e6573734c6576656c3e35303c2f6272696768746e6573734c6576656c3e3c2f436f6c6f723e"
+    }
+   ],
+   "result": 1,
+   "url": "PUT /ISAPI/Image/channels/1/color\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/delete_no_body": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117003",
+     "tail_hex": "00000000000000000000002c000000200100000044454c455445202f49534150492f53796e7468657469632f746573742f310d0a"
+    }
+   ],
+   "result": 1,
+   "url": "DELETE /ISAPI/Synthetic/test/1\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_capabilities": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002c0000002001000000474554202f49534150492f53797374656d2f6361706162696c69746965730d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/capabilities\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_device_info": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002a0000001e01000000474554202f49534150492f53797374656d2f646576696365496e666f0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/deviceInfo\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_device_info/encrypt": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002a0000001e01000000474554202f49534150492f53797374656d2f646576696365496e666f0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/deviceInfo\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_device_info_no_crlf": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002a0000001e01000000474554202f49534150492f53797374656d2f646576696365496e666f0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/System/deviceInfo"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_event_triggers": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "0000000000000000000000270000001b01000000474554202f49534150492f4576656e742f74726967676572730d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/Event/triggers\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_image_channel": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "0000000000000000000000290000001d01000000474554202f49534150492f496d6167652f6368616e6e656c732f310d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/Image/channels/1\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_json_query": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "0000000000000000000000440000003801000000474554202f49534150492f455a56495a2f4950432f53797374656d2f73657276696365735377697463683f666f726d61743d6a736f6e0d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/EZVIZ/IPC/System/servicesSwitch?format=json\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_storage": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002c0000002001000000474554202f49534150492f436f6e74656e744d676d742f53746f726167650d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/ContentMgmt/Storage\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/get_streaming_channel": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117000",
+     "tail_hex": "00000000000000000000002f0000002301000000474554202f49534150492f53747265616d696e672f6368616e6e656c732f3130310d0a"
+    }
+   ],
+   "result": 1,
+   "url": "GET /ISAPI/Streaming/channels/101\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/lowercase_get": {
+   "body": "",
+   "error": 17,
+   "packets": [],
+   "result": 0,
+   "url": "get /ISAPI/System/deviceInfo\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/post_with_body": {
+   "body": "{\"synthetic\":1}",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117002",
+     "tail_hex": "0000000000000000000000280000001c01000000504f5354202f49534150492f53796e7468657469632f746573740d0a0000001b0000000f010000007b2273796e746865746963223a317d"
+    }
+   ],
+   "result": 1,
+   "url": "POST /ISAPI/Synthetic/test\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/put_no_body": {
+   "body": "",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117001",
+     "tail_hex": "0000000000000000000000270000001b01000000505554202f49534150492f53796e7468657469632f746573740d0a"
+    }
+   ],
+   "result": 1,
+   "url": "PUT /ISAPI/Synthetic/test\r\n"
+  },
+  "NET_DVR_STDXMLConfig_Conv/put_with_body": {
+   "body": "<Color version=\"2.0\"><brightnessLevel>50</brightnessLevel></Color>",
+   "error": 0,
+   "packets": [
+    {
+     "channel_be16": 0,
+     "command": "0x117001",
+     "tail_hex": "00000000000000000000002f0000002301000000505554202f49534150492f496d6167652f6368616e6e656c732f312f636f6c6f720d0a0000004e00000042010000003c436f6c6f722076657273696f6e3d22322e30223e3c6272696768746e6573734c6576656c3e35303c2f6272696768746e6573734c6576656c3e3c2f436f6c6f723e"
+    }
+   ],
+   "result": 1,
+   "url": "PUT /ISAPI/Image/channels/1/color\r\n"
+  }
+ },
+ "source": "original HCNetSDK, loopback fake device only, synthetic values",
+ "status_xml_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ResponseStatus version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><requestURL>/ISAPI/System/deviceInfo</requestURL><statusCode>4</statusCode><statusString>Invalid Operation</statusString><subStatusCode>notSupport</subStatusCode></ResponseStatus>",
+ "xml_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><DeviceInfo version=\"2.0\" xmlns=\"http://www.hikvision.com/ver20/XMLSchema\"><model>SYN-1</model></DeviceInfo>"
+}

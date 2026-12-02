@@ -1,0 +1,75 @@
+; Modello di push.ini (copiarlo nella cartella dati del server come push.ini).
+; Il file reale NON va nel repository: puo' contenere token dei canali esterni.
+; Senza push.ini valgono i valori predefiniti qui sotto e restano attive solo
+; le notifiche Web Push standard; ogni canale esterno resta spento.
+
+[push]
+; Web Push standard (VAPID): nessun account, solo connessioni HTTPS in uscita
+; verso i servizi push dei browser quando un utente si iscrive.
+enabled = true
+; Contatto VAPID (RFC 8292) inviato ai servizi push di Google, Apple e Mozilla
+; dentro la firma di ogni invio. Decisione del proprietario: un indirizzo reale
+; di chi gestisce il server, oppure una pagina https:// del progetto.
+subject = mailto:localcamhub@localcamhub.invalid
+; Disco dell'archivio "quasi pieno": spazio libero sotto la piu' alta delle due soglie.
+disk_low_percent = 10
+disk_low_gb = 5
+; Frequenza della sonda TCP verso le telecamere (solo se qualcuno ha scelto
+; gli avvisi telecamera non raggiungibile).
+probe_seconds = 60
+; Validita' dei link alle anteprime (minuti).
+preview_minutes = 15
+; Registrazione continua in errore da almeno N secondi prima dell'avviso.
+recording_error_seconds = 180
+
+; ---------------------------------------------------------------------------
+; Canali alternativi: tutti spenti. Ognuno e' una decisione del proprietario.
+; Sono canali del server verso UN destinatario: non applicano i permessi per
+; camera dei singoli utenti, quindi limitare kinds e cameras. Il testo targa
+; non viene mai inviato salvo include_plate_text = true.
+; kinds possibili: motion, plate, camera_offline, camera_online, sd_error,
+;                  recording_error, disk_low
+; cameras: * oppure identificativi camera separati da virgola (es. ingresso,cortile)
+
+[ntfy]
+enabled = false
+; https://ntfy.sh (servizio pubblico) oppure un server ntfy proprio in LAN.
+url = https://ntfy.sh
+; Argomento difficile da indovinare: su ntfy.sh chi conosce l'argomento legge i messaggi.
+topic =
+; Token di accesso, se il server ntfy richiede autenticazione.
+token =
+kinds = camera_offline,disk_low,sd_error,recording_error
+cameras = *
+include_plate_text = false
+debounce_minutes = 5
+
+[telegram]
+enabled = false
+; Bot creato con @BotFather e chat del destinatario. Richiede un account Telegram.
+bot_token =
+chat_id =
+kinds = camera_offline,disk_low,sd_error,recording_error
+cameras = *
+include_plate_text = false
+debounce_minutes = 5
+
+[pushover]
+enabled = false
+; Account Pushover (servizio a pagamento una tantum per piattaforma) e applicazione registrata.
+app_token =
+user_key =
+kinds = camera_offline,disk_low,sd_error,recording_error
+cameras = *
+include_plate_text = false
+debounce_minutes = 5
+
+[homeassistant]
+enabled = false
+; Webhook di un'automazione Home Assistant in LAN, che inoltra all'app companion
+; (notify.mobile_app_<telefono>). Esempio: http://192.168.1.20:8123/api/webhook/<id-lungo>
+webhook_url =
+kinds = camera_offline,disk_low,sd_error,recording_error
+cameras = *
+include_plate_text = false
+debounce_minutes = 5

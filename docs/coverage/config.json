@@ -1,0 +1,2010 @@
+[
+ {
+  "name": "NET_DVR_CloseLongCfgHandle",
+  "kind": "function",
+  "module": "camera_native_remote_config.py",
+  "status": "implemented_loopback",
+  "evidence": "bounded state machine over one connection (begin 25 / data 27 / end 26 block framing measured for the SD search), public return codes 1000-1003 / 1000-1002, handle registry (16), write gate for sends; loopback tests. Capture: StartRemoteConfig sent a start request for 94 identifiers (e.g. wire 0x111070 for 6200), all failed on the status-0 peer",
+  "blocker": "LONG_CONNECTIONS is empty: no StartRemoteConfig data flow (ACK and block kinds) measured, so start_remote_config refuses every SDK command"
+ },
+ {
+  "name": "NET_DVR_CommandDevice",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "signature and wire form not captured"
+ },
+ {
+  "name": "NET_DVR_CustomConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "signature and wire form not captured"
+ },
+ {
+  "name": "NET_DVR_GetAlarmSubscribe",
+  "kind": "function",
+  "module": "camera_native_fn_device",
+  "status": "not_done",
+  "evidence": "Measured in camera_native_fn_device (docs/coverage/fn_maintenance_config.json, test_native_alarm_subscribe.py): the request on the armed alarm connection is rebuilt (alarm_subscribe_request) and the answer rule is measured (alarm_subscribe_error, table ALARM_SUBSCRIBE_ERRORS); loopback bench, synthetic data",
+  "blocker": "success form not found at the bench (status-1 answers leave the SDK waiting, error 10); details and rounds in docs/coverage/fn_maintenance_config.json"
+ },
+ {
+  "name": "NET_DVR_GetDVRConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "sdk_compared",
+  "evidence": "get_config(): one GET per SDK command of the table; 405 GET forms with SDK-accepted reply sizes reproduced byte for byte against tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers); returns raw wire payload + header fields; status 13 -> Unsupported (SDK error 23 measured); other shapes fail closed",
+  "blocker": "no generic SDK ABI view; GETs refused by GetDVRConfig (error 17) or without accepted reply size remain unimplemented; camera replies unverified"
+ },
+ {
+  "name": "NET_DVR_GetDeviceConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "implemented_loopback",
+  "evidence": "get_device_config(): dwCount 1..64 conditions (channels) as single GETs with a per-item status list (engine outcome names); stops after a network error; loopback tests",
+  "blocker": "the SDK batch wire form is not captured: GetDeviceConfig with 4..256-byte conditions returned error 17 for the probed commands; per-item SDK status codes not asserted"
+ },
+ {
+  "name": "NET_DVR_GetDeviceStatus",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "Capture: dwCommand 1618 (NET_DVR_GET_DEVICE_RUN_STATUS) sends wire 0x1119b1 with empty tail",
+  "blocker": "reply layout and other dwCommand values not measured; no native function"
+ },
+ {
+  "name": "NET_DVR_GetNextRemoteConfig",
+  "kind": "function",
+  "module": "camera_native_remote_config.py",
+  "status": "implemented_loopback",
+  "evidence": "bounded state machine over one connection (begin 25 / data 27 / end 26 block framing measured for the SD search), public return codes 1000-1003 / 1000-1002, handle registry (16), write gate for sends; loopback tests. Capture: StartRemoteConfig sent a start request for 94 identifiers (e.g. wire 0x111070 for 6200), all failed on the status-0 peer",
+  "blocker": "LONG_CONNECTIONS is empty: no StartRemoteConfig data flow (ACK and block kinds) measured, so start_remote_config refuses every SDK command"
+ },
+ {
+  "name": "NET_DVR_GetRemoteConfigState",
+  "kind": "function",
+  "module": "camera_native_remote_config.py",
+  "status": "implemented_loopback",
+  "evidence": "bounded state machine over one connection (begin 25 / data 27 / end 26 block framing measured for the SD search), public return codes 1000-1003 / 1000-1002, handle registry (16), write gate for sends; loopback tests. Capture: StartRemoteConfig sent a start request for 94 identifiers (e.g. wire 0x111070 for 6200), all failed on the status-0 peer",
+  "blocker": "LONG_CONNECTIONS is empty: no StartRemoteConfig data flow (ACK and block kinds) measured, so start_remote_config refuses every SDK command"
+ },
+ {
+  "name": "NET_DVR_GetRtspConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "dwCommand values and wire form not captured"
+ },
+ {
+  "name": "NET_DVR_GetSTDConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "NET_DVR_STD_CONFIG layout and wire form not captured"
+ },
+ {
+  "name": "NET_DVR_GetUpnpNatState",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "Capture: request wire 0x11610d with empty tail",
+  "blocker": "reply layout not measured; no native function"
+ },
+ {
+  "name": "NET_DVR_GetVideoEffect",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "Capture: request wire 0x30007, tail = BE32 channel, family 0x63000000",
+  "blocker": "reply layout and SDK acceptance not measured; no native function"
+ },
+ {
+  "name": "NET_DVR_RemoteControl",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "documented commands 3205-3208 are alarm-host remote-control actions (actuation); wire form not captured"
+ },
+ {
+  "name": "NET_DVR_STDControl",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "NET_DVR_STD_CONTROL layout and wire form not captured"
+ },
+ {
+  "name": "NET_DVR_SendRemoteConfig",
+  "kind": "function",
+  "module": "camera_native_remote_config.py",
+  "status": "implemented_loopback",
+  "evidence": "bounded state machine over one connection (begin 25 / data 27 / end 26 block framing measured for the SD search), public return codes 1000-1003 / 1000-1002, handle registry (16), write gate for sends; loopback tests. Capture: StartRemoteConfig sent a start request for 94 identifiers (e.g. wire 0x111070 for 6200), all failed on the status-0 peer",
+  "blocker": "LONG_CONNECTIONS is empty: no StartRemoteConfig data flow (ACK and block kinds) measured, so start_remote_config refuses every SDK command"
+ },
+ {
+  "name": "NET_DVR_SendWithRecvRemoteConfig",
+  "kind": "function",
+  "module": "camera_native_remote_config.py",
+  "status": "implemented_loopback",
+  "evidence": "bounded state machine over one connection (begin 25 / data 27 / end 26 block framing measured for the SD search), public return codes 1000-1003 / 1000-1002, handle registry (16), write gate for sends; loopback tests. Capture: StartRemoteConfig sent a start request for 94 identifiers (e.g. wire 0x111070 for 6200), all failed on the status-0 peer",
+  "blocker": "LONG_CONNECTIONS is empty: no StartRemoteConfig data flow (ACK and block kinds) measured, so start_remote_config refuses every SDK command"
+ },
+ {
+  "name": "NET_DVR_SetAlarmSubscribe",
+  "kind": "function",
+  "module": "camera_native_fn_device",
+  "status": "not_done",
+  "evidence": "Measured in camera_native_fn_device (docs/coverage/fn_maintenance_config.json, test_native_alarm_subscribe.py): the request on the armed alarm connection is rebuilt (alarm_subscribe_request) and the answer rule is measured (alarm_subscribe_error, table ALARM_SUBSCRIBE_ERRORS); loopback bench, synthetic data",
+  "blocker": "success form not found at the bench (status-1 answers leave the SDK waiting, error 10); details and rounds in docs/coverage/fn_maintenance_config.json"
+ },
+ {
+  "name": "NET_DVR_SetDVRConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "implemented_loopback",
+  "evidence": "set_config(): 417 SET framings reproduced against tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers); one send, no retry, ACK (16,*,1,0) positive, complete status 0/2 rejected (SDK 9/2 per fixtures), everything else uncertain; _allow_write gate before argument access, _allow_destructive for all SETs outside the six guarded groups",
+  "blocker": "takes the wire payload: the SDK-ABI serializer exists only for 1003/1005/1041/1068/3202/3238 (1005 diverges from the SDK on reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_SetDeviceConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "implemented_loopback",
+  "evidence": "set_device_config(): items validated before the first send, single SETs, stops at the first item without a positive ACK (later items not_sent); _allow_write gate; loopback tests",
+  "blocker": "SDK batch wire form and NET_DVR_IN_PARAM/OUT_PARAM layouts not captured; per-item SDK status codes not asserted"
+ },
+ {
+  "name": "NET_DVR_SetDeviceConfigEx",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "implemented_loopback",
+  "evidence": "set_device_config(): items validated before the first send, single SETs, stops at the first item without a positive ACK (later items not_sent); _allow_write gate; loopback tests",
+  "blocker": "SDK batch wire form and NET_DVR_IN_PARAM/OUT_PARAM layouts not captured; per-item SDK status codes not asserted"
+ },
+ {
+  "name": "NET_DVR_SetRtspConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "dwCommand values and wire form not captured; network write (destructive)"
+ },
+ {
+  "name": "NET_DVR_SetSTDConfig",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "NET_DVR_STD_CONFIG layout and wire form not captured"
+ },
+ {
+  "name": "NET_DVR_SetVideoEffect",
+  "kind": "function",
+  "module": "camera_native_config.py",
+  "status": "not_done",
+  "evidence": "No native implementation; public docs read (open.hikvision.com) where available",
+  "blocker": "wire form not captured"
+ },
+ {
+  "name": "NET_DVR_StartRemoteConfig",
+  "kind": "function",
+  "module": "camera_native_remote_config.py",
+  "status": "implemented_loopback",
+  "evidence": "bounded state machine over one connection (begin 25 / data 27 / end 26 block framing measured for the SD search), public return codes 1000-1003 / 1000-1002, handle registry (16), write gate for sends; loopback tests. Capture: StartRemoteConfig sent a start request for 94 identifiers (e.g. wire 0x111070 for 6200), all failed on the status-0 peer",
+  "blocker": "LONG_CONNECTIONS is empty: no StartRemoteConfig data flow (ACK and block kinds) measured, so start_remote_config refuses every SDK command"
+ },
+ {
+  "name": "NET_DVR_StopRemoteConfig",
+  "kind": "function",
+  "module": "camera_native_remote_config.py",
+  "status": "implemented_loopback",
+  "evidence": "bounded state machine over one connection (begin 25 / data 27 / end 26 block framing measured for the SD search), public return codes 1000-1003 / 1000-1002, handle registry (16), write gate for sends; loopback tests. Capture: StartRemoteConfig sent a start request for 94 identifiers (e.g. wire 0x111070 for 6200), all failed on the status-0 peer",
+  "blocker": "LONG_CONNECTIONS is empty: no StartRemoteConfig data flow (ACK and block kinds) measured, so start_remote_config refuses every SDK command"
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x20200, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 532 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PICCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x20201, family 0x63000002, tail channel, channel at 30:32 yes, payload 532 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SHOWSTRING",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x20234, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 212 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SHOWSTRING",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x20235, family 0x63000002, tail channel, channel at 30:32 yes, payload 212 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_SET_DOME_MOVEMENT_PARAM",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_DOME_MOVEMENT_PARAM",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x10009c), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG_EX",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x20232, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 556 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PICCFG_EX",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x20233, family 0x63000002, tail channel, channel at 30:32 yes, payload 556 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SHOWSTRING_EX",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x20236, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 420 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SHOWSTRING_EX",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x20237, family 0x63000002, tail channel, channel at 30:32 yes, payload 420 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SWITCH_LAMP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1000f6, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 640 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SWITCH_LAMP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x1000f7, family 0x63000002, tail channel, channel at 30:32 yes, payload 640 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG_V30",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x110010, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 1968 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PICCFG_V30",
+  "kind": "command",
+  "module": "camera_native_config.py; camera_native_piccfg_set.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x110011, tail channel, channel at 30:32) reproduced; ABI serializer camera_native_piccfg_set.encode_payload matches the SDK tail for zero input on channels 1 and 2 (the patterned input is outside the module policy)",
+  "blocker": "physical write unverified; guarded apply lives in the per-group module"
+ },
+ {
+  "name": "NET_DVR_GET_SHOWSTRING_V30",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x110130, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 420 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SHOWSTRING_V30",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x110131, family 0x63000002, tail channel, channel at 30:32 yes, payload 420 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_CCDPARAMCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x111096, family 0x63000002, tail none, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 152 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_CCDPARAMCFG",
+  "kind": "command",
+  "module": "camera_native_config.py; camera_native_ccdparamcfg_set.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x111095, tail none, channel at 30:32) reproduced; ABI serializer camera_native_ccdparamcfg_set.encode_payload matches the SDK tail for zero and patterned inputs, channels 1 and 2",
+  "blocker": "physical write unverified; guarded apply lives in the per-group module"
+ },
+ {
+  "name": "NET_DVR_GET_LIGHTSNAPCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1110a6, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 64 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_LIGHTSNAPCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x1110a7, family 0x63000002, tail channel, channel at 30:32 yes, payload 64 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_IMAGEOVERLAYCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1110ab, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 152 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_IMAGEOVERLAYCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x1110ac, family 0x63000002, tail channel, channel at 30:32 yes, payload 152 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SNAPENABLECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1110b2, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 76 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SNAPENABLECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x1110b3, family 0x63000002, tail channel, channel at 30:32 yes, payload 76 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SPARTAN_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x210017, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 36 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SPARTAN_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x210018, family 0x63000002, tail channel, channel at 30:32 yes, payload 36 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_SET_INPUTSTREAMCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_SET_OSDCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x111314, family 0x63000002, tail channel, channel at 30:32 yes, payload 568 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_OSDCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x111315, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 568 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_GET_IMAGE_CUT_MODE",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1119ff, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 36 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_IMAGE_CUT_MODE",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x111a00, family 0x63000002, tail channel, channel at 30:32 yes, payload 36 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SUBBOARD_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x111a0e), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_INPUTSTREAMCFG_V40",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_PLAY_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x111a26), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_GET_ALL_VARIABLE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_CMS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1112967, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 196 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_CMS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x1112968, family 0x63000002, tail channel, channel at 30:32 yes, payload 196 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SNEAK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x112025, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 76 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SNEAK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x112026, family 0x63000002, tail channel, channel at 30:32 yes, payload 76 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_RS485_CASCADE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x112007, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 136 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_RS485_CASCADE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x112008, family 0x63000000, tail none, channel at 30:32 no, payload 136 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x112100, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 96 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_REMOTECONTROLLER_PERMISION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x112101, family 0x63000002, tail channel, channel at 30:32 yes, payload 96 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_PREVIEW_DELAY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x112108, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 136 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PREVIEW_DELAY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x112109, family 0x63000002, tail channel, channel at 30:32 yes, payload 136 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_ATTENDANCE_SUMMARY_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_ABNORMAL_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_REGISTER_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_EXAM_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_SET_EXAMINEE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_AIR_CONDITION_PARAM",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x1111a2), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_GET_OUT_SCALE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1111a7, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 28 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_OUT_SCALE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x1111a8, family 0x63000000, tail none, channel at 30:32 no, payload 28 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_STATUS_DETECTCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x113505, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 36 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_STATUS_DETECTCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x113506, family 0x63000000, tail none, channel at 30:32 no, payload 36 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_SET_MOBILEPLATE_RECOG_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x113526, family 0x63000002, tail channel, channel at 30:32 yes, payload 76 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x113527, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 76 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_MOBILE_LOCALPLATECHK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x11352a, family 0x63000002, tail channel, channel at 30:32 yes, payload 72 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x11352b, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 72 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_GET_SNAPINFO_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x113422, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 140 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SNAPINFO_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x113423, family 0x63000002, tail channel, channel at 30:32 yes, payload 140 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_SNAPINFO_CFG_V40",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error None without sending a request",
+  "blocker": "the SDK returned error None without sending a request"
+ },
+ {
+  "name": "NET_DVR_SET_SNAPINFO_CFG_V40",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_CAMERA_DEHAZE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x113007, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 12 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_CAMERA_DEHAZE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x113008, family 0x63000002, tail channel, channel at 30:32 yes, payload 12 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_ISP_CAMERAPARAMCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x111096), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_ISP_CAMERAPARAMCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_DEVSERVER_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x113043, family 0x63000000, tail channel, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 260 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified; reply may carry secrets/addresses: needs _allow_sensitive=True"
+ },
+ {
+  "name": "NET_DVR_SET_DEVSERVER_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x113044, family 0x63000000, tail channel, channel at 30:32 no, payload 260 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_PRIVACY_MASKSCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_PRIVACY_MASKSCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x11305a, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 132 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PRIVACY_MASKS_ENABLECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x11305b, family 0x63000002, tail channel, channel at 30:32 yes, payload 132 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_EPTZ_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_EPTZ_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_EPTZ_CFG_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_LOW_LIGHTCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x113303), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_LOW_LIGHTCFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error 6 without sending a request",
+  "blocker": "the SDK returned error 6 without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_FOCUSMODECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x113305), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_FOCUSMODECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error 6 without sending a request",
+  "blocker": "the SDK returned error 6 without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_AEMODECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x113309), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_AEMODECFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error 6 without sending a request",
+  "blocker": "the SDK returned error 6 without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_CORRIDOR_MODE",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x113207, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 132 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_CORRIDOR_MODE",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x113208, family 0x63000002, tail channel, channel at 30:32 yes, payload 132 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_CCDPARAMCFG_EX",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x111096), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_CCDPARAMCFG_EX",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: request form not reproducible from the capture (empty/condition-dependent tail or several requests)",
+  "blocker": "request form not reproducible from the capture (empty/condition-dependent tail or several requests)"
+ },
+ {
+  "name": "NET_DVR_GET_IOOUT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_IOOUT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x11341a, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 840 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PRIVATE_PROTOCOL_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x11341b, family 0x63000002, tail channel, channel at 30:32 yes, payload 840 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_REMOTECONTROL_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_OIS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_OIS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_SET_PXOFFLINE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_PXOFFLINE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_PXMULTICTRL_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_PXMULTICTRL_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_ILLEGALCARDFILTERING_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_ILLEGALCARDFILTERING_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_PAPERPRINTFORMAT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_PAPERPRINTFORMAT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_SET_TMEVOICE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_TMEVOICE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_SUPPLEMENTLIGHT_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_SUPPLEMENTLIGHT",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_SUPPLEMENTLIGHT",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_OSD_BATTERY_POWER_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_OSD_BATTERY_POWER_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_OSD_BATTERY_POWER_CFG_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_ONLINEUSER_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_POSTRADARSPEED_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_POSTRADARSPEED_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_POSTRADARSPEED_RECOM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_POSTRADARPARAM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_POSTRADARPARAM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_POSTRADARPARAM_RECOM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_POS_INFO_OVERLAY",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_POS_INFO_OVERLAY",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_HDVOLUME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x111050, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 4760 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_HDVOLUME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x111051, family 0x63000000, tail none, channel at 30:32 no, payload 4760 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_DEVACCESS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x115011), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_DEVACCESS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error 6 without sending a request",
+  "blocker": "the SDK returned error 6 without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_SAVE_PATH_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x115013, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 836 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SAVE_PATH_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x115014, family 0x63000002, tail channel, channel at 30:32 yes, payload 836 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_OBJECT_COLOR",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error None without sending a request",
+  "blocker": "the SDK returned error None without sending a request"
+ },
+ {
+  "name": "NET_DVR_SET_OBJECT_COLOR",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_SET_FLASH_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "ITS/toll/traffic-terminal settings (charging, paper print, radar, plate/red-light snap, flash); not an IP-camera function of the audited C6N/H8c/C90. Capture: the SDK returned error 6 without sending a request",
+  "blocker": "not implemented: the SDK returned error 6 without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_T1TEST_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x1150a0, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 68 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_T1TEST_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x1150a1, family 0x63000002, tail channel, channel at 30:32 yes, payload 68 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_RELOCATE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error None without sending a request",
+  "blocker": "the SDK returned error None without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_NAT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x11610b, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 240 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_NAT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x11610c, family 0x63000000, tail none, channel at 30:32 no, payload 240 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_POE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116110, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 152 and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_POE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116111, family 0x63000000, tail none, channel at 30:32 no, payload 152 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_CUSTOM_PRO_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116112, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 812 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_CUSTOM_PRO_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116113, family 0x63000002, tail channel, channel at 30:32 yes, payload 812 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116116, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 148 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_ESATA_MINISAS_USAGE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116117, family 0x63000000, tail none, channel at 30:32 no, payload 148 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_BONJOUR_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x116120), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_BONJOUR_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: the SDK returned error 6 without sending a request",
+  "blocker": "the SDK returned error 6 without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_SOCKS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116123, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 392 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_SOCKS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116124, family 0x63000000, tail none, channel at 30:32 no, payload 392 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_WD1_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116132, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 36 and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_WD1_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116133, family 0x63000002, tail channel, channel at 30:32 yes, payload 36 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_CONNECT_POS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116305, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 288 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_CONNECT_POS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116304, family 0x63000002, tail channel, channel at 30:32 yes, payload 288 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_HD_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116288, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 132 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_HD_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116289, family 0x63000000, tail none, channel at 30:32 no, payload 132 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG_V40",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x110010, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 1968 (size from a repo module, SDK accept not captured) and mapped header-only status 13 to error None. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PICCFG_V40",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x110011, family 0x63000000, tail channel, channel at 30:32 no, payload 1968 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_WORK_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_WORK_STATUS_V50",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_ACCESS_CAMERA_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_ACCESS_CAMERA_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_GOP_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_CURRICULUM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: the SDK returned error None without sending a request",
+  "blocker": "not implemented: the SDK returned error None without sending a request"
+ },
+ {
+  "name": "NET_DVR_SET_CURRICULUM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_COURSE_INDEX_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116156, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 324 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_COURSE_INDEX_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116157, family 0x63000002, tail channel, channel at 30:32 yes, payload 324 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_PPT_DETECT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x116160), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_SET_PPT_DETECT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: the SDK returned error 6 without sending a request",
+  "blocker": "not implemented: the SDK returned error 6 without sending a request"
+ },
+ {
+  "name": "NET_DVR_GET_INFRARED_CMD_NAME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116164, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 1572 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_INFRARED_CMD_NAME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116165, family 0x63000002, tail channel, channel at 30:32 yes, payload 1572 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_SET_CASE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x116169, family 0x63000000, tail none, channel at 30:32 no, payload 548 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_CASE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x116181, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 548 with be32 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_GET_AREA_MASK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x11616d, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 136 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_AREA_MASK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x11616e, family 0x63000002, tail channel, channel at 30:32 yes, payload 136 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_FILM_MODE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_FILM_MODE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_FILM_MODE_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_DIRECTED_STRATEGY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_DIRECTED_STRATEGY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_DIRECTED_STRATEGY_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_FRAME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_FRAME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_FRAME_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "teaching/court recording-host settings (courses, exams, PPT detection, directing strategy, film mode); the owner has only C6N/H8c/C90 IP cameras and none of the five capability roots read in docs/camera-capability-audit.json declares such a function. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_RTMP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_RTMP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_RTMP_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_FILE_INFO_BY_ID",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_TEMP_HUMI_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_HIDDEN_INFORMATION_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_HIDDEN_INFORMATION",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_HIDDEN_INFORMATION",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_AREASCAN_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_DENSEFOGDETECTION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_DENSEFOGDETECTION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_FUSION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x211012, family 0x63000002, tail channel, channel at 30:32 yes, payload 36 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_FUSION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x211013, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 36 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_PIP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x119042, family 0x63000000, tail none, channel at 30:32 no, payload 28 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_PIP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x119041, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 28 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified; reply may carry secrets/addresses: needs _allow_sensitive=True"
+ },
+ {
+  "name": "NET_DVR_SET_SWITCH_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_SWITCH_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_POWERON_DELAY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x119068, family 0x63000000, tail none, channel at 30:32 no, payload 40 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_POWERON_DELAY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x119069, family 0x63000000, tail none, channel at 30:32 no) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 40 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_GET_ALLSTREAM_SRC_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_DISPCHAN_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: the SDK returned error None without sending a request",
+  "blocker": "not implemented: the SDK returned error None without sending a request"
+ },
+ {
+  "name": "NET_DVR_SET_DISPCHAN_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: request form not reproducible from the capture (empty/condition-dependent tail or several requests)",
+  "blocker": "not implemented: request form not reproducible from the capture (empty/condition-dependent tail or several requests)"
+ },
+ {
+  "name": "NET_DVR_GET_LLDP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_LLDP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_EDID_CFG_FILE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_EDID_CFG_FILE_INFO_LIST",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_EDID_CFG_FILE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_EDID_CFG_FILE_INFO_CAP",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_NS_RING_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x11a013, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 92 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_NS_RING_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x11a014, family 0x63000002, tail channel, channel at 30:32 yes, payload 92 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_NS_RING_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x11a015), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_BOARD_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_BOARD_CFG_LIST",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_INPUT_BOARD_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_SOURCE_TEXT_CAP",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_SOURCE_TEXT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_INPUT_SOURCE_TEXT_CFG_LSIT",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_INPUT_SOURCE_TEXT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_SET_INPUT_SOURCE_TEXT_CFG_LIST",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_DISPINPUT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_DISPINPUT_CFG_LIST",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_DISPINPUT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_DISPINPUT_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "video-wall/decoder input boards, display channels and EDID; the audited C6N/H8c/C90 declare VideoOutNum only as a node and no display/decoder ability. Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_ONLINEUPGRADE_ABILITY",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_GET_WDR_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "sdk_compared",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request (wire 0x126018, family 0x63000002, tail channel, channel at 30:32 yes) reproduced byte for byte for channels 1 and 2; SDK accepted reply payload 24 with be16 size word and mapped header-only status 13 to error 23. get() returns the raw wire payload.",
+  "blocker": "SDK ABI (little-endian) view of the reply not produced generically; field semantics, camera replies and errors other than status 13 not verified"
+ },
+ {
+  "name": "NET_DVR_SET_WDR_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "implemented_loopback",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request framing (wire 0x126019, family 0x63000002, tail channel, channel at 30:32 yes, payload 24 bytes) reproduced; set() sends a caller-supplied wire payload once behind _allow_write and _allow_destructive; ACK classes on loopback only",
+  "blocker": "no SDK-ABI -> wire serializer for this structure (byte order, reserved bytes); no physical SET"
+ },
+ {
+  "name": "NET_DVR_GET_ROOM_CUSTOM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)",
+  "blocker": "not implemented: NET_DVR_GetDVRConfig refuses it with error 17 for a 64 KiB buffer (not a GetDVRConfig command; GetDeviceConfig/STD path not captured)"
+ },
+ {
+  "name": "NET_DVR_SET_ROOM_CUSTOM_CFG",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_applicable_available_devices",
+  "evidence": "access-control, intercom, network-switch, alarm-host or platform-device settings; no such device on the owner network (camera-capability-audit.json lists only IP-camera capability roots). Capture: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)",
+  "blocker": "not implemented: NET_DVR_SetDVRConfig refuses every dwSize 1..65520 (error 17, nothing sent)"
+ },
+ {
+  "name": "NET_DVR_GET_ECCENTRIC_CORRECT_STATE",
+  "kind": "command",
+  "module": "camera_native_config.py + camera_native_config_table.py",
+  "status": "not_done",
+  "evidence": "tools/config_sdk_capture.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback FakeDevice, synthetic buffers): request form captured and reproduced (wire 0x200202), but no reply size was accepted by the SDK in the probe",
+  "blocker": "reply payload size unknown: get() refuses before sending (ReplyNotMeasured)"
+ }
+]

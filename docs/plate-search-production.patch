@@ -1,0 +1,164 @@
+--- a/plate_recognition.py
++++ b/plate_recognition.py
+@@ -286 +286 @@
+-        allowed=permitted();camera=request.query.get('camera','')
++        allowed=permitted();correlation_allowed=dict(allowed);camera=request.query.get('camera','')
+@@ -289 +289 @@
+-            allowed={key:row for key,row in allowed.items() if key==camera}
++            allowed={key:row for key,row in correlation_allowed.items() if key==camera}
+@@ -291,0 +292,25 @@
++        search=''
++        if request.method=='POST':
++            access.origin(request)
++            try:body=await request.json()
++            except ValueError:raise web.HTTPBadRequest(text='Ricerca targa non valida.') from None
++            if not isinstance(body,dict) or set(body)-{'query'} or not isinstance(body.get('query',''),str) or not re.fullmatch('[A-Za-z0-9 -]{0,32}',body.get('query','')):raise web.HTTPBadRequest(text='Inserire lettere o numeri della targa.')
++            search=re.sub('[ -]','',body.get('query','')).upper()
++            if len(search)>12:raise web.HTTPBadRequest(text='Inserire fino a 12 caratteri della targa.')
++        aliases={};corrections=service.base/'plate_corrections.json'
++        if corrections.is_file():
++            try:
++                raw=corrections.read_bytes()
++                if len(raw)>32768:raise ValueError()
++                value=json.loads(raw)
++                if not isinstance(value,dict) or type(value.get('version')) is not int or value['version']!=1 or not isinstance(value.get('aliases'),dict) or len(value['aliases'])>128:raise ValueError()
++                aliases=dict(value['aliases'])
++                if any(not isinstance(k,str) or not isinstance(v,str) or not re.fullmatch('[A-Z0-9]{5,12}',k) or not re.fullmatch('[A-Z0-9]{5,12}',v) for k,v in aliases.items()):raise ValueError()
++                aliases={k:v for k,v in aliases.items() if k!=v}
++                for key in aliases:
++                    seen={key};target=aliases[key]
++                    while target in aliases:
++                        if target in seen:raise ValueError()
++                        seen.add(target);target=aliases[target]
++                    aliases[key]=target
++            except (OSError,ValueError,TypeError,KeyError):raise web.HTTPServiceUnavailable(text='Verificare il file protetto delle correzioni targhe.') from None
+@@ -300 +325,43 @@
+-            text=event[3]
++            text=aliases.get(event[3],event[3])
++        def temporal_matches(records):
++            # A reference may absorb only direct, equal-length one-character
++            # neighbours. Inferred rows never become references: no transitive drift.
++            confirmed=set(aliases.values());groups={};patterns={};events=[]
++            for ident,cam,stamp,raw,score in records:
++                value=aliases.get(raw,raw)
++                if not isinstance(value,str) or not re.fullmatch('[A-Z0-9]{5,12}',value):continue
++                when=datetime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()
++                item=(when,ident,cam,value,float(score or 0),value in confirmed)
++                groups.setdefault(value,{}).setdefault(cam,{'items':[],'removed':{}})['items'].append(item);events.append(item)
++            for value,buckets in groups.items():
++                for bucket in buckets.values():bucket['items'].sort()
++                for index in range(len(value)):patterns.setdefault(value[:index]+'?'+value[index+1:],set()).add(value)
++            def boundary(items,when,right=False):
++                lo=0;hi=len(items)
++                while lo<hi:
++                    mid=(lo+hi)//2
++                    if items[mid][0]<when or right and items[mid][0]==when:lo=mid+1
++                    else:hi=mid
++                return lo
++            def available(bucket,index):
++                removed=bucket['removed'];trail=[]
++                while index in removed:trail.append(index);index=removed[index]
++                for old in trail:removed[old]=index
++                return index
++            inferred={};references=set()
++            for when,ident,cam,value,score,known in sorted(events,key=lambda r:(r[5],r[4],r[0],r[1]),reverse=True):
++                if ident in inferred:continue
++                references.add(ident);candidates=set()
++                for index in range(len(value)):candidates.update(patterns[value[:index]+'?'+value[index+1:]])
++                candidates.discard(value)
++                for other in candidates:
++                    if other in confirmed:continue
++                    for camera,bucket in groups[other].items():
++                        if camera==cam:continue
++                        items=bucket['items'];lo=boundary(items,when-60,True);hi=boundary(items,when+60)
++                        index=available(bucket,lo)
++                        while index<hi:
++                            candidate=items[index][1]
++                            if candidate not in inferred and candidate not in references:inferred[candidate]=value
++                            bucket['removed'][index]=available(bucket,index+1);index=available(bucket,index)
++            return inferred
+@@ -303,2 +370,3 @@
+-            if not allowed:return items,False
+-            marks=','.join('?' for _ in allowed);fields='p.id,p.camera,p.time,p.plate,p.confidence,m.image,m.lens'
++            if not allowed:return items,False,text
++            marks=','.join('?' for _ in allowed);fields='p.id,p.camera,p.time,p.normalized_plate AS plate,p.confidence,m.image,m.lens,p.plate AS ocr_plate'
++            prefix='WITH corrected AS (SELECT original.*,canonical_plate(original.id,original.plate) AS normalized_plate FROM plates original),'
+@@ -306 +374,14 @@
+-            if text is not None:where+=' AND p.plate=?';params+=text,
++            if search:where+=' AND (instr(p.normalized_plate,?)>0 OR instr(p.plate,?)>0)';params+=(search,search)
++            video_windows={}
++            if service.archive and service.archive.config['directory']:
++                with service.archive.database() as archive_db:
++                    windows=archive_db.execute("SELECT camera,MIN(start),MAX(end) FROM files WHERE removed=0 AND (path LIKE '%.mp4' OR path LIKE '%.mkv') GROUP BY camera").fetchall()
++                for cam,begin,finish in windows:
++                    try:video_windows[cam]=(datetime.fromisoformat(begin.replace('Z','+00:00')).timestamp(),datetime.fromisoformat(finish.replace('Z','+00:00')).timestamp())
++                    except (ValueError,AttributeError):video_windows[cam]=None
++            def may_have_video(cam,stamp):
++                if cam not in video_windows:return False
++                window=video_windows[cam]
++                if window is None:return True
++                when=datetime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()
++                return window[0]<=when<window[1]
+@@ -307,0 +389,9 @@
++                scope=','.join('?' for _ in correlation_allowed)
++                cutoff=service.retention_cutoff().isoformat(timespec='seconds')
++                now=datetime.now(timezone.utc).isoformat(timespec='seconds')
++                observations=db.execute('SELECT id,camera,time,plate,confidence FROM plates WHERE camera IN ('+scope+') AND time>=? AND time<=? ORDER BY time DESC',(*correlation_allowed,cutoff,now)).fetchall()
++                inferred=temporal_matches(observations)
++                db.create_function('canonical_plate',2,lambda ident,raw:inferred.get(ident,aliases.get(raw,raw)))
++                db.create_function('temporal_inferred',1,lambda ident:int(ident in inferred))
++                selected=inferred.get(seed,text)
++                if selected is not None:where+=' AND p.normalized_plate=?';params+=selected,
+@@ -309 +399 @@
+-                    records=db.execute('WITH visible AS (SELECT '+fields+',COUNT(*) OVER(PARTITION BY p.plate) AS passages,ROW_NUMBER() OVER(PARTITION BY p.plate ORDER BY p.time DESC,p.id) AS rank FROM plates p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+') SELECT id,camera,time,plate,confidence,image,lens,passages FROM visible WHERE rank=1 ORDER BY time DESC,id LIMIT 101 OFFSET ?',(*params,offset)).fetchall()
++                    records=db.execute(prefix+'visible AS (SELECT '+fields+',COUNT(*) OVER(PARTITION BY p.normalized_plate) AS passages,SUM(temporal_inferred(p.id)) OVER(PARTITION BY p.normalized_plate) AS temporal_passages,ROW_NUMBER() OVER(PARTITION BY p.normalized_plate ORDER BY p.time DESC,p.id) AS rank FROM corrected p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+') SELECT id,camera,time,plate,confidence,image,lens,ocr_plate,passages,temporal_passages FROM visible WHERE rank=1 ORDER BY time DESC,id LIMIT 101 OFFSET ?',(*params,offset)).fetchall()
+@@ -311 +401 @@
+-                    records=db.execute('SELECT '+fields+' FROM plates p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+' ORDER BY p.time DESC,p.id LIMIT 101 OFFSET ?',(*params,offset)).fetchall()
++                    records=db.execute(prefix[:-1]+' SELECT '+fields+' FROM corrected p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+' ORDER BY p.time DESC,p.id'+('' if seed else ' LIMIT 101 OFFSET ?'),params if seed else (*params,offset)).fetchall()
+@@ -315,3 +405,4 @@
+-                    video=service.archive.video_at(cam,stamp,lens or '1') if service.archive else None
+-                    return {'id':ident,'camera':cam,'label':allowed[cam]['label'],'lens':lens or '1','time':stamp,'plate':value,'confidence':score,'snapshot':'/api/plate-events/'+ident+'/snapshot' if snapshot else None,'video':bool(video)}
+-                for row in records[:100]:
++                    video=service.archive.video_at(cam,stamp,lens or '1') if service.archive and may_have_video(cam,stamp) else None
++                    return {'id':ident,'camera':cam,'label':allowed[cam]['label'],'lens':lens or '1','time':stamp,'plate':value,'confidence':score,'ocr_plate':row[7],'correction_kind':'temporal' if ident in inferred else 'confirmed' if row[7] in aliases else '','snapshot':'/api/plate-events/'+ident+'/snapshot' if snapshot else None,'video':bool(video),'video_key':video['id'] if video else None}
++                videos={}
++                for row in (records if seed else records[:100]):
+@@ -322,7 +413,6 @@
+-                        item['passages']=row[7];item['preview']=dict(item) if item['video'] else None
+-                        if item['preview'] is None and service.archive:
+-                            candidates=db.execute('SELECT '+fields+' FROM plates p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+' AND p.plate=? ORDER BY p.time DESC,p.id',(*params,row[3]))
+-                            for candidate in candidates:
+-                                if candidate[0]==row[0]:continue
+-                                preview=payload(candidate)
+-                                if preview['video']:item['preview']=preview;break
++                        item['passages']=row[8];item['temporal_passages']=row[9];item['preview']=dict(item) if item['video'] else None
++                    if seed:
++                        key=item['video_key'] or 'event:'+item['id']
++                        if key in videos:
++                            previous=videos[key];previous['reading_count']+=1;previous['first_reading']=min(previous['first_reading'],item['time']);continue
++                        item['reading_count']=1;item['first_reading']=item['time'];item['last_reading']=item['time'];videos[key]=item
+@@ -330,2 +420,13 @@
+-            return items,len(records)>100
+-        items,more=await asyncio.to_thread(collect)
++                if group and video_windows:
++                    waiting={item['plate']:item for item in items if item['preview'] is None}
++                    if waiting:
++                        choices=','.join('?' for _ in waiting)
++                        candidates=db.execute(prefix[:-1]+' SELECT '+fields+' FROM corrected p LEFT JOIN plate_media m ON m.id=p.id WHERE '+where+' AND p.normalized_plate IN ('+choices+') ORDER BY p.time DESC,p.id',(*params,*waiting))
++                        for candidate in candidates:
++                            value=candidate[3]
++                            if value not in waiting or candidate[0]==waiting[value]['id'] or not may_have_video(candidate[1],candidate[2]):continue
++                            preview=payload(candidate)
++                            if preview['video']:waiting.pop(value)['preview']=preview
++                            if not waiting:break
++            return (items[offset:offset+100],len(items)>offset+100,selected) if seed else (items,len(records)>100,selected)
++        items,more,selected=await asyncio.to_thread(collect)
+@@ -333 +434 @@
+-        if any(key not in current or current[key]['label']!=row['label'] for key,row in allowed.items()):raise web.HTTPForbidden(text='Permessi aggiornati: riaprire lo storico.')
++        if any(key not in current or current[key]['label']!=row['label'] for key,row in correlation_allowed.items()):raise web.HTTPForbidden(text='Permessi aggiornati: riaprire lo storico.')
+@@ -336 +437 @@
+-        return web.json_response({'items':items,'cameras':choices,'next_offset':offset+100 if more else None,'mode':'groups' if group else 'passages' if seed else 'events','plate':text},headers={'Cache-Control':'no-store'})
++        return web.json_response({'items':items,'cameras':choices,'next_offset':offset+100 if more else None,'mode':'groups' if group else 'passages' if seed else 'events','plate':selected},headers={'Cache-Control':'no-store'})
+@@ -359 +460 @@
+-    app.cleanup_ctx.append(context);app.router.add_get('/api/plate-backfill',backfill);app.router.add_post('/api/plate-backfill',backfill);app.router.add_get('/api/plate-config',config);app.router.add_post('/api/plate-config',config);app.router.add_get('/api/plates/{camera}',events);app.router.add_get('/api/plate-events',history);app.router.add_get('/api/plate-events/{event}/snapshot',snapshot);app.router.add_post('/api/plate-events/{event}/video',reference)
++    app.cleanup_ctx.append(context);app.router.add_get('/api/plate-backfill',backfill);app.router.add_post('/api/plate-backfill',backfill);app.router.add_get('/api/plate-config',config);app.router.add_post('/api/plate-config',config);app.router.add_get('/api/plates/{camera}',events);app.router.add_get('/api/plate-events',history);app.router.add_post('/api/plate-events/search',history);app.router.add_get('/api/plate-events/{event}/snapshot',snapshot);app.router.add_post('/api/plate-events/{event}/video',reference)

@@ -1,0 +1,76 @@
+{
+  "scope": "NET_DVR_GetFileByName OPEN request serializer only, private source candidate",
+  "synthetic_only": true,
+  "external_connections": 0,
+  "physical_camera_calls": 0,
+  "configuration_writes": 0,
+  "production_changes": 0,
+  "official_SDK_production_default_preserved": true,
+  "reference": {
+    "API": "NET_DVR_GetFileByName",
+    "source": "Installed official SDK, authenticated wholly synthetic loopback peer; matching local header signature inspected, not copied",
+    "calls": 7,
+    "name_lengths": [
+      13,
+      1,
+      31,
+      32,
+      33,
+      63,
+      64
+    ],
+    "command": "0x30101",
+    "request_family": "0x63000000",
+    "tail": "exact opaque ASCII name bytes; no NUL, no fixed padding",
+    "packets_bytes": [
+      45,
+      33,
+      63,
+      64,
+      65,
+      95,
+      96
+    ],
+    "all_opens_intentionally_blocked": true,
+    "file_content_received": false,
+    "SDK_error9_reason": "Fake peer intentionally closes before ACK; no device-support conclusion",
+    "initial_discovery_calls": 1,
+    "final_matrix_calls": 7,
+    "total_synthetic_calls": 8
+  },
+  "candidate": {
+    "max_name_bytes": 32,
+    "minimum_name_bytes": 1,
+    "encoding": "ASCII bytes only",
+    "pattern": "alphanumeric first, then alphanumeric dot underscore hyphen; no consecutive dots",
+    "wire_io": false,
+    "filesystem_io": false,
+    "ack_parser": false,
+    "media_parser": false,
+    "resume": false,
+    "range": false,
+    "speedup_proved": false,
+    "default_gate_changed": false
+  },
+  "tests_passed": 9,
+  "base": {
+    "PrivateBase": {
+      "new_module_exists": false,
+      "new_tests_exist": false,
+      "camera_native_py_sha256": "c957c164fc869dd9f906d721461ebd21c4c94bb6c988b363181a904aaf2f1ba3"
+    },
+    "LocalCamHub": {
+      "new_module_exists": false,
+      "new_tests_exist": false,
+      "camera_native_py_sha256": "b58b96117b560af6676bf2d4382460ef08afd21ee62258b68442d8cde42594e3"
+    }
+  },
+  "limitations": [
+    "Serializer evidence only; no complete SDK API equivalence",
+    "No physical filename/catalog compatibility or successful handle established",
+    "SDK also serialized33/63/64 bytes but candidate caps32 to current native catalog name field",
+    "No resume/range mapping; other controls and V50 not investigated",
+    "No transfer, media EOF/completeness, quota integration, cancellation or UI/API wiring implemented",
+    "Current time-based0x30102 transfer remains unchanged"
+  ]
+}

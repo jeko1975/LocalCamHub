@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-26",
+  "group": "speaker",
+  "scope": "Private guarded single-attempt native writes for speaker volume (SET3238) and audio input (SET3202); no production, HTTP or worker selection",
+  "entry_points": {
+    "speaker_volume": "camera_native_audioout_volume_set.apply(device, channel, wire, revision, {'volume': 0..100}, *, ack_timeout=8.0, _allow_write=True)",
+    "audio_input": "camera_native_audio_input_set.apply(device, channel, wire, revision, {'input_type': 0|1, 'volume': 0..100, 'noise_filter': 0|1}, *, ack_timeout=8.0, _allow_write=True)",
+    "revision_helpers": [
+      "camera_native_audioout_volume_set.read_revision(device, channel)",
+      "camera_native_audio_input_set.read_revision(device, channel)"
+    ]
+  },
+  "gate": {
+    "private_argument": "_allow_write is True (identity check; 1, 'True' and other truthy values are refused)",
+    "blocked_before_argument_access": true,
+    "http_route_or_worker_request_can_enable": false,
+    "camera_control_or_settings_default_changed": false
+  },
+  "transaction": [
+    "local checks: channel 1..64 and within device.first..first+count-1, sha256(wire)==revision, measured original profile, documented target codes; nothing sent on failure",
+    "GET on its own connection; any byte difference from the revision blob refuses before SET",
+    "SET built with the measured serializer (encode_request) and sent exactly once on its own connection",
+    "reply classified as frame/eof/timeout/error and normalized only by the measured completion contract; any non-positive or unobserved shape raises WriteUncertain (reread before retrying), with no reread, restore or resend",
+    "positive ACK: GET reread; fields, size word and reserved bytes compared with the request and the original",
+    "reread mismatch: exactly one SET of the original values, ACK normalization and one GET; result reported in outcome['restore'] (fields_restored, exact_bytes_restored)",
+    "positive ACK followed by failed reread: WriteUncertain, no restore"
+  ],
+  "serializer_equivalence": {
+    "speaker_SET3238": "Body (channel + 68 bytes), length, family, command and header channel equal the 5 positive SDK fixture requests byte for byte (3 replayed end to end through the loopback peer: channels 1, 2 and 64)",
+    "audio_input_SET3202": "Body (channel + 8 bytes), length, family, command and header channel equal the pinned SDK fixture request",
+    "session_dependent_header_bytes": "Bytes 8:12 are the session auth word (checked against auth_word), 16:24 local address and session id. Bytes 24:30 are zero, as in every native GET and in the earlier physically tested native write; the SDK fixtures carry six other bytes there. Not compared on a camera."
+  },
+  "measured_ACK_shapes_accepted": {
+    "speaker_SET3238": [[1, 0, 0], [1, 99, 1]],
+    "audio_input_SET3202": [[1, 0, 0], [1, 0, 1], [1, 0, 8], [1, 3, 8], [1, 99, 0]],
+    "tuple": "status, returned, payload bytes; second reply DWORD opaque"
+  },
+  "write_profile_policies": {
+    "speaker_reserved_bytes_5_68_nonzero": "refused before sending (measured zero on C6N/H8c/C90; SDK serializer zeroes them so exact restore would be impossible)",
+    "speaker_opaque_header_bytes_2_4": "sent as zero like the SDK; change on reread reported as comparison.opaque_header_unchanged, not treated as a field mismatch",
+    "audio_input_reserved_bytes_3_8_nonzero": "refused before sending (raw reserved bytes on cameras not measured)",
+    "undocumented_codes": "kept when unchanged; new values must be documented codes (volume 0..100, input type 0/1, noise filter 0/1)",
+    "volume_above_100": "refused as a new value even though the SDK transmitted 255 synthetically"
+  },
+  "loopback_tests": {
+    "file": "test_native_speaker_apply.py",
+    "tests": 24,
+    "peer": "owned TCP listener on 127.0.0.1 ephemeral port, one request per connection; socket.create_connection guarded to loopback",
+    "cases": [
+      "success with new revision", "SDK fixture bytes on channels 1, 2, 64", "no change sends nothing",
+      "revision changed by another access", "local revision/policy refusals with zero connections",
+      "private argument gate", "unknown ACK shapes", "measured negative ACKs", "connection closed after send",
+      "truncated ACK then close", "ACK timeout", "positive ACK with failed reread", "reread mismatch with exact restore",
+      "restore not acknowledged", "restore acknowledged but not applied", "reserved change on reread",
+      "second lens channel", "audio input success/all measured ACK shapes/mismatch restore/unknown codes",
+      "subprocess proof that complete writes load no library and import neither camera_control nor sd_recordings"
+    ],
+    "single_SET_per_attempt_asserted": true
+  },
+  "physical_evidence_reused": {
+    "source": "SDK_COVERAGE.md: the native test build before the 2026-10-23 production gate changed, reread and restored the exact bytes of speaker volume on one C6N, H8c and C90",
+    "what_that_build_sent": "Settings.write_blob shape as committed with the gate (1957327); the test build itself is not in the repository: GET wire blob with only byte 4 patched (bytes 2:4 and reserved preserved), header bytes 24:32 zero, ACK accepted when second word and status were 1",
+    "what_this_candidate_sends_differently": "SDK serializer: bytes 2:4 and 5:68 zero, channel in header bytes 30:32; ACK accepted only on measured shapes",
+    "audio_input_physical_write_evidence": "none; only GET3201 comparisons on one C6N, H8c and C90"
+  },
+  "not_verified": [
+    "This candidate's exact SET3238 bytes and ACK on a camera (header channel, zeroed bytes 2:4)",
+    "Any SET3202 on a camera, its ACK shape and the raw reserved bytes 3:8 of a real GET3201",
+    "Explicit second lens (C90 channel 2) for either command",
+    "Persistence after reboot, acoustic output, microphone capture",
+    "Camera behaviour when two clients write concurrently between the check GET and the SET",
+    "Full SDK API contract, other firmware and other device families"
+  ],
+  "dll_loaded": false,
+  "cameras_contacted": false,
+  "production_or_HTTP_worker_selection_changed": false,
+  "integration_note": "docs/integration/speaker.md",
+  "integration_2026_11_27": {
+    "group": "speaker (volume only; audio input apply not exposed by camera_control)",
+    "writer": "_write_speaker",
+    "hooked_in": "camera_native_settings.Settings.write_blob (one guarded writer per group, no generic SET path left)",
+    "reachable_only_from": "camera_control.save_group on a native Settings object, i.e. camera_control.run(..., _native_settings=True); session camera_native_control_session.session",
+    "production_default": "SDK unchanged; no HTTP route, worker request field or setting selects the native path",
+    "gate_tests": "test_native_write_gate.py (imports, private argument, write_blob callers, fresh-interpreter route/worker imports, default and request-field runs, exactly one apply per group)",
+    "user_messages": "SET sent without a recognised positive ACK -> SDK fixed text \"La telecamera ha rifiutato il salvataggio. Rileggere i valori prima di riprovare.\" (camera_native_control_session); local refusals and reread mismatches keep their own Italian text; never retried",
+    "physical_ACK_reconciliation": {
+      "source": "native test build before the 2026-10-23 gate (commit 1957327 shape): speaker volume changed, reread and restored on one C6N, H8c and C90",
+      "what_that_build_checked": "second reply DWORD == 1 and status == 1 via camera_native.Wire.frame; size word, fourth DWORD and payload were not checked and no reply bytes were retained",
+      "accepted_now": "(size 16, second DWORD 1, status 1, returned 0, no payload) is a measured positive form for every guarded apply (second DWORD opaque); covered end to end by test_native_settings and test_native_write_gate through all six groups",
+      "not_accepted_without_evidence": "header-only reply with size word 0, nonzero fourth DWORD, or payload: outcome uncertain (reread before retrying); the first physical write per group must record the ACK shape",
+      "request_difference": "the applies send the SDK serializer form (channel in header bytes 30:32, zeroed reserved/opaque bytes); the October build left header bytes 24:32 zero. Physically unverified"
+    },
+    "physical_write_verified": false,
+    "cameras_contacted": false,
+    "dll_loaded": false
+  }
+}

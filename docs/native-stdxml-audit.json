@@ -1,0 +1,170 @@
+{
+  "scope": "Private servicesSwitch GET candidate: synthetic SDK comparison and one owner-device native field sample",
+  "real_camera_calls": 3,
+  "configuration_writes": 0,
+  "production_changed": false,
+  "production_sdk_required": true,
+  "sdk_api": "NET_DVR_STDXMLConfig (restricted GET subset only)",
+  "request_comparison": {
+    "command": "0x117000",
+    "family": "0x63000000",
+    "input_and_output_struct_bytes_x64": 72,
+    "packet_bytes": 108,
+    "request_bytes": 56,
+    "tail_matches_official_sdk": true,
+    "set_and_unknown_commands_blocked": true
+  },
+  "synthetic_responses": {
+    "blocked": {
+      "ok": false,
+      "sdk_error": 9,
+      "elapsed_seconds": 0.023362800013273954,
+      "returned_xml_size": 0,
+      "status_nonzero_bytes": 0
+    },
+    "json": {
+      "ok": true,
+      "sdk_error": 0,
+      "elapsed_seconds": 0.0072951000183820724,
+      "returned_xml_size": 36,
+      "status_nonzero_bytes": 0
+    },
+    "padded-json": {
+      "ok": true,
+      "sdk_error": 0,
+      "elapsed_seconds": 0.01898669986985624,
+      "returned_xml_size": 60,
+      "status_nonzero_bytes": 0
+    },
+    "framed-json": {
+      "ok": true,
+      "sdk_error": 0,
+      "elapsed_seconds": 0.027105400105938315,
+      "returned_xml_size": 48,
+      "status_nonzero_bytes": 0
+    },
+    "json-error": {
+      "ok": true,
+      "sdk_error": 0,
+      "elapsed_seconds": 0.028434599982574582,
+      "returned_xml_size": 51,
+      "status_nonzero_bytes": 0
+    },
+    "wire-error": {
+      "ok": false,
+      "sdk_error": 5,
+      "elapsed_seconds": 0.026456700172275305,
+      "returned_xml_size": 48,
+      "status_nonzero_bytes": 48
+    },
+    "prefix-le-v1": {
+      "ok": true,
+      "sdk_error": 0,
+      "elapsed_seconds": 0.024232800118625164,
+      "returned_xml_size": 48,
+      "status_nonzero_bytes": 0
+    }
+  },
+  "candidate_policy": {
+    "allowed_operations": [
+      "services"
+    ],
+    "empty_bytes_body_only": true,
+    "json_limit_bytes": 4096,
+    "accepted_prefix": "Little-endian3DWORD: bodyLength=12+JSONlength, reserved0, format1",
+    "wire_status": 1,
+    "fourth_header_word": 0,
+    "second_header_word": "opaque; neither fixed family nor proven checksum",
+    "success": "positive servicesSwitch schema plus any declared ISAPI status success, never nonempty output",
+    "arbitrary_marker_scan": false,
+    "fallback_or_retry": false,
+    "private_already_authenticated_session_only": true,
+    "synthetic_zero_profile": "Explicit parse_response(synthetic_zero=True) only; never used by read or automatic fallback"
+  },
+  "tests": {
+    "passed": 28,
+    "real_native_wire_fixture_tests": 6,
+    "fixture_only": true
+  },
+  "limitations": [
+    "One native servicesSwitch GET verified on one owner-controlled device, not entire STDXML or other models",
+    "LE metadata profile observed on one owner-camera model; unknown layouts fail closed",
+    "Only servicesSwitch JSON GET; not general STDXML equivalence",
+    "No encryption, multipart, separate request body or channel remapping",
+    "SDK True with JSON error is rejected by application schema",
+    "No routes/worker fields/UI or production SDK selection changes"
+  ],
+  "review_fixes": [
+    "Command deadline supplied to Wire before connection without Session mutation",
+    "Final deadline and cancellation check after last recv and schema parse"
+  ],
+  "field_attempt_by_root": {
+    "at_most_one_GET": 1,
+    "sdk_ok": true,
+    "sdk_schema_ok": true,
+    "sdk_returned_bytes": 57,
+    "wire_frame_bytes": 85,
+    "wire_status": 1,
+    "fourth_word_zero": true,
+    "prefix12zero": false,
+    "candidate_rejected": true,
+    "candidate_error_class": "NativeError",
+    "candidate_sdk_parity_verified": false,
+    "configuration_changed": false,
+    "raw_body_not_persisted": true
+  },
+  "synthetic_prefix_mutations": {
+    "cases": 4,
+    "cases_accepted_by_sdk": 4,
+    "payload_bytes_returned_each": 48,
+    "variants": [
+      "lengths_consistent_60_48_flag01000000",
+      "total_length_off_by_one",
+      "output_length_off_by_one",
+      "unknown_flag12345678"
+    ],
+    "conclusion": "SDK accepts inconsistent prefix metadata and skips12 bytes; SDK boolean success does not map or validate prefix fields. Do not accept arbitrary prefixes."
+  },
+  "real_camera_calls_by_author": 0,
+  "physical_response_profile_observed": true,
+  "native_transport_field_verified": true,
+  "second_field_attempt_by_root": {
+    "fixed_services_GET": 1,
+    "sdk_ok": true,
+    "sdk_schema_ok": true,
+    "sdk_returned_bytes": 57,
+    "wire_frame_bytes": 85,
+    "prefix_le_u32": [
+      69,
+      0,
+      1
+    ],
+    "length_matches_exact_body_bytes": true,
+    "wire_status": 1,
+    "fourth_word_zero": true,
+    "old_zero_candidate_rejected": true,
+    "raw_body_not_persisted": true
+  },
+  "real_camera_calls_by_root": {
+    "sdk_proxy": 2,
+    "native": 1
+  },
+  "physical_sample_count": 1,
+  "physical_operation_scope": "servicesSwitch GET only, one owner-controlled device; no other model or generic STDXML parity",
+  "field_value_equality_sdk_native_verified": false,
+  "field_comparison_limit": "SDK and native responses passed schema on separate requests; no canonical SDK DTO hash was saved for equality comparison.",
+  "native_field_sample": {
+    "sample": "owner-device-01",
+    "success": true,
+    "services_GETs": 1,
+    "elapsed_seconds": 0.443958,
+    "sdk_loaded_before": false,
+    "sdk_loaded_after": false,
+    "session_closed": true,
+    "sockets_opened": 3,
+    "sockets_closed": 3,
+    "outstanding_sockets": 0,
+    "configuration_changed": false,
+    "production_changed": false
+  }
+}

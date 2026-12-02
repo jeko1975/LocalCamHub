@@ -1,0 +1,16 @@
+{
+  "id": "/video.html",
+  "name": "LocalCamHub",
+  "short_name": "LocalCamHub",
+  "description": "Telecamere della rete locale e notifiche degli eventi",
+  "lang": "it",
+  "start_url": "/video.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101521",
+  "theme_color": "#101521",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

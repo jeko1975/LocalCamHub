@@ -1,0 +1,3737 @@
+[
+ {
+  "name": "NET_DVR_GET_AEMODECFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_AIR_CONDITION_PARAM",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMCTRL_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMCTRL_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMINCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMINCFG_V30",
+  "kind": "command",
+  "module": "camera_native_alarm_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_PARAM",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMIN_TRIGGER",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMLIST",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMOUTCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMOUTCFG_V30",
+  "kind": "command",
+  "module": "camera_native_alarm_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMOUT_PARAM",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARMSOUNDMODE",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "mismatch",
+   "C90": "mismatch"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N mismatch, C90 mismatch.",
+  "blocker": "Native read differs from the SDK read: C90 NET_DVR_GET_ALARMSOUNDMODE ch1: native error:BulkConfigError / SDK ok; C90 NET_DVR_GET_ALARMSOUNDMODE ch2: native error:BulkConfigError / SDK ok; C6N NET_DVR_GET_ALARMSOUNDMODE ch1: native error:BulkConfigError / SDK ok."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_CAMCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_CAPTRUE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_PROCESS_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALL_PICTURE_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ALL_VIDEO_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AREASCAN_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AREA_MASK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOCHAN_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOIN_VOLUME_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOOUT_VOLUME",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOOUT_VOLUME_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_ACTIVATION_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_DIACRITICAL_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_INPUT",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_LIMIT_ALARM_CFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_NAME",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_AUTO_REBOOT_CFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_BACKGROUND_PIC_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_BACKGROUND_PIC_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_BACKGROUND_PIC_INFO_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_BONJOUR_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_BOOT_LOGO_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_BUTTON_DOWN_ALARM_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CAMERA_DEHAZE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CAPTUREPIC_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CASE_INFO",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CCDPARAMCFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_CLOUDSTORAGE_UPLOADSTRATEGY_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "unverified",
+   "C90": "unverified"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N unverified, C90 unverified.",
+  "blocker": "Not compared on every camera; outcomes: C6N unverified, C90 unverified."
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_STORAGE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_UPLOADSTRATEGY",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_URL_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "unverified",
+   "C90": "unverified"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N unverified, C90 unverified.",
+  "blocker": "Not compared on every camera; outcomes: C6N unverified, C90 unverified."
+ },
+ {
+  "name": "NET_DVR_GET_CMS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "no_reply_both",
+   "H8c": "no_reply_both",
+   "C90": "no_reply_both"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N no_reply_both, H8c no_reply_both, C90 no_reply_both.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N no_reply_both, H8c no_reply_both, C90 no_reply_both."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG_AUD",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG_EX",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG_V30",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_CONNECT_POS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CONSULT_TRIGGER",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CORRIDOR_MODE",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_COURSE_INDEX_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CRUISE",
+  "kind": "command",
+  "module": "camera_native_ptz_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_CUSTOM_PRO_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DDNSCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DDNSCFG_EX",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DDNSCFG_V30",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DDNS_COUNTRY_ABILITY",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DECODERCFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DECODERCFG_V30",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DECODERCFG_V40",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEFAULT_VIDEO_EFFECT",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DENSEFOGDETECTION_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVACCESS_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICECFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICECFG_V40",
+  "kind": "command",
+  "module": "camera_native_diagnostics.Diagnostics.device_info",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICECFG_V50",
+  "kind": "command",
+  "module": "camera_native_fn_getset.read",
+  "camera_support": {
+   "C6N": "mismatch",
+   "C90": "mismatch"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N mismatch, C90 mismatch.",
+  "blocker": "Native read differs from the SDK read: C90 NET_DVR_GET_DEVICECFG_V50 ch1: offsets 138-139,165,169,236 of 500 bytes; C6N NET_DVR_GET_DEVICECFG_V50 ch1: offsets 138-139,165,169,236 of 500 bytes."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICESTATECFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_LAN_ENCODE",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_NET_USING_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_PIN",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "same_sdk_error",
+   "H8c": "refused_same_status",
+   "C90": "same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N same_sdk_error, H8c refused_same_status, C90 same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N same_sdk_error, H8c refused_same_status, C90 same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_SELF_CHECK_STATE",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVICE_TRANS_STATUS",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEVSERVER_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEV_NETINFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DEV_STORAGE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DIALSTATUS",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DIAL_SWITCH_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_DOME_MOVEMENT_PARAM",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ECCENTRIC_CORRECT_STATE",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EMAILCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EMAILCFG_V30",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EMAILPARACFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EPTZ_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EPTZ_CFG_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ESATA_MINISAS_USAGE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EVENTCOMPCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EVENT_TRIGGERS_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EXCEPTIONCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_EXCEPTIONCFG_V30",
+  "kind": "command",
+  "module": "camera_native_alarm_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_EXCEPTIONCFG_V40",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_FILE_INFO_BY_ID",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_FOCUSMODECFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_FTPCFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_FTPCFG_SECOND",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_FTPCFG_V40",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "sdk_refused_locally",
+   "C90": "sdk_refused_locally"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N sdk_refused_locally, C90 sdk_refused_locally.",
+  "blocker": "Not compared on every camera; outcomes: C6N sdk_refused_locally, C90 sdk_refused_locally."
+ },
+ {
+  "name": "NET_DVR_GET_FTPUPLOAD_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_FTP_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_FUSION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_ACCESS_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_CHANINFO_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_SERVICE_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_GBT28181_SERVICE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "sdk_request_held",
+   "C90": "sdk_request_held"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N sdk_request_held, C90 sdk_request_held.",
+  "blocker": "Not compared on every camera; outcomes: C6N sdk_request_held, C90 sdk_request_held."
+ },
+ {
+  "name": "NET_DVR_GET_GROUP_SCHEDULE_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_HDCFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_HDCFG_V40",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_HDCFG_V50",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_HDVOLUME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_HD_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_HIDDEN_INFORMATION",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_HIDDEN_INFORMATION_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_HTTPS_CFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ILLEGALCARDFILTERING_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_IMAGEOVERLAYCFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_IMAGE_CUT_MODE",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_INFRARED_CMD_NAME_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_IOOUT_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_IPADDR_FILTERCFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_IP_VIEW_DEVCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_JPEGCFG_V30",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_JPEG_CAPTURE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_LIGHTSNAPCFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_LIMITCFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_LINK_STATUS",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_LLDP_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_LOGO_OVERLAYCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_LOW_LIGHTCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_MACFILTER_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_MACFILTER_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_MIX_AUDIOIN_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_MIX_AUDIOOUT_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_MOBILEPLATE_RECOG_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_MOBILE_LOCALPLATECHK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_MONTHLY_RECORD_DISTRIBUTION",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "refused_same_status",
+   "C90": "refused_same_status"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N refused_same_status, C90 refused_same_status.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N refused_same_status, C90 refused_same_status."
+ },
+ {
+  "name": "NET_DVR_GET_NAT_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_NETAPPCFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_MULTI",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_MULTI_V50",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_OTHER",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_V30",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_NETCFG_V50",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_NETWORK_BONDING",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_NETWORK_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_NS_RING_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_NS_RING_STATUS",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_NTPCFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_OBJECT_COLOR",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_OIS_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ONLINEUPGRADE_ABILITY",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ONLINEUPGRADE_SERVER",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ONLINE_USER_CFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_OPERATION_TIME_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_OSDCFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_OSD_BATTERY_POWER_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_OSD_BATTERY_POWER_CFG_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_OUT_SCALE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG_EX",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG_V30",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_PICCFG_V40",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_PIC_MODEL_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PIP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_POE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PORT_REMARKS_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_POS_INFO_OVERLAY",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_POWEROFFMEMCFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_POWERON_DELAY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PPT_DETECT_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PRESETCFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PRESET_NAME",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PRESET_NUM",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PREVIEW_DELAY_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PRIOR_ALARM",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PRIVACY_MASKSCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PRIVACY_MASKS_ENABLECFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PRIVATE_PROTOCOL_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZCRUISECFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZCRUISE_NUM",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZLOCKCFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZOSDCFG",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZPOS",
+  "kind": "command",
+  "module": "camera_native_ptz_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_PTZSCOPE",
+  "kind": "command",
+  "module": "camera_native_ptz_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_CTRL_INFO",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_PARKACTION_CFG",
+  "kind": "command",
+  "module": "camera_native_ptz_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_POINT",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PTZ_STATUS",
+  "kind": "command",
+  "module": "camera_native_ptz_measured.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PU_STREAMCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PXMULTICTRL_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_PXOFFLINE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_QOS_CFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDCFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDCFG_V30",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDCFG_V40",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDING_END_TIME",
+  "kind": "command",
+  "module": "camera_native_playback_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_PACK",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_STATUS",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_VIDEO_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_VIDEO_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RELOCATE_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_REMOTECONTROLLER_PERMISION_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_REMOTECONTROL_STATUS",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RESOLUTION_SWITCH",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RESOLUTION_SWITCH_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RS485_CASCADE_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RTMP_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_RTMP_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SAVE_PATH_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SCHED_CAPTURECFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SECURITYMODE",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "mismatch",
+   "C90": "mismatch"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N mismatch, C90 mismatch.",
+  "blocker": "Native read differs from the SDK read: C90 NET_DVR_GET_SECURITYMODE ch1: native error:BulkConfigError / SDK ok; C6N NET_DVR_GET_SECURITYMODE ch1: native error:BulkConfigError / SDK ok."
+ },
+ {
+  "name": "NET_DVR_GET_SERVER_DEVICE_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SHOWSTRING",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SHOWSTRING_EX",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SHOWSTRING_V30",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_SIP_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SIP_CFG_V50",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SNAPENABLECFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SNAPINFO_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SNAP_RECORD",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SNEAK_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SNMPCFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SNMPCFG_V30",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "sdk_request_held",
+   "C90": "sdk_request_held"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N sdk_request_held, C90 sdk_request_held.",
+  "blocker": "Not compared on every camera; outcomes: C6N sdk_request_held, C90 sdk_request_held."
+ },
+ {
+  "name": "NET_DVR_GET_SOCKS_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SOFTIO_SCHEDULE",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SOFTIO_SCHEDULE_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SOFTIO_TRIGGER",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SPARTAN_STATUS",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_STATUS_DETECTCFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_STORAGE_RESOURCE_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_STORAGE_SERVER_SWITCH",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_STREAMENCRYPTION_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_STREAMING_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_STREAM_CABAC",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_STREAM_DST_COMPRESSIONINFO",
+  "kind": "command",
+  "module": "camera_native_fn_getset.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SUBBOARD_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SUPPLEMENTLIGHT",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SUPPLEMENTLIGHT_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SWITCH_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_SWITCH_LAMP_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_T1TEST_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_TAMPER_ALARMIN_PARAM",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_TEMP_HUMI_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_TIMECFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_TIMESIGN_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_TRIGGEREX_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDeviceConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_UPGRADE_INFO",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_AUDIOIN_CFG",
+  "kind": "command",
+  "module": "camera_native_audio_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read (NET_DVR_GetDVRConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_INPUT_EFFECT",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VOICEBROADCAST_CAPABILITIES",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VOICE_PROMPTION_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_VOICE_PROMPTION_CFG_CAP",
+  "kind": "command",
+  "module": "camera_native_bulk_config.read_xml (NET_DVR_GetSTDConfig)",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_WD1_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_WDR_CFG",
+  "kind": "command",
+  "module": "camera_native_config.get_config",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_CFG",
+  "kind": "command",
+  "module": "camera_native_wifi.Wifi.profile",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_DHCP_ADDR_CFG",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_STATUS",
+  "kind": "command",
+  "module": "camera_native_wifi.Wifi.status",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_WORKMODE",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "same_sdk_error",
+   "H8c": "refused_same_status",
+   "C90": "same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N same_sdk_error, H8c refused_same_status, C90 same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N same_sdk_error, H8c refused_same_status, C90 same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GET_ZONEANDDST",
+  "kind": "command",
+  "module": "camera_native_maintenance_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_CaptureJPEGPicture_NEW",
+  "kind": "function",
+  "module": "camera_native_preview.capture_jpeg",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_FindClose_V30",
+  "kind": "function",
+  "module": "camera_native_playback_session.FileFinder.close",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_FindDVRLog",
+  "kind": "function",
+  "module": "camera_native_fn_logs.search",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_FindDVRLog_V30",
+  "kind": "function",
+  "module": "camera_native_fn_logs.search",
+  "camera_support": {
+   "C6N": "unverified",
+   "C90": "unverified"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N unverified, C90 unverified.",
+  "blocker": "Not compared on every camera; outcomes: C6N unverified, C90 unverified."
+ },
+ {
+  "name": "NET_DVR_FindDVRLog_V50",
+  "kind": "function",
+  "module": "camera_native_fn_logs.search",
+  "camera_support": {
+   "C6N": "unverified",
+   "C90": "unverified"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N unverified, C90 unverified.",
+  "blocker": "Not compared on every camera; outcomes: C6N unverified, C90 unverified."
+ },
+ {
+  "name": "NET_DVR_FindFile_V30",
+  "kind": "function",
+  "module": "camera_native_playback_session.FileFinder",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_FindFile_V40",
+  "kind": "function",
+  "module": "camera_native_playback_session.FileFinder",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_FindLogClose",
+  "kind": "function",
+  "module": "camera_native_fn_logs.LogSearch.close",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_FindLogClose_V30",
+  "kind": "function",
+  "module": "camera_native_fn_logs.LogSearch.close",
+  "camera_support": {
+   "C6N": "unverified",
+   "C90": "unverified"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N unverified, C90 unverified.",
+  "blocker": "Not compared on every camera; outcomes: C6N unverified, C90 unverified."
+ },
+ {
+  "name": "NET_DVR_FindNextFile_V30",
+  "kind": "function",
+  "module": "camera_native_playback_session.FileFinder.next",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_FindNextFile_V40",
+  "kind": "function",
+  "module": "camera_native_playback_session.FileFinder.next",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_FindNextLog",
+  "kind": "function",
+  "module": "camera_native_fn_logs.LogSearch.next",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_FindNextLog_V30",
+  "kind": "function",
+  "module": "camera_native_fn_logs.LogSearch.next",
+  "camera_support": {
+   "C6N": "unverified",
+   "C90": "unverified"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N unverified, C90 unverified.",
+  "blocker": "Not compared on every camera; outcomes: C6N unverified, C90 unverified."
+ },
+ {
+  "name": "NET_DVR_FindNextLog_V50",
+  "kind": "function",
+  "module": "camera_native_fn_logs.LogSearch.next",
+  "camera_support": {
+   "C6N": "unverified",
+   "C90": "unverified"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N unverified, C90 unverified.",
+  "blocker": "Not compared on every camera; outcomes: C6N unverified, C90 unverified."
+ },
+ {
+  "name": "NET_DVR_GetAlarmOut",
+  "kind": "function",
+  "module": "camera_native_alarm.get_alarm_out",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetAlarmOut_V30",
+  "kind": "function",
+  "module": "camera_native_alarm.get_alarm_out_v30",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetCurrentAudioCompress",
+  "kind": "function",
+  "module": "camera_native_voicetalk.compression_request/parse_compression",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetCurrentAudioCompress_V50",
+  "kind": "function",
+  "module": "camera_native_voicetalk.compression_v50_view",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetDVRConfig",
+  "kind": "function",
+  "module": "camera_native_config.get_config / camera_native_maintenance_config.read / camera_native_ptz_config.read / camera_native_bulk_config.read",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetDVRWorkState",
+  "kind": "function",
+  "module": "camera_native_fn_device.work_state_legacy",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetDVRWorkState_V30",
+  "kind": "function",
+  "module": "camera_native_maintenance.Maintenance.work_state_v30",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "same_sdk_error"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetDeviceAbility",
+  "kind": "function",
+  "module": "camera_native_ability_types.get_device_ability",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetDeviceStatus",
+  "kind": "function",
+  "module": "camera_native_fn_device.device_status",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetPTZCruise",
+  "kind": "function",
+  "module": "camera_native_ptz_api.PtzApi.get_ptz_cruise",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetPTZProtocol",
+  "kind": "function",
+  "module": "camera_native_ptz_api.PtzApi.get_ptz_protocol",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetPTZProtocol_Ex",
+  "kind": "function",
+  "module": "camera_native_ptz_api.PtzApi.get_ptz_protocol_ex",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetPtzPosition",
+  "kind": "function",
+  "module": "camera_native_ptz_api.PtzApi.get_ptz_position",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetRtspConfig",
+  "kind": "function",
+  "module": "camera_native_fn_device.rtsp_config",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetSTDAbility",
+  "kind": "function",
+  "module": "camera_native_fn_std.ability",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetSTDConfig",
+  "kind": "function",
+  "module": "camera_native_fn_std.get",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-28: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_GetUpnpNatState",
+  "kind": "function",
+  "module": "camera_native_fn_device.upnp_nat_state",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_GetVideoEffect",
+  "kind": "function",
+  "module": "camera_native_fn_device.video_effect",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_Login",
+  "kind": "function",
+  "module": "camera_native_session_api.SessionApi",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_Login_V30",
+  "kind": "function",
+  "module": "camera_native_session_api.SessionApi",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_Login_V40",
+  "kind": "function",
+  "module": "camera_native_session_api.SessionApi",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_Logout",
+  "kind": "function",
+  "module": "camera_native_session_api.SessionApi.logout",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_Logout_V30",
+  "kind": "function",
+  "module": "camera_native_session_api.SessionApi.logout_v30",
+  "camera_support": {
+   "C6N": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, C90 (read-only check 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_STDXMLConfig",
+  "kind": "function",
+  "module": "camera_native_stdxml.isapi_request",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ },
+ {
+  "name": "NET_DVR_STDXMLConfig_Conv",
+  "kind": "function",
+  "module": "camera_native_stdxml.isapi_request",
+  "camera_support": {
+   "C6N": "not_supported_same_sdk_error",
+   "H8c": "not_supported_same_sdk_error",
+   "C90": "not_supported_same_sdk_error"
+  },
+  "status": "not_done",
+  "evidence": "Physical reads 2026-11-27, 2026-11-28: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error.",
+  "blocker": "No camera of the owner returns data for this read; outcomes: C6N not_supported_same_sdk_error, H8c not_supported_same_sdk_error, C90 not_supported_same_sdk_error."
+ },
+ {
+  "name": "NET_DVR_TestDVRAlive",
+  "kind": "function",
+  "module": "camera_native_session_api.SessionApi.test_alive",
+  "camera_support": {
+   "C6N": "verified",
+   "H8c": "verified",
+   "C90": "verified"
+  },
+  "status": "physically_verified",
+  "evidence": "Native read equal to the original SDK read on real C6N, H8c, C90 (read-only check 2026-11-27, 2026-11-28, tools/physical_read_check.py)."
+ }
+]

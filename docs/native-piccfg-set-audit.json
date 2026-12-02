@@ -1,0 +1,176 @@
+{
+  "SDK_command": 1003,
+  "wire_command": "0x110011",
+  "ABI_bytes": 7752,
+  "wire_body_bytes": 1968,
+  "request_bytes": 2004,
+  "original_SDK_profiles": 12,
+  "original_SDK_true": 8,
+  "original_SDK_false": 4,
+  "fixture_sha256": "e608bef3d30639086c73a73c7a1610197c99fef65d6d999adf375a9ce22234fa",
+  "sparse_fields_only": true,
+  "OSD_single_measured_pair_only": true,
+  "root_R1_exact_measured_ACK_tail_policy": true,
+  "SDK_input_mutation_contract_verified": false,
+  "SDK_canary_integrity_verified_for_all_profiles": false,
+  "mutation_limit": "OSD aggregate input-plus-canary check false; no saved postbuffer or separate canary. Cause unknown.",
+  "limits": [
+    "Only measured sparse input regions, sizes and channels",
+    "No general OSD clamp or hardware image/privacy/motion effect proof",
+    "Input mutation and canary behavior unresolved",
+    "Derived GET-inverse regions and in-range coordinate identity need one physical SET/GET confirmation per model"
+  ],
+  "date": "2026-10-26",
+  "status": "private_gated_native_write_source_only",
+  "original_SDK_oracle_repeated": false,
+  "root_review": {
+    "at": "2026-10-26T11:34:01.380481+00:00",
+    "accepted_subset_only": true,
+    "root_pure_tests": 22,
+    "root_TCP_tests": 24,
+    "owned_loopback_connections": 80,
+    "owned_listeners": 45,
+    "SDK_loaders_denied": true,
+    "oracle_repeated": false,
+    "camera_calls": 0,
+    "TCP_runner_packaged": false,
+    "production_changed": false,
+    "picture_request_profiles_matched": 11,
+    "picture_completion_profiles_matched": 11,
+    "picture_R1_exact_ACK_tail_policy": true,
+    "ccd_request_profiles_matched": 11,
+    "ccd_completion_profiles_matched": 10,
+    "ccd_empty_EOF_unclassified_without_fabricated_timing": true,
+    "physical_apply_always_denied": true,
+    "authenticated_session_equivalence_verified": false,
+    "hardware_effects_verified": false,
+    "full_SDK_contract_verified": false,
+    "picture_input_mutation_and_all_canary_integrity_unverified": true,
+    "Settings_write_blob_baseline_unchanged": true,
+    "legacy_Settings_opaque_ACK_limitation_is_not_a_claim_of_full_sender_fix": true
+  },
+  "raw_live_device_values_saved": false,
+  "pure_modules_packaged": true,
+  "runner_or_fixture_packaged": false,
+  "authenticated_session_equivalence_verified": false,
+  "physical_application_verified": false,
+  "full_function_contract_verified": false,
+  "physical_apply_always_denied": false,
+  "production_changed": false,
+  "HTTP_worker_candidate_selector_added": false,
+  "physical_apply_gate": "camera_native_piccfg_set.apply(..., _allow_write=True) only; any other value raises PhysicalWriteBlocked before argument access",
+  "apply_R2": {
+    "date": "2026-11-26",
+    "function": "camera_native_piccfg_set.apply(device, channel, group, wire, revision, before, after, *, _allow_write=True)",
+    "groups": [
+      "osd",
+      "motion"
+    ],
+    "panel_fields_covered": {
+      "osd": [
+        "name",
+        "show_name",
+        "name_x",
+        "name_y",
+        "show_date",
+        "date_x",
+        "date_y",
+        "date_format",
+        "week",
+        "style"
+      ],
+      "motion": [
+        "enabled",
+        "sensitivity",
+        "show_motion",
+        "area",
+        "schedule"
+      ]
+    },
+    "serializer": "encode_settings_payload: measured SET1003 subset plus GET1002-inverse for unmeasured regions",
+    "serializer_equals_original_SDK_on_measured_fixtures": 11,
+    "serializer_reproduces_observed_SDK_size_rejection": "declared7751 -> observed SDK error 17",
+    "serializer_round_trip_GET_view_synthetic_blobs": 40,
+    "derived_unmeasured_wire_ranges": [
+      "140-360 signal-lost schedule after first slot",
+      "1380-1396 motion handle mask/linkages",
+      "1404-1624 motion schedule after first slot",
+      "1640-1896 tamper",
+      "1908-1932 privacy rectangles 2-4",
+      "OSD/name coordinates inside 0..704 x 0..576 copied unchanged"
+    ],
+    "GET_ignored_wire_bytes_sent_as_zero": [
+      "132-136",
+      "1379",
+      "1396-1400",
+      "1632-1640",
+      "1668-1672",
+      "1951",
+      "1959"
+    ],
+    "fail_closed_before_send": [
+      "revision or stale view",
+      "camera GET differs from revision",
+      "preliminary GET failure",
+      "change outside group fields",
+      "values outside panel options/ranges",
+      "invalid schedule or nonbinary grid",
+      "current coordinates outside 0..704 x 0..576 (including the measured 837/1110 pair)",
+      "nonzero padding, reserved alarm region not zero/A5, tail not zero/5A",
+      "channel other than 1 or 2"
+    ],
+    "single_send_no_retry": true,
+    "accepted_positive_ACKs": [
+      "16-byte status1/returned0",
+      "17-byte status1/returned99/7F"
+    ],
+    "measured_negative_ACKs": {
+      "status0": "CameraRejected observed SDK error 9",
+      "status2": "CameraRejected observed SDK error 2"
+    },
+    "uncertain_outcomes": [
+      "truncated ACK EOF (observed SDK error 9)",
+      "EOF without reply",
+      "unmeasured ACK shape/size",
+      "transport error or timeout after send"
+    ],
+    "verification": "reread GET1002 and compare every osd+motion panel field (changed = requested, unchanged = previous)",
+    "restore": "at most one SET of the original GET view through the same serializer, only if reread differs from the original blob; reported in outcome",
+    "tests": {
+      "module": "test_native_piccfg_apply.py",
+      "total": 22,
+      "owned_TCP_loopback_peer": true,
+      "vendor_library_load_blocked": true,
+      "non_loopback_connections_blocked": true,
+      "camera_calls": 0
+    },
+    "outcome_contains_configured_values": false,
+    "physical_application_verified": false,
+    "hardware_effects_verified": false,
+    "derived_regions_verified_on_SDK_or_camera": false,
+    "authenticated_session_header_equivalence_verified": false,
+    "production_changed": false,
+    "HTTP_worker_selector_added": false,
+    "integration_note": "docs/integration/piccfg.md"
+  },
+  "integration_2026_11_27": {
+    "group": "osd and motion (shared blob; both cached revisions dropped after a SET)",
+    "writer": "_write_picture",
+    "channels": "1 and 2",
+    "hooked_in": "camera_native_settings.Settings.write_blob (one guarded writer per group, no generic SET path left)",
+    "reachable_only_from": "camera_control.save_group on a native Settings object, i.e. camera_control.run(..., _native_settings=True); session camera_native_control_session.session",
+    "production_default": "SDK unchanged; no HTTP route, worker request field or setting selects the native path",
+    "gate_tests": "test_native_write_gate.py (imports, private argument, write_blob callers, fresh-interpreter route/worker imports, default and request-field runs, exactly one apply per group)",
+    "user_messages": "SET sent without a recognised positive ACK -> SDK fixed text \"La telecamera ha rifiutato il salvataggio. Rileggere i valori prima di riprovare.\" (camera_native_control_session); local refusals and reread mismatches keep their own Italian text; never retried",
+    "physical_ACK_reconciliation": {
+      "source": "native test build before the 2026-10-23 gate (commit 1957327 shape): speaker volume changed, reread and restored on one C6N, H8c and C90",
+      "what_that_build_checked": "second reply DWORD == 1 and status == 1 via camera_native.Wire.frame; size word, fourth DWORD and payload were not checked and no reply bytes were retained",
+      "accepted_now": "(size 16, second DWORD 1, status 1, returned 0, no payload) is a measured positive form for every guarded apply (second DWORD opaque); covered end to end by test_native_settings and test_native_write_gate through all six groups",
+      "not_accepted_without_evidence": "header-only reply with size word 0, nonzero fourth DWORD, or payload: outcome uncertain (reread before retrying); the first physical write per group must record the ACK shape",
+      "request_difference": "the applies send the SDK serializer form (channel in header bytes 30:32, zeroed reserved/opaque bytes); the October build left header bytes 24:32 zero. Physically unverified"
+    },
+    "physical_write_verified": false,
+    "cameras_contacted": false,
+    "dll_loaded": false
+  }
+}

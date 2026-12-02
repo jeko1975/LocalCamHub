@@ -1,0 +1,59 @@
+LocalCamHub HCNetSDK additional permission, version 1.0
+Effective date: 2026-10-21
+
+License identifier:
+LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception
+
+This identifier means GNU GPL version 3 only (the unmodified text in LICENSE),
+together with the following additional permission under GPLv3 section 7.
+
+1. Covered project material
+
+This permission applies to LocalCamHub source, documentation and artwork for
+which a copyright holder has granted this permission, as indicated by the
+project's license notice or a notice in the relevant file. Each granting holder
+acts only for rights that holder controls. It does not apply to independently
+licensed third-party material merely because that material is used by the project.
+
+2. Covered SDK
+
+The permission is limited to the unmodified Hikvision HCNetSDK V6.1.9.4,
+build20220412, Windows x64, and its unmodified runtime dependencies supplied in
+the vendor archive EN-HCNetSDKV6.1.9.4_build20220412_win64.zip, identified by
+SHA-256 5ec909d3092edd9589b82abdf412066cdff4ae29c4504543c98a02a8d3b88fc0.
+This definition identifies components; it does not grant rights in that archive.
+It does not extend to other SDKs or versions, or permit incorporating vendor
+sample code, headers or documentation into covered project material.
+
+3. Additional permission
+
+The granting copyright holders permit you to link or otherwise combine their
+covered project material, including your modifications of that material, with
+the Covered SDK, and to convey that combination without supplying source code
+for the Covered SDK solely on account of GPLv3 obligations on their material.
+
+All other GPLv3 obligations remain applicable to the covered project material,
+including its Corresponding Source when required. This permission does not
+permit distributing a closed-source version of the LocalCamHub code covered by
+GPLv3, and does not exempt separately licensed material from its own obligations.
+
+4. Vendor and other third-party rights
+
+No right to obtain, copy, modify, distribute, sublicense or otherwise use any
+vendor or third-party material is granted by this permission. Applicable vendor
+agreements, third-party component licenses, and required permissions must be
+satisfied separately. In particular, this permission is not vendor approval of
+integration, publication or redistribution of the SDK or its interface materials.
+
+5. Modified versions and notices
+
+GPLv3 section 7 permits recipients to remove this additional permission from
+their copies. A modifier may retain it for material the modifier can license,
+but is not obliged to extend it to independently contributed material. Preserve
+the applicable notices and clearly identify whether this permission remains in
+effect. Without sufficient permission for every relevant part, do not rely on
+this exception to convey a combination that would otherwise violate the GPL.
+
+This additional permission changes no warranty disclaimer in GPLv3. The SDK is
+not included in LocalCamHub. Publication of this local project remains subject
+to the owner's separate authorization and the checks in docs/PUBLIC_RELEASE.md.

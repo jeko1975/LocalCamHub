@@ -1,0 +1,26 @@
+[
+ {
+  "name": "NET_DVR_PTZControlWithSpeed_Other",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "pyEzvizApi PR #457 (merge f24b74191a4bfcfc7e92c09c29abe8703f53dee5) recorded four tails from the vendor SDK on a CS-C6N-R101 (channel 1, PAN_LEFT/PAN_RIGHT start/stop, speed 4). The original SDK V6.1.9.4 on the loopback bench (tools/pyezvizapi_ptz_ack_capture.py, test_pyezvizapi_ptz_ack_fixtures.json, 2026-11-27) sends exactly those tails, plus TILT_UP/TILT_DOWN in the same layout: command 0x30203, size 44, family 0x63000000, no channel at 30:32, tail BE32 channel, BE32 command (stop = ~command = -(command+1)), BE32 speed. camera_native_ptz.move_payload produces the same bytes (test_native_header_reply.py). Reply handling: the SDK accepts (16, any, 1, any) without payload, fails a size word 0/8/15 with error 43, a 4-byte payload with 43, and maps header-only statuses to errors (14 -> 11, the reply the first camera gave to the stop in October; 151/30/34 -> log in again and resend, three sends). camera_native_header_reply.classify is never more lenient than the SDK on these fixtures.",
+  "module": "camera_native_ptz.py, camera_native_header_reply.py",
+  "blocker": "No physical verification and no motion on real hardware. The October stop refusal (status 14, SDK error 11) is the camera's answer, not a serializer difference; whether a stop sent while a start is running is accepted on the owner's cameras (as pyEzvizApi saw on a C6N) is unverified. Proposed diff (docs/integration/pyezvizapi-ptz-ack.md) to stop accepting a size-0 header as ACK is not applied (camera_native_ptz*.py owned by the main session)."
+ },
+ {
+  "name": "NET_DVR_GetDeviceAbility",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Header-only and short replies to 0x11000 (type 8, AudioVideoCompressInfo input) on the loopback bench (test_pyezvizapi_ptz_ack_fixtures.json, 2026-11-27): the second header word is ignored (0x77 or 151 with status 1 succeed), size 0/8/15 with status 1 fails with 43, status 151 fails with 151 after two SDK re-logins and resends, the full status->error table equals the one of 0x30203 and 0x110040 (0->9, 13->23, 14->11, 23->49, 1000->1000, ...). pyEzvizApi PR #304 (commit a72e4be2da8985a918c27c8fc24906cfaa63be32) exposes such a rejection as capabilities_error only when the second word equals the status; on the SDK that condition is irrelevant. camera_native_header_reply reproduces every measured outcome (test_native_header_reply.py).",
+  "module": "camera_native_ability_types.py, camera_native_header_reply.py",
+  "blocker": "camera_native_ability_types.get_device_ability still reads with Wire.frame, which treats a size-0 header with status 1 as an empty success (the SDK: error 43), and STATUS_ERRORS lacks 0/14/151; proposed diff in docs/integration/pyezvizapi-ptz-ack.md, not applied. Camera-side 151 to ability queries (pyEzvizApi saw it on TLS Ability8) not observed on the owner's cameras."
+ },
+ {
+  "name": "NET_DVR_GET_COMPRESSCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "evidence": "Only the header-only/short reply handling of GetDVRConfig 1040 (wire 0x110040) is compared here (test_pyezvizapi_ptz_ack_fixtures.json, 2026-11-27): a header-only ACK without the structure fails with 6, size 0/8/15 with 43, statuses map like 0x30203. The field layout is the one of camera_native_compresscfg_v30 (offsets 4/32/60/88 equal to pyEzvizApi constants.py@57be4a4f HCNETSDK_COMPRESSION_CFG_*_OFFSET).",
+  "module": "camera_native_header_reply.py (classification); camera_native_compresscfg_v30.py (fields, unchanged)",
+  "blocker": "pyEzvizApi accepts a declared size 0, a longer body truncated to the declared size and a BE16 'shifted' size word; native keeps the strict 116-byte form measured on the SDK. No change proposed for the settings-group module."
+ }
+]

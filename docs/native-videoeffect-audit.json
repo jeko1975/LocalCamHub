@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-25",
+  "SDK_command": 1286,
+  "scope": "Private strict248-byte image-input-effect GET profile only",
+  "portable_tests_passed_by_root": 10,
+  "synthetic_whole_SDK_ABI_matches": 8,
+  "SDK_zeroed_reserved_bytes": 218,
+  "real_device_evidence": {
+    "Mostra_native": {
+      "status": 13,
+      "returned_word": 0,
+      "payload_bytes": 0
+    },
+    "Mostra_original_SDK": {
+      "success": false,
+      "SDK_error": 23,
+      "returned_bytes": 0
+    },
+    "C90_native": {
+      "status": 13,
+      "returned_word": 0,
+      "payload_bytes": 0
+    },
+    "physical_parity": false,
+    "configured_or_raw_values_saved": false,
+    "generalized_hardware_support_or_defect_proven": false
+  },
+  "unknown_numeric_codes_preserved": true,
+  "custom_mode_only_effect_applicability": true,
+  "full_SDK_contract_verified": false,
+  "writes_or_public_activation_added": false,
+  "production_deployed": false,
+  "official_SDK_production_preserved": true,
+  "limits": [
+    "Strict status and returned-word policy is narrower than SDK",
+    "Channels1..64 are candidate policy, not a hardware limit",
+    "Reserved GET normalization must never be used as a SET template",
+    "Actual picture effects and all-model behavior remain unverified"
+  ],
+  "references": [
+    "https://open.hikvision.com/hardware/definitions/NET_DVR_GetDVRConfig_CHANNEL.html",
+    "https://open.hikvision.com/hardware/structures/NET_DVR_VIDEO_INPUT_EFFECT.html"
+  ]
+}

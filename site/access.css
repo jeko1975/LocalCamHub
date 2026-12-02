@@ -1,0 +1,52 @@
+/* Copyright (C) 2026 LocalCamHub contributors; SPDX-License-Identifier: LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception */
+.access-banner{margin:0 0 20px;padding:18px 22px;border:1px solid #60724b;border-radius:12px;background:#2b3426;display:flex;align-items:center;justify-content:space-between;gap:16px}.access-banner strong{font-size:16px}.access-banner p{margin:6px 0 0;color:#d3d9c9}.access-banner button,.access-dialog button{background:#28374b;border:1px solid #4c627d;color:#edf3fc;border-radius:8px;padding:9px 14px;font:inherit}.access-dialog{width:min(1160px,96vw);max-height:90vh;overflow:auto}.access-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}.access-dialog h2{margin:0}.access-dialog h3{margin-top:8px}.access-dialog p{line-height:1.6;color:#b9c6d9}.access-dialog nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.access-dialog button[aria-current=true]{background:#285642;border-color:#68bd91}.access-layout{display:grid;grid-template-columns:230px 1fr;gap:22px}.access-list{display:flex;flex-direction:column;gap:7px}.access-list button{text-align:left}.access-list small{display:block;color:#aabbd1;margin-top:5px}.access-fields{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0}.access-fields label{display:flex;flex-direction:column;gap:7px;flex:1;min-width:180px}.access-fields input,.access-fields select,.access-dialog input[type=password],.access-dialog input[type=text]{background:#111d2c;border:1px solid #435974;border-radius:7px;padding:10px;color:white;font:inherit;width:100%}.access-check{display:flex;align-items:center;gap:8px;margin:12px 0}.access-acl{margin:18px 0;border:1px solid #384b63;border-radius:10px}.access-acl table{border-collapse:collapse;width:100%;min-width:570px}.access-acl th,.access-acl td{padding:11px 10px;border-bottom:1px solid #34445b;text-align:center}.access-acl th:first-child,.access-acl td:first-child{text-align:left;min-width:200px}.access-acl th{font-size:12px;color:#a8bbd4}.access-acl td small{display:block;color:#93a8c2;font-size:11px;margin-top:4px}.access-acl tr:last-child td{border:0}.access-acl input{accent-color:#4bbf88;width:17px;height:17px}.access-sessions{display:grid;gap:8px}.access-session{border:1px solid #40546a;border-radius:9px;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#182437}.access-session strong{flex:1;min-width:220px}.access-session span{font-size:12px;color:#b9c6d9}.access-session button{padding:6px 10px}.access-dialog .primary{background:#2a6b4f;border-color:#5fb68e}.access-note{background:#182537;border-left:3px solid #5c9cc7;padding:10px 14px}.access-error{color:#ffc3b5!important;min-height:22px}.access-login{width:min(440px,95vw)}.access-login label{display:block;margin:16px 0}.access-login input{margin-top:7px}.access-summary{margin:16px 0;padding:12px 16px;background:#142a23;border-radius:9px;color:#a0dfbc!important}@media(max-width:760px){.access-layout{grid-template-columns:1fr}.access-list{max-height:180px;overflow:auto}.access-banner{align-items:flex-start;flex-direction:column}.access-dialog{padding:18px}.access-fields{display:block}.access-fields label{margin:12px 0}}
+
+
+
+.access-dialog button[aria-selected=true]{background:#285642;border-color:#68bd91}.access-dialog fieldset{border:1px solid #435974;border-radius:10px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}.access-dialog fieldset label{display:grid;gap:7px;min-width:180px;flex:1}.access-dialog fieldset select{background:#111d2c;border:1px solid #435974;border-radius:7px;padding:10px;color:white;font:inherit;width:100%}.access-dialog fieldset p{flex-basis:100%;margin:0}.access-acl h4,.access-acl nav,.access-acl>p{margin:14px}.access-acl table:has(th:nth-child(3):last-child){min-width:370px}
+
+.access-acl>details>summary{cursor:pointer;padding:15px;color:#bbd3ed;background:#1c2c40}.access-acl>details p{margin:12px}
+
+/* Keep dialog navigation outside the scrolling form and category controls
+   outside the table viewport. Each table owns both scroll directions. */
+.access-dialog#access-manage[open]{display:flex;flex-direction:column;width:min(1160px,96vw);height:90vh;height:90dvh;max-height:none;overflow:hidden}
+#access-manage>header,#access-manage>nav{flex-shrink:0}
+#access-manage>header{flex-wrap:wrap;padding:0 100px 10px 0;background:#172132}
+#access-manage>nav{margin:8px 0 14px}
+.access-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding-right:8px}
+.access-layout>section{min-width:0}
+.access-acl{isolation:isolate;min-width:0}
+.access-table-scroll{max-height:46vh;max-height:46dvh;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;position:relative}
+.access-table-scroll:focus-visible{outline:2px solid #68bd91;outline-offset:-2px}
+.access-acl table{border-collapse:separate;border-spacing:0;min-width:760px}
+.access-acl th{position:sticky;top:0;z-index:3;background:#202d40}
+.access-acl th:first-child,.access-acl td:first-child{position:sticky;left:0;z-index:2;background:#172132;box-shadow:2px 0 0 #40546a;width:220px;max-width:240px;overflow-wrap:anywhere}
+.access-acl thead th:first-child{z-index:4;background:#202d40}
+@media(max-height:500px){#access-manage>header{padding-bottom:4px}#access-manage>nav{margin:4px 0 8px}.access-table-scroll{max-height:38vh;max-height:38dvh}}
+
+/* The form submit remains outside both scrolling containers. */
+.access-actions:not([hidden]){display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;flex-shrink:0;border-top:1px solid #40546a;padding-top:12px;margin-top:10px;background:#172132}
+.access-actions .access-error{flex:1;min-width:180px;min-height:0;margin:0}
+.access-actions .access-error:empty{display:none}
+
+.access-action-group{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 240px;min-width:0;align-self:flex-end}
+.access-action-group .access-error{flex-basis:100%;min-width:0;font-size:12px}
+
+/* Dialog headers: the final button is always Close, anchored at the top right. */
+.camera-dialog{--dialog-padding:24px}
+.camera-dialog.access-dialog{--dialog-padding:18px}
+.camera-dialog>header{position:sticky;top:calc(-1 * var(--dialog-padding));z-index:15;display:flex;align-items:flex-start;justify-content:flex-start;flex-wrap:wrap;gap:10px;min-height:42px;padding-right:100px;padding-bottom:12px;background:#172132;isolation:isolate}
+.camera-dialog>header>h2{min-width:0;flex:1 1 180px;overflow-wrap:anywhere}
+.camera-dialog>header>button:last-child{position:absolute;top:0;right:0;margin:0;white-space:nowrap;z-index:1}
+
+.access-merge-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.access-merge-choices label{display:grid;gap:7px;min-width:0}
+.access-merge-choices select{width:100%;min-width:0;background:#111d2c;border:1px solid #435974;border-radius:7px;padding:10px;color:white;font:inherit}
+.access-merge-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.access-merge-preview details{min-width:0;border:1px solid #40546a;border-radius:9px;padding:14px}
+.access-merge-preview summary{cursor:pointer;overflow-wrap:anywhere;color:#a0dfbc}
+.access-merge-preview dl{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1fr);gap:9px;font-size:12px;overflow-wrap:anywhere}
+.access-merge-preview dt{color:#93a8c2}.access-merge-preview dd{margin:0}
+@media(max-width:760px){.access-merge-choices,.access-merge-preview{grid-template-columns:1fr}}
+
+.client-download{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.client-download label{display:flex;align-items:center;gap:8px;margin:0}.client-download select{background:#111d2c;border:1px solid #435974;border-radius:7px;padding:9px;color:white;font:inherit}.client-download a{white-space:normal}

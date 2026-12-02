@@ -1,0 +1,34 @@
+{
+ "title": "Native image write on the second lens of a C90, with native restore",
+ "date": "2026-11-30",
+ "tool": "tools/native_physical_check.py check",
+ "authorization": "owner, through the coordinating session",
+ "code": "sdk-copertura-completa d9d328a (contains e1ec484: GET1067/SET1068 with the lens in header bytes 30:32)",
+ "camera": {
+  "model": "CS-C90-R100-8H44WKFL",
+  "firmware": "5.3.8 (2025-05-29)"
+ },
+ "group": "image",
+ "lens": 2,
+ "field": "brightness",
+ "change": "+1 then restore",
+ "write": {
+  "write_verified_native": true,
+  "write_verified_sdk": true,
+  "after_write_changed_outside_field": [],
+  "after_write_sdk_bytes_equal_expected": true
+ },
+ "restore": {
+  "sdk_restore_used": false,
+  "native_restore_wire_equal": true,
+  "final_sdk_bytes_equal_backup": true,
+  "final_sdk_read_equal_initial": true
+ },
+ "earlier_dry_run_same_day": {
+  "read_parity": true,
+  "native_view_equals_sdk_bytes": true,
+  "diff": 0,
+  "restore_roundtrip_exact": true
+ },
+ "retained": "full result kept outside the repository by the coordinating session; no address, serial or credential here"
+}

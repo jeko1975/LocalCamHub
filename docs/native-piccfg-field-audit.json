@@ -1,0 +1,58 @@
+{
+  "date": "2026-10-26",
+  "SDK_command": 1002,
+  "wire_GET": "0x110010",
+  "wire_profile_bytes": 1968,
+  "matches": [
+    {
+      "family": "C6N",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 7752,
+      "scalar_fields_equal": 16,
+      "substructure_extents_equal": 18,
+      "independent_wire_SDK_fields_equal": 16,
+      "independent_wire_SDK_groups_equal": 20,
+      "report_sha256": "3a2a35cf7d87653d0a916700a450edfdeda362452d5fd6ccea46e4bd16da9152"
+    },
+    {
+      "family": "H8c",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 7752,
+      "scalar_fields_equal": 16,
+      "substructure_extents_equal": 18,
+      "independent_wire_SDK_fields_equal": 16,
+      "independent_wire_SDK_groups_equal": 20,
+      "report_sha256": "7415a64775d6d20da6c65cc8f62d1d751831fbff109168078ebac37047868da1"
+    },
+    {
+      "family": "C90",
+      "samples": 1,
+      "SDK_reads": 1,
+      "native_reads": 1,
+      "whole_ABI_bytes_equal": 7752,
+      "scalar_fields_equal": 16,
+      "substructure_extents_equal": 18,
+      "independent_wire_SDK_fields_equal": 16,
+      "independent_wire_SDK_groups_equal": 20,
+      "report_sha256": "64fb274f0f7767693783f9b815e7db0e840d81f21bcec278033aa7e9cd740843"
+    }
+  ],
+  "scope": "Read-only default authenticated first-channel profile, one installed sample per family",
+  "SDK_ABI_read_matches": true,
+  "private_values_names_grids_regions_schedules_not_saved": true,
+  "capture_or_overlay_privacy_alarm_effects_verified": false,
+  "explicit_second_lens_verified": false,
+  "SDK_error_and_buffer_contracts_complete": false,
+  "full_function_contract_verified": false,
+  "production_or_HTTP_worker_selection_changed": false,
+  "physical_writes_audio_media_transfers": 0,
+  "limits": [
+    "Configured image/privacy/motion/OSD values do not prove actual hardware operation",
+    "GET view cannot be used as SET payload",
+    "Other firmware/channel/error modes unverified"
+  ]
+}

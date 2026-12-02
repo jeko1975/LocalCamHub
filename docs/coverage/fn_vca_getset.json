@@ -1,0 +1,181 @@
+[
+ {
+  "name": "NET_DVR_SET_VCA_LINE_SEGMENT",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "bulk codec: GetDVRConfig/SetDVRConfig, GetDeviceConfig/SetDeviceConfig (dwCount 1, condition 0..2048) and GetSTDConfig/SetSTDConfig (condition 0..1024) all refused locally (error 17 or other) without a request; round 11: every bit of the second login reply (bytes 4..251 of the synthetic body) set alone: Get/SetDVRConfig (4 KiB and 64 KiB) and Get/SetDeviceConfig (64-byte condition) still 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); NET_DVR_StartRemoteConfig also refused with 17 for every start size 0..2048 (zeros or 0xFF after dwSize); round 11 ter: 758 logins with whole device-type values (login reply byte 52 = byDVRType and the low byte of wDevType, 0..255; byte 51 1..255; 19 types x 13 analog / IP channel counts at bytes 53 / 60) still 17 with nothing sent; with the structure right before a guard page (SETs, up to 1 MiB) 17 at once, no read past the buffer; wDevType 0..65535 (login reply bytes 66 / 67, the map measured by the preview session), one fresh login each: all 17 with nothing sent"
+ },
+ {
+  "name": "NET_DVR_GET_VCA_LINE_SEGMENT",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "bulk codec: GetDVRConfig/SetDVRConfig, GetDeviceConfig/SetDeviceConfig (dwCount 1, condition 0..2048) and GetSTDConfig/SetSTDConfig (condition 0..1024) all refused locally (error 17 or other) without a request; round 11: every bit of the second login reply (bytes 4..251 of the synthetic body) set alone: Get/SetDVRConfig (4 KiB and 64 KiB) and Get/SetDeviceConfig (64-byte condition) still 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); NET_DVR_StartRemoteConfig also refused with 17 for every start size 0..2048 (zeros or 0xFF after dwSize); round 11 ter: 758 logins with whole device-type values (login reply byte 52 = byDVRType and the low byte of wDevType, 0..255; byte 51 1..255; 19 types x 13 analog / IP channel counts at bytes 53 / 60) still 17 with nothing sent; with the structure right before a guard page (SETs, up to 1 MiB) 17 at once, no read past the buffer; wDevType 0..65535 (login reply bytes 66 / 67, the map measured by the preview session), one fresh login each: all 17 with nothing sent"
+ },
+ {
+  "name": "NET_DVR_GET_IVMS_MASK_REGION",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 5604 bytes (none size word) -> 10084-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions f16 (case NET_DVR_GET_IVMS_MASK_REGION of tools/fn_getset_capture.py)"
+ },
+ {
+  "name": "NET_DVR_GET_IVMS_BEHAVIORCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 31372 bytes (none size word) -> 53772-byte structure equal to the SDK on 15 synthetic bodies (random, all-0xFF, NULs in every string field); conversions runion (case NET_DVR_GET_IVMS_BEHAVIORCFG of tools/fn_getset_capture.py)"
+ },
+ {
+  "name": "NET_DVR_SET_CALIBRATION",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 260-byte structure -> 260-byte tail equal on 60 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions vunion; same tail with bit 7 of login byte 86 set (6 logins compared)"
+ },
+ {
+  "name": "NET_DVR_GET_CALIBRATION",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 260 bytes (u32 size word) -> 260-byte structure equal to the SDK on 48 synthetic bodies (random, all-0xFF, NULs in every string field); conversions vunion (case NET_DVR_GET_CALIBRATION of tools/fn_getset_capture.py)"
+ },
+ {
+  "name": "NET_DVR_SET_AID_RULECFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 3596-byte structure -> 2508-byte tail equal on 15 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions milli16, rects16, shlbits, z; same tail with bit 7 of login byte 86 set (6 logins compared)"
+ },
+ {
+  "name": "NET_DVR_SET_AID_RULECFG_V41",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 5868-byte structure -> 2508-byte tail equal on 15 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions milli16, rects16, shlbits, z; bit 3 of login byte 64 set -> the SDK sends 0x115036 instead (another request form, not measured: refused natively); same tail with bit 7 of login byte 86 set (8 logins compared)"
+ },
+ {
+  "name": "NET_DVR_GET_VCA_RULE_COLOR_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x1000f4, no start structure): start request equal to the SDK; 124-byte item framed with BE16 (length - 4) at 0 -> 128-byte structure equal to the SDK on 10 synthetic items (random, all-0xFF, validated bytes at other accepted values); validated item bytes 0, 1, 2, 3, 20, 21, 22, 23; statuses 1000/1002/23 as the generic survey; two blocks in one session delivered in order; the data callback reports the length 0xc00080 (the structure is read as 128 bytes); several items in one block not measured: refused natively"
+ },
+ {
+  "name": "NET_DVR_GET_SCENECHANGE_DETECTIONCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 960 bytes (none size word) -> 956-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions copies only (case NET_DVR_GET_SCENECHANGE_DETECTIONCFG of tools/fn_getset_capture.py); reply bytes the SDK validates (each byte set to 1/0x80/0xFF, full table where refused): 0=03, 1=bc, held in every check body and refused natively at other values"
+ },
+ {
+  "name": "NET_DVR_GET_TRAVERSE_PLANE_DETECTION",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 1380 bytes (none size word) -> 1440-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions f16 (case NET_DVR_GET_TRAVERSE_PLANE_DETECTION of tools/fn_getset_capture.py); reply bytes the SDK validates (each byte set to 1/0x80/0xFF, full table where refused): 0=05, 1=60, held in every check body and refused natively at other values"
+ },
+ {
+  "name": "NET_DVR_GET_FIELD_DETECTION",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 1380 bytes (none size word) -> 1696-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions f16 (case NET_DVR_GET_FIELD_DETECTION of tools/fn_getset_capture.py); reply bytes the SDK validates (each byte set to 1/0x80/0xFF, full table where refused): 0=05, 1=60, held in every check body and refused natively at other values"
+ },
+ {
+  "name": "NET_DVR_GET_DEFOCUSPARAM",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 368 bytes (none size word) -> 364-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions copies only (case NET_DVR_GET_DEFOCUSPARAM of tools/fn_getset_capture.py); reply bytes the SDK validates (each byte set to 1/0x80/0xFF, full table where refused): 0=01, 1=6c, 2=00, held in every check body and refused natively at other values"
+ },
+ {
+  "name": "NET_DVR_SET_RULECFG_V42",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "device SET: request (command, family, size, header channel, tail) equal to the SDK; 16808-byte structure -> 1916-byte tail equal on 20 synthetic inputs (random structures and random conditions, all-0xFF, zero, NULs in string fields); conversions listbits, rects16"
+ },
+ {
+  "name": "NET_DVR_SET_VCA_DETION_CFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr SET: request (command, family, size, header channel, tail) equal to the SDK; 31876-byte structure -> 1468-byte tail equal on 16 synthetic inputs (random structures, all-0xFF, zero, NULs in string fields); conversions fflist; same tail with bit 7 of login byte 86 set (6 logins compared)"
+ },
+ {
+  "name": "NET_DVR_GET_VCA_DETION_CFG_V40",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "dvr GET: request equal to the SDK (command, family, size, header channel, tail); reply 1472 bytes (none size word) -> 31876-byte structure equal to the SDK on 15 synthetic bodies (random, all-0xFF, NULs in every string field); conversions cntlist, nzrecords (case NET_DVR_GET_VCA_DETION_CFG_V40 of tools/fn_getset_capture.py); reply bytes the SDK validates (each byte set to 1/0x80/0xFF, full table where refused): 0=05, 1=bc, 240=00, 241=00, 242=00/01/02/03/04/05/06/07/08/09/0a/0b, 568=00, 569=00, 570=00/01/02/03/04/05/06/07/08/09/0a, 1468=00, 1469=00, 1470=00, 1471=00/01/27/64, held in every check body and refused natively at other values"
+ },
+ {
+  "name": "NET_DVR_GET_HEATMAP_RESULT",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x113429): 152-byte start structure -> 152-byte request tail equal to the SDK on 5 synthetic structures; the SDK delivers the structure through GetNextRemoteConfig only with an output buffer of at most 168 bytes; item = 156-byte head (learned view; first word accepted per byte: 0: 255 values, 1: 100 values, 2: 0 values, 3: 255 values) then the buffers (be32 [20], up to 262144 bytes, dims [36, 38], up to 262144 bytes) -> 168-byte structure (pointers to an SDK copy of the buffers) equal to the SDK on 14 items, pointer fields compared as 0 and the buffers read through them; refused on both sides: short, byte1_155, byte2_ff, bytes12_low; head byte(s) 40 held at the measured value; two blocks in order; end block 1000 (26: [1003]); one item per block; synthetic structures only; user names and passwords travel XOR-ed with the constant 73 8B 55 44"
+ },
+ {
+  "name": "NET_DVR_GET_CALIBRATE_POINT",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "bulk codec: GetDVRConfig/SetDVRConfig, GetDeviceConfig/SetDeviceConfig (dwCount 1, condition 0..2048) and GetSTDConfig/SetSTDConfig (condition 0..1024) all refused locally (error 17 or other) without a request; round 11: every bit of the second login reply (bytes 4..251 of the synthetic body) set alone: Get/SetDVRConfig (4 KiB and 64 KiB) and Get/SetDeviceConfig (64-byte condition) still 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); NET_DVR_StartRemoteConfig also refused with 17 for every start size 0..2048 (zeros or 0xFF after dwSize); round 11 ter: 758 logins with whole device-type values (login reply byte 52 = byDVRType and the low byte of wDevType, 0..255; byte 51 1..255; 19 types x 13 analog / IP channel counts at bytes 53 / 60) still 17 with nothing sent; with the structure right before a guard page (SETs, up to 1 MiB) 17 at once, no read past the buffer; wDevType 0..65535 (login reply bytes 66 / 67, the map measured by the preview session), one fresh login each: all 17 with nothing sent"
+ },
+ {
+  "name": "NET_DVR_GET_VQD_LOOP_DIAGNOSE_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "device GET: request equal to the SDK (command, family, size, header channel, tail); reply 960 bytes (none size word) -> 984-byte structure equal to the SDK on 11 synthetic bodies (random, all-0xFF, NULs in every string field); conversions bit (case NET_DVR_GET_VQD_LOOP_DIAGNOSE_CFG of tools/fn_getset_capture.py); reply bytes the SDK validates (each byte set to 1/0x80/0xFF, full table where refused): 0=03, 1=bc, 2=00, held in every check body and refused natively at other values"
+ },
+ {
+  "name": "NET_DVR_GET_VQD_DIAGNOSE_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x116232, no start structure): start request equal to the SDK; data blocks of kind 27, end block of kind 26 (empty or BE32 0: GetNext 1002; the 1000 / 1002 / 1001 blocks do not end it: end1000 [1003], failed1002 [1003], data1001 [1003]); 64-byte item (BE16 64 then a zero byte, validated) -> 64-byte structure equal to the SDK on 10 synthetic items; the SDK delivers it through GetNextRemoteConfig only with an output buffer of at most 64 bytes; up to 64 items in one block (BE32 count, items back to back) delivered in order, 65 refused; two blocks in order; status 13 -> 23"
+ },
+ {
+  "name": "NET_DVR_GET_FACE_AND_TEMPLATE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x1120b5): 168-byte start structure -> 168-byte request tail equal to the SDK on 5 synthetic structures; item = 228-byte head (byte 0 nonzero, 32 bytes at 4 copied, BE32 buffer lengths) then the buffers from byte 232 (BE32 at 40, up to 4096 bytes, BE32 at 36, up to 204800 bytes) -> 209080-byte structure (LE32 lengths, pointers to copies of the buffers) equal to the SDK on 12 synthetic items, pointer fields compared as 0 and the buffers read through them; refusals equal on 4 edge items (byte 0 zero, a length over its maximum, item shorter than head + buffers); the SDK also accepts items up to 4 bytes shorter and reads past them: refused natively; statuses 1000/1002/23 as the generic survey; one item per block"
+ },
+ {
+  "name": "NET_DVR_SET_FACE_AND_TEMPLATE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "long-connection SET (NET_DVR_StartRemoteConfig, start command 0x1120b6): 168-byte start structure -> 168-byte request tail equal to the SDK on 5 synthetic structures; NET_DVR_SendRemoteConfig (data type 3, the 184-byte structure, buffers read through its pointers: length LE32 at 48, up to 4096 bytes, length LE32 at 36, up to 204800 bytes) -> data packet equal to the SDK on 11 inputs; refused on both sides: over_max_48, over_max_36, size_180, type_2, type_4, dwsize_0, dwsize_188; status items (BE16 >= 168 at 0) -> 168-byte structure equal to the SDK on 10 items; the whole exchange (start, ACK, data, status item, end block) gives the data callback and status 1000 as natively; statuses 1000/1002/23 as the generic survey"
+ },
+ {
+  "name": "NET_DVR_GET_FACE",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "long connection (NET_DVR_StartRemoteConfig, start command 0x112097): 168-byte start structure -> 232-byte request tail equal to the SDK on 5 synthetic structures; the LE32 at 40 (0..511, larger refused with 17) sets bit max(v, 1) - 1 of the 64-byte bitmap at tail 36, equal on 21 values; item = 228-byte head (byte 0 nonzero, 32 bytes at 4 copied, BE32 buffer lengths) then the buffers from byte 232 (BE32 at 36, up to 204800 bytes) -> 204976-byte structure (LE32 lengths, pointers to copies of the buffers) equal to the SDK on 12 synthetic items, pointer fields compared as 0 and the buffers read through them; refusals equal on 3 edge items (byte 0 zero, a length over its maximum, item shorter than head + buffers); the SDK also accepts items up to 4 bytes shorter and reads past them: refused natively; statuses 1000/1002/23 as the generic survey; one item per block"
+ },
+ {
+  "name": "NET_DVR_SET_FACE",
+  "kind": "command",
+  "status": "not_done",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "original SDK queried on the loopback bench only",
+  "blocker": "bulk codec: GetDVRConfig/SetDVRConfig, GetDeviceConfig/SetDeviceConfig (dwCount 1, condition 0..2048) and GetSTDConfig/SetSTDConfig (condition 0..1024) all refused locally (error 17 or other) without a request; round 11: every bit of the second login reply (bytes 4..251 of the synthetic body) set alone: Get/SetDVRConfig (4 KiB and 64 KiB) and Get/SetDeviceConfig (64-byte condition) still 17 with nothing sent (byte 73 bit 6 makes the login itself fail with 154); NET_DVR_StartRemoteConfig also refused with 17 for every start size 0..2048 (zeros or 0xFF after dwSize); round 11 ter: 758 logins with whole device-type values (login reply byte 52 = byDVRType and the low byte of wDevType, 0..255; byte 51 1..255; 19 types x 13 analog / IP channel counts at bytes 53 / 60) still 17 with nothing sent; with the structure right before a guard page (SETs, up to 1 MiB) 17 at once, no read past the buffer; wDevType 0..65535 (login reply bytes 66 / 67, the map measured by the preview session), one fresh login each: all 17 with nothing sent"
+ },
+ {
+  "name": "NET_DVR_SET_FACE_DETECT",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_fn_vca_getset",
+  "evidence": "device SET: request (command, family, size, header channel, tail) equal to the SDK; 892-byte structure -> 972-byte tail equal on 12 synthetic inputs (random structures and random conditions, all-0xFF, zero, NULs in string fields); conversions copies only; same tail with bit 7 of login byte 86 set (6 logins compared)"
+ }
+]

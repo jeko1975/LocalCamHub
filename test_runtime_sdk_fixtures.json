@@ -1,0 +1,1938 @@
+{
+ "after_cleanup": {
+  "Cleanup again": {
+   "error": 3,
+   "exported": true,
+   "result": 0
+  },
+  "GetLastError_after_Cleanup": 0,
+  "GetSDKVersion": 0,
+  "Logout(0)": {
+   "error": 3,
+   "exported": true,
+   "result": 0
+  },
+  "SetConnectTime(3000,1)": {
+   "error": 3,
+   "exported": true,
+   "result": 0
+  },
+  "message_after_failed_call": [
+   -1,
+   ""
+  ]
+ },
+ "captured_utc": "2026-11-27T05:19:37Z",
+ "counters": {
+  "after_logout": {
+   "NET_DVR_GetSDKAbility": {
+    "dwords": [
+     2048,
+     4096,
+     4096,
+     2048,
+     512,
+     512,
+     512,
+     512,
+     512,
+     512,
+     0,
+     10
+    ],
+    "error": 0,
+    "result": 1
+   },
+   "NET_DVR_GetSDKState": {
+    "dwords": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "error": 0,
+    "result": 1
+   }
+  },
+  "idle": {
+   "NET_DVR_GetSDKAbility": {
+    "dwords": [
+     2048,
+     4096,
+     4096,
+     2048,
+     512,
+     512,
+     512,
+     512,
+     512,
+     512,
+     0,
+     10
+    ],
+    "error": 0,
+    "result": 1
+   },
+   "NET_DVR_GetSDKState": {
+    "dwords": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "error": 0,
+    "result": 1
+   }
+  },
+  "one_login": {
+   "NET_DVR_GetSDKAbility": {
+    "dwords": [
+     2048,
+     4096,
+     4096,
+     2048,
+     512,
+     512,
+     512,
+     512,
+     512,
+     512,
+     0,
+     10
+    ],
+    "error": 0,
+    "result": 1
+   },
+   "NET_DVR_GetSDKState": {
+    "dwords": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "error": 0,
+    "result": 1
+   }
+  }
+ },
+ "dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "error_routes": {
+  "Logout(-1)": {
+   "error": 17,
+   "message": "sha256:76ec52dceedd9748:len66"
+  },
+  "TestDVRAlive(999)": {
+   "error": 47,
+   "message": "sha256:26caebf1048b78ca:len69"
+  },
+  "close_after_first_packet": {
+   "error": 9,
+   "message": "sha256:ca8294cdb6c6edff:len39",
+   "seconds_rounded": 0,
+   "uid_ok": false
+  },
+  "closed_port": {
+   "error": 7,
+   "message": "sha256:93b4c59eee9bdef0:len97",
+   "seconds_rounded": 3,
+   "uid_ok": false
+  },
+  "second_reply_null_session": {
+   "error": 0,
+   "message": "No error",
+   "seconds_rounded": 0,
+   "uid_ok": true
+  },
+  "silent_after_first_packet": {
+   "error": 10,
+   "message": "sha256:26069c5e80063ea7:len44",
+   "seconds_rounded": 5,
+   "uid_ok": false
+  }
+ },
+ "invalid_handles": {
+  "GetDVRConfig(999,1040)": {
+   "error": 47,
+   "exported": true,
+   "result": 0
+  },
+  "GetDeviceAbility(999,9)": {
+   "error": 47,
+   "exported": true,
+   "result": 0
+  },
+  "GetLocalIP(NULL)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "GetSDKAbility(NULL)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "GetSDKLocalCfg(0,NULL)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "GetSDKState(NULL)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "Logout(-1)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "Logout(0) no session": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "Logout(999)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "Logout_V30(999)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "STDXMLConfig(999,NULL,NULL)": {
+   "error": 47,
+   "exported": true,
+   "result": 0
+  },
+  "TestDVRAlive(999)": {
+   "error": 47,
+   "exported": true,
+   "result": 0
+  }
+ },
+ "is_support_exported": true,
+ "local_cfg": {
+  "0": {
+   "error": 0,
+   "head_hex": "00000000",
+   "result": 1,
+   "written_upto": 4
+  },
+  "1": {
+   "error": 0,
+   "head_hex": "",
+   "result": 1,
+   "written_upto": 0
+  },
+  "10": {
+   "error": 0,
+   "head_hex": "c0d4010001000000",
+   "result": 1,
+   "written_upto": 8
+  },
+  "11": {
+   "error": 0,
+   "head_hex": "00",
+   "result": 1,
+   "written_upto": 1
+  },
+  "12": {
+   "error": 0,
+   "head_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "result": 1,
+   "written_upto": 128
+  },
+  "13": {
+   "error": 0,
+   "head_hex": "0000000000000000",
+   "result": 1,
+   "written_upto": 8
+  },
+  "14": {
+   "error": 0,
+   "head_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "result": 1,
+   "written_upto": 6272
+  },
+  "15": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "16": {
+   "error": 0,
+   "head_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "result": 1,
+   "written_upto": 256
+  },
+  "17": {
+   "error": 0,
+   "head_hex": "00000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "result": 1,
+   "written_upto": 256
+  },
+  "18": {
+   "error": 0,
+   "head_hex": "00",
+   "result": 1,
+   "written_upto": 1
+  },
+  "19": {
+   "error": 0,
+   "head_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "result": 1,
+   "written_upto": 64
+  },
+  "2": {
+   "error": 0,
+   "head_hex": "000000003c00000000000000",
+   "result": 1,
+   "written_upto": 12
+  },
+  "20": {
+   "error": 0,
+   "head_hex": "redacted-local-path",
+   "result": 1,
+   "written_upto": 336
+  },
+  "21": {
+   "error": 0,
+   "head_hex": "00000000",
+   "result": 1,
+   "written_upto": 4
+  },
+  "22": {
+   "error": 0,
+   "head_hex": "00000000",
+   "result": 1,
+   "written_upto": 4
+  },
+  "23": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "24": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "25": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "26": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "27": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "28": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "29": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "3": {
+   "error": 0,
+   "head_hex": "88130000881300008813000088130000",
+   "result": 1,
+   "written_upto": 16
+  },
+  "30": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "31": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "32": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "33": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "34": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "35": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "36": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "37": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "38": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "39": {
+   "error": 17,
+   "head_hex": "",
+   "result": 0,
+   "written_upto": 0
+  },
+  "4": {
+   "error": 0,
+   "head_hex": "00",
+   "result": 1,
+   "written_upto": 1
+  },
+  "5": {
+   "error": 0,
+   "head_hex": "00",
+   "result": 1,
+   "written_upto": 1
+  },
+  "6": {
+   "error": 0,
+   "head_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "result": 1,
+   "written_upto": 128
+  },
+  "7": {
+   "error": 0,
+   "head_hex": "00",
+   "result": 1,
+   "written_upto": 1
+  },
+  "8": {
+   "error": 0,
+   "head_hex": "0000000000",
+   "result": 1,
+   "written_upto": 5
+  },
+  "9": {
+   "error": 0,
+   "head_hex": "00",
+   "result": 1,
+   "written_upto": 1
+  },
+  "GetSDKLocalConfig": {
+   "error": 17,
+   "head_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "result": 1,
+   "written_upto": 512
+  }
+ },
+ "local_ip": {
+  "NET_DVR_GetLocalIP": {
+   "enable_bind": 0,
+   "error": 0,
+   "result": 1,
+   "rows_nul_terminated": true,
+   "unused_rows_untouched_or_zero": [
+    "zero"
+   ],
+   "valid_num_le_16": true
+  },
+  "NET_DVR_GetLocalIPv6": {
+   "enable_bind": 0,
+   "error": 0,
+   "result": 1,
+   "rows_nul_terminated": true,
+   "unused_rows_untouched_or_zero": [
+    "zero"
+   ],
+   "valid_num_le_16": true
+  }
+ },
+ "login_status_sweep": {
+  "accepted_statuses": [
+   99
+  ],
+  "messages": {
+   "0": "No error",
+   "1000": "sha256:ee5943f0d85c46bb:len19",
+   "1001": "sha256:73096a5b25d4d5b3:len13",
+   "1002": "sha256:35f6534c80a7c56a:len22",
+   "1003": "sha256:8d917b049b71470d:len20",
+   "1004": "sha256:7f19b0097b310479:len32",
+   "1005": "sha256:e187cf8103c951f0:len56",
+   "1006": "sha256:90db05a274c25645:len29",
+   "1007": "sha256:d86ab30219c0ba19:len21",
+   "101": "sha256:5d9ca669ef5c83d7:len21",
+   "102": "sha256:6eee013debb72c5c:len19",
+   "103": "sha256:64cd6c2d3cbf8702:len27",
+   "104": "sha256:d92a419a171614cd:len20",
+   "105": "sha256:e5f66c89ffa6b239:len32",
+   "1051": "sha256:74205cc2bd89cd95:len21",
+   "1052": "sha256:bbab732d00b3bfef:len39",
+   "1053": "sha256:a786b47a27cccc99:len26",
+   "1054": "sha256:19b9e4403ee6e506:len28",
+   "1055": "sha256:42c4243b032ba987:len28",
+   "1056": "sha256:83ff17b15c45e2ec:len18",
+   "1057": "sha256:40cc394c2e4b3032:len21",
+   "1058": "sha256:caa1f1bcd1310612:len19",
+   "1059": "sha256:9eb4887485c17647:len16",
+   "106": "sha256:4a269d66f65f4089:len46",
+   "1060": "sha256:43aa3726f71cf032:len12",
+   "1061": "sha256:511b49d09a0efdab:len21",
+   "1062": "sha256:bf030a9c229c6f04:len26",
+   "1063": "sha256:3f024cb63707afe1:len18",
+   "1064": "sha256:9791068b9886f25f:len22",
+   "1065": "sha256:ab7906350a26f8a1:len27",
+   "1066": "sha256:3acdfe7d2def86c3:len22",
+   "1067": "sha256:cc54795f34542602:len15",
+   "1068": "sha256:0df0a5c99090e29c:len28",
+   "1069": "sha256:bc2a5bb0a31feab8:len29",
+   "107": "sha256:fbb363a0961d4817:len32",
+   "1070": "sha256:f672e012737e750a:len28",
+   "1071": "sha256:109999c8864e8869:len34",
+   "1072": "sha256:cca86a768c16e356:len42",
+   "1073": "sha256:99079600728e5679:len33",
+   "1074": "sha256:3594931306cf523b:len44",
+   "1075": "sha256:bc1287ab3ba43252:len54",
+   "1076": "sha256:fcb70a4cf6eadb75:len39",
+   "1077": "sha256:ef7e48c9e53a2837:len25",
+   "1078": "sha256:3ae1a6ffd4708382:len47",
+   "1079": "sha256:8bd4d8c4c7548376:len27",
+   "108": "sha256:120d66b5a159652f:len34",
+   "1080": "sha256:2254d6c5110cc7a6:len26",
+   "1081": "sha256:ce34fc4196a49e30:len40",
+   "1082": "sha256:d77cb2a4b55193ca:len48",
+   "1083": "sha256:885059dbd91eeb7b:len31",
+   "1084": "sha256:1019e74d3e9cbd52:len55",
+   "1085": "sha256:534168fe3aa21e5b:len60",
+   "1086": "sha256:272d250d899e8a9b:len69",
+   "1087": "sha256:a9d514d2d06352c1:len61",
+   "1088": "sha256:9dd55f8cfb1ed813:len19",
+   "1089": "sha256:6b6c3a526a7f2034:len85",
+   "109": "sha256:d52cf5fd087d84ee:len30",
+   "1090": "sha256:a5dd3a3e12977ac4:len40",
+   "1091": "sha256:240df1d468af932a:len44",
+   "1092": "sha256:c66eb059e8a081ee:len41",
+   "1093": "sha256:e2c558a0407b13fe:len35",
+   "1094": "sha256:df7e268e217ab813:len33",
+   "1095": "sha256:f287f31c5448d257:len26",
+   "1096": "sha256:1f316060e1ba315b:len38",
+   "1097": "sha256:7a4b82755cc8bbfb:len38",
+   "1098": "sha256:950cf8af9e0894f3:len39",
+   "1099": "sha256:99ca0f8b3563081d:len58",
+   "11": "sha256:53530b6613c4197e:len161",
+   "110": "sha256:ce21d3e80eb3c0ba:len33",
+   "1100": "sha256:0a26c1ef837fe520:len34",
+   "1101": "sha256:e4dcf3dcbf780d7f:len59",
+   "1102": "sha256:7d818b6f0359f989:len55",
+   "1103": "sha256:d4d04a27526d9a34:len37",
+   "1104": "sha256:f4d56f45875e4025:len21",
+   "1105": "sha256:e421ec21dab1b4a4:len23",
+   "1106": "sha256:e421ec21dab1b4a4:len23",
+   "1107": "sha256:e421ec21dab1b4a4:len23",
+   "1108": "sha256:e421ec21dab1b4a4:len23",
+   "1109": "sha256:f4d56f45875e4025:len21",
+   "111": "sha256:7307bd9181f16463:len32",
+   "1110": "sha256:15def7834bd6545a:len59",
+   "1111": "sha256:2b9a949c3da10ac0:len25",
+   "1112": "sha256:88c23777a706712d:len25",
+   "1113": "sha256:500b1ee384667f3f:len63",
+   "1114": "sha256:3fc5e2de4036adc3:len63",
+   "1115": "sha256:c627c09c14e58e44:len4",
+   "1116": "sha256:9d39dc2641ab9145:len71",
+   "1117": "sha256:61903489fd93fe0a:len22",
+   "1118": "sha256:28ed5b03186dd090:len17",
+   "1119": "sha256:c6f6f058be6601f3:len17",
+   "112": "sha256:c9a61f9661b9d3fb:len33",
+   "1120": "sha256:e00818eb68735b0d:len21",
+   "1121": "sha256:8a55aaa1a61399a4:len35",
+   "1122": "sha256:bff8beefd04ae77b:len39",
+   "1123": "sha256:60002336ed3a6420:len39",
+   "1124": "sha256:4b27ae3c9c1cc37e:len44",
+   "1125": "sha256:cb9572b41b4b9627:len34",
+   "1126": "sha256:002fa6bce622f1cd:len99",
+   "1127": "sha256:0416cb0cbf40413c:len87",
+   "1128": "sha256:89314638d1157e6b:len51",
+   "1129": "sha256:ba375a4eea1d19ae:len50",
+   "113": "sha256:7948d340087756c6:len38",
+   "1130": "sha256:08300406e7cbae9e:len44",
+   "1131": "sha256:a0184f8f5e4905f8:len35",
+   "1132": "sha256:5127d21b4ea7e342:len45",
+   "1133": "sha256:4dc659062ceb34d8:len32",
+   "1134": "sha256:9973d2cbc523d1bc:len57",
+   "114": "sha256:fb8108ee3569c26f:len35",
+   "115": "sha256:fc4390df6c17d4cb:len25",
+   "116": "sha256:813fad749d4fe6a1:len18",
+   "117": "sha256:813fad749d4fe6a1:len18",
+   "118": "sha256:813fad749d4fe6a1:len18",
+   "119": "sha256:813fad749d4fe6a1:len18",
+   "120": "sha256:813fad749d4fe6a1:len18",
+   "121": "sha256:e9cc5af2bfdc97d5:len58",
+   "122": "sha256:c0fcb78ff3d4995e:len64",
+   "123": "sha256:0671749235f7795a:len60",
+   "124": "sha256:40a6f5baa3a8b192:len60",
+   "125": "sha256:6f2b9379fcc8ab1d:len63",
+   "126": "sha256:12f79716bb71b828:len62",
+   "127": "sha256:0eaf2f99c5a777d4:len77",
+   "128": "sha256:d317ca0708dee409:len83",
+   "129": "sha256:813fad749d4fe6a1:len18",
+   "13": "sha256:26fc46b1d19b2256:len34",
+   "130": "sha256:813fad749d4fe6a1:len18",
+   "131": "sha256:813fad749d4fe6a1:len18",
+   "132": "sha256:813fad749d4fe6a1:len18",
+   "133": "sha256:813fad749d4fe6a1:len18",
+   "134": "sha256:813fad749d4fe6a1:len18",
+   "135": "sha256:813fad749d4fe6a1:len18",
+   "136": "sha256:ec9b0209076d1fa8:len68",
+   "137": "sha256:4019d7b2b6e486a2:len64",
+   "138": "sha256:f293bb21fa2ca4ce:len64",
+   "139": "sha256:149d2bef7ec17b7c:len67",
+   "14": "sha256:a867441640053efd:len43",
+   "140": "sha256:55cd30a2c045c8a1:len66",
+   "141": "sha256:79356c23c07b9db1:len81",
+   "142": "sha256:c5b4e908c2073b3f:len95",
+   "143": "sha256:813fad749d4fe6a1:len18",
+   "144": "sha256:813fad749d4fe6a1:len18",
+   "145": "sha256:e44ab2afc2c6c8c0:len25",
+   "146": "sha256:ff08a08f489dbcf3:len25",
+   "147": "sha256:813fad749d4fe6a1:len18",
+   "148": "sha256:813fad749d4fe6a1:len18",
+   "149": "sha256:813fad749d4fe6a1:len18",
+   "15": "sha256:65cc6a9abd79702e:len80",
+   "150": "sha256:8afc78756ff4bcbc:len41",
+   "1500": "sha256:6db4d3a70053582f:len21",
+   "1501": "sha256:2a8fc6fca6460abe:len19",
+   "1502": "sha256:23e0640ff7281952:len22",
+   "1503": "sha256:a3dbeed1a122152d:len45",
+   "1504": "sha256:3003a6061a70ded0:len45",
+   "151": "sha256:f185ce11368ad4c1:len22",
+   "152": "sha256:db68a8370df5235f:len22",
+   "153": "sha256:a404e43db673d1f9:len20",
+   "154": "sha256:ffe4791edd069ef3:len26",
+   "155": "sha256:d9af4fcda562fb3a:len18",
+   "156": "sha256:8dbeab9da7614892:len21",
+   "157": "sha256:28c488941b942296:len21",
+   "158": "sha256:e367ef60d12aeecd:len21",
+   "159": "sha256:65543253f9eee6dd:len19",
+   "16": "sha256:b1aef516b0ee6cab:len24",
+   "160": "sha256:00ba298e24840a4e:len29",
+   "164": "sha256:132804c7a4ac1bfd:len23",
+   "165": "sha256:835caa03c03b5ffc:len33",
+   "166": "sha256:2f54afc3d1841a32:len45",
+   "167": "sha256:f44103e6707d7b29:len80",
+   "168": "sha256:ce928d04886a7b64:len45",
+   "169": "sha256:8a0a6217b215731b:len59",
+   "170": "sha256:c1c465feba9b4237:len68",
+   "171": "sha256:192c1ab916d7c47c:len39",
+   "172": "sha256:c6ad549faf8613e5:len46",
+   "173": "sha256:3bc42dc5cb2cdf19:len27",
+   "174": "sha256:7699581355885ea2:len11",
+   "175": "sha256:c56e6a0c85b4afa0:len26",
+   "176": "sha256:6ea4ffb82aedc064:len20",
+   "177": "sha256:1722f11fed6df14c:len31",
+   "178": "sha256:da6057b1306b14d4:len33",
+   "179": "sha256:4f6f34ab1ba8cc8f:len34",
+   "18": "sha256:40aa972a48cd9b74:len38",
+   "180": "sha256:36d0676593b6c075:len21",
+   "181": "sha256:e95cbd287188e69b:len22",
+   "182": "sha256:534944013a9c725b:len52",
+   "183": "sha256:57f148c6486dcadf:len29",
+   "184": "sha256:624779c0eb2671fd:len29",
+   "185": "sha256:a5f140942c991a49:len36",
+   "186": "sha256:2b7bf8d896095708:len30",
+   "187": "sha256:3d94a775d87172fd:len48",
+   "188": "sha256:b9e34809260886d0:len41",
+   "189": "sha256:b3ecf805ae6cf16c:len27",
+   "19": "sha256:bceb1dd674ca76e2:len97",
+   "2": "sha256:f75f92349810cf66:len36",
+   "20": "sha256:877b14aacd3d53f1:len97",
+   "200": "sha256:ae0ae4c62c01ed63:len14",
+   "201": "sha256:f9e8d58abee92459:len39",
+   "202": "sha256:40c46904440c2ec1:len47",
+   "203": "sha256:c297f5e28cfae63f:len26",
+   "204": "sha256:105aee944eaeb1b5:len56",
+   "205": "sha256:d9790d96f116e62a:len63",
+   "206": "sha256:14147e7d57ee8b75:len47",
+   "207": "sha256:2981af74b7493daa:len68",
+   "208": "sha256:56adf10eff3c9f32:len40",
+   "209": "sha256:d2321dad6ca193ea:len43",
+   "21": "sha256:4c2a435c01edbd0e:len25",
+   "210": "sha256:45233ebb6681a70a:len76",
+   "211": "sha256:466f78a73c2e5fa3:len67",
+   "212": "sha256:899cbb8de3f6aedd:len54",
+   "213": "sha256:4ac1b02545b5ce0d:len62",
+   "214": "sha256:e5c3fad080c0cd0c:len37",
+   "215": "sha256:8f8c0921332b1023:len15",
+   "216": "sha256:772277553bc7bbec:len45",
+   "217": "sha256:f42024c4989632b6:len27",
+   "218": "sha256:32f9f7f518c2e01a:len40",
+   "219": "sha256:4850d5706e9af91f:len45",
+   "22": "sha256:851fbcccf3c24637:len23",
+   "220": "sha256:847290433df82993:len54",
+   "221": "sha256:e094d95a60b38811:len55",
+   "222": "sha256:54159f3346c99e6b:len30",
+   "223": "sha256:55ffe8c7703db33d:len14",
+   "224": "sha256:52293a59d2ac32fc:len21",
+   "225": "sha256:444e399807683d6a:len29",
+   "226": "sha256:141d5b944d5b4ede:len23",
+   "227": "sha256:c96e3cd9e326d1f6:len29",
+   "228": "sha256:ca849a166b57e15f:len23",
+   "229": "sha256:29e9a1d734d9f6ba:len14",
+   "23": "sha256:31b58010f6b4ca17:len38",
+   "230": "sha256:b2f19ccabfd0aa6b:len23",
+   "231": "sha256:4d910b7b319c6819:len23",
+   "232": "sha256:fefdaf8b62172311:len37",
+   "233": "sha256:815e4d7e9731136e:len15",
+   "234": "sha256:4455705da866b7cf:len35",
+   "235": "sha256:120e10a9b4d29aa0:len29",
+   "236": "sha256:1190bf9151214a79:len32",
+   "237": "sha256:f7116ef244d13469:len29",
+   "238": "sha256:0e3185091fa6a430:len25",
+   "239": "sha256:9c6469d9713c6c88:len38",
+   "24": "sha256:53eaaa7bb079687c:len15",
+   "240": "sha256:d3f16a3d3c9c7c06:len16",
+   "241": "sha256:a63b7d543903f95b:len16",
+   "242": "sha256:46e22ffa0a5df688:len30",
+   "25": "sha256:269209aefe6c17fe:len35",
+   "250": "sha256:ba3471583143befe:len28",
+   "251": "sha256:67d17d369b514da3:len31",
+   "252": "sha256:5bf9330278b71925:len32",
+   "26": "sha256:89cdb70ee5a36068:len45",
+   "27": "sha256:d012a1de27cdef53:len58",
+   "28": "sha256:a68e0b2d8d511ce6:len34",
+   "29": "sha256:459b15582a0dfb55:len24",
+   "300": "sha256:6ddd0b63d5e41076:len28",
+   "3001": "sha256:c45c78fc33cd60f7:len19",
+   "3002": "sha256:561c48be2b6ccbcd:len37",
+   "3003": "sha256:22b9c3977d31731c:len16",
+   "3004": "sha256:70113bcce017bc86:len60",
+   "3005": "sha256:d6f51b145d513f3a:len54",
+   "3006": "sha256:47099803108f3240:len26",
+   "3007": "sha256:479be616bfcfdcca:len53",
+   "3008": "sha256:a34619046d86ef22:len71",
+   "3009": "sha256:55819319afd63663:len12",
+   "301": "sha256:36c764f6a9e4103a:len35",
+   "3010": "sha256:58e377684be2423f:len29",
+   "3011": "sha256:cdd62d234b89f798:len29",
+   "3012": "sha256:1f0fea616f176f3b:len51",
+   "3013": "sha256:f2ae91cc786704a5:len39",
+   "3014": "sha256:1fb6964fc9661e8b:len16",
+   "3015": "sha256:6c17c6745bc63ec6:len10",
+   "302": "sha256:805d7f25a33b20c1:len26",
+   "303": "sha256:1f009990e3ffb8df:len23",
+   "304": "sha256:f759c7ec8816348b:len22",
+   "305": "sha256:3d4f4c8cc7199438:len28",
+   "306": "sha256:7765a76d35f782d4:len38",
+   "307": "sha256:06438fb81d9bf14b:len18",
+   "308": "sha256:6533a87c9b458a8d:len49",
+   "309": "sha256:87896d74bb2cb39d:len65",
+   "310": "sha256:8ef148ae060740d4:len21",
+   "311": "sha256:0db15fa822d9ef0a:len109",
+   "312": "sha256:867e48b3858f0890:len15",
+   "313": "sha256:ebaa0bf9152e7ed3:len49",
+   "314": "sha256:bdd74b08d4f31c3e:len39",
+   "315": "sha256:f597aacd60ade380:len26",
+   "316": "sha256:baaca40faf9ffe00:len23",
+   "317": "sha256:4b7a4fc3a171a9f0:len21",
+   "318": "sha256:c66c213aaf7811fb:len47",
+   "319": "sha256:1a5a87fb61bbf52b:len47",
+   "320": "sha256:48076a7bc488f093:len38",
+   "321": "sha256:ca5fdd56962f03c3:len32",
+   "322": "sha256:b22c0f7104f5ab24:len38",
+   "323": "sha256:fcb2b14f20a09131:len23",
+   "324": "sha256:9468ca0ee219878f:len24",
+   "325": "sha256:2005545f502e958b:len29",
+   "326": "sha256:c35a1c9e084f2c27:len26",
+   "327": "sha256:ba5bf58762b1a35e:len18",
+   "328": "sha256:9472ef9978da1800:len14",
+   "329": "sha256:b219a892241cd2bd:len21",
+   "330": "sha256:7b2d8d51a7110f60:len53",
+   "331": "sha256:fc30cbb0a9c672fe:len54",
+   "332": "sha256:60527bf59a582baa:len50",
+   "333": "sha256:d53fb5f180aba4e9:len59",
+   "334": "sha256:7e1c3b929c1d6143:len49",
+   "335": "sha256:d3d1eab4a8393142:len25",
+   "336": "sha256:c0ed664c5edc0d67:len23",
+   "337": "sha256:31a48d7fdfa1cced:len41",
+   "338": "sha256:4f9d2352fd65fced:len31",
+   "339": "sha256:ff23ae950545dbe2:len36",
+   "340": "sha256:d822b19eff768d43:len33",
+   "341": "sha256:183f106e061b81c8:len27",
+   "342": "sha256:b3da2161803bf695:len40",
+   "343": "sha256:1c08387b31cf3d08:len30",
+   "344": "sha256:9b04877417266efc:len27",
+   "345": "sha256:c6e32b08a2f1681d:len43",
+   "346": "sha256:1c3efbabb581fe50:len23",
+   "347": "sha256:3191ad4b65356f19:len33",
+   "348": "sha256:d002845e15f22a15:len24",
+   "3501": "sha256:3b8734594469b699:len23",
+   "3502": "sha256:c6b47772c75e5bd7:len22",
+   "3503": "sha256:d3f59df029a9751c:len20",
+   "3504": "sha256:d301d3a993462ad7:len33",
+   "3505": "sha256:2e511a5b33a97044:len67",
+   "4": "sha256:7752cbcbfa059df4:len77",
+   "40": "sha256:504f2e1b461874bd:len21",
+   "400": "sha256:cad4550399a0ba70:len14",
+   "401": "sha256:4b36b6b5cc7581c8:len22",
+   "402": "sha256:a92dee13ed1e3cd8:len25",
+   "403": "sha256:cdd12f89a0eaf68b:len21",
+   "404": "sha256:de3fb087090e3a9a:len24",
+   "405": "sha256:0574d7eb06c61527:len16",
+   "406": "sha256:1bb675811aab64b4:len21",
+   "407": "sha256:5157d5a7306308e5:len24",
+   "408": "sha256:0574d7eb06c61527:len16",
+   "409": "sha256:0574d7eb06c61527:len16",
+   "41": "sha256:69bfb0ef469141c6:len26",
+   "410": "sha256:875eaa3b7294d13a:len31",
+   "411": "sha256:7ce6f3c365eb5ac7:len32",
+   "412": "sha256:bf3dc49df908d718:len28",
+   "413": "sha256:922a8ac4d16e3074:len34",
+   "414": "sha256:22623a45c9ea9386:len37",
+   "415": "sha256:73eb5ccd3c00eb90:len31",
+   "416": "sha256:56285aff7c2da99b:len38",
+   "417": "sha256:0574d7eb06c61527:len16",
+   "418": "sha256:0574d7eb06c61527:len16",
+   "419": "sha256:0574d7eb06c61527:len16",
+   "420": "sha256:acac43c5ef800f26:len29",
+   "421": "sha256:7e3ce38b3d095c79:len30",
+   "422": "sha256:328129e877b15deb:len25",
+   "423": "sha256:a3cdf73c8a3ce759:len32",
+   "424": "sha256:d6cb94bb8ca6de33:len35",
+   "425": "sha256:3efbf24190a620b9:len29",
+   "426": "sha256:f04a59663ed5b8f5:len82",
+   "427": "sha256:e573a714c12b83bf:len36",
+   "428": "sha256:0574d7eb06c61527:len16",
+   "429": "sha256:0574d7eb06c61527:len16",
+   "430": "sha256:45c740593d2754d4:len28",
+   "431": "sha256:2059708debab3261:len29",
+   "432": "sha256:9d82ff9bb812a8a5:len24",
+   "433": "sha256:1f938495c4962961:len31",
+   "434": "sha256:32d2b603ab5de6cb:len34",
+   "435": "sha256:1f69655d6d33faa4:len28",
+   "436": "sha256:106758589b57c97f:len35",
+   "437": "sha256:0574d7eb06c61527:len16",
+   "438": "sha256:0574d7eb06c61527:len16",
+   "439": "sha256:0574d7eb06c61527:len16",
+   "440": "sha256:84c2a378f4f4a756:len32",
+   "441": "sha256:183ac2839d14815d:len33",
+   "442": "sha256:3e263110b367828d:len28",
+   "443": "sha256:bb7513ede176f171:len35",
+   "444": "sha256:642c6947227cc7a4:len38",
+   "445": "sha256:8cfb7baf06732a14:len32",
+   "446": "sha256:a796ebaf3042742c:len39",
+   "47": "sha256:26caebf1048b78ca:len69",
+   "48": "sha256:0f3251d96dc5398d:len65",
+   "49": "sha256:aa4d794ec5f016a4:len124",
+   "5": "sha256:a8323f3f3d6af021:len73",
+   "500": "sha256:5260b849daf795be:len8",
+   "5001": "sha256:dc4c4a05d556a016:len52",
+   "5002": "sha256:6f3f6292255f1535:len21",
+   "5003": "sha256:88da40c777410bf0:len19",
+   "5004": "sha256:12ba4354df73bdbe:len27",
+   "5005": "sha256:371b2f1933e4f1a1:len23",
+   "5006": "sha256:48366dee6a77edad:len23",
+   "5007": "sha256:38869c6a57162963:len33",
+   "5008": "sha256:067a37b124a1e073:len33",
+   "5009": "sha256:a0ac6c09c808ba55:len25",
+   "501": "sha256:6c238b9bd83d008a:len26",
+   "5010": "sha256:05a08a810d7f48c0:len53",
+   "5011": "sha256:78119120cbd805e2:len26",
+   "5012": "sha256:e78c36e143af87a0:len27",
+   "5013": "sha256:d8e8f07e61732492:len17",
+   "5014": "sha256:ca3292be3f973084:len27",
+   "502": "sha256:098a3cb2b21d351d:len47",
+   "503": "sha256:6e1a641baeb10a6b:len30",
+   "504": "sha256:fa74c0bfcd8835e7:len24",
+   "505": "sha256:31f4ccc1c26f8926:len24",
+   "506": "sha256:9b28d107bc4073f7:len22",
+   "507": "sha256:af335deb04692d6c:len20",
+   "508": "sha256:83f2a24fa8051442:len29",
+   "509": "sha256:dc0b97341deec467:len31",
+   "510": "sha256:573ed63e0ad44132:len39",
+   "511": "sha256:5205a09ce10cf4ec:len18",
+   "512": "sha256:656099d7b27b72ac:len33",
+   "513": "sha256:a6ccb7c80041366f:len17",
+   "514": "sha256:ccb972d49c4f1cac:len35",
+   "515": "sha256:29d6b6866cd1c1a7:len37",
+   "516": "sha256:fc95d67795330775:len18",
+   "517": "sha256:fd85d2748d017fc6:len14",
+   "518": "sha256:5e5fa2fa594b6766:len49",
+   "519": "sha256:beb806fc902e1d60:len25",
+   "52": "sha256:01512c621f12e68d:len55",
+   "520": "sha256:1b025bfcdd3b37a5:len24",
+   "521": "sha256:beb806fc902e1d60:len25",
+   "522": "sha256:6613a765f2e05bcf:len10",
+   "523": "sha256:e58282fd73fb8580:len13",
+   "524": "sha256:4ea25fa36cc2e487:len35",
+   "525": "sha256:b7dcc45f263c789d:len35",
+   "526": "sha256:16d255211cb80dcc:len19",
+   "527": "sha256:4d1e647ffe0ec3b8:len38",
+   "528": "sha256:e52ec3a15d560ece:len25",
+   "54": "sha256:2f8a084a23d05cf1:len37",
+   "55": "sha256:f47f48deccfb42e5:len21",
+   "56": "sha256:2ca4b2449d2d69a5:len21",
+   "57": "sha256:f5efaa6266f956df:len73",
+   "58": "sha256:a2eb2499c8f33bf1:len57",
+   "580": "sha256:5260b849daf795be:len8",
+   "581": "sha256:f6bd02b0be7e969f:len11",
+   "59": "sha256:0c25d288171cfb33:len48",
+   "6": "sha256:422b38853affc602:len62",
+   "60": "sha256:952e6475ae99ada7:len17",
+   "600": "sha256:5260b849daf795be:len8",
+   "6001": "sha256:14f3840e3eb46d4d:len22",
+   "6002": "sha256:c71a43ca7e6022c9:len31",
+   "6003": "sha256:2ef6c72c46ad3517:len33",
+   "6004": "sha256:ae2d5bd814b8ab90:len24",
+   "601": "sha256:f6bd02b0be7e969f:len11",
+   "602": "sha256:faad8f23d1e03c90:len18",
+   "603": "sha256:ede30823a6b163c9:len11",
+   "604": "sha256:871ba01b26725fe4:len16",
+   "605": "sha256:aadef419801d4840:len25",
+   "606": "sha256:1566b3c5ad08a1bc:len17",
+   "607": "sha256:63fb22b4175b42a6:len16",
+   "608": "sha256:6651114b9757da72:len17",
+   "609": "sha256:32f2f4897406df62:len18",
+   "61": "sha256:c3cf47acbc1e5e5f:len104",
+   "610": "sha256:d3afe7c5bb9eeb6f:len17",
+   "611": "sha256:22ab430fffe95a66:len17",
+   "612": "sha256:f1cb92163faa627a:len15",
+   "613": "sha256:71ec4c9682f576dc:len18",
+   "62": "sha256:5de9d588b84dab2c:len30",
+   "63": "sha256:f7e276fd511809bc:len33",
+   "65": "sha256:3b79e0bc181c0337:len40",
+   "66": "sha256:b30746586ed5ddc0:len33",
+   "678": "sha256:0c205b932c31bfd2:len32",
+   "679": "sha256:550942acee7bf552:len24",
+   "68": "sha256:76096c8b8317232b:len32",
+   "680": "sha256:4ca8dc683f47770b:len29",
+   "687": "sha256:ecbf270b522dda3d:len14",
+   "688": "sha256:347337a84de8b450:len19",
+   "689": "sha256:7bfdc9e32830814b:len20",
+   "69": "sha256:a723a58fcb7aa806:len35",
+   "690": "sha256:0aa4deb710c0660a:len13",
+   "695": "sha256:a11ffc74ae700748:len9",
+   "696": "sha256:2b6d542695004419:len19",
+   "697": "sha256:b5a18f77d0499bf3:len17",
+   "698": "sha256:e807cee35fc3813e:len17",
+   "699": "sha256:f8e5a5530ee509aa:len9",
+   "70": "sha256:48afdd1837a25133:len34",
+   "700": "sha256:5260b849daf795be:len8",
+   "7001": "sha256:383f699f031f1772:len26",
+   "7002": "sha256:a0ac6c09c808ba55:len25",
+   "7003": "sha256:7bca7cb7438c5753:len38",
+   "7004": "sha256:dc022c2d637fad50:len39",
+   "7005": "sha256:2d054ebd7199070c:len27",
+   "7006": "sha256:2a33d984de881573:len13",
+   "7007": "sha256:57a0c7ac60002b8c:len24",
+   "7008": "sha256:93b432971fc71de0:len27",
+   "7018": "sha256:a45ccc667896ca02:len29",
+   "711": "sha256:b0b2c06fed05e7c8:len38",
+   "712": "sha256:9c17ba5a248bc955:len29",
+   "713": "sha256:e5e53b2936741c83:len30",
+   "714": "sha256:7373023d6baf2ce1:len43",
+   "715": "sha256:0e957e29e0ed220f:len46",
+   "716": "sha256:072919668497f629:len25",
+   "717": "sha256:db205263f4d9e7e3:len14",
+   "718": "sha256:32c4d4a1e4269932:len25",
+   "719": "sha256:1341513a9229101e:len28",
+   "72": "sha256:0812732b86e65677:len22",
+   "720": "sha256:6766b83edbe05334:len22",
+   "721": "sha256:a7f8eeb9d84eb3c9:len22",
+   "722": "sha256:805f4906a568a287:len55",
+   "723": "sha256:064ae20427867da5:len30",
+   "724": "sha256:21595215ea3b38a3:len32",
+   "725": "sha256:b89511ce55c10d5f:len36",
+   "726": "sha256:a12f7445414316a9:len36",
+   "727": "sha256:0403a8a733e569f1:len21",
+   "728": "sha256:41580cbf6866329f:len28",
+   "729": "sha256:3c8846162db9aa3d:len42",
+   "73": "sha256:fcedef8e668fa637:len86",
+   "730": "sha256:04bec42bd57c8c2f:len22",
+   "731": "sha256:95f58af0b7ab5ed3:len40",
+   "732": "sha256:1bffb68f0671005d:len18",
+   "733": "sha256:c5fc779536ff9d3d:len34",
+   "734": "sha256:407d54e4bb457431:len26",
+   "735": "sha256:0d23dd46391eade6:len34",
+   "736": "sha256:9676cc825c59fb5e:len64",
+   "737": "sha256:9d28474b65020d22:len31",
+   "738": "sha256:9a075230f4b314cc:len34",
+   "739": "sha256:49a12f49715f3542:len54",
+   "74": "sha256:2611e82294bdfadd:len37",
+   "740": "sha256:5416f3c08299cefd:len39",
+   "741": "sha256:933caf3814d6a5b0:len28",
+   "75": "sha256:71438f4dde207f62:len16",
+   "751": "sha256:2e73c7bb9d2d77da:len79",
+   "752": "sha256:86193b70bb10f1eb:len19",
+   "753": "sha256:a553d9bf9446554d:len70",
+   "754": "sha256:e366f6ac590a9446:len72",
+   "755": "sha256:dd009b52e016c817:len21",
+   "756": "sha256:bbb85ba3d0468f76:len21",
+   "757": "sha256:8921033712941eb3:len19",
+   "758": "sha256:d70a27dbad236c32:len15",
+   "759": "sha256:7f230c4b609f7ae9:len18",
+   "76": "sha256:0c4f6d7cc7edfca3:len21",
+   "760": "sha256:3e0392bc44edd855:len19",
+   "761": "sha256:5cda49ed0c0a6a5c:len28",
+   "762": "sha256:99e51020abe1e2c4:len23",
+   "763": "sha256:c80f056068b4c7a0:len24",
+   "764": "sha256:f3dd268b3a94a1b8:len26",
+   "765": "sha256:dede4f02e4f05791:len20",
+   "766": "sha256:bc53553a49ec2c6c:len19",
+   "767": "sha256:392981af002e54f8:len22",
+   "768": "sha256:5980844d0a2dab4b:len27",
+   "769": "sha256:0f80fc11047fe18e:len32",
+   "77": "sha256:58bcbfcca4dc17ce:len88",
+   "770": "sha256:e13ee78494072cfd:len29",
+   "771": "sha256:a55fdc59d41d5ed1:len40",
+   "772": "sha256:cae53ec18d11a080:len45",
+   "78": "sha256:48c1bd439d4f0110:len30",
+   "780": "sha256:3ad717270f20f29f:len35",
+   "79": "sha256:4a89ab3fc9516f8d:len66",
+   "790": "sha256:8c1795b1639e6098:len40",
+   "791": "sha256:8938ab889df1d712:len83",
+   "792": "sha256:4a14770e43406bc8:len17",
+   "793": "sha256:6dbd1466fdd9caaa:len21",
+   "794": "sha256:4d614cb413f6b9d5:len20",
+   "795": "sha256:2b01f24a90859426:len24",
+   "796": "sha256:3e2c88093bd2d1dd:len24",
+   "797": "sha256:aa16b0c835dff21c:len11",
+   "798": "sha256:b3afc410ebf54e25:len40",
+   "80": "sha256:21c32a467f1f845f:len53",
+   "800": "sha256:476db6f45341da51:len39",
+   "8000": "sha256:f5c9508fd9a5c326:len15",
+   "8001": "sha256:2f911a78a9ada6f4:len22",
+   "8002": "",
+   "8003": "",
+   "8004": "sha256:c5c7c6aac546be6b:len16",
+   "801": "sha256:cd814522f81f6a95:len41",
+   "802": "sha256:fb31a9aa42dec787:len25",
+   "803": "sha256:ebc6924dd052b001:len18",
+   "804": "sha256:2d389c704629b421:len40",
+   "805": "sha256:1cbe747fefc20231:len22",
+   "806": "sha256:85182c7fcbdd7b2e:len39",
+   "807": "sha256:e44c9c4f7decce72:len36",
+   "808": "sha256:33aef9e8a7b8e3a8:len21",
+   "809": "sha256:82d64b7dc986f82c:len34",
+   "81": "sha256:9666de81ed1c9883:len50",
+   "810": "sha256:e544fa741929f100:len34",
+   "811": "sha256:2ace525e7678e914:len37",
+   "812": "sha256:5f4197132a56d1fa:len36",
+   "813": "sha256:a5bb3c4ccbfe193b:len16",
+   "814": "sha256:7152d178098a0175:len19",
+   "815": "sha256:0edd8b6efa1abb34:len17",
+   "816": "sha256:5529ed0d1d07ed98:len18",
+   "817": "sha256:7f2ddbe54592cc29:len13",
+   "818": "sha256:fe1ec33ffadd4c7c:len16",
+   "819": "sha256:8b64669562b7aa2c:len15",
+   "82": "sha256:c68423607ad2799f:len58",
+   "820": "sha256:708a24ec47cb415c:len18",
+   "821": "sha256:138287e29a68fafd:len33",
+   "822": "sha256:a4c2a02527695a05:len26",
+   "823": "sha256:257cefe1c16edd09:len24",
+   "824": "sha256:92abbad95263ba11:len52",
+   "825": "sha256:7c1582ec6772d199:len51",
+   "826": "sha256:c627c09c14e58e44:len4",
+   "827": "sha256:c1d1ba79e0cfe0c4:len5",
+   "828": "sha256:c1d1ba79e0cfe0c4:len5",
+   "829": "sha256:c1d1ba79e0cfe0c4:len5",
+   "83": "sha256:d73b2e22a5bb4fa8:len42",
+   "830": "sha256:d2c54ede166a2800:len28",
+   "831": "sha256:5afd0a69eee925ad:len35",
+   "832": "sha256:5d525289f29f391c:len30",
+   "833": "sha256:e31b5b93caed7a87:len30",
+   "834": "sha256:625fa3b61c80966a:len27",
+   "835": "sha256:281e49bb7fd3433e:len31",
+   "836": "sha256:3c553ed0ea3960fc:len30",
+   "837": "sha256:551a0dd61d94bcbc:len36",
+   "838": "sha256:71f3842037dce9c9:len57",
+   "839": "sha256:27921f292b26f891:len43",
+   "84": "sha256:e89818ca553d5589:len34",
+   "840": "sha256:139c00a34a9e893b:len88",
+   "841": "sha256:6aec5cfe4b8e722f:len50",
+   "842": "sha256:c627c09c14e58e44:len4",
+   "843": "sha256:7b95f2592f42df2d:len25",
+   "844": "sha256:69a3a948b8fb86fd:len28",
+   "845": "sha256:459564e3f29f19e9:len56",
+   "846": "sha256:6c780a460ace76fe:len24",
+   "847": "sha256:ceb17e973b83a4df:len23",
+   "848": "sha256:d23acc01db296a42:len19",
+   "849": "sha256:096d21ea999a61bf:len21",
+   "85": "sha256:f7385ec5abf7379f:len31",
+   "850": "sha256:1c89b9e20993a162:len30",
+   "851": "sha256:5233302aa8d09599:len33",
+   "852": "sha256:977d1d7afb106d5d:len35",
+   "853": "sha256:45a1ba14d8bd403f:len34",
+   "854": "sha256:482896107da760e0:len35",
+   "855": "sha256:7c24f2ec36e49ba3:len35",
+   "856": "sha256:4a2b16754a79c5dc:len60",
+   "857": "sha256:2233c8f5bd44e7ff:len11",
+   "858": "sha256:257e63f881e11a69:len17",
+   "859": "sha256:eb7380860573ce74:len33",
+   "86": "sha256:911638380a8f4e97:len48",
+   "860": "sha256:0acb55815b559b35:len48",
+   "861": "sha256:ddc2e6a0064ed78d:len17",
+   "862": "sha256:4f043569c72ab2bd:len16",
+   "863": "sha256:8aa14a0585e49857:len15",
+   "864": "sha256:3c3b29bae8ca8496:len21",
+   "865": "sha256:68f637f6fe00f2a8:len33",
+   "866": "sha256:a6d74160601ddf2d:len20",
+   "867": "sha256:64bf80b444ad707f:len26",
+   "868": "sha256:c8bf18bb1823327a:len21",
+   "869": "sha256:e043fdfaff33aca6:len15",
+   "87": "sha256:e6815f03bec97a92:len53",
+   "870": "sha256:bcc605d16e1006b4:len39",
+   "871": "sha256:e16f3dfdb3d0d063:len28",
+   "872": "sha256:673ae0faaea28793:len25",
+   "873": "sha256:01a6a61e88830d0a:len25",
+   "874": "sha256:5f48542f9ea80e85:len44",
+   "875": "sha256:fa4bfcb7e7eb8413:len22",
+   "876": "sha256:35854b7291e9b439:len23",
+   "877": "sha256:4cb3a538072cd6c1:len21",
+   "878": "sha256:41ec43c69c6f5cd0:len18",
+   "879": "sha256:a904ce0d42c71b6a:len23",
+   "88": "sha256:a4b31e17abd595c7:len112",
+   "880": "sha256:df260973fc000de1:len29",
+   "881": "sha256:fa17693d9f27e05f:len51",
+   "882": "sha256:84a45d0a9ac061bd:len51",
+   "883": "sha256:be9c3a709e97b3ec:len34",
+   "884": "sha256:3e0dc1d72cbbe468:len39",
+   "885": "sha256:317f736bd48403c1:len37",
+   "886": "sha256:9b3c01a18eb355be:len36",
+   "887": "sha256:96be5d5928abe7b4:len56",
+   "888": "sha256:ee97f6049c9919f2:len41",
+   "889": "sha256:81959696144a99bf:len87",
+   "89": "sha256:a587f61e601c93e4:len54",
+   "890": "sha256:87c35079eb96b580:len33",
+   "891": "sha256:66c19ed2808090f1:len33",
+   "892": "sha256:b6eebab79f2231e7:len39",
+   "893": "sha256:ebff8a71fbaaef06:len26",
+   "894": "sha256:8ddab6f7107f95bd:len34",
+   "895": "sha256:918af768912eaab5:len22",
+   "896": "sha256:f07240d45a0dae2e:len20",
+   "897": "sha256:5bfd65625a2864ea:len40",
+   "898": "sha256:b0820815d3b9b392:len30",
+   "899": "sha256:965f354f0c68493a:len24",
+   "90": "sha256:f51e17f2a9bf9d3d:len21",
+   "900": "sha256:37670c52d6e4580b:len27",
+   "901": "sha256:82b64dfc58c98d89:len22",
+   "902": "sha256:3a14178ddfc9fe00:len22",
+   "903": "sha256:0c466a00316a3a64:len26",
+   "904": "sha256:36d6c9b8b8b3242c:len30",
+   "905": "sha256:d503fcda98666de0:len19",
+   "906": "sha256:4b605f9230d80bb4:len29",
+   "907": "sha256:ff4a0622780ce228:len22",
+   "908": "sha256:b53c6856aacf3278:len22",
+   "909": "sha256:16c6682967cf7cd5:len37",
+   "91": "sha256:b33d7cbb9a6e7dd7:len20",
+   "910": "sha256:6a19d76203c61a21:len19",
+   "911": "sha256:5dfa82dca2aaf340:len21",
+   "912": "sha256:fe232269f167bde5:len16",
+   "913": "sha256:4d444e4f48406580:len29",
+   "914": "sha256:cdf244bb014cab65:len39",
+   "915": "sha256:f90f80cf840dba0a:len34",
+   "916": "sha256:0b5c318bb6c762ec:len38",
+   "917": "sha256:ebf46d1df1081366:len70",
+   "918": "sha256:1a289fc0b45d14fc:len45",
+   "919": "sha256:0c5bc3667bd72b88:len68",
+   "92": "sha256:66133fbcf82daeb4:len26",
+   "920": "sha256:32f4311a6cc0a10a:len25",
+   "921": "sha256:e7edc2d3be813c97:len29",
+   "922": "sha256:7fffaedc7b7fa1eb:len29",
+   "923": "sha256:2090203a48b315d3:len37",
+   "924": "sha256:516506d2ce799ca5:len27",
+   "925": "sha256:56d2a016edba78a8:len32",
+   "926": "sha256:57a3ed7441df3425:len58",
+   "927": "sha256:d58b262378842c23:len47",
+   "928": "sha256:ad35dab3f40ef75e:len45",
+   "929": "sha256:52456200b262e0d9:len41",
+   "93": "sha256:13b5a092d311f667:len26",
+   "930": "sha256:b3f2c6ef3a84e218:len43",
+   "931": "sha256:46e85b9de68a264b:len31",
+   "932": "sha256:c51343517a6f884d:len30",
+   "933": "sha256:f71f121ae3618ea0:len45",
+   "934": "sha256:69741c05e40b1519:len34",
+   "935": "sha256:e6a04539c7c4e3eb:len21",
+   "936": "sha256:78644dfd4c0cc010:len55",
+   "937": "sha256:cdc82c3133f35d6f:len24",
+   "938": "sha256:483b74d59d06bb43:len58",
+   "939": "sha256:50c3819ddffda1fa:len28",
+   "94": "sha256:c8c367ff90f51a40:len32",
+   "940": "sha256:a978b3a015f0a18c:len22",
+   "941": "sha256:91616973aaccd61d:len32",
+   "942": "sha256:e9d4cd85eac52852:len44",
+   "943": "sha256:f073cc1e19878e53:len22",
+   "944": "sha256:de24de0201c21e31:len28",
+   "945": "sha256:f9369cfc5476211b:len36",
+   "946": "sha256:ab1ac5e242cc1d79:len45",
+   "947": "sha256:0bfe8d9efcaf9624:len22",
+   "948": "sha256:3cb1044371a3ddc9:len32",
+   "949": "sha256:5e07cb57053cf0ff:len42",
+   "95": "sha256:32743606796f6ab9:len23",
+   "950": "sha256:a78bf40243525e97:len35",
+   "951": "sha256:a86224acb22a946b:len39",
+   "952": "sha256:b78566e00244e959:len42",
+   "953": "sha256:6b87071bd3375764:len33",
+   "956": "sha256:5edf00b878e8650b:len24",
+   "957": "sha256:f9a7cc326d2f3b21:len27",
+   "958": "sha256:df18835a43b8234d:len26",
+   "959": "sha256:c54675c5d3f27e46:len18",
+   "96": "sha256:7906d8294bbd67b3:len40",
+   "960": "sha256:88399e0ea2ee39d7:len33",
+   "961": "sha256:83854689111a0227:len21",
+   "962": "sha256:6cbf659aecc783d8:len19",
+   "97": "sha256:f8ea5441da15733f:len20",
+   "971": "sha256:0c07dbbd0c33795a:len69",
+   "972": "sha256:0f465fe09fb503a6:len85",
+   "973": "sha256:3ecd480143bb7873:len48",
+   "974": "sha256:934f12cb519f0ab4:len62",
+   "975": "sha256:c788d81b5d07d55f:len22",
+   "976": "sha256:37132e68673961ee:len34",
+   "977": "sha256:3f971ddde387b4e0:len55",
+   "978": "sha256:072083a39b321c2d:len42",
+   "979": "sha256:7842a91e3021e191:len85",
+   "98": "sha256:a0f9077e9e384d5c:len36",
+   "980": "sha256:bd61ed6450b2684c:len37",
+   "981": "sha256:8059381d5a95ea3a:len44",
+   "982": "sha256:474aea680899e245:len42",
+   "983": "sha256:a0258e1156ab7d18:len101",
+   "984": "sha256:3d5a0f05fc55d751:len41",
+   "985": "sha256:c15958b0aaed191e:len35",
+   "986": "sha256:4d3191868288250d:len28",
+   "987": "sha256:cc7b933c994f896a:len35",
+   "988": "sha256:cef72ce8b7236885:len20",
+   "989": "sha256:88315f0e58b03eac:len32",
+   "99": "sha256:a940e96e168431ce:len47",
+   "990": "sha256:9727302aaecf1ef9:len51",
+   "991": "sha256:e0405ad8631b3cbf:len52",
+   "992": "sha256:bbf9206023970b69:len77",
+   "993": "sha256:e72783cfdd983e70:len45",
+   "994": "sha256:7a165e6c64b79743:len27",
+   "995": "sha256:7e490c409835abd7:len112",
+   "996": "sha256:19460d2d8e07cfbf:len48",
+   "997": "sha256:263348d8f7d0da84:len88",
+   "998": "sha256:c7767586cadeda69:len170"
+  },
+  "skipped_crashing_statuses": [
+   39
+  ],
+  "status_to_error_non_identity": {
+   "0": 11,
+   "1": 11,
+   "10": 16,
+   "100": 0,
+   "11": 20,
+   "12": 19,
+   "13": 23,
+   "14": 11,
+   "15": 18,
+   "16": 22,
+   "17": 14,
+   "18": 5,
+   "22": 48,
+   "23": 49,
+   "3": 11,
+   "30": 47,
+   "31": 52,
+   "32": 28,
+   "33": 29,
+   "34": 55,
+   "35": 55,
+   "36": 56,
+   "37": 54,
+   "38": 57,
+   "4": 2,
+   "42": 90,
+   "43": 59,
+   "44": 60,
+   "45": 61,
+   "46": 62,
+   "47": 63,
+   "48": 78,
+   "49": 79,
+   "5": 13,
+   "50": 80,
+   "51": 81,
+   "52": 82,
+   "53": 83,
+   "54": 86,
+   "57": 91,
+   "60": 92,
+   "61": 93,
+   "62": 94,
+   "63": 95,
+   "64": 87,
+   "67": 99,
+   "7": 4,
+   "71": 1103,
+   "8": 15,
+   "9": 16,
+   "955": 0
+  },
+  "statuses_tried": [
+   [
+    0,
+    1100
+   ],
+   [
+    1100,
+    1200
+   ],
+   [
+    1500,
+    1600
+   ],
+   [
+    2000,
+    2100
+   ],
+   [
+    3000,
+    3100
+   ],
+   [
+    3500,
+    3600
+   ],
+   [
+    4000,
+    4100
+   ],
+   [
+    5000,
+    5100
+   ],
+   [
+    6000,
+    6100
+   ],
+   [
+    7000,
+    7100
+   ],
+   [
+    8000,
+    8100
+   ],
+   [
+    9000,
+    9100
+   ],
+   [
+    10000,
+    10100
+   ],
+   [
+    11000,
+    11100
+   ],
+   [
+    12000,
+    12100
+   ],
+   [
+    13000,
+    13100
+   ],
+   [
+    14000,
+    14100
+   ],
+   [
+    15000,
+    15100
+   ],
+   [
+    17000,
+    17100
+   ],
+   [
+    20000,
+    20100
+   ],
+   [
+    21000,
+    21100
+   ],
+   [
+    23000,
+    23100
+   ],
+   [
+    25000,
+    25100
+   ]
+  ],
+  "unknown_error_code_ranges": [
+   [
+    161,
+    163
+   ],
+   [
+    190,
+    199
+   ],
+   [
+    243,
+    249
+   ],
+   [
+    253,
+    299
+   ],
+   [
+    349,
+    399
+   ],
+   [
+    447,
+    499
+   ],
+   [
+    529,
+    579
+   ],
+   [
+    582,
+    599
+   ],
+   [
+    614,
+    677
+   ],
+   [
+    681,
+    686
+   ],
+   [
+    691,
+    694
+   ],
+   [
+    701,
+    710
+   ],
+   [
+    742,
+    750
+   ],
+   [
+    773,
+    779
+   ],
+   [
+    781,
+    789
+   ],
+   [
+    799,
+    799
+   ],
+   [
+    954,
+    954
+   ],
+   [
+    963,
+    970
+   ],
+   [
+    999,
+    999
+   ],
+   [
+    1008,
+    1050
+   ],
+   [
+    1135,
+    1199
+   ],
+   [
+    1505,
+    1599
+   ],
+   [
+    2000,
+    2099
+   ],
+   [
+    3000,
+    3000
+   ],
+   [
+    3016,
+    3099
+   ],
+   [
+    3500,
+    3500
+   ],
+   [
+    3506,
+    3599
+   ],
+   [
+    4000,
+    4099
+   ],
+   [
+    5000,
+    5000
+   ],
+   [
+    5015,
+    5099
+   ],
+   [
+    6000,
+    6000
+   ],
+   [
+    6005,
+    6099
+   ],
+   [
+    7000,
+    7000
+   ],
+   [
+    7009,
+    7017
+   ],
+   [
+    7019,
+    7099
+   ],
+   [
+    8005,
+    8099
+   ],
+   [
+    9000,
+    9099
+   ],
+   [
+    10000,
+    10099
+   ],
+   [
+    11000,
+    11099
+   ],
+   [
+    12000,
+    12099
+   ],
+   [
+    13000,
+    13099
+   ],
+   [
+    14000,
+    14099
+   ],
+   [
+    15000,
+    15099
+   ],
+   [
+    17000,
+    17099
+   ],
+   [
+    20000,
+    20099
+   ],
+   [
+    21000,
+    21099
+   ],
+   [
+    23000,
+    23099
+   ],
+   [
+    25000,
+    25099
+   ]
+  ],
+  "unknown_error_text": "Unknown Error"
+ },
+ "message_after_invalid_logout": [
+  17,
+  "sha256:76ec52dceedd9748:len66"
+ ],
+ "message_after_success": [
+  0,
+  "No error"
+ ],
+ "message_text_policy": "vendor texts are not stored: sha256 prefix and length only (Unknown Error / No error kept)",
+ "setters": {
+  "EnableRelogon(0,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "EnableRelogon(0,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "EnableRelogon(1,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetCapturePictureMode(0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetCapturePictureMode(1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetCapturePictureMode(2)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetCapturePictureMode(99)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetConnectTime(0,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(1,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(299,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(300,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(3000,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(3000,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(3000,255)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(4294967295,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(5000,3)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(75000,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetConnectTime(75001,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetExceptionCallBack_V30(NULL)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogPrint(0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogPrint(1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(0,dir,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(1,dir,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(2,dir,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(3,NULL,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(3,dir,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(4,dir,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(5,dir,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetLogToFile(99,dir,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetNetworkEnvironment(0)": {
+   "error": 17,
+   "exported": true,
+   "result": 1
+  },
+  "SetNetworkEnvironment(1)": {
+   "error": 17,
+   "exported": true,
+   "result": 1
+  },
+  "SetNetworkEnvironment(2)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetNetworkEnvironment(99)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetReconnect(0,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetReconnect(1,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetReconnect(10000,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetReconnect(30000,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetReconnect(30000,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetReconnect(4294967295,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetRecvTimeOut(0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetRecvTimeOut(1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetRecvTimeOut(2999)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetRecvTimeOut(3000)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetRecvTimeOut(4294967295)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetRecvTimeOut(5000)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetValidIP(0,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetValidIP(0,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetValidIP(15,0)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetValidIP(16,0)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetValidIP(99,1)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetValidIPv6(0,0)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetValidIPv6(0,1)": {
+   "error": 0,
+   "exported": true,
+   "result": 1
+  },
+  "SetValidIPv6(15,0)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetValidIPv6(16,0)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  },
+  "SetValidIPv6(99,1)": {
+   "error": 17,
+   "exported": true,
+   "result": 0
+  }
+ },
+ "source": "original HCNetSDK on this machine, no device (loopback fake only)",
+ "version": {
+  "GetSDKBuildVersion": 100731140,
+  "GetSDKVersion": 393217
+ }
+}

@@ -1,0 +1,228 @@
+{
+  "scope": "Original DLL1068 against synthetic owned peer; ACK fixtures are bytes emitted by the peer, not native candidate transport evidence. No real device/config data.",
+  "DLL_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+  "oracle_script_sha256": "5ad41385072d9e53233296350205e707e2294d0a5e9e3cf6fe1c35af79a16297",
+  "cases": [
+    {
+      "name": "baseline_default_invalid_channel",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000100000000"
+    },
+    {
+      "name": "same_input_channel1",
+      "channel": 1,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 1,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964e0001",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000100000000"
+    },
+    {
+      "name": "same_input_channel64",
+      "channel": 64,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 64,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964e0040",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000100000000"
+    },
+    {
+      "name": "zero_channel0",
+      "channel": 0,
+      "capacity": 152,
+      "input_hex": "9800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 0,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964e0000",
+        "tail_hex": "0000009800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000100000000"
+    },
+    {
+      "name": "all_boundary_and_reservedFF",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "98000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "00000098ffffffffffffffffffff0000ffffffffffffffffffffffffffff0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000ffffffffffffffffffffffffffffffff00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000100000000"
+    },
+    {
+      "name": "dwSize151_capacity152",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "970000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": false,
+      "SDK_error_if_false": 17,
+      "input_and_canary_unchanged": true,
+      "request": null,
+      "completion": null,
+      "received_synthetic_fixture_hex": null
+    },
+    {
+      "name": "dwSize152_capacity151",
+      "channel": -1,
+      "capacity": 151,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000100000000"
+    },
+    {
+      "name": "status0",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": false,
+      "SDK_error_if_false": 9,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000000000000"
+    },
+    {
+      "name": "status2",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": false,
+      "SDK_error_if_false": 2,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "00000010000000000000000200000000"
+    },
+    {
+      "name": "status1_returned99_payload1",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": true,
+      "SDK_error_if_false": null,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "frame",
+      "received_synthetic_fixture_hex": "000000111234567800000001000000637f"
+    },
+    {
+      "name": "truncated_ack_eof",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": false,
+      "SDK_error_if_false": 9,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "eof",
+      "received_synthetic_fixture_hex": "0000001800000000000000010000000000000000"
+    },
+    {
+      "name": "no_ack_peer_hold2s_then_eof",
+      "channel": -1,
+      "capacity": 152,
+      "input_hex": "980000009fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489aed3f81d42678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f54799ec3e80d32577ca1c6eb10355a7fa4c9ee13385d82a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698eb3d8fd22476c91b6db00254a6f94b9de",
+      "SDK_bool": false,
+      "SDK_error_if_false": 9,
+      "input_and_canary_unchanged": true,
+      "request": {
+        "command": "0x111095",
+        "family": "0x63000002",
+        "request_bytes": 184,
+        "header_channel_BE16": 65535,
+        "header_hex": "000000b86300000200a73487001110950100007f0102030400505631964effff",
+        "tail_hex": "000000989fc4e90e33587da2c7ec0000caa5805bef14395e83a8cdf2173c00001af5d0abae89643f421df8d3678cb1d6fb20456a8fb4d9fe23486d92b7dc01264b7095badf04294e7398bde2072c51769bc0e50a2f540000320de8c3c6a17c575a3510ebeec9a47f00000000a7ccf1163b6085aacff4193e6388add2f71c41668bb0d5fa1f44698e22fdd8b3b6916c47db00254a6f94b9de"
+      },
+      "completion": "eof_after_peer_hold2s",
+      "received_synthetic_fixture_hex": ""
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "status": "staged_private_aac_framing_and_finite_clip_codec_candidate",
+  "date": "2026-10-24",
+  "reference_sdk": "HCNetSDK V6.1.9.4 build20220412 Windows x64",
+  "production_changes": false,
+  "real_camera_logins": 0,
+  "speaker_or_microphone_access": false,
+  "existing_voice_gates_changed": false,
+  "full_sdk_contract_equivalence_claimed": false,
+  "codec_scope": {
+    "encoder_profile": "MPEG-4 AAC-LC",
+    "parser_profile_scope": "ADTS object type 2 header only; implicit SBR/PS extensions not parsed",
+    "payload_profile_verified_by_parser": false,
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "target_bitrate_bps": 32000,
+    "crc_supported": false,
+    "raw_blocks_per_adts_frame": 1,
+    "samples_per_frame": 1024
+  },
+  "measured_first_camera_context": "The earlier genuine compression GET reported codec 7, sample-rate code 1, bitrate code 3. Matching reference header maps bitrate code 3 to 32000 bps. That GET did not report channel count or prove ADTS/profile details of physical voice data.",
+  "synthetic_sdk_reference": {
+    "authentication": "Entirely synthetic RSA challenge/login on loopback; no real camera address or credentials loaded.",
+    "channels": [
+      1,
+      2
+    ],
+    "start_calls": 2,
+    "send_packets_compared": 34,
+    "receive_callbacks_compared": 34,
+    "callback_audio_flag": 1,
+    "send_wire": "uint32 network-order ADTS byte length followed by the complete ADTS frame",
+    "receive_wire": "uint32 network-order total length including the 8-byte header, uint32 kind one, complete ADTS frame",
+    "receive_write_fragment_bytes": 13,
+    "all_send_packets_and_receive_callback_payloads_match": true,
+    "stop_socket_result_codes": [
+      10054,
+      10054
+    ]
+  },
+  "codec_verification": {
+    "engine": "existing external FFmpeg native AAC encoder and decoder through pipe-only I/O",
+    "synthetic_pcm_samples": 5120,
+    "encoded_frames": 6,
+    "decoded_pcm_samples": 6144,
+    "measured_priming_offset_samples": 1024,
+    "signal_correlation_at_measured_offset": 0.9888505805918608,
+    "gapless_timing_claimed": false,
+    "maximum_encoder_input_pcm_samples": 32000,
+    "maximum_decode_frames": 64,
+    "maximum_encoded_clip_bytes": 65536,
+    "maximum_adts_frame_bytes": 8191,
+    "process_timeout_seconds": 10
+  },
+  "tests": {
+    "aac_test_cases": 17,
+    "passed_with_external_memory_codec_enabled": 17,
+    "skipped_in_that_run": 0,
+    "without_external_opt_in": "15 unit cases pass, 2 actual FFmpeg memory-codec cases skip."
+  },
+  "limitations": [
+    "No physical AAC speaker/receive test. The camera-reported format does not prove its ADTS profile/channel count or the physical acknowledgement contract.",
+    "Finite independent clip conversion only; no persistent low-latency streaming encoder, pacing, browser microphone/speaker or real-time synchronization.",
+    "AAC priming and padded samples are not silently trimmed. Measured 1024-sample delay is reference evidence, not a universal codec timing contract.",
+    "Receive parser validates supported ADTS headers and framing; payload decoding/validation is a separate FFmpeg operation.",
+    "Decoded PCM must contain exactly 1024 mono samples per accepted ADTS frame; short even-byte output is rejected as incomplete.",
+    "Input and accepted-result limits, fixed frame counts and timeout bound the trusted finite conversion. subprocess.run captures stdout until exit; stderr is discarded and nonzero exit still raises. This wrapper is not a strict peak-RAM or during-execution stdout-cap enforcement mechanism. FFmpeg max_alloc is per allocation, not a total-memory cap.",
+    "CRC-protected ADTS, MPEG-2, non-LC ADTS header profile, multichannel, other header rates and multiple raw blocks are rejected. Implicit HE-AAC/SBR/PS extensions inside an LC-header payload are not inspected, rejected or certified by this framing parser.",
+    "No production controller/worker/HTTP route imports or enables these modules; the earlier G.711 actuation gates and AAC refusal remain unchanged.",
+    "No dedicated AAC codec API exists in the inspected reference header/export inventory; external FFmpeg conversion is not a claimed SDK AAC C API implementation."
+  ],
+  "sources": [
+    "https://open.hikvision.com/hardware/definitions/NET_DVR_GetCurrentAudioCompress.html",
+    "https://open.hikvision.com/hardware/structures/NET_DVR_COMPRESSION_AUDIO.html",
+    "https://open.hikvision.com/hardware/v2/%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89/NET_DVR_StartVoiceCom_MR_V30.html",
+    "https://open.hikvision.com/hardware/v2/%E6%8E%A5%E5%8F%A3%E5%AE%9A%E4%B9%89/NET_DVR_VoiceComSendData.html",
+    "https://ffmpeg.org/ffmpeg-codecs.html#Audio-Encoders",
+    "https://ffmpeg.org/ffmpeg-formats.html#adts",
+    "https://ffmpeg.org/doxygen/trunk/adts__header_8c_source.html"
+  ]
+}

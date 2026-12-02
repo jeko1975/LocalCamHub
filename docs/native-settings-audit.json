@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-24",
+  "status": "private_candidate_only",
+  "production_sdk_retained": true,
+  "production_gate_changed": false,
+  "http_routes_added": false,
+  "sample_order": ["sample-01"],
+  "hardware_effects": {
+    "settings_gets_forwarded_in_preliminary_shape_collection": 20,
+    "settings_gets_forwarded_in_final_synthetic_batch": 0,
+    "configuration_writes_forwarded": 0,
+    "motor_commands": 0,
+    "streams_opened": 0
+  },
+  "serializer_comparison": {
+    "reference": "HCNetSDK V6.1.9.4 build20220412 Windows x64",
+    "groups": ["image", "osd", "motion", "encoding", "speaker", "recording"],
+    "synthetic_response_cases": 48,
+    "individual_field_mutations": 648,
+    "blocked_set_calls_including_baseline": 696,
+    "all_modified_byte_destinations_match_reference": true,
+    "whole_payload_equivalence_claimed": false,
+    "unknown_wire_bytes_preserved_by_candidate": true,
+    "reference_can_normalize_or_clear_unexposed_bytes": true,
+    "camera_acceptance_of_synthetic_values_verified": false
+  },
+  "completed_candidate_guards": [
+    "settings_read_command_allowlist",
+    "read_status_and_reply_command_validation",
+    "failed_refresh_invalidates_cached_revision",
+    "group_channel_revision_and_original_view_validation",
+    "set_attempt_invalidates_cached_revision",
+    "nonempty_or_unexpected_ack_is_uncertain_and_never_retried",
+    "ability_xml_root_and_size_validation"
+  ],
+  "reply_header_caution": "The second response word varies with payload; it is not a fixed response family. No checksum formula is assumed by this candidate.",
+  "isolated_settings_tests": 22,
+  "remaining": [
+    "physical field_by_field writes, rereads, normalization and exact restoration",
+    "full supported and unsupported error mapping against SDK",
+    "all official configuration commands outside the six mapped groups",
+    "full SDK API contract equivalence"
+  ],
+  "sensitive_material_committed": false
+}

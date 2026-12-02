@@ -1,0 +1,777 @@
+[
+  {
+    "camera": "sample-01",
+    "read_only": true,
+    "capabilities": [
+      {
+        "type": 1,
+        "root": "BasicCapability",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AccessProtocolAbility",
+          "AlarmInPortNum",
+          "AlarmOutPortNum",
+          "AnalogChannelNum",
+          "AudioInNum",
+          "AudioOutNum",
+          "AudioTalkNum",
+          "BasicCapability",
+          "CompleteRestoreSupport",
+          "DhcpEnableChange",
+          "FlashSize",
+          "HardDiskNum",
+          "HardwareCapability",
+          "HardwareVersion",
+          "HttpPortChange",
+          "IRSupport",
+          "ImportConfigurationFileReboot",
+          "Ipv6Support",
+          "LineCodingEnableChange",
+          "MaxChanLinkNum",
+          "MaxLoginNum",
+          "MaxPlayBackNum",
+          "MaxPreviewNum",
+          "MotionDetectAlarmSupport",
+          "MultipleStreamSupport",
+          "NeedReboot",
+          "NetPortChange",
+          "NetworkPortNum",
+          "NotSupportInputOutputConfigFile",
+          "NtpSupport",
+          "POESupport",
+          "PPPoEChange",
+          "PtzSupport",
+          "QuotaRatio",
+          "RS232workModeChange",
+          "RamSize",
+          "ResetSupport",
+          "RestoreConfig",
+          "RtpoverRtspSupport",
+          "RtspPortChange",
+          "RtspSupport",
+          "RtspoverHttpSupport",
+          "SADPVersion",
+          "SATANum",
+          "SDNum",
+          "SDSupport",
+          "ShowStringNumber",
+          "SoftwareCapability",
+          "StandardTypeChange",
+          "SubStreamSupport",
+          "USBNum",
+          "USBVersion",
+          "VideoInNum",
+          "VideoOutNum",
+          "WiFiSupport",
+          "eSATANum",
+          "miniSASNum"
+        ],
+        "declared_flags": {
+          "AudioInNum": "1",
+          "AudioOutNum": "1",
+          "AudioTalkNum": "1",
+          "SDSupport": "1",
+          "WiFiSupport": "1",
+          "IRSupport": "1",
+          "MotionDetectAlarmSupport": "1",
+          "RtspSupport": "1",
+          "NtpSupport": "1",
+          "PtzSupport": "1",
+          "Ipv6Support": "1",
+          "MultipleStreamSupport": "1",
+          "SubStreamSupport": "1"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 2,
+        "root": "NetworkSetting",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AnonyIdentityLength",
+          "AuthType",
+          "AuthenticationType",
+          "Certificate",
+          "Certtype",
+          "EAP_PEAP",
+          "EAP_TLS",
+          "EAP_TTLS",
+          "EapolVersion",
+          "FileType",
+          "IdentityLength",
+          "InterAuthType",
+          "Max",
+          "Min",
+          "NetworkMode",
+          "NetworkSetting",
+          "PasswordLength",
+          "PeapLabel",
+          "PeapVersion",
+          "PrivateKeyPswdLength",
+          "Range",
+          "SecurityMode",
+          "UserNameLength",
+          "WEP",
+          "WEPKeyLength",
+          "WEPKeyType",
+          "WPAEncryptType",
+          "WPAKeyLength",
+          "WPA_PSK",
+          "WPA_enterprise",
+          "WirelessSetting"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "PTZAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "PTZAbility",
+          "PTZControl",
+          "Patrol",
+          "channelNO",
+          "controlType",
+          "dwellTime",
+          "patrolNum",
+          "presetNum",
+          "speed"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "max",
+          "min",
+          "opt",
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "RecordAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "RecordAbility",
+          "RecordScheduleNum"
+        ],
+        "declared_flags": {
+          "RecordScheduleNum": "8"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "EventAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AlarmIn",
+          "AlarmOut",
+          "EventAbility",
+          "ExceptionAlarm",
+          "alarmHandleType",
+          "alarmTime",
+          "channelNO",
+          "exceptionType",
+          "pulseDuration"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "opt",
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "VcaDevAbility",
+        "status": "not_answered_or_unverified"
+      }
+    ]
+  },
+  {
+    "camera": "sample-02",
+    "read_only": true,
+    "capabilities": [
+      {
+        "type": 1,
+        "root": "BasicCapability",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AccessProtocolAbility",
+          "AlarmInPortNum",
+          "AlarmOutPortNum",
+          "AnalogChannelNum",
+          "AudioInNum",
+          "AudioOutNum",
+          "AudioTalkNum",
+          "BasicCapability",
+          "CompleteRestoreSupport",
+          "DhcpEnableChange",
+          "FlashSize",
+          "HardDiskNum",
+          "HardwareCapability",
+          "HardwareVersion",
+          "HttpPortChange",
+          "IRSupport",
+          "ImportConfigurationFileReboot",
+          "Ipv6Support",
+          "LineCodingEnableChange",
+          "MaxChanLinkNum",
+          "MaxLoginNum",
+          "MaxPlayBackNum",
+          "MaxPreviewNum",
+          "MotionDetectAlarmSupport",
+          "MultipleStreamSupport",
+          "NeedReboot",
+          "NetPortChange",
+          "NetworkPortNum",
+          "NotSupportInputOutputConfigFile",
+          "NtpSupport",
+          "POESupport",
+          "PPPoEChange",
+          "PtzSupport",
+          "QuotaRatio",
+          "RS232workModeChange",
+          "RamSize",
+          "ResetSupport",
+          "RestoreConfig",
+          "RtpoverRtspSupport",
+          "RtspPortChange",
+          "RtspSupport",
+          "RtspoverHttpSupport",
+          "SADPVersion",
+          "SATANum",
+          "SDNum",
+          "SDSupport",
+          "ShowStringNumber",
+          "SoftwareCapability",
+          "StandardTypeChange",
+          "SubStreamSupport",
+          "USBNum",
+          "USBVersion",
+          "VideoInNum",
+          "VideoOutNum",
+          "WiFiSupport",
+          "eSATANum",
+          "miniSASNum"
+        ],
+        "declared_flags": {
+          "AudioInNum": "1",
+          "AudioOutNum": "1",
+          "AudioTalkNum": "1",
+          "SDSupport": "1",
+          "WiFiSupport": "1",
+          "IRSupport": "1",
+          "MotionDetectAlarmSupport": "1",
+          "RtspSupport": "1",
+          "NtpSupport": "1",
+          "PtzSupport": "1",
+          "Ipv6Support": "1",
+          "MultipleStreamSupport": "1",
+          "SubStreamSupport": "1"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 2,
+        "root": "NetworkSetting",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AnonyIdentityLength",
+          "AuthType",
+          "AuthenticationType",
+          "Certificate",
+          "Certtype",
+          "EAP_PEAP",
+          "EAP_TLS",
+          "EAP_TTLS",
+          "EapolVersion",
+          "FileType",
+          "IdentityLength",
+          "InterAuthType",
+          "Max",
+          "Min",
+          "NetworkMode",
+          "NetworkSetting",
+          "PasswordLength",
+          "PeapLabel",
+          "PeapVersion",
+          "PrivateKeyPswdLength",
+          "Range",
+          "SecurityMode",
+          "UserNameLength",
+          "WEP",
+          "WEPKeyLength",
+          "WEPKeyType",
+          "WPAEncryptType",
+          "WPAKeyLength",
+          "WPA_PSK",
+          "WPA_enterprise",
+          "WirelessSetting"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "PTZAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "PTZAbility",
+          "PTZControl",
+          "Patrol",
+          "channelNO",
+          "controlType",
+          "dwellTime",
+          "patrolNum",
+          "presetNum",
+          "speed"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "max",
+          "min",
+          "opt",
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "RecordAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "RecordAbility",
+          "RecordScheduleNum"
+        ],
+        "declared_flags": {
+          "RecordScheduleNum": "8"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "EventAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AlarmIn",
+          "AlarmOut",
+          "EventAbility",
+          "ExceptionAlarm",
+          "alarmHandleType",
+          "alarmTime",
+          "channelNO",
+          "exceptionType",
+          "pulseDuration"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "opt",
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "VcaDevAbility",
+        "status": "not_answered_or_unverified"
+      }
+    ]
+  },
+  {
+    "camera": "sample-03",
+    "read_only": true,
+    "capabilities": [
+      {
+        "type": 1,
+        "root": "BasicCapability",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AccessProtocolAbility",
+          "AlarmInPortNum",
+          "AlarmOutPortNum",
+          "AnalogChannelNum",
+          "AudioInNum",
+          "AudioOutNum",
+          "AudioTalkNum",
+          "BasicCapability",
+          "CompleteRestoreSupport",
+          "DhcpEnableChange",
+          "FlashSize",
+          "HardDiskNum",
+          "HardwareCapability",
+          "HardwareVersion",
+          "HttpPortChange",
+          "IRSupport",
+          "ImportConfigurationFileReboot",
+          "Ipv6Support",
+          "LineCodingEnableChange",
+          "MaxChanLinkNum",
+          "MaxLoginNum",
+          "MaxPlayBackNum",
+          "MaxPreviewNum",
+          "MotionDetectAlarmSupport",
+          "MultipleStreamSupport",
+          "NeedReboot",
+          "NetPortChange",
+          "NetworkPortNum",
+          "NotSupportInputOutputConfigFile",
+          "NtpSupport",
+          "POESupport",
+          "PPPoEChange",
+          "PtzSupport",
+          "QuotaRatio",
+          "RS232workModeChange",
+          "RamSize",
+          "ResetSupport",
+          "RestoreConfig",
+          "RtpoverRtspSupport",
+          "RtspPortChange",
+          "RtspSupport",
+          "RtspoverHttpSupport",
+          "SADPVersion",
+          "SATANum",
+          "SDNum",
+          "SDSupport",
+          "ShowStringNumber",
+          "SoftwareCapability",
+          "StandardTypeChange",
+          "SubStreamSupport",
+          "USBNum",
+          "USBVersion",
+          "VideoInNum",
+          "VideoOutNum",
+          "WiFiSupport",
+          "eSATANum",
+          "miniSASNum"
+        ],
+        "declared_flags": {
+          "AudioInNum": "1",
+          "AudioOutNum": "1",
+          "AudioTalkNum": "1",
+          "SDSupport": "1",
+          "WiFiSupport": "1",
+          "IRSupport": "1",
+          "MotionDetectAlarmSupport": "1",
+          "RtspSupport": "1",
+          "NtpSupport": "1",
+          "PtzSupport": "1",
+          "Ipv6Support": "1",
+          "MultipleStreamSupport": "1",
+          "SubStreamSupport": "1"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 2,
+        "root": "NetworkSetting",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AnonyIdentityLength",
+          "AuthType",
+          "AuthenticationType",
+          "Certificate",
+          "Certtype",
+          "EAP_PEAP",
+          "EAP_TLS",
+          "EAP_TTLS",
+          "EapolVersion",
+          "FileType",
+          "IdentityLength",
+          "InterAuthType",
+          "Max",
+          "Min",
+          "NetworkMode",
+          "NetworkSetting",
+          "PasswordLength",
+          "PeapLabel",
+          "PeapVersion",
+          "PrivateKeyPswdLength",
+          "Range",
+          "SecurityMode",
+          "UserNameLength",
+          "WEP",
+          "WEPKeyLength",
+          "WEPKeyType",
+          "WPAEncryptType",
+          "WPAKeyLength",
+          "WPA_PSK",
+          "WPA_enterprise",
+          "WirelessSetting"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "PTZAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "PTZAbility",
+          "PTZControl",
+          "Patrol",
+          "channelNO",
+          "controlType",
+          "dwellTime",
+          "patrolNum",
+          "presetNum",
+          "speed"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "max",
+          "min",
+          "opt",
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "RecordAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "RecordAbility",
+          "RecordScheduleNum"
+        ],
+        "declared_flags": {
+          "RecordScheduleNum": "8"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "EventAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AlarmIn",
+          "AlarmOut",
+          "EventAbility",
+          "ExceptionAlarm",
+          "alarmHandleType",
+          "alarmTime",
+          "channelNO",
+          "exceptionType",
+          "pulseDuration"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "opt",
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "VcaDevAbility",
+        "status": "not_answered_or_unverified"
+      }
+    ]
+  },
+  {
+    "camera": "sample-04",
+    "read_only": true,
+    "capabilities": [
+      {
+        "type": 1,
+        "root": "BasicCapability",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AccessProtocolAbility",
+          "AlarmInPortNum",
+          "AlarmOutPortNum",
+          "AnalogChannelNum",
+          "AudioInNum",
+          "AudioOutNum",
+          "AudioTalkNum",
+          "BasicCapability",
+          "CompleteRestoreSupport",
+          "DhcpEnableChange",
+          "FlashSize",
+          "HardDiskNum",
+          "HardwareCapability",
+          "HardwareVersion",
+          "HttpPortChange",
+          "IRSupport",
+          "ImportConfigurationFileReboot",
+          "Ipv6Support",
+          "LineCodingEnableChange",
+          "MaxChanLinkNum",
+          "MaxLoginNum",
+          "MaxPlayBackNum",
+          "MaxPreviewNum",
+          "MultipleStreamSupport",
+          "NeedReboot",
+          "NetPortChange",
+          "NetworkPortNum",
+          "NotSupportInputOutputConfigFile",
+          "NtpSupport",
+          "POESupport",
+          "PPPoEChange",
+          "PtzSupport",
+          "QuotaRatio",
+          "RS232workModeChange",
+          "RamSize",
+          "ResetSupport",
+          "RestoreConfig",
+          "RtpoverRtspSupport",
+          "RtspPortChange",
+          "RtspSupport",
+          "RtspoverHttpSupport",
+          "SADPVersion",
+          "SATANum",
+          "SDNum",
+          "SDSupport",
+          "ShowStringNumber",
+          "SoftwareCapability",
+          "StandardTypeChange",
+          "SubStreamSupport",
+          "USBNum",
+          "USBVersion",
+          "VideoInNum",
+          "VideoOutNum",
+          "WiFiSupport",
+          "eSATANum",
+          "miniSASNum"
+        ],
+        "declared_flags": {
+          "AudioInNum": "1",
+          "AudioOutNum": "1",
+          "AudioTalkNum": "1",
+          "SDSupport": "1",
+          "WiFiSupport": "1",
+          "IRSupport": "1",
+          "RtspSupport": "1",
+          "NtpSupport": "1",
+          "PtzSupport": "1",
+          "Ipv6Support": "1",
+          "MultipleStreamSupport": "1",
+          "SubStreamSupport": "1"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 2,
+        "root": "NetworkSetting",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AnonyIdentityLength",
+          "AuthType",
+          "AuthenticationType",
+          "Certificate",
+          "Certtype",
+          "EAP_PEAP",
+          "EAP_TLS",
+          "EAP_TTLS",
+          "EapolVersion",
+          "FileType",
+          "IdentityLength",
+          "InterAuthType",
+          "Max",
+          "Min",
+          "NetworkMode",
+          "NetworkSetting",
+          "PasswordLength",
+          "PeapLabel",
+          "PeapVersion",
+          "PrivateKeyPswdLength",
+          "Range",
+          "SecurityMode",
+          "UserNameLength",
+          "WEP",
+          "WEPKeyLength",
+          "WEPKeyType",
+          "WPAEncryptType",
+          "WPAKeyLength",
+          "WPA_PSK",
+          "WPA_enterprise",
+          "WirelessSetting"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "PTZAbility",
+        "status": "not_answered_or_unverified"
+      },
+      {
+        "type": 17,
+        "root": "RecordAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "RecordAbility",
+          "RecordScheduleNum"
+        ],
+        "declared_flags": {
+          "RecordScheduleNum": "8"
+        },
+        "attribute_names": [
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "EventAbility",
+        "status": "xml_answered_not_operationally_verified",
+        "nodes": [
+          "AlarmIn",
+          "AlarmOut",
+          "EventAbility",
+          "ExceptionAlarm",
+          "alarmHandleType",
+          "alarmTime",
+          "channelNO",
+          "exceptionType",
+          "pulseDuration"
+        ],
+        "declared_flags": {},
+        "attribute_names": [
+          "opt",
+          "version"
+        ],
+        "attempts": 1
+      },
+      {
+        "type": 17,
+        "root": "VcaDevAbility",
+        "status": "not_answered_or_unverified"
+      }
+    ]
+  }
+]

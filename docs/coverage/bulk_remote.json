@@ -1,0 +1,250 @@
+[
+ {
+  "name": "NET_DVR_GET_VCA_RULE_COLOR_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result no_item_accepted",
+  "blocker": "no random item was accepted by the SDK (no data callback): the item validation is outside the scan"
+ },
+ {
+  "name": "NET_DVR_GET_CONNECT_LIST",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x111099, item of 64 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 436-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_HISTORY_VALUE",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig in GetNext mode (the SDK ignores the callback for this identifier): start request 0x111290, item of 53 bytes in a 1001 block (BE32 count 1..128, records of 84 bytes), end block 1000 (BE32 0); request, validated bytes and the 84-byte structure copied by NET_DVR_GetNextRemoteConfig byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_ALL_REMOTECONTROLLER_LIST",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig in GetNext mode (the SDK ignores the callback for this identifier): start request 0x112106, item of 68 bytes in a 1001 block (BE32 count 1..128, records of 96 bytes), end block 1000 (BE32 0); request, validated bytes and the 96-byte structure copied by NET_DVR_GetNextRemoteConfig byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_SCHEDULE_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig in GetNext mode (the SDK ignores the callback for this identifier): start request 0x112090, item of 217 bytes in a 1001 block (BE32 count 1..128, records of 408 bytes), end block 1000 (BE32 0); request, validated bytes and the 408-byte structure copied by NET_DVR_GetNextRemoteConfig byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_FAILED_FACE_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x1120b4, item of 72 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 164-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_FACE_AND_TEMPLATE",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result struct_too_large",
+  "blocker": "the SDK structure exceeds 64 KiB (not mapped)"
+ },
+ {
+  "name": "NET_DVR_GET_FORM_DATA",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result item_length_unclear",
+  "blocker": "the structure kept changing with the item length (no fixed item prefix found) Round 11 ter (2026-12-01): measured and compared natively in camera_native_fn_longconn (docs/coverage/fn_longconn.json, docs/integration/fn-longconn.md)."
+ },
+ {
+  "name": "NET_DVR_GET_FACE",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result start_pattern_rejected",
+  "blocker": "the SDK rejected the index-pattern start structures"
+ },
+ {
+  "name": "NET_DVR_GET_IPV6_LIST",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig in GetNext mode (the SDK ignores the callback for this identifier): start request 0x113025, item of 72 bytes in a 1001 block (BE32 count 1..128, records of 136 bytes), end block 1000 (BE32 0); request, validated bytes and the 136-byte structure copied by NET_DVR_GetNextRemoteConfig byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_PTZLOCKINFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x11305c, item of 4 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 136-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_ONLINEUSER_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x113552, item of 76 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 324-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_ALARM_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result sdk_crashed",
+  "blocker": "the SDK process crashed on synthetic input (recorded, skipped) Round 11 ter (2026-12-01): measured and compared natively in camera_native_fn_longconn (docs/coverage/fn_longconn.json, docs/integration/fn-longconn.md)."
+ },
+ {
+  "name": "NET_DVR_GET_HEATMAP_RESULT",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result sdk_crashed",
+  "blocker": "the SDK process crashed on synthetic input (recorded, skipped)"
+ },
+ {
+  "name": "NET_DVR_GET_WORK_STATUS",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_GetDeviceConfig with dwOutBufferSize exactly 490264 (other sizes: error 17, no request; dwCount and condition are not sent): the same request 0x111070 as GET_WORK_STATUS_V50 and the same body -> structure view; bodies up to 11704 bytes give item status 0 (longer: 43), a status-13 reply item status 23; structures byte-identical to the SDK on the loopback bench (the twin check bodies, short bodies, the longest body). Raw offset-based bytes.",
+  "blocker": "no physical check; one structure per reply"
+ },
+ {
+  "name": "NET_DVR_GET_WORK_STATUS_V50",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig, structure in the start reply (no blocks): start request 0x111070, reply body (11669 bytes read, shorter bodies as if zero-padded, up to 1048560 bytes accepted) -> the 490264-byte structure of the single data callback between statuses 1001 and 1000; request and structure byte-identical to the SDK on the loopback bench (patterns, random with flag bytes, all-0xFF, all-zero and short bodies). Raw offset-based bytes.",
+  "blocker": "no physical check; one structure per reply"
+ },
+ {
+  "name": "NET_DVR_GET_FC",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig in GetNext mode (the SDK ignores the callback for this identifier): start request 0x116223, item of 21 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 84-byte structure copied by NET_DVR_GetNextRemoteConfig byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_SEGMENT_CFG",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig in GetNext mode (the SDK ignores the callback for this identifier): start request 0x11602e, item of 8 bytes in a 1001 block (BE32 count 1..128, records of 264 bytes), end block 1000 (BE32 0); request, validated bytes and the 264-byte structure copied by NET_DVR_GetNextRemoteConfig byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_REC_PASSBACK_TASK_EXECUTABLE",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result item_length_unclear",
+  "blocker": "the structure kept changing with the item length (no fixed item prefix found) Round 11 ter (2026-12-01): measured and compared natively in camera_native_fn_longconn (docs/coverage/fn_longconn.json, docs/integration/fn-longconn.md)."
+ },
+ {
+  "name": "NET_DVR_GET_THUMBNAILS",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result length_buffer_mismatch",
+  "blocker": "item = BE32 length + that many bytes (bytes after them ignored, a shorter item refused); the structure is reproduced (constant template, LE32 length at 268, pointer at 272), but the buffer the pointer designates reads as zeros inside the data callback, not the item bytes: content not modelled"
+ },
+ {
+  "name": "NET_DVR_GET_GOP_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result status_semantics_unclear",
+  "blocker": "the status blocks 1000/1002 gave neither the status callbacks measured on the other identifiers nor, in GetNext mode, 1002 (finished) after the end block: another block form, not found"
+ },
+ {
+  "name": "NET_DVR_GET_WIFI_CLIENT_LIST_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig in GetNext mode (the SDK ignores the callback for this identifier): start request 0x11617c, item of 40 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 192-byte structure copied by NET_DVR_GetNextRemoteConfig byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_VQD_DIAGNOSE_INFO",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result status_semantics_unclear",
+  "blocker": "the status blocks 1000/1002 gave neither the status callbacks measured on the other identifiers nor, in GetNext mode, 1002 (finished) after the end block: another block form, not found"
+ },
+ {
+  "name": "NET_DVR_GET_COURSE_LIST",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x116239, item of 541 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 844-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_STATISTIC_DATA_LIST",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x116240, item of 56 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 356-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_FIGURE",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result item_length_unclear",
+  "blocker": "the structure kept changing with the item length (no fixed item prefix found) Round 11 ter (2026-12-01): measured and compared natively in camera_native_fn_longconn (docs/coverage/fn_longconn.json, docs/integration/fn-longconn.md)."
+ },
+ {
+  "name": "NET_DVR_GET_SCHEDULE_PUBLISH_PROGRESS",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x1190a2, item of 8 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 56-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_PUBLISH_UPGRADE_PROGRESS",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x1190a4, item of 8 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 56-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_INSERTPLAY_PROGRESS",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x1190a7, item of 8 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 56-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_RING_LIST",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "sdk_compared",
+  "evidence": "NET_DVR_StartRemoteConfig (callback mode): start request 0x126026, item of 141 bytes in a 1001 block (BE32 count 1), end block 1000 (BE32 0); request, validated bytes and the 444-byte structure byte-identical to the SDK on the loopback bench (patterns, random, all-0xFF items). Raw offset-based bytes. Matches the SDK, but no device of this family exists to verify it on hardware.",
+  "blocker": "no physical check; one item per block only (several items per block or a nonzero end count refused)"
+ },
+ {
+  "name": "NET_DVR_GET_NOTICE_VIDEO_DATA",
+  "kind": "command",
+  "module": "camera_native_bulk_remote",
+  "status": "not_done",
+  "evidence": "long-connection bench result struct_too_large",
+  "blocker": "the SDK structure exceeds 64 KiB (not mapped) Round 11 ter (2026-12-01): measured and compared natively in camera_native_fn_longconn (docs/coverage/fn_longconn.json, docs/integration/fn-longconn.md)."
+ }
+]

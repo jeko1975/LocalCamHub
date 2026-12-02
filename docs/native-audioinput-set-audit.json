@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-26",
+  "SDK_command": 3202,
+  "scope": "Private pure request encoder and bounded SDK-outcome normalizer; not an operational camera setter",
+  "portable_tests": {
+    "serializer": 8,
+    "completion_contract": 9
+  },
+  "independent_SDK_completion_matrix_cases": 10,
+  "root_guarded_TCP_tests": 9,
+  "root_owned_loopback_connections": 32,
+  "TCP_runner_or_memory_peer_in_runtime_package": false,
+  "new_SDK_calls_for_port": 0,
+  "camera_writes_or_sound": false,
+  "physical_apply_unconditionally_blocked": false,
+  "SDK_error9_proves_camera_rejection": false,
+  "SDK_error9_observed_origins": [
+    "complete_negative_ACK",
+    "truncated_ACK_EOF",
+    "missing_ACK_EOF"
+  ],
+  "SDK_error10_scope": "measured local receive timeout1000ms only",
+  "second_response_DWORD_opaque": true,
+  "physical_application_or_authenticated_header_verified": false,
+  "full_SDK_contract_verified": false,
+  "SDK_production_selection_changed": false,
+  "HTTP_or_worker_opt_in_added": false,
+  "test_fixture_runtime_packaged": false,
+  "primary_reference": "https://open.hikvision.com/hardware/definitions/NET_DVR_GetErrorMsg.html",
+  "limits": [
+    "Exact8-byte input and channel1..64 are local policy, not universal hardware capability",
+    "Only measured status/returned/payload combinations are normalized; unknown profiles fail closed",
+    "Positive ACK does not certify a physical audio effect or saved setting",
+    "Guarded apply verified only against an owned loopback peer; physical SET with this serializer remains unverified"
+  ],
+  "guarded_apply_added": "2026-11-26",
+  "guarded_apply_gate": "private argument _allow_write is True only; no HTTP route, worker request or settings default enables it",
+  "guarded_apply_audit": "native-speaker-set-audit.json"
+}

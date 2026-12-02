@@ -1,0 +1,23 @@
+[
+ {
+  "name": "NET_DVR_SDKChannelToISAPI",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "identity for channels 0..64 both directions with start channel 1, unknown user -> -1/47, as captured; other layouts raise (not measured)",
+  "module": "camera_native_session_api.py"
+ },
+ {
+  "name": "NET_DVR_STDXMLConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x117000-0x117003 tails for 12 GET/PUT/POST/DELETE requests identical to the SDK; reply skip-12/returned-size/43/2/23/49 as captured; GET allowlist and _allow_write gate are native restrictions",
+  "module": "camera_native_stdxml.py"
+ },
+ {
+  "name": "NET_DVR_STDXMLConfig_Conv",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "requests identical to STDXMLConfig on the bench (start channel 1); conversion for multi-channel devices not measured",
+  "module": "camera_native_stdxml.py"
+ }
+]

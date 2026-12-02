@@ -1,0 +1,1029 @@
+{
+ "dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "get_identifiers": [
+  {
+   "identifier": 106,
+   "name": "NET_DVR_GET_COMPRESSCFG",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 131600,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 187,
+   "name": "NET_DVR_GET_PU_STREAMCFG",
+   "ok": true,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 1048710,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 0
+  },
+  {
+   "identifier": 204,
+   "name": "NET_DVR_GET_COMPRESSCFG_EX",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 131608,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 1040,
+   "name": "NET_DVR_GET_COMPRESSCFG_V30",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 1114176,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 1058,
+   "name": "NET_DVR_GET_COMPRESSCFG_AUD",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 1114178,
+     "family": 1660944384,
+     "size": 32,
+     "tail_hex": ""
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 1286,
+   "name": "NET_DVR_GET_VIDEO_INPUT_EFFECT",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 1118566,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 1785,
+   "name": "NET_DVR_GET_VIDEO_INFO",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 1120792,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 1800,
+   "name": "NET_DVR_GET_ALL_VIDEO_INFO",
+   "requests": [],
+   "sdk_exception": "access violation"
+  },
+  {
+   "identifier": 3216,
+   "name": "NET_DVR_GET_MULTI_STREAM_COMPRESSIONCFG",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3248,
+   "name": "NET_DVR_GET_FISHEYE_STREAM_STATUS",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3349,
+   "name": "NET_DVR_GET_ROI_DETECT_NUM",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3350,
+   "name": "NET_DVR_GET_ROI_DETECT",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3712,
+   "name": "NET_DVR_GET_STREAMING_CAPABILITIES",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3749,
+   "name": "NET_DVR_GET_STREAMENCRYPTION",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3751,
+   "name": "NET_DVR_GET_STREAMENCRYPTION_CAPABILITIES",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3917,
+   "name": "NET_DVR_GET_RESOLUTION_SWITCH_CAPABILITIES",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 3918,
+   "name": "NET_DVR_GET_RESOLUTION_SWITCH",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 5042,
+   "name": "NET_DVR_GET_STREAM_ATTACHINFO_CFG",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 1134742,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 6105,
+   "name": "NET_DVR_GET_DEFAULT_VIDEO_EFFECT",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 6118,
+   "name": "NET_DVR_GET_STREAM_CABAC",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 1138964,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 6166,
+   "name": "NET_DVR_GET_PREVIEW_SWITCH_CFG",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 6601,
+   "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CFG",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 6603,
+   "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CFG_CAP",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 6607,
+   "name": "NET_DVR_GET_VIDEO_IMAGE_DB_CAP",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 9103,
+   "name": "NET_DVR_GET_STREAM_TRANS_STATUS",
+   "requests": [],
+   "sdk_exception": "access violation"
+  },
+  {
+   "identifier": 9289,
+   "name": "NET_DVR_GET_INPUT_SOURCE_RESOLUTION_CAP",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 9290,
+   "name": "NET_DVR_GET_INPUT_SOURCE_RESOLUTION_CFG",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 9291,
+   "name": "NET_DVR_GET_INPUT_SOURCE_RESOLUTION_CFG_LIST",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  },
+  {
+   "identifier": 16022,
+   "name": "NET_DVR_GET_VIDEOINTERCOM_STREAM",
+   "ok": false,
+   "requests": [
+    {
+     "channel_30_32": 1,
+     "command": 1204246,
+     "family": 1660944386,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 6
+  },
+  {
+   "identifier": 16050,
+   "name": "NET_DVR_GET_NOTICE_VIDEO_DATA",
+   "ok": false,
+   "requests": [],
+   "sdk_error": 17
+  }
+ ],
+ "inputs": "synthetic only",
+ "jpeg": [
+  {
+   "channel": 1,
+   "ok": true,
+   "pic_quality": 0,
+   "pic_size": 255,
+   "reply": "jpeg_body",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100ff0000"
+    }
+   ],
+   "returned": 632,
+   "returned_equals_reply_body": true,
+   "sdk_error": 0
+  },
+  {
+   "channel": 2,
+   "ok": true,
+   "pic_quality": 2,
+   "pic_size": 9,
+   "reply": "jpeg_body",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000200090002"
+    }
+   ],
+   "returned": 632,
+   "returned_equals_reply_body": true,
+   "sdk_error": 0
+  },
+  {
+   "channel": 1,
+   "ok": true,
+   "pic_quality": 1,
+   "pic_size": 0,
+   "reply": "jpeg_body",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100000001"
+    }
+   ],
+   "returned": 632,
+   "returned_equals_reply_body": true,
+   "sdk_error": 0
+  },
+  {
+   "channel": 1,
+   "ok": true,
+   "pic_quality": 0,
+   "pic_size": 255,
+   "reply": "empty_ack",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100ff0000"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 0
+  },
+  {
+   "channel": 2,
+   "ok": true,
+   "pic_quality": 2,
+   "pic_size": 9,
+   "reply": "empty_ack",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000200090002"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 0
+  },
+  {
+   "channel": 1,
+   "ok": true,
+   "pic_quality": 1,
+   "pic_size": 0,
+   "reply": "empty_ack",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100000001"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 0
+  },
+  {
+   "channel": 1,
+   "ok": false,
+   "pic_quality": 0,
+   "pic_size": 255,
+   "reply": "status0",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100ff0000"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 9
+  },
+  {
+   "channel": 2,
+   "ok": false,
+   "pic_quality": 2,
+   "pic_size": 9,
+   "reply": "status0",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000200090002"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 9
+  },
+  {
+   "channel": 1,
+   "ok": false,
+   "pic_quality": 1,
+   "pic_size": 0,
+   "reply": "status0",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100000001"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 9
+  },
+  {
+   "channel": 1,
+   "ok": false,
+   "pic_quality": 0,
+   "pic_size": 255,
+   "reply": "status2",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100ff0000"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 2
+  },
+  {
+   "channel": 2,
+   "ok": false,
+   "pic_quality": 2,
+   "pic_size": 9,
+   "reply": "status2",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000200090002"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 2
+  },
+  {
+   "channel": 1,
+   "ok": false,
+   "pic_quality": 1,
+   "pic_size": 0,
+   "reply": "status2",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196617,
+     "family": 1660944384,
+     "size": 40,
+     "tail_hex": "0000000100000001"
+    }
+   ],
+   "returned": 0,
+   "returned_equals_reply_body": true,
+   "sdk_error": 2
+  }
+ ],
+ "key_frame": [
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": true,
+   "reply": "ack_1",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 0
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": true,
+   "reply": "ack_1",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 0
+  },
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": false,
+   "reply": "status0",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 9
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": false,
+   "reply": "status0",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 9
+  },
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": false,
+   "reply": "status2",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 2
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": false,
+   "reply": "status2",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 2
+  },
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": false,
+   "reply": "close",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 9
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrame",
+   "ok": false,
+   "reply": "close",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590080,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 9
+  },
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": true,
+   "reply": "ack_1",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 0
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": true,
+   "reply": "ack_1",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 0
+  },
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": false,
+   "reply": "status0",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 9
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": false,
+   "reply": "status0",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 9
+  },
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": false,
+   "reply": "status2",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 2
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": false,
+   "reply": "status2",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 2
+  },
+  {
+   "channel": 1,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": false,
+   "reply": "close",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000001"
+    }
+   ],
+   "sdk_error": 9
+  },
+  {
+   "channel": 2,
+   "function": "NET_DVR_MakeKeyFrameSub",
+   "ok": false,
+   "reply": "close",
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 590081,
+     "family": 1660944384,
+     "size": 36,
+     "tail_hex": "00000002"
+    }
+   ],
+   "sdk_error": 9
+  }
+ ],
+ "late_callback": {
+  "deliveries": [
+   [
+    2,
+    "000001ba440004000401000003f8000001e0000d80800521000100010000000165"
+   ]
+  ],
+  "set_ok": true
+ },
+ "login": "synthetic (tools/sdk_oracle.SyntheticLogin)",
+ "open": [
+  {
+   "channel": 1,
+   "handle_ok": true,
+   "link_mode": 0,
+   "passback_record": 0,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196608,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000001000000000000000100000000"
+    }
+   ],
+   "sdk_error": 0,
+   "stream_type": 0
+  },
+  {
+   "channel": 1,
+   "handle_ok": true,
+   "link_mode": 0,
+   "passback_record": 0,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196608,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000001000000010000000100000000"
+    }
+   ],
+   "sdk_error": 0,
+   "stream_type": 1
+  },
+  {
+   "channel": 1,
+   "handle_ok": true,
+   "link_mode": 0,
+   "passback_record": 0,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196608,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000001000000020000000100000000"
+    }
+   ],
+   "sdk_error": 0,
+   "stream_type": 2
+  },
+  {
+   "channel": 2,
+   "handle_ok": true,
+   "link_mode": 0,
+   "passback_record": 0,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196608,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000002000000000000000100000000"
+    }
+   ],
+   "sdk_error": 0,
+   "stream_type": 0
+  },
+  {
+   "channel": 2,
+   "handle_ok": true,
+   "link_mode": 0,
+   "passback_record": 0,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196608,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000002000000010000000100000000"
+    }
+   ],
+   "sdk_error": 0,
+   "stream_type": 1
+  },
+  {
+   "channel": 64,
+   "handle_ok": true,
+   "link_mode": 0,
+   "passback_record": 0,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196608,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000040000000020000000100000000"
+    }
+   ],
+   "sdk_error": 0,
+   "stream_type": 2
+  },
+  {
+   "channel": 1,
+   "handle_ok": true,
+   "link_mode": 0,
+   "passback_record": 1,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196608,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000001000000000001000100000000"
+    }
+   ],
+   "sdk_error": 0,
+   "stream_type": 0
+  },
+  {
+   "channel": 1,
+   "handle_ok": false,
+   "link_mode": 1,
+   "passback_record": 0,
+   "requests": [
+    {
+     "channel_30_32": 0,
+     "command": 196609,
+     "family": 1660944384,
+     "size": 48,
+     "tail_hex": "00000001000000000000000100000000"
+    }
+   ],
+   "sdk_error": 9,
+   "stream_type": 0
+  }
+ ],
+ "open_replies": [
+  {
+   "handle_ok": true,
+   "reply": "ack_1",
+   "reply_hex": "00000010000000010000000100000000",
+   "sdk_error": 0
+  },
+  {
+   "handle_ok": true,
+   "reply": "ack_29",
+   "reply_hex": "00000010290000000000000100000000",
+   "sdk_error": 0
+  },
+  {
+   "handle_ok": false,
+   "reply": "status0",
+   "reply_hex": "00000010000000010000000000000000",
+   "sdk_error": 9
+  },
+  {
+   "handle_ok": false,
+   "reply": "status2",
+   "reply_hex": "00000010000000010000000200000000",
+   "sdk_error": 2
+  },
+  {
+   "handle_ok": false,
+   "reply": "status23",
+   "reply_hex": "00000010000000010000001700000000",
+   "sdk_error": 49
+  },
+  {
+   "handle_ok": false,
+   "reply": "close",
+   "reply_hex": null,
+   "sdk_error": 9
+  }
+ ],
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "save_real_data": {
+  "file_bytes": 0,
+  "ok": false,
+  "sdk_error": 0
+ },
+ "stream": {
+  "callback_count": 44,
+  "callback_types": [
+   2
+  ],
+  "connection_closed_after_stop_s": 0.02,
+  "extra_pack_count": 40,
+  "first_callbacks_hex": [
+   "494d4b480102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324",
+   "000001ba440004000401000003f8000001e0000d80800521000100010000000165",
+   "000001ba440004000401000003f8000001e0000d80800521000100010000000165",
+   "000001ba440004000401000003f8000001e0000d80800521000100010000000165"
+  ],
+  "handle_ok": true,
+  "heartbeat_times_s": [
+   5.15,
+   10.19
+  ],
+  "received_bytes": 1459,
+  "received_is_prefix_of_sent": true,
+  "requests": [
+   {
+    "channel_30_32": 0,
+    "command": 196608,
+    "family": 1660944384,
+    "size": 48,
+    "t": 0.06,
+    "tail_hex": "00000001000000000000000100000000"
+   },
+   {
+    "channel_30_32": 0,
+    "command": 196614,
+    "family": 1660944384,
+    "size": 32,
+    "t": 5.15,
+    "tail_hex": ""
+   },
+   {
+    "channel_30_32": 0,
+    "command": 196614,
+    "family": 1660944384,
+    "size": 32,
+    "t": 10.19,
+    "tail_hex": ""
+   }
+  ],
+  "sent_chunks_hex": [
+   "494d4b480102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021222324",
+   "000001ba440004000401000003f8000001e0000d80800521000100010000000165",
+   "000001ba440004000401000003f8000001e0000d80800521000100010000000165",
+   "000001ba440004000401000003f8000001e0000d80800521000100010000000165"
+  ],
+  "stop_ok": true
+ },
+ "synthetic_jpeg_hex": "ffd8ffe000104a46494600010100000100010000ffdb004300080606070605080707070909080a0c140d0c0b0b0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432ffdb0043010909090c0b0c180d0d1832211c213232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232ffc00011080010001003012200021101031101ffc4001f0000010501010101010100000000000000000102030405060708090a0bffc400b5100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f0100030101010101010101010000000000000102030405060708090a0bffc400b51100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00f23a28a2bb0e43ffd9"
+}

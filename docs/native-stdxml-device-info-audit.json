@@ -1,0 +1,107 @@
+{
+  "scope": "device_info named GET original candidate addition; staging only",
+  "physical_camera_calls": 2,
+  "configuration_writes": 0,
+  "repository_changed": false,
+  "production_changed": false,
+  "sdk_production_default_preserved": true,
+  "primary_schema_source": "https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf",
+  "base": {
+    "camera_native_stdxml.py": {
+      "private_base_sha256": "5ea877f738e25d79cdf917bed9a90835cc068b0b60b082fe56357b337117d1c5",
+      "localcamhub_sha256": "5ea877f738e25d79cdf917bed9a90835cc068b0b60b082fe56357b337117d1c5"
+    },
+    "test_native_stdxml.py": {
+      "private_base_sha256": "ec9d1774ede1efff63aa4dd39a0474ef54695c5a3e9be304fad770506cf980a8",
+      "localcamhub_sha256": "ec9d1774ede1efff63aa4dd39a0474ef54695c5a3e9be304fad770506cf980a8"
+    }
+  },
+  "request": {
+    "operation": "device_info",
+    "method": "GET",
+    "path": "/ISAPI/System/deviceInfo",
+    "body": "empty bytes only",
+    "request_bytes": 30,
+    "packet_bytes": 82,
+    "SDK_tail_matches": true
+  },
+  "SDK_synthetic": {
+    "prefix-le-v1": {
+      "ok": true,
+      "sdk_error": 0,
+      "returned_xml_size": 155,
+      "output_matches_fixture": true,
+      "elapsed_seconds": 0.2148883999325335
+    },
+    "json-error": {
+      "ok": true,
+      "sdk_error": 0,
+      "returned_xml_size": 168,
+      "output_matches_fixture": false,
+      "elapsed_seconds": 0.18626149999909103
+    }
+  },
+  "parser": {
+    "payload_limit_bytes": 4096,
+    "max_nodes": 33,
+    "max_depth": 2,
+    "root": "DeviceInfo",
+    "namespace": "http://www.hikvision.com/ver20/XMLSchema",
+    "version": "2.0",
+    "DTD_entities_comments_CDATA_PI": "rejected",
+    "output_fields": [
+      "model",
+      "firmwareVersion",
+      "firmwareReleasedDate",
+      "supportBeep",
+      "supportVideoLoss"
+    ],
+    "identifiers_and_arbitrary_fields_returned": false,
+    "ResponseStatus_never_success": true
+  },
+  "tests": {
+    "passed": 44,
+    "previous": 28,
+    "new_device_info": 16
+  },
+  "limitations": [
+    "device_info rejected on one owner-device sample with wirestatus13/no XML; status mapping and general support remain unknown",
+    "Only documented Hikvision namespace and version2.0; other namespaces fail closed",
+    "No generic XML/STDXML passthrough",
+    "No counters exposed: primary example does not verify count fields",
+    "Strict flat known-child schema may reject unsupported firmware variants",
+    "SDK bool True is not semantic XML success; error fixture SDK True was rejected"
+  ],
+  "physical_camera_calls_by_author": 0,
+  "root_field_attempt": {
+    "operation": "device_info",
+    "success": false,
+    "error_class": "NativeError",
+    "elapsed_seconds": 0.468896,
+    "GETs": 1,
+    "sdk_loaded_before": false,
+    "sdk_loaded_after": false,
+    "sockets_opened": 3,
+    "sockets_closed": 3,
+    "session_closed": true,
+    "scope_or_unsupported_inference": false
+  },
+  "root_field_metadata_attempt": {
+    "sample": "owner-device-01",
+    "GETs": 1,
+    "response_frame_bytes": 16,
+    "wire_status": 13,
+    "fourth_word_zero": true,
+    "XML_body_present": false,
+    "status_namespace_mapped": false,
+    "SDK_error13_inference": false,
+    "unsupported_all_models_inference": false,
+    "sockets_opened": 3,
+    "sockets_closed": 3,
+    "session_closed": true,
+    "sdk_loaded_before": false,
+    "sdk_loaded_after": false,
+    "configuration_writes": 0
+  },
+  "field_status": "Two root GET attempts on one device; observed explicit wire rejection13 with no XML. XML codec remains synthetic-only."
+}

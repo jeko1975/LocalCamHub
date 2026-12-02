@@ -1,0 +1,37 @@
+[
+ {
+  "name": "NET_DVR_Login_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "tools/session_socket_bench.py run of 2026-11-27 (HCNetSDK V6.1.9.4, loopback TLS fake device, self-signed certificate): with byHttps=1 the SDK sends the ...0101 RSA login inside TLS to the given port and opens one new TLS connection per later request; camera_native_session_tls.SessionTls byte-identical (login 1 except the RSA key, proof); the SDK closes the login connection right after the second reply, plain and TLS; byHttps=2 falls back to plain TCP (SessionTls deliberately does not); no elliptic-curve key in any login",
+  "module": "camera_native_session_tls.py"
+ },
+ {
+  "name": "NET_DVR_Logout",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "tools/session_socket_bench.py tls_identity (2026-11-27): logout over TLS on its own connection, SessionTls packet identical to the SDK's",
+  "module": "camera_native_session_tls.py"
+ },
+ {
+  "name": "NET_DVR_TestDVRAlive",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "tools/session_socket_bench.py tls_identity (2026-11-27): TestDVRAlive over TLS on its own connection, SessionTls packet identical to the SDK's",
+  "module": "camera_native_session_tls.py"
+ },
+ {
+  "name": "NET_DVR_GetDVRConfig",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "tools/session_socket_bench.py short_replies (2026-11-27): GET time 0x20500 with 14 reply-header shapes; size word below 16 -> SDK error 43, status 151 -> re-login x3 whatever the size word, 13 -> 23, 23 -> 49, empty status 1 -> 6; camera_native_header_reply.sdk_outcome reproduces every row (duplicate camera_native_reply_header merged into it 2026-11-27); used by camera_native.read_ack",
+  "module": "camera_native_header_reply.py"
+ },
+ {
+  "name": "NET_DVR_GetDeviceAbility",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "tools/session_socket_bench.py short_replies (2026-11-27): ability type 8 (0x11000) with 14 reply-header shapes; as GET time except empty status 1 -> TRUE; second header word ignored by the SDK; camera_native_header_reply.sdk_outcome reproduces every row (duplicate camera_native_reply_header merged into it 2026-11-27), rejection_code = raw status of a complete header-only refusal; ability_types uses read_reply",
+  "module": "camera_native_header_reply.py"
+ }
+]

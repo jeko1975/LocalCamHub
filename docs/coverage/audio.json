@@ -1,0 +1,568 @@
+[
+ {
+  "name": "NET_DVR_AudioCtrl",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Serializer 0x11124b (BE32 num, BE32 param) identical to 3 SDK captures on the loopback fake; gated transport requires the 16-byte ACK. No physical test.",
+  "module": "camera_native_audio_files"
+ },
+ {
+  "name": "NET_DVR_ClientAudioStart",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Uses the PC sound card through the SDK (local capture/playback); not called by the capture to avoid opening the PC microphone/speakers. A native equivalent needs a sound-device layer, not a protocol."
+ },
+ {
+  "name": "NET_DVR_ClientAudioStart_V30",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Uses the PC sound card through the SDK (local capture/playback); not called by the capture to avoid opening the PC microphone/speakers. A native equivalent needs a sound-device layer, not a protocol."
+ },
+ {
+  "name": "NET_DVR_ClientAudioStop",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Uses the PC sound card through the SDK (local capture/playback); not called by the capture to avoid opening the PC microphone/speakers. A native equivalent needs a sound-device layer, not a protocol."
+ },
+ {
+  "name": "NET_DVR_EncodeG711Frame",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Re-captured this run: all 65,536 PCM16 values per law, x64 frame 640 -> 320; SHA-256 identical to camera_native_audio.",
+  "module": "camera_native_audio"
+ },
+ {
+  "name": "NET_DVR_EncodeG722Frame",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalEncoder.encode_call (1280 -> 80).",
+  "module": "camera_native_g7221_external",
+  "blocker": "External codec not installed, bit-exactness unverified: the owner must build/install a G.722.1/Siren 7 16 kbit/s pipe program outside LocalCamHub under the Polycom/Poly licence and pass tools/g7221_external_check.py. No in-tree implementation: the ITU-T G.722.1 text delegates Huffman, centroid and fixed-point details to the ITU C code (excluded by the clean-room rules)."
+ },
+ {
+  "name": "NET_DVR_EncodeG726Frame",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "640 PCM -> 80 bytes, 16 kbit/s: first frames of 7 synthetic signals identical; multi-frame streams with resets identical when the measured SDK over-read is modelled. SDK over-reads a process-dependent sample count; native encodes exactly 320.",
+  "module": "camera_native_g726"
+ },
+ {
+  "name": "NET_DVR_GetAudioProgress",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Called on loopback upload/download handles: 0 (fake only acknowledged the start).",
+  "module": "",
+  "blocker": "Upload/download data phase and progress replies not measured."
+ },
+ {
+  "name": "NET_DVR_GetCurrentAudioCompress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "GET 0x110044 tail identical to SDK captures (channels 1, 2, legacy); 8-byte reply parsed; earlier selected-field match on the first owner camera (native-audio-audit.json).",
+  "module": "camera_native_voicetalk"
+ },
+ {
+  "name": "NET_DVR_GetCurrentAudioCompress_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "AUDIO_CHANNEL.dwChannelNum=2 -> tail channel 1 identical; SDK copies reply bytes 0-2 and 7 only (compression_v50_view).",
+  "module": "camera_native_voicetalk"
+ },
+ {
+  "name": "NET_DVR_InitG711Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Measured: no-argument init, NULL handle, decoder stateless; native decode needs no handle.",
+  "module": "camera_native_audio",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_InitG711Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Measured this run: in_frame_size 640, NULL handle, error 0; native G711Frames/encode_frame.",
+  "module": "camera_native_audio",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_InitG722Decoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalDecoder.",
+  "module": "camera_native_g7221_external",
+  "blocker": "External codec not installed, bit-exactness unverified: the owner must build/install a G.722.1/Siren 7 16 kbit/s pipe program outside LocalCamHub under the Polycom/Poly licence and pass tools/g7221_external_check.py. No in-tree implementation: the ITU-T G.722.1 text delegates Huffman, centroid and fixed-point details to the ITU C code (excluded by the clean-room rules)."
+ },
+ {
+  "name": "NET_DVR_InitG722Encoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Init reports in_frame_size 1280; equivalent: G7221ExternalEncoder (start + H handshake).",
+  "module": "camera_native_g7221_external",
+  "blocker": "External codec not installed, bit-exactness unverified: the owner must build/install a G.722.1/Siren 7 16 kbit/s pipe program outside LocalCamHub under the Polycom/Poly licence and pass tools/g7221_external_check.py. No in-tree implementation: the ITU-T G.722.1 text delegates Huffman, centroid and fixed-point details to the ITU C code (excluded by the clean-room rules)."
+ },
+ {
+  "name": "NET_DVR_InitG726Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Init(void**) returns the module pointer; native G726Decoder() starts from the ITU reset state (= SDK new handle with byReset=1).",
+  "module": "camera_native_g726",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_InitG726Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Init(void**) returns the module pointer; native G726Encoder() starts from the ITU reset state (= SDK new handle with byReset=1).",
+  "module": "camera_native_g726",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_ReleaseG711Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Release of the NULL handle succeeds; native objects need no release.",
+  "module": "camera_native_audio",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_ReleaseG711Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Release of the NULL handle succeeds; native objects need no release.",
+  "module": "camera_native_audio",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_ReleaseG722Decoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalDecoder.close.",
+  "module": "camera_native_g7221_external",
+  "blocker": "External codec not installed, bit-exactness unverified: the owner must build/install a G.722.1/Siren 7 16 kbit/s pipe program outside LocalCamHub under the Polycom/Poly licence and pass tools/g7221_external_check.py. No in-tree implementation: the ITU-T G.722.1 text delegates Huffman, centroid and fixed-point details to the ITU C code (excluded by the clean-room rules)."
+ },
+ {
+  "name": "NET_DVR_ReleaseG722Encoder",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Equivalent: G7221ExternalEncoder.close (Q, then kill).",
+  "module": "camera_native_g7221_external",
+  "blocker": "External codec not installed, bit-exactness unverified: the owner must build/install a G.722.1/Siren 7 16 kbit/s pipe program outside LocalCamHub under the Polycom/Poly licence and pass tools/g7221_external_check.py. No in-tree implementation: the ITU-T G.722.1 text delegates Huffman, centroid and fixed-point details to the ITU C code (excluded by the clean-room rules)."
+ },
+ {
+  "name": "NET_DVR_ReleaseG726Decoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Native decoder objects are garbage collected; no C resource.",
+  "module": "camera_native_g726",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_ReleaseG726Encoder",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Native encoder objects are garbage collected; no C resource.",
+  "module": "camera_native_g726",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SetVoiceComClientVolume",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "On MR_V30 callback-mode handles the SDK returned FALSE, error 0, nothing sent; native set_client_volume refuses the same way.",
+  "module": "camera_native_voicetalk",
+  "blocker": "For SDK-played audio (StartVoiceCom_V30) the volume acts on the PC sound card: not implemented."
+ },
+ {
+  "name": "NET_DVR_SetVoiceDataCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Signature and wire not identified (passive/platform voice mode); no owner use case."
+ },
+ {
+  "name": "NET_DVR_SetVoiceResponseCallBack",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Signature and wire not identified (passive/platform voice mode); no owner use case."
+ },
+ {
+  "name": "NET_DVR_StartDownloadAudio",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Start request 0x11124a (BE32 num) serializer identical to 2 SDK captures.",
+  "module": "camera_native_audio_files",
+  "blocker": "Download data phase and device replies not measured."
+ },
+ {
+  "name": "NET_DVR_StartUploadAudio",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Start request 0x111249 (36-byte WAVE header tail) serializer identical to 3 SDK captures with different WAVE layouts.",
+  "module": "camera_native_audio_files",
+  "blocker": "File-data phase and device replies not measured; writes the camera audio prompt (needs owner go-ahead for any physical test)."
+ },
+ {
+  "name": "NET_DVR_StartVoiceCom",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Uses the PC sound card through the SDK (local capture/playback); not called by the capture to avoid opening the PC microphone/speakers. A native equivalent needs a sound-device layer, not a protocol."
+ },
+ {
+  "name": "NET_DVR_StartVoiceCom_MR",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Legacy start 0x30500 (4 zero bytes) and G.711 send stream identical to the SDK capture on the loopback fake.",
+  "module": "camera_native_voicetalk",
+  "blocker": "Receive not implemented: SDK legacy callback delivered block[4:164] (kind word + 156 bytes), unexplained."
+ },
+ {
+  "name": "NET_DVR_StartVoiceCom_MR_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Start 0x111030 tail (channels 1, 2), G.711/G.726/G.722/AAC send streams and receive callbacks identical to SDK captures on the loopback fake; gated by _allow_audio_output. No physical test.",
+  "module": "camera_native_voicetalk"
+ },
+ {
+  "name": "NET_DVR_StartVoiceCom_V30",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Uses the PC sound card through the SDK (local capture/playback); not called by the capture to avoid opening the PC microphone/speakers. A native equivalent needs a sound-device layer, not a protocol."
+ },
+ {
+  "name": "NET_DVR_StopAudioOperate",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Called on loopback upload/download handles: TRUE.",
+  "module": "",
+  "blocker": "Upload/download operation not implemented natively."
+ },
+ {
+  "name": "NET_DVR_StopVoiceCom",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "SDK closes the voice connection (reset) without an application packet in all 7 captures; native close sends nothing and releases the socket.",
+  "module": "camera_native_voicetalk"
+ },
+ {
+  "name": "NET_DVR_VoiceComSendData",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Measured packets: G.711/G.726 1+160, G.722 1+80, AAC length+frame; native streams identical to SDK captures; other sizes refused (SDK mangled them).",
+  "module": "camera_native_voicetalk"
+ },
+ {
+  "name": "NET_DVR_VoiceRequest",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Not called.",
+  "module": "",
+  "blocker": "Signature and wire not identified (passive/platform voice mode); no owner use case."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIOCHAN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOCHAN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_VW_AUDIO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Video-wall audio configuration: the owner has no video-wall controller (C6N/H8c/C90 IP cameras only).",
+  "module": "",
+  "blocker": "Device class absent."
+ },
+ {
+  "name": "NET_DVR_GET_VW_AUDIO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "Video-wall audio configuration: the owner has no video-wall controller (C6N/H8c/C90 IP cameras only).",
+  "module": "",
+  "blocker": "Device class absent."
+ },
+ {
+  "name": "NET_DVR_GET_VOICE_PROMPTION_CFG_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_VOICE_PROMPTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_VOICE_PROMPTION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_INPUT",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Owned by the settings group under physical test (not re-evaluated by the audio family); see its audit.",
+  "module": "camera_native_audioinput",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_INPUT",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Owned by the settings group under physical test (not re-evaluated by the audio family); see its audit.",
+  "module": "camera_native_audio_input_set",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOOUT_VOLUME",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Owned by the settings group under physical test (not re-evaluated by the audio family); see its audit.",
+  "module": "camera_native_audioout_volume",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SET_AUDIOOUT_VOLUME",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "evidence": "Owned by the settings group under physical test (not re-evaluated by the audio family); see its audit.",
+  "module": "camera_native_audioout_volume_set",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_NAME",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_NAME",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_VOICEBROADCAST_CAPABILITIES",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_VOICEBROADCAST_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_ACTIVATION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_ACTIVATION_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_MIX_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_MIX_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_MIX_AUDIOOUT_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_MIX_AUDIOOUT_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOIN_VOLUME_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIOIN_VOLUME_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_DIACRITICAL_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_DIACRITICAL_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIOOUT_VOLUME_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIOOUT_VOLUME_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_AUDIO_EFFECTIVE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_AUDIO_EFFECTIVE_CFG_CAP",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_VIDEO_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_SET_VIDEO_AUDIOIN_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "evidence": "Not implemented; no SDK capture.",
+  "module": "",
+  "blocker": "Not declared or used by the owner cameras (BasicCapability declares AudioInNum/AudioOutNum/AudioTalkNum only); no request form measured."
+ },
+ {
+  "name": "NET_DVR_GET_IP_VIEW_AUDIO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "IP video-intercom view audio: no intercom device on the owner network.",
+  "module": "",
+  "blocker": "Device class absent."
+ },
+ {
+  "name": "NET_DVR_SET_IP_VIEW_AUDIO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "evidence": "IP video-intercom view audio: no intercom device on the owner network.",
+  "module": "",
+  "blocker": "Device class absent."
+ },
+ {
+  "name": "NET_DVR_DecodeG711Frame",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Classified under matrix_decoder by the ^Dec rule; audio family implementation. Re-captured: 256 codewords per law, in_data_size 320 -> 640 bytes, identical.",
+  "module": "camera_native_audio"
+ },
+ {
+  "name": "NET_DVR_DecodeG726Frame",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Classified under matrix_decoder by the ^Dec rule. 80 -> 640 bytes; 4 synthetic code streams over up to 8 frames with mid-stream resets identical (tandem-adjusted mu-law output, reset keeps b[]).",
+  "module": "camera_native_g726"
+ },
+ {
+  "name": "NET_DVR_DecodeG722Frame",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "SDK \"G722\" is a G.722.1-class (Siren 7 16 kbit/s mode) codec: black-box capture tools/g7221_sdk_capture.py -> test_g7221_sdk_fixtures.json (test_native_g7221.py): 1280 PCM bytes (16 kHz) <-> 80 bytes = two consecutive 20 ms frames of 320 bits, 640-sample window with 320 hop, 320-sample end-to-end delay, independent deterministic handles, 16-bit little-endian words (word swap gives the Annex A bit order). camera_native_g7221_external reproduces the SDK call semantics over a pipe protocol to an optional owner-installed external G.722.1 program; verified only with a fake pipe program (test_native_g7221_external.py); owner self-test tools/g7221_external_check.py compares a real program with 10 encoder and 14 decoder DLL streams. Classified under matrix_decoder by the ^Dec rule. in_data_size < 80 -> FALSE, error 17; >= 80 consumes 80, writes 1280; equivalent: G7221ExternalDecoder.decode_call (sdk_error 17).",
+  "module": "camera_native_g7221_external",
+  "blocker": "External codec not installed, bit-exactness unverified: the owner must build/install a G.722.1/Siren 7 16 kbit/s pipe program outside LocalCamHub under the Polycom/Poly licence and pass tools/g7221_external_check.py. No in-tree implementation: the ITU-T G.722.1 text delegates Huffman, centroid and fixed-point details to the ITU C code (excluded by the clean-room rules)."
+ }
+]

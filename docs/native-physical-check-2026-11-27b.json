@@ -1,0 +1,381 @@
+{
+  "title": "Prova fisica delle famiglie mancanti, scritture native protette",
+  "date": "2026-11-27",
+  "tool": "tools/native_physical_check.py (check, sdk-capture) senza modifiche",
+  "authorization": "proprietario, in chat il 2026-11-27: una modifica reversibile per prova con ritorno allo stato precedente, ripristino con HCNetSDK se il nativo non torna, niente comandi distruttivi; fermarsi se fallisce anche il ripristino SDK",
+  "sdk_reference": "HCNetSDK V6.1.9.4 build20220412 Windows x64, copia locale fuori dal repository",
+  "path_under_test": "camera_control.run(row, {'action': 'save', ...}, _native_settings=True), stessa richiesta dell'interfaccia",
+  "retained": "solo esiti, forme dell'ACK, flag e nomi dei campi; niente valori di configurazione, credenziali, indirizzi o byte; i nomi delle camere che contengono un indirizzo LAN sono abbreviati",
+  "previous": "native-physical-check-2026-11-27.json (stamattina, una camera per gruppo)",
+  "procedure_per_test": [
+    "prova a secco: letture SDK e native, confronto dei gruppi pubblici, backup dei byte SDK e del filo fuori dal repository",
+    "backup nuovo, una modifica di uno scalino col percorso nativo",
+    "rilettura nativa e SDK, controllo dei byte SDK fuori dal campo",
+    "ripristino nativo, confronto dei byte SDK e del filo con il backup",
+    "ripristino SDK se i byte non tornano; se non tornano neanche cosi', fermata della campagna",
+    "sdk-capture: la SET dell'SDK del blob salvato, trattenuta dal rele' 127.0.0.1, confrontata con la SET nativa 'senza modifiche'"
+  ],
+  "tests": [
+    {
+      "group": "image",
+      "camera": "plate-b",
+      "model": "CS-H8c-R200-8H8WKFL",
+      "firmware": "5.3.8 (2026-08-18)",
+      "lens": 1,
+      "field": "brightness",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET1068",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0,
+        "request_bytes": 184,
+        "classified_by_apply": "positive / complete_positive_ACK_observed"
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "final_full_sdk_read_equal_initial": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata"
+    },
+    {
+      "group": "image",
+      "camera": "site-cam-4",
+      "model": "CS-C90-R100-8H44WKFL",
+      "firmware": "5.3.8 (2025-05-29)",
+      "lens": 1,
+      "field": "brightness",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET1068",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0,
+        "request_bytes": 184,
+        "classified_by_apply": "positive / complete_positive_ACK_observed"
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "final_full_sdk_read_equal_initial": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "note": "solo obiettivo 1: GET1067 non ha selettore di canale"
+    },
+    {
+      "group": "osd",
+      "camera": "ezviz-…-120",
+      "model": "CS-C6N-R200-1Q5WFL",
+      "firmware": "5.3.9 (2026-08-13)",
+      "lens": 1,
+      "field": "week",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "native_view_diff_bytes_vs_sdk_abi": 5,
+      "ack": {
+        "command": "SET1003",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0,
+        "request_bytes": 2004,
+        "classified_by_apply": "observed_positive_ACK"
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": true,
+      "changed_outside_field": "motion, flag 'registrazione collegata' del canale 1 (vista SDK byRelRecordChan[0], filo GET1002 bit 0 del byte 1624): da attivo a spento",
+      "apply_reported_other_abi_bytes_differing": 1,
+      "native_restore": "SET inviato e accettato, campo week tornato, flag di registrazione rimasto spento",
+      "sdk_restore_used": true,
+      "sdk_restore": {
+        "sdk_set_ok": true,
+        "bytes_equal_backup": false
+      },
+      "final_sdk_bytes_equal_backup": false,
+      "final_wire_equal_backup": false,
+      "final_full_sdk_read_equal_initial": false,
+      "final_differences": "un solo byte, lo stesso flag; i campi pubblici osd e motion coincidono, cambia solo la revisione",
+      "sdk_set_serialization_equal_native": true,
+      "sdk_capture_on_original_blob": "rele' con SET trattenuta, zero scritture inoltrate: l'SDK serializza il blob originale con il flag attivo, coda identica alla SET nativa (2004 byte)",
+      "diagnosis": "comportamento della telecamera, non del serializzatore: due SET1003 con il flag attivo (nativo col solo week cambiato, SDK col blob originale identico byte per byte) e la camera rilegge il flag spento. Su H8c e C90 lo stesso flag attivo e' stato conservato stamattina",
+      "result": "NOT_RESTORED_STOP: campagna fermata come da procedura, nessuna altra camera toccata"
+    },
+    {
+      "group": "osd",
+      "camera": "plate-b",
+      "model": "CS-H8c-R200-8H8WKFL",
+      "firmware": "5.3.8 (2026-08-18)",
+      "lens": 1,
+      "field": "week",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET1003",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0,
+        "request_bytes": 2004,
+        "classified_by_apply": "positive / complete_positive_ACK_observed"
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "phase": "ripresa"
+    },
+    {
+      "group": "encoding",
+      "camera": "site-cam-6",
+      "model": "CS-C6N-R200-8H8WFL",
+      "firmware": "5.3.8",
+      "lens": 1,
+      "field": "sub_bitrate",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET1041",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "phase": "ripresa"
+    },
+    {
+      "group": "encoding",
+      "camera": "plate-b",
+      "model": "CS-H8c-R200-8H8WKFL",
+      "firmware": "5.3.8",
+      "lens": 1,
+      "field": "sub_bitrate",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET1041",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "phase": "ripresa"
+    },
+    {
+      "group": "encoding",
+      "camera": "site-cam-5",
+      "model": "CS-C90-R100-8H44WKFL",
+      "firmware": "5.3.8",
+      "lens": 2,
+      "field": "sub_bitrate",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET1041",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "phase": "ripresa"
+    },
+    {
+      "group": "speaker",
+      "camera": "plate-b",
+      "model": "CS-H8c-R200-8H8WKFL",
+      "firmware": "5.3.8",
+      "lens": 1,
+      "field": "volume",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET3238",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "phase": "ripresa"
+    },
+    {
+      "group": "speaker",
+      "camera": "site-cam-4",
+      "model": "CS-C90-R100-8H44WKFL",
+      "firmware": "5.3.8",
+      "lens": 1,
+      "field": "volume",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET3238",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "phase": "ripresa"
+    },
+    {
+      "group": "recording",
+      "camera": "plate-b",
+      "model": "CS-H8c-R200-8H8WKFL",
+      "firmware": "5.3.8",
+      "lens": 1,
+      "field": "pre",
+      "read_parity_sdk_native": true,
+      "different_fields": [],
+      "ack": {
+        "command": "SET1005",
+        "words": [
+          16,
+          1,
+          1,
+          0
+        ],
+        "payload_bytes": 0
+      },
+      "native_write_verified": true,
+      "verified_by_sdk_reread": true,
+      "sdk_bytes_changed_outside_field": false,
+      "native_restore": true,
+      "sdk_restore_used": false,
+      "final_sdk_bytes_equal_backup": true,
+      "final_wire_equal_backup": true,
+      "sdk_set_serialization_equal_native": true,
+      "result": "superata",
+      "phase": "ripresa"
+    }
+  ],
+  "not_executed_after_stop": [
+    {
+      "group": "motion",
+      "camera": "ezviz-…-120",
+      "model": "C6N"
+    }
+  ],
+  "not_applicable": [
+    {
+      "group": "recording",
+      "model": "C90",
+      "reason": "GET1004 non risponde: nessuna scrittura"
+    },
+    {
+      "group": "motion",
+      "camera": "site-cam-4",
+      "model": "C90",
+      "lens": 1,
+      "reason": "gruppo non disponibile sia sul nativo sia sull'SDK (prova a secco group_unavailable_sdk): nessuna scrittura"
+    },
+    {
+      "group": "motion",
+      "camera": "site-cam-4",
+      "model": "C90",
+      "lens": 2,
+      "reason": "gruppo non disponibile sia sul nativo sia sull'SDK (prova a secco group_unavailable_sdk): nessuna scrittura"
+    }
+  ],
+  "code_changes": "nessuna: il difetto non e' del nativo (SET identica all'SDK); nessuna prova ripetuta",
+  "final_camera_state": {
+    "plate-b": "uguale all'iniziale (byte SDK, filo e lettura completa) dopo osd, encoding, speaker e recording",
+    "site-cam-4": "uguale all'iniziale (byte SDK, filo e lettura completa) dopo speaker; motion non disponibile",
+    "ezviz-…-120": "DIVERSO dall'iniziale in un flag: registrazione collegata al movimento sul canale 1 spenta; da ripristinare dal proprietario (app EZVIZ o altro percorso non provato qui)",
+    "site-cam-6": "uguale all'iniziale (byte SDK e filo)",
+    "site-cam-5": "uguale all'iniziale (byte SDK e filo)"
+  },
+  "resumed": {
+    "date": "2026-11-27",
+    "authorization": "il proprietario in chat: 'Sì, riprendi' e poi 'Eseguile tu qui', escludendo osd e motion sulle C6N",
+    "extra_rule": "prova fallita se dopo la SET cambia anche un solo byte fuori dal campo; fermata totale se dopo il ripristino resta un byte diverso dal backup",
+    "result": "7 prove superate, 2 non applicabili, nessun byte fuori campo, nessun ripristino SDK usato"
+  }
+}

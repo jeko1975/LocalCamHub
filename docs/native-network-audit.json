@@ -1,0 +1,257 @@
+{
+  "date": "2026-10-23",
+  "scope": "private native candidate only; not selected by HTTP or production controller",
+  "reference_get": "NET_DVR_GET_NTPCFG (224)",
+  "reference_set": "NET_DVR_SET_NTPCFG (225)",
+  "first_owner_selected_sample": "sample-01",
+  "native_get": "0x20112",
+  "native_set": "0x20113",
+  "samples": [
+    {
+      "sample": "sample-01",
+      "read_matches_reference": true,
+      "all_80_bytes_match_after_endian_conversion": true,
+      "set_serialization_matches_reference": [
+        {
+          "field": "server",
+          "same_payload": true
+        },
+        {
+          "field": "interval_hours",
+          "same_payload": true
+        },
+        {
+          "field": "enabled",
+          "same_payload": true
+        },
+        {
+          "field": "port",
+          "same_payload": true
+        }
+      ],
+      "all_ntp_writes_blocked_before_camera": true,
+      "actual_ntp_write_verified": false,
+      "clock_or_synchronization_changed": false,
+      "capability_statuses": {
+        "basic": "declared_not_operationally_verified",
+        "network": "declared_not_operationally_verified",
+        "ptz": "declared_not_operationally_verified",
+        "recording": "declared_not_operationally_verified",
+        "events": "declared_not_operationally_verified",
+        "analytics": "unverified"
+      }
+    },
+    {
+      "sample": "sample-02",
+      "read_matches_reference": true,
+      "all_80_bytes_match_after_endian_conversion": true,
+      "set_serialization_matches_reference": [
+        {
+          "field": "server",
+          "same_payload": true
+        },
+        {
+          "field": "interval_hours",
+          "same_payload": true
+        },
+        {
+          "field": "enabled",
+          "same_payload": true
+        },
+        {
+          "field": "port",
+          "same_payload": true
+        }
+      ],
+      "all_ntp_writes_blocked_before_camera": true,
+      "actual_ntp_write_verified": false,
+      "clock_or_synchronization_changed": false,
+      "capability_statuses": {
+        "basic": "declared_not_operationally_verified",
+        "network": "declared_not_operationally_verified",
+        "ptz": "declared_not_operationally_verified",
+        "recording": "declared_not_operationally_verified",
+        "events": "declared_not_operationally_verified",
+        "analytics": "unverified"
+      }
+    },
+    {
+      "sample": "sample-03",
+      "read_matches_reference": true,
+      "all_80_bytes_match_after_endian_conversion": true,
+      "set_serialization_matches_reference": [
+        {
+          "field": "server",
+          "same_payload": true
+        },
+        {
+          "field": "interval_hours",
+          "same_payload": true
+        },
+        {
+          "field": "enabled",
+          "same_payload": true
+        },
+        {
+          "field": "port",
+          "same_payload": true
+        }
+      ],
+      "all_ntp_writes_blocked_before_camera": true,
+      "actual_ntp_write_verified": false,
+      "clock_or_synchronization_changed": false,
+      "capability_statuses": {
+        "basic": "declared_not_operationally_verified",
+        "network": "declared_not_operationally_verified",
+        "ptz": "declared_not_operationally_verified",
+        "recording": "declared_not_operationally_verified",
+        "events": "declared_not_operationally_verified",
+        "analytics": "unverified"
+      }
+    },
+    {
+      "sample": "sample-04",
+      "read_matches_reference": true,
+      "all_80_bytes_match_after_endian_conversion": true,
+      "set_serialization_matches_reference": [
+        {
+          "field": "server",
+          "same_payload": true
+        },
+        {
+          "field": "interval_hours",
+          "same_payload": true
+        },
+        {
+          "field": "enabled",
+          "same_payload": true
+        },
+        {
+          "field": "port",
+          "same_payload": true
+        }
+      ],
+      "all_ntp_writes_blocked_before_camera": true,
+      "actual_ntp_write_verified": false,
+      "clock_or_synchronization_changed": false,
+      "capability_statuses": {
+        "basic": "declared_not_operationally_verified",
+        "network": "declared_not_operationally_verified",
+        "ptz": "unverified",
+        "recording": "declared_not_operationally_verified",
+        "events": "declared_not_operationally_verified",
+        "analytics": "unverified"
+      }
+    }
+  ],
+  "limitations": [
+    "No physical NTP write performed; serialization equality is not write certification.",
+    "Timezone bytes are read and preserved, not exposed as writable fields.",
+    "Capabilities are declarations, not operational support; missing replies remain unverified.",
+    "No full SDK API parity or SDK-wide completion claimed."
+  ],
+  "network_configuration_readonly_20261024": {
+    "date": "2026-10-24",
+    "scope": "private read-only candidate; no HTTP route or production selection",
+    "reference_command": "NET_DVR_GET_NETCFG_V30 (1000)",
+    "native_command": "0x110000",
+    "native_family": "0x63000001",
+    "verified_wire_bytes": 492,
+    "first_sample": "sample-01",
+    "reference_field_comparisons": [
+      {
+        "sample": "sample-01",
+        "read_subset_matches_reference": true,
+        "reply_bytes": 492,
+        "reference_command": 1000,
+        "checks": {
+          "interfaces": true,
+          "dhcp_code": true,
+          "ipv6_mode_code": true,
+          "http_port": true,
+          "alarm_host_port": true,
+          "private_discovery_code": true,
+          "onvif_discovery_code": true,
+          "dns_mode_code": true,
+          "pppoe_enabled_code": true,
+          "alarm_host": true,
+          "dns1": true,
+          "dns2": true,
+          "multicast": true,
+          "gateway": true,
+          "pppoe": true,
+          "resolver": true
+        }
+      },
+      {
+        "sample": "sample-03",
+        "read_subset_matches_reference": true,
+        "reply_bytes": 492,
+        "reference_command": 1000,
+        "checks": {
+          "interfaces": true,
+          "dhcp_code": true,
+          "ipv6_mode_code": true,
+          "http_port": true,
+          "alarm_host_port": true,
+          "private_discovery_code": true,
+          "onvif_discovery_code": true,
+          "dns_mode_code": true,
+          "pppoe_enabled_code": true,
+          "alarm_host": true,
+          "dns1": true,
+          "dns2": true,
+          "multicast": true,
+          "gateway": true,
+          "pppoe": true,
+          "resolver": true
+        }
+      }
+    ],
+    "native_without_sdk": [
+      {
+        "sample": "sample-01",
+        "status": "verified",
+        "interface_slots": 2,
+        "addresses_masked": true
+      },
+      {
+        "sample": "sample-03",
+        "status": "verified",
+        "interface_slots": 2,
+        "addresses_masked": true
+      },
+      {
+        "sample": "sample-04",
+        "status": "verified",
+        "interface_slots": 2,
+        "addresses_masked": true
+      },
+      {
+        "sample": "sample-07",
+        "status": "verified",
+        "interface_slots": 2,
+        "addresses_masked": true
+      }
+    ],
+    "synthetic_parser_comparisons": 128,
+    "synthetic_cases_all_mapped_fields_match": true,
+    "synthetic_network_gets_forwarded": 0,
+    "physical_set_operations": 0,
+    "motor_operations": 0,
+    "streams_or_recordings_opened": 0,
+    "privacy": {
+      "addresses_mac_resolver_masked_by_default": true,
+      "pppoe_credentials_never_returned": true,
+      "raw_device_responses_persisted": false
+    },
+    "limitations": [
+      "Only the 492-byte layout and selected V30 fields are mapped.",
+      "Reserved bytes and resolver port remain unmapped.",
+      "V50 full ABI output and writes are not verified.",
+      "Two interface format slots do not establish physical port count.",
+      "Native IPv6 configuration changes, DHCP changes and Wi-Fi roaming are not implemented.",
+      "Full SDK API equivalence remains zero."
+    ]
+  }
+}

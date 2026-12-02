@@ -1,0 +1,146 @@
+{
+  "date": "2026-10-26",
+  "SDK_command": 1041,
+  "wire_SET": "0x110041",
+  "status": "private_guarded_native_apply_offline_verified_physical_write_not_verified",
+  "SDK_reference_cases": 12,
+  "SDK_reference_successes": 7,
+  "SDK_reference_failures": 5,
+  "SDK_reference_fixture_sha256": "9b93706ecc7111c1b1a0354cdb9ea80b5f2b00e7f7ac92ef2f36f7b7bc13bcd7",
+  "SDK_buffer_bytes": 116,
+  "wire_body_bytes": 116,
+  "synthetic_request_bytes": 152,
+  "stream_roles_are_not_inverse_GET_mapping": true,
+  "reserved_FF_preserved": true,
+  "SDK17_size_mapping": "Only declared115/capacity116 observed; other unknown profiles local error without SDK mapping",
+  "capacity115_accepted_with_actual_allocation116": true,
+  "completion_profiles": [
+    "complete_positive",
+    "status0_SDK9",
+    "status2_SDK2",
+    "truncated_ACK_EOF_SDK9",
+    "noACK_EOF_after_peer2s_SDK9"
+  ],
+  "no_SDK_timeout_measured": true,
+  "opaque_second_ACK_word": true,
+  "root_pure_tests": 10,
+  "root_owned_TCP_tests": 12,
+  "root_owned_TCP_connections": 32,
+  "root_verification_SDK_loaders_denied": true,
+  "oracle_repeated": false,
+  "runtime_modules": [
+    "camera_native_compresscfg_set",
+    "camera_native_compresscfg_contract",
+    "camera_native_compresscfg_v30"
+  ],
+  "runner_or_fixture_in_runtime_package": false,
+  "physical_apply_always_denied_before_argument_access": false,
+  "production_selection_changed": false,
+  "physical_configuration_writes": 0,
+  "authenticated_header_or_session_parity_verified": false,
+  "hardware_effects_verified": false,
+  "full_function_contract_verified": false,
+  "limits": [
+    "12 synthetic profiles only",
+    "No codec/bitrate/FPS effect proof",
+    "No physical application or all-model/lens validation",
+    "No unmeasured timeout/error/size mappings"
+  ],
+  "physical_apply_denied_unless_private_argument": "_allow_write is True (identity check); other values raise PhysicalWriteBlocked before argument access",
+  "native_apply_2026_11_26": {
+    "entry_point": "camera_native_compresscfg_set.apply(device, channel, original_wire, changes, *, revision, caps=None, ack_timeout=8.0, _allow_write=True)",
+    "pipeline": [
+      "sha256 revision check",
+      "GET1040 reread, refuse unless bytes equal the revision",
+      "SDK GET view (v30.sdk_view, matched on C6N/H8c/C90 reads)",
+      "changes applied to SDK ABI (bytes or camera_control.schema keys + AudioVideoCompressInfo caps as input)",
+      "measured SET1041 encoder",
+      "exactly one send",
+      "ACK classified only by the measured contract subset",
+      "GET1040 reread and per-extent comparison",
+      "on mismatch exactly one restore SET of the original SDK structure, then one GET"
+    ],
+    "writable_extents": "19 named fields in records 0, 2 and 3 (57 extents, 81 bytes); reserved record 1, byte 15 of each record and the size DWORD are refused",
+    "schema_keys_covered": [
+      "main_/sub_ resolution",
+      "codec",
+      "efficiency",
+      "fps",
+      "bitrate",
+      "rate_mode",
+      "quality",
+      "audio",
+      "audio_codec",
+      "keyframe"
+    ],
+    "capability_constraints": "camera_control.schema options/min/max and resolution->fps/bitrate limits enforced before network; capability codec itself not modified here",
+    "byte_identity": "apply emits the fixture tail exactly for the 5 positive capacity116 profiles whose SDK view round-trips (baseline, zero, selectors, event_enabled, event_auto; channels 1, 2, 64)",
+    "boundaries_profile": "reserved-record stream 255 is not a GET-view value; SET maps GET-view 1 to wire 3 as the SDK does",
+    "positive_ack_shapes": [
+      "status1/returned0/no payload",
+      "status1/returned99/payload 7F"
+    ],
+    "negative_ack_shapes": {
+      "status0": "WriteRejected, SDK9",
+      "status2": "WriteRejected, SDK2"
+    },
+    "uncertain": [
+      "EOF without reply",
+      "truncated ACK then EOF",
+      "timeout",
+      "reset",
+      "size0 or other unmeasured frames",
+      "send interrupted",
+      "reread transport failure after positive ACK"
+    ],
+    "restore_results": [
+      "restored_exact",
+      "restored_sdk_equivalent",
+      "restore_rejected",
+      "restore_uncertain",
+      "restore_mismatch",
+      "restore_unverified",
+      "restore_not_sent"
+    ],
+    "refused_before_network": [
+      "unmeasured stream-type codes (e.g. reserved record 254); event record views 1 and 126 measured on 2026-11-27, see native-physical-check-2026-11-27.json",
+      "restore payload not expressible by the measured encoder",
+      "declared size 115 (observed SDK17)",
+      "channel outside 1..64",
+      "no changed field (no connection at all)"
+    ],
+    "tests": "test_native_compresscfg_apply.py: 17 tests, owned TCP loopback fake device, non-loopback connections and SDK/DLL loaders denied",
+    "retries": 0,
+    "physical_configuration_writes": 0,
+    "not_verified": [
+      "physical application on any camera",
+      "real-camera ACK shapes",
+      "opaque SDK header bytes 16..29",
+      "camera apply latency versus immediate reread",
+      "explicit second lens/channel >1 on hardware",
+      "intermediate field values beyond measured 0/255/sample bytes (structural copy/byte-swap rule inferred per position)",
+      "SDK10 timeout mapping",
+      "event-record GET-view 1 and reserved-record 254 SET mappings"
+    ]
+  },
+  "integration_2026_11_27": {
+    "group": "encoding",
+    "writer": "_write_encoding",
+    "read_view": "Settings.read_blob now returns camera_native_compresscfg_v30.sdk_view (SDK ABI) for encoding",
+    "hooked_in": "camera_native_settings.Settings.write_blob (one guarded writer per group, no generic SET path left)",
+    "reachable_only_from": "camera_control.save_group on a native Settings object, i.e. camera_control.run(..., _native_settings=True); session camera_native_control_session.session",
+    "production_default": "SDK unchanged; no HTTP route, worker request field or setting selects the native path",
+    "gate_tests": "test_native_write_gate.py (imports, private argument, write_blob callers, fresh-interpreter route/worker imports, default and request-field runs, exactly one apply per group)",
+    "user_messages": "SET sent without a recognised positive ACK -> SDK fixed text \"La telecamera ha rifiutato il salvataggio. Rileggere i valori prima di riprovare.\" (camera_native_control_session); local refusals and reread mismatches keep their own Italian text; never retried",
+    "physical_ACK_reconciliation": {
+      "source": "native test build before the 2026-10-23 gate (commit 1957327 shape): speaker volume changed, reread and restored on one C6N, H8c and C90",
+      "what_that_build_checked": "second reply DWORD == 1 and status == 1 via camera_native.Wire.frame; size word, fourth DWORD and payload were not checked and no reply bytes were retained",
+      "accepted_now": "(size 16, second DWORD 1, status 1, returned 0, no payload) is a measured positive form for every guarded apply (second DWORD opaque); covered end to end by test_native_settings and test_native_write_gate through all six groups",
+      "not_accepted_without_evidence": "header-only reply with size word 0, nonzero fourth DWORD, or payload: outcome uncertain (reread before retrying); the first physical write per group must record the ACK shape",
+      "request_difference": "the applies send the SDK serializer form (channel in header bytes 30:32, zeroed reserved/opaque bytes); the October build left header bytes 24:32 zero. Physically unverified"
+    },
+    "physical_write_verified": false,
+    "cameras_contacted": false,
+    "dll_loaded": false
+  }
+}

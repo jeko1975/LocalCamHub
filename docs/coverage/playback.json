@@ -1,0 +1,1007 @@
+[
+ {
+  "name": "NET_DVR_Backup",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request per variant compared byte for byte on synthetic inputs (1: wire 0x1110e0, 1672-byte tail; 2: wire 0x1110e1, 124-byte tail; 3: wire 0x1110e2, 7276-byte tail; 4: wire 0x30d2c, 364-byte tail; 5: wire 0x116118, 196-byte tail) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically.",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "blocker": "",
+  "compared_via": "NET_DVR_Backup:1"
+ },
+ {
+  "name": "NET_DVR_BackupByName",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "request (wire 0x1110e0, 1672-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically.",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_BackupByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "request (wire 0x1110e1, 124-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically.",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_BackupPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "request (wire 0x1110e2, 7276-byte tail) compared byte for byte on 4 synthetic inputs; handle returned on a positive ACK (the SDK keeps the connection open) (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically.",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "blocker": ""
+ },
+ {
+  "name": "NET_DVR_CloseFindPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends no packet (connection closed). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder.close"
+ },
+ {
+  "name": "NET_DVR_ClosePlayBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "(lUserID, value): 0x111430 + value BE32; 0/2/23/body/closed -> 9/2/49/43/9, unknown user 47. Native close_play_back behind _allow_control. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "Meaning of the value not documented publicly."
+ },
+ {
+  "name": "NET_DVR_DelRecordLabel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x111157, 1608-byte tail (mode, BE16 count, 20 identifier slots); write-class behind _allow_write. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.delete_record_label"
+ },
+ {
+  "name": "NET_DVR_FindClose",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends no packet (connection closed), as with FindClose_V30. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder.close"
+ },
+ {
+  "name": "NET_DVR_FindClose_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "The SDK sends no packet on FindClose_V30 (bench); the native close only releases the connection.",
+  "module": "camera_native_playback_session.FileFinder.close"
+ },
+ {
+  "name": "NET_DVR_FindFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request 0x30100 (80-byte tail) and reply entries of 44 bytes (name[32], start, end, size as BE DWORDs) found by an entry-size scan; native parser decodes them as FindNextFile does. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.find_files_legacy"
+ },
+ {
+  "name": "NET_DVR_FindFileByCard",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "With find type 0 the SDK sends the legacy 0x30100 search without the card number and decodes the 44-byte entries; find type 1 is refused locally with error 17 (native: UnmeasuredWire). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.find_file_by_card"
+ },
+ {
+  "name": "NET_DVR_FindFileByEvent",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x90413, 336-byte tail; legacy byte flags per channel become the LSB-first bitmask at 80; times are wall clock minus the client UTC offset (BE16 minutes at 12). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.find_events"
+ },
+ {
+  "name": "NET_DVR_FindFileByEvent_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x90413: motion channels (WORD list) and alarm inputs (WORD list) packed as LSB-first bitmasks at 80; other major types refused natively (no measured packing). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.find_events"
+ },
+ {
+  "name": "NET_DVR_FindFileByEvent_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same 0x90413 tail from NET_DVR_TIME_SEARCH_COND times; byLocalOrUTC did not change the request. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.find_events"
+ },
+ {
+  "name": "NET_DVR_FindFile_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "15 synthetic FindFile_V30/_V40 conditions (channels 1/2/64, file types 0/1/2/6/255, lock 0/1/255, card) captured from the SDK on the loopback bench (test_playback_sdk_fixtures.json): 0x111040 tails byte-identical to search_tail.",
+  "module": "camera_native_playback_session.FileFinder"
+ },
+ {
+  "name": "NET_DVR_FindFile_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same 0x111040 form; V40 extension bytes captured at tail offsets 86 (quick search) and 116 (stream type) and serialized natively (test_playback_sdk_fixtures.json).",
+  "module": "camera_native_playback_session.FileFinder"
+ },
+ {
+  "name": "NET_DVR_FindFile_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends the 0x111040 V40 form; byte perturbation placed draw frame, find type, special type, volume number, GUID and audio flag in the extension (search_tail). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.search"
+ },
+ {
+  "name": "NET_DVR_FindNextEvent",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "256-byte entries: major/minor BE16, start/end DWORDs (decoded as UTC), 32-byte channel bitmask -> byChan flags + raw byChanEx. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextEvent_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "256-byte entries -> wChan list terminated with 0xFFFF; union bytes 44..256 not moved for the measured types. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextEvent_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same entries, NET_DVR_TIME_SEARCH times, wChan list at 176. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "44-byte legacy entries decoded like the SDK (name, NET_DVR_TIME start/end, size). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextFile_V30",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "SDK decoding of synthetic 80-byte entries compared with parse_entry: name, times, size, card (bytes 44..76), lock byte 76; result codes 1000/1003. byFileType (SDK reports 132) is not mapped and not returned.",
+  "module": "camera_native_playback_session.FileFinder.next"
+ },
+ {
+  "name": "NET_DVR_FindNextFile_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "As V30 plus quick-search (byte 78) and stream type (byte 79) compared with the SDK decoding; byFileType and dwFileIndex not mapped.",
+  "module": "camera_native_playback_session.FileFinder.next"
+ },
+ {
+  "name": "NET_DVR_FindNextFile_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "80-byte entries decoded into NET_DVR_FINDDATA_V50 (name, TIME_SEARCH start/stop, size, lock, quick search, stream type, card). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.FileFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextLabel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "148-byte entries: name[40], time, identifier[64]. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "144-byte entries: name[64], time, size, card[40], colour, logo, file type, recognition, license[16]. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextPicture_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same entries; the SDK puts entry byte 114 into byEventSearchStatus (checked). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindNextPicture_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same decoding as _V40 on the bench. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder"
+ },
+ {
+  "name": "NET_DVR_FindPicture",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x111148, 140-byte tail (NET_DVR_FIND_PICTURE_PARAM, byte 11 constant 1). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.find_pictures"
+ },
+ {
+  "name": "NET_DVR_FindRecordLabel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x111158, 136-byte tail (size, channel, times, name[40], draw frame). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.find_labels"
+ },
+ {
+  "name": "NET_DVR_GetBackupProgress",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "GetBackupProgress = the BE32 value of each 8-byte-headed frame pushed on the backup connection (0, 1, 2, 50, 99, 100 seen; after 100 later frames ignored), 400 on a broken frame or a closed connection (6 scenarios, test_rest_functions_sdk_fixtures.json; native BackupJob compared in test_native_rest_functions.py, 2026-11-27, loopback bench).",
+  "module": "camera_native_playback_rest.BackupJob",
+  "blocker": "",
+  "compared_via": "NET_DVR_BackupByTime"
+ },
+ {
+  "name": "NET_DVR_GetDownloadPos",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "The SDK sends no request for it (0 then 100 at completion on the bench); native position() gives 100 at completion, a percent from the catalog size hint, None without it.",
+  "module": "camera_native_playback_session.Transfer.position",
+  "blocker": "Client-side behaviour; no physical check."
+ },
+ {
+  "name": "NET_DVR_GetFileByName",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30101 = exact name and START 0x30103 identical; same output file as native.",
+  "module": "camera_native_playback_session.get_file_by_name"
+ },
+ {
+  "name": "NET_DVR_GetFileByName_V50",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "Zero structures are refused with error 17; any structure with a file name made the SDK fault (access violation reading 0xFFFFFFFFFFFFFFFF) with 2..5 arguments and with a path pointer at every 8-byte offset 104..1192.",
+  "module": "camera_native_playback.refuse",
+  "blocker": "Accepted input shape not found black-box; GetFileByName covers download by name."
+ },
+ {
+  "name": "NET_DVR_GetFileByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Legacy entry point sends the same 0x30102/0x30103 bytes as _V40 for the same channel/interval (test_playback_sdk_fixtures.json).",
+  "module": "camera_native_playback_session.get_file_by_time"
+ },
+ {
+  "name": "NET_DVR_GetFileByTime_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30102 (channels 1/2/64, stream types 0/1/2) and START 0x30103 tails identical; SDK output file = IMKH header + media, as the native transfer writes; busy reply -> SDK error 5, native DeviceBusy, both send nothing more.",
+  "module": "camera_native_playback_session.get_file_by_time"
+ },
+ {
+  "name": "NET_DVR_GetPlayBackPos",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Client-side progress as GetDownloadPos; PLAYGETPOS sent no request on the bench.",
+  "module": "camera_native_playback_session.Transfer.position",
+  "blocker": "Client-side behaviour; no physical check."
+ },
+ {
+  "name": "NET_DVR_InquiryRecordTimeSpan",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x116107, tail = channel, 68, record type, 63 zero; only an 88-byte reply with BE32 size word accepted (empty positive ACK -> SDK error 6); NET_DVR_RECORD_TIME_SPAN view reproduced. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.inquiry_record_time_span"
+ },
+ {
+  "name": "NET_DVR_InsertRecordLabel",
+  "kind": "function",
+  "status": "not_done",
+  "evidence": "On the playback connection 0x111156 (random GUID v4 token, Windows byte order, + RECORD_LABEL fields) then 0x111154 (token + 20 zero bytes); insert_label_tails is byte-identical for the same token. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "How the SDK reads the replies on the media connection (and fills NET_DVR_LABEL_IDENTIFY) not measured; write-class, no sender offered."
+ },
+ {
+  "name": "NET_DVR_LockFileByName",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Write-class behind _allow_write=True. 0x30112 + name in a 32-byte NUL-terminated field padded to 548 bytes; SDK TRUE on (16,1,1,0), FALSE on status 0/2 (native WriteRejected); the SDK truncates names >31 bytes, native refuses them. Never sent to a camera.",
+  "module": "camera_native_playback_session.lock_file_by_name"
+ },
+ {
+  "name": "NET_DVR_LockFileByNameV40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends the LockFileByName (bLock 1) / UnlockFileByName (bLock 0) forms; the SDK truncates long names, native refuses them; write-class. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.lock_file_by_name_v40"
+ },
+ {
+  "name": "NET_DVR_LockFileByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x30114, 76-byte NET_DVR_TIME_LOCK form; needs NET_DVR_LOCK_RETURN dwSize 72 on the SDK side; status 0 -> FALSE/error 9 like the native WriteRejected; write-class. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.lock_file_by_time"
+ },
+ {
+  "name": "NET_DVR_LockStreamFileByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x30118, 144-byte NET_DVR_STREAM_TIME_LOCK form; write-class. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.lock_stream_file_by_time"
+ },
+ {
+  "name": "NET_DVR_ModifyRecordLabel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x111165, 176-byte tail (identifier, new name); write-class behind _allow_write. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.modify_record_label"
+ },
+ {
+  "name": "NET_DVR_PlayBackByName",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30101 exact name + START captured and identical.",
+  "module": "camera_native_playback_session.play_back_by_name"
+ },
+ {
+  "name": "NET_DVR_PlayBackByName_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends exactly the PlayBackByName OPEN 0x30101 (szFileName of NET_DVR_PLAY_BY_NAME_PARA). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.play_back_by_name_v50"
+ },
+ {
+  "name": "NET_DVR_PlayBackByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Legacy entry point: same playback OPEN/START bytes as _V40.",
+  "module": "camera_native_playback_session.play_back_by_time"
+ },
+ {
+  "name": "NET_DVR_PlayBackByTime_NEW",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "6 arguments: OPEN 0x3010c, 60-byte tail channel, start, stop (BE32 words), arg5, arg6 (the earlier \"varying\" bytes); 0/2/closed -> 9/2/9. Native play_back_by_time_new. (test_fn_preview_alarm_sdk_fixtures.json, tools/fn_preview_alarm_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.py",
+  "blocker": "START/media after this OPEN not measured."
+ },
+ {
+  "name": "NET_DVR_PlayBackByTime_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30102 with the download flag byte cleared (tail byte 53 = 0) and START captured; native play_back_by_time sends the same bytes.",
+  "module": "camera_native_playback_session.play_back_by_time"
+ },
+ {
+  "name": "NET_DVR_PlayBackByTime_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30102 with channel from STREAM_INFO and TIME_SEARCH_COND times; draw frame, volume, file index, stream type, audio/course flags placed by perturbation. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.play_back_by_time_v50"
+ },
+ {
+  "name": "NET_DVR_PlayBackCaptureFile",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "SDK: client-side (error 12 without a renderer, nothing sent; earlier bench). render_client.capture_playback_file writes the last decoded frame (local FFmpeg) to a NEW file.",
+  "module": "camera_native_render_client.py",
+  "blocker": "See camera_native_render_client.py"
+ },
+ {
+  "name": "NET_DVR_PlayBackControl",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Same native control as _V40; the legacy SDK entry point itself was not called on the bench.",
+  "module": "camera_native_playback_session.Transfer.control",
+  "blocker": "Legacy SDK entry point not called on the bench; loopback tests only."
+ },
+ {
+  "name": "NET_DVR_PlayBackControl_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Captured: START 0x30103, PAUSE 0x30107, RESTART 0x30108, SETTIME 0x30120 (wrapped in pause/restart), SETSPEED 0x30122, SETPOS 0x30105 (by name, wrapped); FAST/SLOW/NORMAL/audio/TOTALLEN sent nothing (renderer, refused natively); GETPOS/KEEPALIVE answered locally.",
+  "module": "camera_native_playback_session.Transfer.control"
+ },
+ {
+  "name": "NET_DVR_PlayBackReverseByName",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30123 + exact name; PLAYSTART sends the forward START 0x30103 and the SDK takes the forward 19/20/21 media blocks. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.play_back_reverse_by_name"
+ },
+ {
+  "name": "NET_DVR_PlayBackReverseByName_V50",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Same 0x30123 form from NET_DVR_PLAY_BY_NAME_PARA. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.play_back_reverse_by_name"
+ },
+ {
+  "name": "NET_DVR_PlayBackReverseByTime_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "OPEN 0x30124 with the PLAYCOND form (download flag clear, stream type at 60). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.play_back_reverse_by_time"
+ },
+ {
+  "name": "NET_DVR_PlayBackSaveData",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Local file write of the received stream (header first, new file only); no device request expected; not compared with the SDK file.",
+  "module": "camera_native_playback_session.Transfer.save",
+  "blocker": "Client-side behaviour; no physical check."
+ },
+ {
+  "name": "NET_DVR_PlaybackGetNPQStat",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "On a playback handle without a window: 0 with error 0 and the structure untouched; NULL structure -> 0/17; preview and unknown handles -> 0/12; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.handle_call",
+  "blocker": "NPQ transport itself is not implemented natively (no NPQ handle exists); with a window PlayCtrl answered 501."
+ },
+ {
+  "name": "NET_DVR_PlaybackRequest",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Request per variant compared byte for byte on synthetic inputs (1: wire 0x30101, 152-byte tail; 2: wire 0x30102, 104-byte tail); the 4-byte client tick count (GetTickCount, ms, BE32) of NET_DVR_PlaybackRequest:1, NET_DVR_PlaybackRequest:2 is written natively and excluded from the comparison (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically. After the empty positive ACK the SDK returns TRUE (not a handle), resets the connection at once, opens no TCP/UDP socket and delivers no media; its only output is the request token = the client tick of the request, written little endian into the caller's request structure at offset 252. Body 43, status 0/2/13/closed 9/2/23/9. Native camera_native_playback_rest.playback_request (behind _allow_control) returns that token. (test_rest_functions_sdk_fixtures.json sections passive_requests / rtsp_data_plane, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.playback_request (camera_native_devfam layouts)",
+  "blocker": "Where a device sends media after this request (passive/platform mode) is not measured; no physical check.",
+  "compared_via": "NET_DVR_PlaybackRequest:1"
+ },
+ {
+  "name": "NET_DVR_PlaybackSetNPQNotifyParam",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "On a playback handle: 0/17 with a zeroed structure and with NULL; preview and unknown handles -> 0/12; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.handle_call",
+  "blocker": "The accepted NPQ notify structure was not found (zeroed one refused with 17); NPQ transport not implemented natively."
+ },
+ {
+  "name": "NET_DVR_SetPlayBackESCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "SDK: client-side (TRUE, nothing sent; earlier bench). render_client.es_adapter demuxes the playback stream into PES packets; loopback test.",
+  "module": "camera_native_render_client.py",
+  "blocker": "See camera_native_render_client.py"
+ },
+ {
+  "name": "NET_DVR_SetPlayBackSecretKey",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "On a playback handle without a play window: returns 0 with error 0 for key types 0..3, 16/32-byte keys, length 0 and a NULL key; -1/12 on preview and unknown handles; nothing sent. handle_call returns the same. (test_rest_functions_sdk_fixtures.json section handle_calls, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_preview_ext.handle_call",
+  "blocker": "With a hidden local window: 0/0 except NULL key or length 0 -> -1/501 (PlayCtrl); not reproduced (no window natively)."
+ },
+ {
+  "name": "NET_DVR_SetPlayDataCallBack",
+  "kind": "function",
+  "status": "implemented_loopback",
+  "evidence": "Same native callback model; legacy SDK setter not called on the bench.",
+  "module": "camera_native_playback_session.Transfer(on_data=...)",
+  "blocker": "Legacy SDK entry point not called on the bench; loopback tests only."
+ },
+ {
+  "name": "NET_DVR_SetPlayDataCallBack_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "SDK callback delivered type 1 (the 40-byte IMKH header) and type 2 (media); native on_data delivers SYSHEAD/STREAMDATA with the same payloads. A zero-length type 16 callback seen from the SDK is not reproduced.",
+  "module": "camera_native_playback_session.Transfer(on_data=...)"
+ },
+ {
+  "name": "NET_DVR_SetPlaybackResponseCallBack",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Bench: TRUE for any arguments (a callback, NULL, an unknown user id, -1, none), nothing sent; never called back, also after an accepted PlaybackRequest and when set on its handle. Native PlaybackResponseCallbacks stores the callback and returns TRUE. (test_rest_functions_sdk_fixtures.json, tools/rest_functions_sdk_capture.py, SDK V6.1.9.4, loopback fakes, synthetic data, 2026-11-27)",
+  "module": "camera_native_playback_rest.PlaybackResponseCallbacks",
+  "blocker": "Nothing to deliver: the SDK never called it on the bench."
+ },
+ {
+  "name": "NET_DVR_SmartSearch",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x1110c1, 832-byte tail: motion grid 64x96 packed LSB first (condition type 0 only; type 1 sent no grid); 112-byte results (two times as BE DWORDs) for SearchNextInfo. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.smart_search"
+ },
+ {
+  "name": "NET_DVR_SmartSearch_V40",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "request (wire 0x1110c1, 832-byte tail) compared byte for byte on 24 synthetic inputs; result entries (blocks 25/27/26, 112-byte entries -> 53-byte structure) decoded like NET_DVR_SearchNextInfo; union selected by input byte(s) 76: values 0 learned and compared (value 0: 6144-byte byte grid sent as 768 bytes, OR of byte << bit, compared on random and 0/1 grids); values 1, 2, 3 refused natively (NotMeasured): 7/73/4 request bytes not explained by byte copies; other values leave the union zero (test_devfam_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic data). No device verified it physically.",
+  "module": "camera_native_devfam (layouts) + camera_native_playback_rest",
+  "blocker": "Union values 1, 2, 3 are refused natively before any send: their request bytes are byte copies on a zeroed union, but some depend on other fields (not explained by byte copies on random inputs)."
+ },
+ {
+  "name": "NET_DVR_StopBackup",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "StopBackup sends nothing, closes the backup connection, TRUE once then error 12 (6 scenarios, test_rest_functions_sdk_fixtures.json; native BackupJob compared in test_native_rest_functions.py, 2026-11-27, loopback bench).",
+  "module": "camera_native_playback_rest.BackupJob",
+  "blocker": "",
+  "compared_via": "NET_DVR_BackupByTime"
+ },
+ {
+  "name": "NET_DVR_StopFindLabel",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends no packet (connection closed). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder.close"
+ },
+ {
+  "name": "NET_DVR_StopGetFile",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "No packet after StopGetFile on the bench; the native stop closes the connection without a packet.",
+  "module": "camera_native_playback_session.Transfer.stop"
+ },
+ {
+  "name": "NET_DVR_StopPlayBack",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "No packet after StopPlayBack on by-time playback; native stop closes the connection only.",
+  "module": "camera_native_playback_session.Transfer.stop"
+ },
+ {
+  "name": "NET_DVR_StopPlayBackSave",
+  "kind": "function",
+  "status": "client_side_python_equivalent",
+  "evidence": "Closes and keeps the saved file; local only.",
+  "module": "camera_native_playback_session.Transfer.stop_save",
+  "blocker": "Client-side behaviour; no physical check."
+ },
+ {
+  "name": "NET_DVR_StopSearch",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Sends no packet (connection closed). (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.ResultFinder.close"
+ },
+ {
+  "name": "NET_DVR_UnlockFileByName",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Write-class behind _allow_write=True. 0x30113, same tail and ACK classification as the lock.",
+  "module": "camera_native_playback_session.unlock_file_by_name"
+ },
+ {
+  "name": "NET_DVR_UnlockFileByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x30115, same tail; write-class. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.unlock_file_by_time"
+ },
+ {
+  "name": "NET_DVR_UnlockStreamFileByTime",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "0x30119, same tail; write-class. (test_playback_ext_sdk_fixtures.json, 2026-11-27, loopback bench, synthetic inputs and replies)",
+  "module": "camera_native_playback_session.unlock_stream_file_by_time"
+ },
+ {
+  "name": "NET_DVR_UpdateRecordIndex",
+  "kind": "function",
+  "status": "sdk_compared",
+  "evidence": "Write-class behind _allow_write=True. 0x116108 + BE channel (channels 1 and 2 captured); one send, no retry.",
+  "module": "camera_native_playback_session.update_record_index"
+ },
+ {
+  "name": "NET_DVR_GET_RECORDCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_SET_RECORDCFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDCFG_V30",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "module": "camera_native_recordcfg_v30 (recording group, read-only reuse)",
+  "evidence": "Existing native GET1004 -> 0x110020 decoder; earlier read comparisons on sample cameras recorded in native-recordcfg-field-audit.json, not repeated in this run.",
+  "blocker": "Not re-captured in this family run; owned by the recording settings group under physical test."
+ },
+ {
+  "name": "NET_DVR_SET_RECORDCFG_V30",
+  "kind": "command",
+  "status": "implemented_loopback",
+  "module": "camera_native_recordcfg_set (recording group, read-only reuse)",
+  "evidence": "Guarded SET1005 -> 0x110021 with reread/restore, loopback-verified (native-recordcfg-set-audit.json).",
+  "blocker": "SDK SET capture via tools/recordcfg_sdk_capture.py and physical write pending (recording group)."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDVRConfig sends 0x110020 (as V30) and fills a 2620-byte structure (dwSize 2620, bytes returned reported as 0); the byte map is value-dependent: random-body checks mismatched (view_mismatch).",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_SET_RECORDCFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "Sends 0x110021 with family 0x63000000 and no header channel; serialization from the 2620-byte structure mismatched on random inputs (value-dependent normalisation).",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_JPEGCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_SET_JPEGCFG_V30",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_JPEG_CAPTURE_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_SET_JPEG_CAPTURE_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_PICTURE_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_SET_PICTURE_INFO",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_ALL_PICTURE_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDVRConfig faults on a NULL condition (access violation); GetDeviceConfig/GetSTDConfig refused with error 17.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_ATTENDANCE_RECORD_INFO",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Access-control attendance records: the owner has no access-control terminal (C6N/H8c/C90 IP cameras only).",
+  "blocker": "Access-control attendance records: the owner has no access-control terminal (C6N/H8c/C90 IP cameras only)."
+ },
+ {
+  "name": "NET_DVR_SET_CAPTUREPIC_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_CAPTUREPIC_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_INFO",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDVRConfig faults on a NULL condition; GetDeviceConfig/GetSTDConfig refused with error 17.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_STORAGE_RESOURCE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDVRConfig/GetDeviceConfig/GetSTDConfig send nothing (error 17) with channel or STREAM_INFO conditions.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_SET_STORAGE_RESOURCE_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "SetDVRConfig sends nothing for any dwSize (config capture).",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_SNAP_RECORD",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDVRConfig/GetDeviceConfig/GetSTDConfig send nothing (error 17).",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_CHANS_RECORD_STATUS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDVRConfig and GetDeviceConfig send wire command 0 (no SDK mapping); no reply size accepted.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_SET_CHANS_RECORD_STATUS_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "SetDVRConfig sends nothing for any dwSize.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_MONTHLY_RECORD_DISTRIBUTION",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDVRConfig/GetDeviceConfig/GetSTDConfig send nothing (error 17); needs its condition structure (not found).",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_JPEG_CAPTURE_CFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetDeviceConfig sends 0x111150 with a 4-byte tail (zero) and fails with error 6 on an ACK; reply shape not searched yet.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_SET_JPEG_CAPTURE_CFG_V40",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "SetDVRConfig sends nothing; SetDeviceConfig not probed.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_PIC_MODEL_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_SET_PIC_MODEL_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_ALL_RECORD_PASSBACK_TASK_MANUAL",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD.",
+  "blocker": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD."
+ },
+ {
+  "name": "NET_DVR_GET_DEV_STORAGE_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_SEGMENT_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "Remote-config form only (0x11602e start with a 348-byte input, config capture); not a GetDVRConfig identifier.",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_PASSBACK_BASIC_CFG_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD.",
+  "blocker": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_PASSBACK_BASIC_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD.",
+  "blocker": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD."
+ },
+ {
+  "name": "NET_DVR_SET_RECORD_PASSBACK_BASIC_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD.",
+  "blocker": "NVR record passback of IP channels: the owner has no NVR/DVR; the cameras record to their own microSD."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_PACK",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_SET_RECORD_PACK",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_CLOUD_STORAGE_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Reads need _allow_secret_bytes=True."
+ },
+ {
+  "name": "NET_DVR_SET_CLOUD_STORAGE_CFG",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.write",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies. Reads need _allow_secret_bytes=True. Writes behind _allow_write=True."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDING_PUBLISH_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_SET_RECORDING_PUBLISH_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDING_END_TIME",
+  "kind": "command",
+  "status": "sdk_compared",
+  "module": "camera_native_playback_config.read",
+  "evidence": "GET/SET captured with tools/playback_config_sdk_capture.py (test_playback_config_sdk_fixtures.json, synthetic bodies, loopback): request form, accepted reply size, SDK view/serialization reproduced byte for byte on random bodies."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDINGHOST_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_SET_RECORDINGHOST_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_GET_BACKUP_RECORD_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "DVR/NVR automatic backup of recordings to attached media: the owner has no NVR/DVR.",
+  "blocker": "DVR/NVR automatic backup of recordings to attached media: the owner has no NVR/DVR."
+ },
+ {
+  "name": "NET_DVR_SET_BACKUP_RECORD_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "DVR/NVR automatic backup of recordings to attached media: the owner has no NVR/DVR.",
+  "blocker": "DVR/NVR automatic backup of recordings to attached media: the owner has no NVR/DVR."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_VIDEO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "GetSTDConfig sends ISAPI /ISAPI/RecordHost/RecordingVideoCfg over 0x117000 (bench); recording-host product line, no such recorder on the owner network.",
+  "blocker": "Recording-host feature; not present on the owner devices."
+ },
+ {
+  "name": "NET_DVR_SET_RECORD_VIDEO_CFG",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "GetSTDConfig sends ISAPI /ISAPI/RecordHost/RecordingVideoCfg over 0x117000 (bench); recording-host product line, no such recorder on the owner network.",
+  "blocker": "Recording-host feature; not present on the owner devices."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDING_PUBLISH_FILE_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_VIDEO_CFG_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "GetSTDConfig sends ISAPI /ISAPI/RecordHost/RecordingVideoCfg/capabilities over 0x117000 (bench); recording-host product line, no such recorder on the owner network.",
+  "blocker": "Recording-host feature; not present on the owner devices."
+ },
+ {
+  "name": "NET_DVR_GET_BACKGROUND_PIC_CFG",
+  "kind": "command",
+  "status": "not_done",
+  "module": "",
+  "evidence": "GetSTDConfig/GetDeviceConfig send nothing (error 17).",
+  "blocker": "Accepted input or reply shape not established on the bench; nothing is sent natively."
+ },
+ {
+  "name": "NET_DVR_GET_BACKGROUND_PIC_INFO",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "GetSTDConfig sends ISAPI /ISAPI/RecordHost/BackPicInfo over 0x117000 (bench); recording-host product line, no such recorder on the owner network.",
+  "blocker": "Recording-host feature; not present on the owner devices."
+ },
+ {
+  "name": "NET_DVR_SET_BACKGROUND_PIC_INFO",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "GetSTDConfig sends ISAPI /ISAPI/RecordHost/BackPicInfo over 0x117000 (bench); recording-host product line, no such recorder on the owner network.",
+  "blocker": "Recording-host feature; not present on the owner devices."
+ },
+ {
+  "name": "NET_DVR_GET_BACKGROUND_PIC_INFO_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "GetSTDConfig sends ISAPI /ISAPI/RecordHost/BackPicInfo/capabilities over 0x117000 (bench); recording-host product line, no such recorder on the owner network.",
+  "blocker": "Recording-host feature; not present on the owner devices."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_HOST_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_GET_RECORD_STATUS",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "GetSTDConfig sends ISAPI /ISAPI/ContentMgmt/RecordingHost/RecordStatus over 0x117000 (bench); recording-host product line, no such recorder on the owner network.",
+  "blocker": "Recording-host feature; not present on the owner devices."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDING_PUBLISH_FILE_INFO",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_SET_RECORDING_PUBLISH_FILE_INFO",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ },
+ {
+  "name": "NET_DVR_GET_RECORDING_PUBLISH_FILE_INFO_CAP",
+  "kind": "command",
+  "status": "not_applicable_available_devices",
+  "module": "",
+  "evidence": "Recording-host / courtroom publishing: no such recorder on the owner network.",
+  "blocker": "Recording-host / courtroom publishing: no such recorder on the owner network."
+ }
+]

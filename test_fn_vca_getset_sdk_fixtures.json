@@ -1,0 +1,4095 @@
+{
+ "check_seeds": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18
+ ],
+ "loopback_peer_only": true,
+ "reference_sdk": "HCNetSDK V6.1.9.4",
+ "rows": {
+  "NET_DVR_GET_CALIBRATION": {
+   "base_result": "view_mismatch",
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "5b7738bd3cc7676e20906fcdef6928905a1fdc41a45237e3e486af9645cdb219"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "25c2cb93bdaf5cffe851c2b6c717e69cd0f743cdacafbaa5b510fbbb9736fcdb"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "199d937db4b86219adc6368f32be7fc8815833eec0571613c19e988f61205fe7"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "0d83033da116f4d69e085a64d28279d590e43b9a6d3d44b3d5ed40a3f9fa5a9d"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "2d127dc717487965093de60f0aaa918f4ab3d13f8e7850a50daad59196bd0ea9"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "9b95002306074a220e33b48662049419ebba5e4da66d3482f0c0de05e7b5ba35"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "eab4c340b80fb4f0327a9b43f3916e2cb89041afc7e6ab17763e3ce2ec266363"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "0c4fe4997053d5b84ae5bd7b8bfad1b85ad61c6c299d654744e3895cb202e962"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "ebebc782822dead8e7b70790785a635dffbcc518731989ccea447f25b7588c5b"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "2c19a281cfa3318201947bbe881c1a60d0d4bf457f622fe07494c83ffe6de1ec"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "740b21acb0f8020357359ad1bdaa414931d53233fbe922cd9757fe3d7c0592aa"
+    },
+    {
+     "input": "type0_0",
+     "sdk_sha256": "5ffe324b45090892f79d3610185e20b7fdef7d91dd143b89d757b8082637cf23"
+    },
+    {
+     "input": "type0_1",
+     "sdk_sha256": "e080dfa316e7a076cb1bb0ed52ed077bf9e36a9922539b35c58bd994574df855"
+    },
+    {
+     "input": "type0_2",
+     "sdk_sha256": "5d2232748af882c84a6939ccfed28f4176690af00d4637e39849b6283c51be89"
+    },
+    {
+     "input": "type1_0",
+     "sdk_sha256": "5fa39b2550120c4969a2356030c56127bc6d1b6963127401aa4ce07da3940094"
+    },
+    {
+     "input": "type1_1",
+     "sdk_sha256": "5f4f132ff2a2006b713abc1138d09a5c9673412d88d468742b110dd64be7da81"
+    },
+    {
+     "input": "type1_2",
+     "sdk_sha256": "4b2c7b001d5bead665d07f86d6ae1522dafd1c0f625b21883634255a30ca5436"
+    },
+    {
+     "input": "type2_0",
+     "sdk_sha256": "d2785434e70e987b6373598880d10eefb02ffa371dbbed7357e56b1a4c7f2b90"
+    },
+    {
+     "input": "type2_1",
+     "sdk_sha256": "84334991ccb9ca2dbb3c38ed54a816d995bba69397da1d35a80523a584c0df23"
+    },
+    {
+     "input": "type2_2",
+     "sdk_sha256": "3b237278ef9c172063730b74331e9b371c366650948c51771d2056f0714eaae4"
+    },
+    {
+     "input": "type3_0",
+     "sdk_sha256": "5269497e3b40db290437d7a69f659cd6d5bd190a39b71ab4c95ef3491305630a"
+    },
+    {
+     "input": "type3_1",
+     "sdk_sha256": "87a4050b5709978aa93ec2622af64d1199756e2b20489d5e62f48068bf1c7456"
+    },
+    {
+     "input": "type3_2",
+     "sdk_sha256": "5d7374e2172c7c95da5302c594fe49e8f1b033e3a293741e866b722fc41e6ea5"
+    },
+    {
+     "input": "type4_0",
+     "sdk_sha256": "3a16e96f30b7cd16226a0ee95a7629b101a763ce40ec181b9689696089ed6542"
+    },
+    {
+     "input": "type4_1",
+     "sdk_sha256": "c7b35ca39d88e573cdc37cb41e84b38a3f88ba8d88c7e20b358a9190db53951c"
+    },
+    {
+     "input": "type4_2",
+     "sdk_sha256": "31ae0ca120ac33724f94672179d3e9573798b4b983c2c172751e1e0f5cbfb369"
+    },
+    {
+     "input": "type5_0",
+     "sdk_sha256": "c127cd9a8f535596064a63623e332bc9f416373802e656860d23883fddca10c4"
+    },
+    {
+     "input": "type5_1",
+     "sdk_sha256": "ed37bffeafe315498744a3badb37d2156e770087464e00df23c9c41c2d45ed4c"
+    },
+    {
+     "input": "type5_2",
+     "sdk_sha256": "7bad98f0e5329f9f18f09e3bacaa164aa46677cf28aedd29957f263f71cbefe6"
+    },
+    {
+     "input": "type6_0",
+     "sdk_sha256": "1a349493beaf0cb73e605ea012880efd7b2774ec4a11f411ec9709f41a55f5da"
+    },
+    {
+     "input": "type6_1",
+     "sdk_sha256": "3bae6aeb946db31e82436fd5d747e118b68f538952d01ad9198b2c60bbe3d6e1"
+    },
+    {
+     "input": "type6_2",
+     "sdk_sha256": "30280047b009373d21b20f380bd2a635ccbff7471cabbd40e05056d9ab7bdda6"
+    },
+    {
+     "input": "type7_0",
+     "sdk_sha256": "f4b37f6acae189dfff3f87f5c3d73aea2d49f429cb1f8e2f50ec1a200bc07678"
+    },
+    {
+     "input": "type7_1",
+     "sdk_sha256": "985bbe0518f58b478bf82e0a28a2fd023bb0c843304aca0bfa62b66430848cd9"
+    },
+    {
+     "input": "type7_2",
+     "sdk_sha256": "1d1686a7a51bb2c46a2776a37479d8dded51df99eac4ff1bc4cfe94e29ae2f38"
+    },
+    {
+     "input": "type8_0",
+     "sdk_sha256": "7d2f33e79fd2ea92c60bf569c4294c747dd8edef79a93277b909895dd73c72d3"
+    },
+    {
+     "input": "type8_1",
+     "sdk_sha256": "c2507779e9ec24d4d0a6f8748d203098a1bffcd78c95de279ca0bd05560fcbc4"
+    },
+    {
+     "input": "type8_2",
+     "sdk_sha256": "51df307cdbce6a8b811bb6d8d686440fe3fe1f2b78823117572e3c299ef76ad9"
+    },
+    {
+     "input": "type100_0",
+     "sdk_sha256": "e2c5148ca1cdd03bd4d89d821df98df653130dcceff3be5d6e2078273a42dffe"
+    },
+    {
+     "input": "type100_1",
+     "sdk_sha256": "0cc3712be80ca90392cbb8fd81363c7b4c1432fbff88ff415a13a85b4728f83d"
+    },
+    {
+     "input": "type100_2",
+     "sdk_sha256": "7c711379b6a18c4463dd2f2416b0bdb616dd09f77cce1ccdd496b236fbb7b04e"
+    },
+    {
+     "input": "type255_0",
+     "sdk_sha256": "e2ec5477b611b704b9563ffec42936c44400539e84812c84464421546a4d5d09"
+    },
+    {
+     "input": "type255_1",
+     "sdk_sha256": "1f0545c2df8ad8423242b302a748637c13d4c567ee749613ba4c5b1b03732c8e"
+    },
+    {
+     "input": "type255_2",
+     "sdk_sha256": "88c2c0f823a5a2a291fbd036dd9e2301ea85e4f660041cfeaadb179ebce085c9"
+    },
+    {
+     "input": "type5_zero_second",
+     "sdk_sha256": "6a225233e1a30ef5681e8e00be1da7c3e5c4b63dbf29c72095089d9656010a86"
+    },
+    {
+     "input": "type5_zero_third",
+     "sdk_sha256": "6a225233e1a30ef5681e8e00be1da7c3e5c4b63dbf29c72095089d9656010a86"
+    },
+    {
+     "input": "type5_edges",
+     "sdk_sha256": "68c6b000daf0799a4f231982189e771d60830f805ac1843d6f552a90ee69bdb9"
+    },
+    {
+     "input": "type5_large",
+     "sdk_sha256": "6fe672d5fd1315e34aa665c9c2f3e6585a74583970f68f055c9625b80cb8ef30"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "arms": {
+     "1": {
+      "kinds": [
+       "c",
+       "f16",
+       "w"
+      ],
+      "unmapped": 0
+     },
+     "2": {
+      "kinds": [
+       "bit",
+       "c",
+       "f16",
+       "g32",
+       "w"
+      ],
+      "unmapped": 0
+     },
+     "3": {
+      "kinds": [
+       "bit",
+       "c",
+       "f16",
+       "g32",
+       "w"
+      ],
+      "unmapped": 0
+     },
+     "4": {
+      "kinds": [
+       "c",
+       "f16",
+       "g32",
+       "w"
+      ],
+      "unmapped": 0
+     },
+     "5": {
+      "kinds": [
+       "c",
+       "deg360",
+       "gate_nz",
+       "w"
+      ],
+      "unmapped": 0
+     },
+     "6": {
+      "kinds": [
+       "c",
+       "f16",
+       "w"
+      ],
+      "unmapped": 0
+     }
+    }
+   },
+   "name": "NET_DVR_GET_CALIBRATION",
+   "request": {
+    "channel_be16": 1,
+    "command": 1048705,
+    "family": 1660944386,
+    "size": 36,
+    "tail": "00000001"
+   },
+   "request_equal": true,
+   "sdk": 183,
+   "shape": {
+    "path": "dvr",
+    "sdk": 183,
+    "size": {
+     "abi_size": 260,
+     "header": "u32",
+     "how": "measured_candidate",
+     "result": "accepted",
+     "wire_size": 260
+    }
+   },
+   "spec_sha256": "a035633def12af4cbfecd420d46f6986aecbf5347a7c30a70855b05b867cc734",
+   "verified": true
+  },
+  "NET_DVR_GET_DEFOCUSPARAM": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "f3500988d65748d214420cde68b88db4e2caf480b3ebad2f9493e0cdff325986"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "10ccad5f54bb94698a78e2b2ba6b62f886326a839ed99a5647811e58e2f1fb50"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "9be0412eff0321932ee6b98e4294df86fb8da692e37dbb85ee80339c6139eb16"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "1302aa6b6019ff20b460cebd12bb464c0f66742afbac8cfa372dae437845d97f"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "dc94f167915482860b29c2cc02e1d6400681d2965ab5c4842fc4ed58f6cef7fc"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "a1cafc74ab4b9797958ac2e6c12ac431b87e2571d6049657c3494d60e05f18d1"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "73e80cbc39e0db5a847c0de699d7e09b9e4665e4834f47ceacc5b6e0c9ea8329"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "33608fd12dd6c59f26eea9f0c457539ac21af00fe4315bb55efed4582b15ff8d"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "b4a94e565c3f320b689682968428bf79a1f96fc6f442ecb94c795982452fe7d1"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "2fcc8771b3164c3da981d7589e6a972f137bc5e7a9ab659fe50f1532cbe294ea"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "4c924acbdc52079508b7f83141515ade2e27dbb64a92a2b1a21c13acbb9c68fc"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "framed": {
+     "condition": {
+      "learned": true,
+      "result": "verified"
+     },
+     "learn": "learned",
+     "learner_unmapped": 0,
+     "validated": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     }
+    }
+   },
+   "name": "NET_DVR_GET_DEFOCUSPARAM",
+   "request": {
+    "channel_be16": 0,
+    "command": 1127428,
+    "family": 1660944386,
+    "size": 112,
+    "tail": "00000001004c0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 3364,
+   "shape": {
+    "body_fixed": [
+     [
+      0,
+      "01"
+     ],
+     [
+      1,
+      "6c"
+     ],
+     [
+      2,
+      "00"
+     ]
+    ],
+    "path": "device",
+    "sdk": 3364,
+    "size": {
+     "abi_size": 364,
+     "header": "none",
+     "how": "framed_be16_minus4",
+     "result": "accepted",
+     "wire_size": 368
+    }
+   },
+   "spec_sha256": "a2efdb499b665d3e3cf6565f409de35aa1c31fe49907e2a21f49eaa362ffcc47",
+   "verified": true
+  },
+  "NET_DVR_GET_FACE": {
+   "base_result": null,
+   "boundaries": [
+    {
+     "input": "zero_byte",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "over_max_36",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "short",
+     "native_accepted": false,
+     "sdk_accepted": false
+    }
+   ],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "acd93e0be172c28f8eb010b781207f092bcebd43a09234714b309964b82e54ea"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "60f03156f0d2dcc02c968361e30da2ce959e760ef181e2a54cc12e857edaaf65"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "ded899f0da5db4906fdcd0773ea843d460d7478c3f5ccde9c01ca006e7cd55a3"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "9c1bcff7ae268042ffe4d5ecc7a90f14d7a1a6d17c4fd2d31f2e8816de1d3b09"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "bf842659bb94c862b998b397ad69d8f423f5993659c389d9cda1c63b46e3faec"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "deab28065bd01d78aaa41ca50ff625069a85c5b7b74bb0c2a99c69ad7ca60468"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "d36116c753b48d451bc41246ac1cdcd8999ecf7d4c24e0716cec5add694f8c7a"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "dc54018ea231d80cf772331d010ae7ee803a9cf93c655c7fc2eba4b78a3eff72"
+    },
+    {
+     "input": "zero_lengths",
+     "sdk_sha256": "082345498b2d2fd948a9c7daf64e3eed3b1d6c29d90c83bc4998299a6e95176e"
+    },
+    {
+     "input": "ones_head",
+     "sdk_sha256": "b7861ffdc270e0a7f3377e85b91bfa3859e5d920bfd56b9c6f79cb5ab3b4bff0"
+    },
+    {
+     "input": "max_lengths",
+     "sdk_sha256": "ea212de67fbf54c6e114e789dea66d7c496248d10b4cf165557407840019d768"
+    },
+    {
+     "input": "one_byte",
+     "sdk_sha256": "7fd5a8d772b8f3209747643fd4d12669aa30b7af0646d5e7f69e3c4c56f42cb2"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "pointers_follow_lengths": true,
+    "request_equal": true,
+    "sdk_reads_past_item": true,
+    "start_bitmap_checks": [
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 0
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 1
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 2
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 3
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 7
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 8
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 9
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 255
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 256
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 257
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 510
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 511
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 224
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 14
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 131
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 275
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 253
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": true,
+      "value": 406
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": false,
+      "value": 512
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": false,
+      "value": 1023
+     },
+     {
+      "native_equal": true,
+      "sdk_sent": false,
+      "value": 4294967295
+     }
+    ],
+    "start_checks": [
+     {
+      "SDK_accepted": true,
+      "input": "random1",
+      "native_equal": true,
+      "sdk_sha256": "393494e6e2584be7517534857b16ff750d488a0fc1b3a9f90430be7e54d63bb6"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random2",
+      "native_equal": true,
+      "sdk_sha256": "a4224c38b01db0ce7a1226a17c47e174576efe5b264cdb81e8f0a166124e25b8"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random3",
+      "native_equal": true,
+      "sdk_sha256": "944efbf15441c3f2a6a921b45fb63c8c476daad0947b2c7d1a0ef8cb866b1dfa"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "ones",
+      "native_equal": true,
+      "sdk_sha256": "2bb7999e42b0d66cefc10fdc08224f4ff468b8e8f7d5eaa88752d239879a38ac"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "zero",
+      "native_equal": true,
+      "sdk_sha256": "31fd9d044b6e6aef376609539dea2aa3224466c0083ed48af3c0181f6c055736"
+     }
+    ],
+    "start_learn": "learned",
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true
+   },
+   "name": "NET_DVR_GET_FACE",
+   "request": {
+    "channel_be16": 0,
+    "command": 1122455,
+    "family": 1660944384,
+    "size": 264,
+    "tail": "00e80000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 2566,
+   "shape": {
+    "sdk": 2566
+   },
+   "spec_sha256": "814cda5450bc42ae433ed20a362b4800f43cc16b583ac26836f7b41359154fe8",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_FACE_AND_TEMPLATE": {
+   "base_result": null,
+   "boundaries": [
+    {
+     "input": "zero_byte",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "over_max_40",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "over_max_36",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "short",
+     "native_accepted": false,
+     "sdk_accepted": false
+    }
+   ],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "1f5eb999d552330e34a036fbe1cfd9144ab882564a86600b85d70e66c733f689"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "6303ee5d081375793f3e8a5709ae935b1a022b2efc5adf018b50271596e9b849"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "bdce060e48d54b4cca7838ddf145349a059f0e6ae386917a8356b4941cf7edb7"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "559002f341622039bd4518ec2ee195a248d3af8fb847759dd122e7be78a7b877"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "f24a8cfa4a85fc78de981ac3363b243abcf6f99572b2db3daf633016ea197c37"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "b228de98e5a3180702813e96abfe9a87ab490297c0265637dcf5ec06991148f8"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "bdc8de082581a986c6fa7b1e71180b4e8a0ef430fe08af43917744012356c7a6"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "d1c69ae2a4d31fe546efca512a99ec41ece954e5fe2a0307b684d302b2818fd1"
+    },
+    {
+     "input": "zero_lengths",
+     "sdk_sha256": "94c906b36b44a6fd09f696ed1c21b0505231873e35b2b9c58340bdd3aaa33e0c"
+    },
+    {
+     "input": "ones_head",
+     "sdk_sha256": "13d9a8c3475634530f3273f53f8ace85b4e751d3cfad0e9bb14ee24ba86e51d9"
+    },
+    {
+     "input": "max_lengths",
+     "sdk_sha256": "4cd60d824f8bd04d03ef94f23d2825732f485fd570c32d7153f5c88b910b5375"
+    },
+    {
+     "input": "one_byte",
+     "sdk_sha256": "56199e1672e3e7f494c99f65f35356b7f04a53a34b5fca3925d725bdb58cef18"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "pointers_follow_lengths": true,
+    "request_equal": true,
+    "sdk_reads_past_item": true,
+    "start_checks": [
+     {
+      "SDK_accepted": true,
+      "input": "random1",
+      "native_equal": true,
+      "sdk_sha256": "6369ab0cd50d287074642045cf51983bdc6be031559838234929f0884c6caf2e"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random2",
+      "native_equal": true,
+      "sdk_sha256": "54e4f7caca63861ab879518a14e4c16dc6e965ff9e6bdfaad5c54298ee2ca539"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random3",
+      "native_equal": true,
+      "sdk_sha256": "3be1be27fa95b3342bf8798dfa45d14bd91546c68211563c1ebaa4ee2fe28bd6"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "ones",
+      "native_equal": true,
+      "sdk_sha256": "b9340ec6b8ab3753ca80a9be303afe3a7170c57c6f507c82ddfbb9f000c8171f"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "zero",
+      "native_equal": true,
+      "sdk_sha256": "ac1dd5a2fdb7ba527c43210f1a89ef30baa66b14475d723df462c0bcab2c6aed"
+     }
+    ],
+    "start_learn": "learned",
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true
+   },
+   "name": "NET_DVR_GET_FACE_AND_TEMPLATE",
+   "request": {
+    "channel_be16": 0,
+    "command": 1122485,
+    "family": 1660944384,
+    "size": 200,
+    "tail": "00a800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 2523,
+   "shape": {
+    "sdk": 2523
+   },
+   "spec_sha256": "befe20243778dd0e62618c2c128ae94d7867beedd5aa182159a6dc36f2552606",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_FIELD_DETECTION": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "60872bba0c822d5d45ec99527b8a15c8abd4b5fe9ddce73f3c360adf6f3c7a74"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "e9c8de5cb6f3a85b3031d32da9d30b54289dad74d6286d4a09be3b52311a58c6"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "722e9ed5c091496792ec2bda1b7aa0da7c500e77a8229fea10a705da686222ed"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "abc9047af4b512ff1ebc2ecaddda6d5fa11ec21c891b3bf9a8d7c60d4c4b4702"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "7a76e7a361c74681b0fa013988b2251de05d275383efeb725d70c5c35e5f9254"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "a5bb4d6036e7955fec5199db670f052f1ec0c360903da30c485159f3240912b6"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "286d884e6d6679de22f7db40c73cf0df7a1f701df047042fccc63c8350b46589"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "bc5857a509f0d2ff7a5e245cbfb9c4f6e93e5a01d9a7d5975a219f45441cb0e9"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "19bb60add59bccdc30e1c6b0e554964da7070e911050728dfdc6068f85a0ca7f"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "c8523529630dd65404e3fbaee2e590cdd9b82a74cc9d861ffc8065228b35c710"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "2fba86de5806335f4b784198df5cee3f1319ce1fc0e7d91be4ec9fb98c501cb6"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "framed": {
+     "condition": {
+      "learned": true,
+      "result": "verified"
+     },
+     "learn": "learned",
+     "learner_unmapped": 0,
+     "validated": {
+      "0": 1,
+      "1": 1
+     }
+    }
+   },
+   "name": "NET_DVR_GET_FIELD_DETECTION",
+   "request": {
+    "channel_be16": 0,
+    "command": 1127426,
+    "family": 1660944386,
+    "size": 112,
+    "tail": "00000001004c0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 3362,
+   "shape": {
+    "body_fixed": [
+     [
+      0,
+      "05"
+     ],
+     [
+      1,
+      "60"
+     ]
+    ],
+    "path": "device",
+    "sdk": 3362,
+    "size": {
+     "abi_size": 1696,
+     "header": "none",
+     "how": "framed_be16_minus4",
+     "result": "accepted",
+     "wire_size": 1380
+    }
+   },
+   "spec_sha256": "d90fa260ff9a08a4903a051922d2ddd38f91736c51097dc99c0a3ebc96fc5491",
+   "verified": true
+  },
+  "NET_DVR_GET_HEATMAP_RESULT": {
+   "base_result": null,
+   "boundaries": [
+    {
+     "input": "short",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "byte1_155",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "byte2_ff",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "bytes12_low",
+     "native_accepted": false,
+     "sdk_accepted": false
+    }
+   ],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "ede7f4fc95d7e2978dec294fbd3c2c0cc73205a7aa8d1fc26fb8213134d61251"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "ba0922e4d84b9713e8c104244e4ad921a31d5236837208dc320d7b9895e9fbdf"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "677e39254ecdc0bd764030bfe54800afdf7dbe3a22cc853e692ac0aebc0595c0"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "d10f774daee2d2839be22e723deb4318177d693ceb153ca00f046644a18158ca"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "9d9b8233326b32a6a7ddd60372acafd3eee53325577090921d91b86e4b17cf76"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "1e009e60ca54cbded3c0ef2124b360b55f9590a8fa7075f2fceb79ff28e60551"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "c483df4584ca92758360f014ed16ae5b8f4f7aa548b94b512ba40450ee7889e6"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "f580d7bd74c0f038bc33c105db4c4008ab2b5500cdaf5179147b02bb55f55bb9"
+    },
+    {
+     "input": "empty",
+     "sdk_sha256": "ca79558b1b96c83aecf02e124293e46cf3c15d1719057e3da61629a63e9657d8"
+    },
+    {
+     "input": "larger",
+     "sdk_sha256": "da849d70b3e6133d5fdd9861309de90906c961dc808c60569b537d95f2195500"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "976d41bfccaf3e40294039fac6950e65db2678985c280f2c483b594144e2e15c"
+    },
+    {
+     "input": "only_byte0",
+     "sdk_sha256": "d1bfcc284ec71c74bbfa22a6a0a60438989e0b137d195511e446d94dfaab2320"
+    },
+    {
+     "input": "only_byte3",
+     "sdk_sha256": "026ab15527aec387c083952aba3089232639a25e0209d4d9c1a7ec3871c3849f"
+    },
+    {
+     "input": "only_byte1",
+     "sdk_sha256": "14b3db7cef0172f83f1a2b214edeb9d4329ae8de062a2df243f4c71fb0e9a6f4"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "ends": {
+     "end1000": [
+      1002
+     ],
+     "end26": [
+      1003
+     ]
+    },
+    "first_word": {
+     "0x0": false,
+     "0x1": true,
+     "0x100": false,
+     "0x10000": false,
+     "0x1000000": true,
+     "0x101": true,
+     "0x10100": false,
+     "0x1ff00": false,
+     "0x80000000": true,
+     "0x9b0000": false,
+     "0x9bff00": false,
+     "0x9c0000": true,
+     "0xff00": false,
+     "0xff0000": true,
+     "0xff0100": true,
+     "0xffff00": true,
+     "0xffffffff": true
+    },
+    "first_word_tables": {
+     "0": 255,
+     "1": 100,
+     "2": 0,
+     "3": 255
+    },
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "request_equal": true,
+    "start_checks": [
+     {
+      "SDK_accepted": true,
+      "input": "random1",
+      "native_equal": true,
+      "sdk_sha256": "58a05fd9ea07d7f88951be3c418c350d04726b0e424be9f9a07454ede1896123"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random2",
+      "native_equal": true,
+      "sdk_sha256": "fb1ebbde021dfbf120cb72c1c52bb78b80e1d5c5f409ef8b363e2d541ff6ad81"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random3",
+      "native_equal": true,
+      "sdk_sha256": "9d7a37daed003f263b26c90fb21c2a422e089ca356668370f7e21ecf1faadb11"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "ones",
+      "native_equal": true,
+      "sdk_sha256": "43b14b89d6eb23be8c223818b95dbd401ea3f0142fd05736f1ba436b936f8110"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "zero",
+      "native_equal": true,
+      "sdk_sha256": "390c0e307838be7c1ebc92c3de445b19eaefd30985dabbc83596086869c72d82"
+     }
+    ],
+    "start_learn": "learned",
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [],
+      "handle_ok": true
+     }
+    },
+    "two_blocks": true,
+    "two_blocks_detail": {
+     "codes": 5,
+     "last": 1002,
+     "views": 2
+    }
+   },
+   "name": "NET_DVR_GET_HEATMAP_RESULT",
+   "request": {
+    "channel_be16": 0,
+    "command": 1127465,
+    "family": 1660944384,
+    "size": 184,
+    "tail": "0098000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 5083,
+   "shape": {
+    "sdk": 5083
+   },
+   "spec_sha256": "f1e970ef6e50e0f6f5e1fa367dec929e0b6407e456d3f6b9cafb21dc447757c5",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_IVMS_BEHAVIORCFG": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "e9192d90ac4ed6369c0a1ab5ca4d94f0538d67e8bd532a80e8465637271e6014"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "e9f8d5260543cc9e557177d905e9c2166481b816ed4c539e7b09adcdb9910b38"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "a31c72b691feb09922b496ba0e019b353f0e45365e1610f393c6f9f60b0c52c9"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "7ebf850575cbcf8b9722f198ebba9c9aae9a7fb95ef592b653030e35cb558f55"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "d62e77a5d37eb37c9044b8784eddca2156baaf43c76f25747b892a080bef654e"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "a700ad335a3724946f9f97240aadb1638a24a804a335f5dcb05488d13758836c"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "181ed82df6522e5f95efff40b28ace8220cc5b717436ca74b77c07b2e2b4e2be"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "1fea4b550d5ef4aa7181306e77a25e0545750c1dfc99bb6175d79c60fdab714e"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "2fbfbaaecfe652fdb259af22a64f26302647b977c6fdb142b86356854fa1858c"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "d1c4cd8f049c6c451ce67517e57199a3caad6593ba8b192fd370ae1f80cf4dd1"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "cd0917fd90fe8ce0778724dea71819f13eb74de14e955accc5913ed5a9514cb1"
+    },
+    {
+     "input": "rule_types0",
+     "sdk_sha256": "552b96ae7a5d4061f9793bb92c47c442a8b947c52707e4e5d3dba0f5855d7f7f"
+    },
+    {
+     "input": "rule_types1",
+     "sdk_sha256": "9f5242e038cfc282a4593dded7eb52b82a25b93023e25105f7979478a435d58d"
+    },
+    {
+     "input": "rule_types2",
+     "sdk_sha256": "f2b61867ffdbbb18615c7d3f2a0db9af5a9baef04fcd8eac965973b494f2e4d7"
+    },
+    {
+     "input": "rule_types3",
+     "sdk_sha256": "ea90c7eed3115532b4f276b20dfb93b5e8dc7f29187c1c0273c716a40f9ca37c"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "ivms": {
+     "arms": {
+      "0": [
+       "learned",
+       0
+      ],
+      "1": [
+       "learned",
+       0
+      ],
+      "1024": [
+       "learned",
+       0
+      ],
+      "1048576": [
+       "learned",
+       0
+      ],
+      "1073741824": [
+       "learned",
+       0
+      ],
+      "128": [
+       "learned",
+       0
+      ],
+      "131072": [
+       "learned",
+       0
+      ],
+      "134217728": [
+       "learned",
+       0
+      ],
+      "16": [
+       "learned",
+       0
+      ],
+      "16384": [
+       "learned",
+       0
+      ],
+      "16777216": [
+       "learned",
+       0
+      ],
+      "2": [
+       "learned",
+       0
+      ],
+      "2048": [
+       "learned",
+       0
+      ],
+      "2097152": [
+       "learned",
+       0
+      ],
+      "2147483648": [
+       "learned",
+       0
+      ],
+      "256": [
+       "learned",
+       0
+      ],
+      "262144": [
+       "learned",
+       0
+      ],
+      "268435456": [
+       "learned",
+       0
+      ],
+      "32": [
+       "learned",
+       0
+      ],
+      "32768": [
+       "learned",
+       0
+      ],
+      "33554432": [
+       "learned",
+       0
+      ],
+      "4": [
+       "learned",
+       0
+      ],
+      "4096": [
+       "learned",
+       0
+      ],
+      "4194304": [
+       "learned",
+       0
+      ],
+      "512": [
+       "learned",
+       0
+      ],
+      "524288": [
+       "learned",
+       0
+      ],
+      "536870912": [
+       "learned",
+       0
+      ],
+      "64": [
+       "learned",
+       0
+      ],
+      "65536": [
+       "learned",
+       0
+      ],
+      "67108864": [
+       "learned",
+       0
+      ],
+      "8": [
+       "learned",
+       0
+      ],
+      "8192": [
+       "learned",
+       0
+      ],
+      "8388608": [
+       "learned",
+       0
+      ]
+     },
+     "distinct_views": 19
+    }
+   },
+   "name": "NET_DVR_GET_IVMS_BEHAVIORCFG",
+   "request": {
+    "channel_be16": 1,
+    "command": 1048673,
+    "family": 1660944386,
+    "size": 36,
+    "tail": "00000001"
+   },
+   "request_equal": true,
+   "sdk": 177,
+   "shape": {
+    "path": "dvr",
+    "sdk": 177,
+    "size": {
+     "abi_size": 53772,
+     "boundary": 31372,
+     "header": "none",
+     "how": "boundary_longest",
+     "result": "accepted",
+     "shortest": 31372,
+     "wire_size": 31372
+    }
+   },
+   "spec_sha256": "054aa504c9f28cae604377c2e76d44117094a07906a565242fb504c1ffafe68d",
+   "verified": true
+  },
+  "NET_DVR_GET_IVMS_MASK_REGION": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "26cbfbadd8e5a765127d12b9cd2efc3bf0a41cf02f7d6f0d6ddd291b4bfc6184"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "aef91ad61124f209277aff5c679944857ad8bb98f7324c8eb90b626dc82d2571"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "7af7fb802c6899608b15682e2530c300c06d4d6086252e6baf504e60140c1b28"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "b0a39d9acef7e0a88c2b642dd214dd2f4a0b4b066c58b31f0c4851f7c6ff6461"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "4d0037e7d7cf2a6da2598a90fc76c2e1a40c5a88c2f0a64be973e2b967458cd8"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "7e00ec40abf3089827c95ab46b5bcbec58d5ff2ed20b86870f5bc6370ffdfa9d"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "9c1db855515b1905784ce235a9e692b703322025f51d551a5ced66a1a64f536b"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "4c1c741f54770cd0bebc57622cba73b3c11b52596c26e88b9919b027468b07de"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "6868393ef2e95e7eaac20751986a2153dac70137411b21f34019a70dac208c1a"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "195f80fd2aed8b1d597abe78c314df5b62bd43635434f0ff3871d55dfbef0bcd"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "c09b61da8fa6b9a8955453ff0b9b3394f59229b20868ebc4aec2c33c5d0439ba"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ]
+   },
+   "name": "NET_DVR_GET_IVMS_MASK_REGION",
+   "request": {
+    "channel_be16": 1,
+    "command": 1048668,
+    "family": 1660944386,
+    "size": 36,
+    "tail": "00000001"
+   },
+   "request_equal": true,
+   "sdk": 173,
+   "shape": {
+    "path": "dvr",
+    "sdk": 173,
+    "size": {
+     "abi_size": 10084,
+     "header": "none",
+     "how": "measured_candidate",
+     "result": "accepted",
+     "wire_size": 5604
+    }
+   },
+   "spec_sha256": "96eb423a3f45e157a16a58fa0d5bafc37ccaac5ea9892decf2bc20a3aeb0cb95",
+   "verified": true
+  },
+  "NET_DVR_GET_SCENECHANGE_DETECTIONCFG": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "0e08816ac46c8b6d2dc9509b9e331fcda5730b653f548509c3554f703978c8a8"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "126354fb960548a229e7efa55d4429d39b812351a74fc6c555216f3d60105d4c"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "25eda253cfcfb6a89dd3d945f53abaebec750d26c2d14f892cf71586c8ef2abd"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "b41914fdff37f58168bd5e7ff7e6b83369aa2abf0239ec76bf904cd257b841df"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "1986f61f5d80fba71631d1b417bea920be95d682c749df89584065bc83ceb674"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "abf95260433f0fa9708fefb72ed4df77085524991c3e8f8f254b755331120023"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "dadd997a4eb71dd02a188ee234b37fce0cc34da9250f8d563062c08d9e7d390e"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "923dfc019d0d8489860ad25b1bcfab89d047f7ef8f6e3062559a510983e283cf"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "c937dbddac9ef8d812ffad5d3a060e55c83cd7064c051b7e1d6493f7b17edf2e"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "45ce41a801f0cf019925775d344631dc380c26163d568f9b48f08765093a15c6"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "05bccdc4513423d980cffc55f21198d740d572cb9314c2e33701abff2d0064aa"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "framed": {
+     "learn": "learned",
+     "learner_unmapped": 0,
+     "validated": {
+      "0": 1,
+      "1": 1
+     }
+    }
+   },
+   "name": "NET_DVR_GET_SCENECHANGE_DETECTIONCFG",
+   "request": {
+    "channel_be16": 0,
+    "command": 1126921,
+    "family": 1660944386,
+    "size": 112,
+    "tail": "00000001004c0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 3356,
+   "shape": {
+    "body_fixed": [
+     [
+      0,
+      "03"
+     ],
+     [
+      1,
+      "bc"
+     ]
+    ],
+    "path": "device",
+    "sdk": 3356,
+    "size": {
+     "abi_size": 956,
+     "header": "none",
+     "how": "framed_be16_minus4",
+     "result": "accepted",
+     "wire_size": 960
+    }
+   },
+   "spec_sha256": "22fe4e26a3ad61a80261a6e5fb2513afb2bf7288ca5125c8958f964d6ba54dd6",
+   "verified": true
+  },
+  "NET_DVR_GET_TRAVERSE_PLANE_DETECTION": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "c5069a7edb416c8795ab181047187b8c0ecbc02eddf02e7384028005cc3a96aa"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "ca361bb75b9cbee3483d9bb6300478a32cd2d8298f9fc33d4fe45db34c31f9a9"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "123f5ad748991ed8ef8e102ac7805d7925366b719cb98eee1b04f3052cce1c69"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "ac65c79c57a84b2711c358fed1848f3ba1f9e114e057354c09709c16b8996a00"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "4f62f5219b44fa7dbdd8f5b0e6ba46fce24692d6bf7d18bbeb89adfc916a6dbd"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "e192fbd8f150beb8aff12d043948993db8ffb0fe4d064a1495c39924e17e2d23"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "00390f4fe5a26344d10bb17a6a03e9195fb25b01374a4ef0eb092dfe327110ae"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "383bcc9c0c8e65d49bf05de1b07603cf70309d32c8c8c289c5319a0626c8056f"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "b222c76dbbaca4e98ac4e927d66dfc6e837d62c51e7513cee0fc8d7ba6f1c445"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "f8b4f36c48090635fc3317048683e29664bef568323b805eaf07027fa5a148d1"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "2634c5d077e4f7e11e687a15e57e33940a63ed8eb01ea0961236524e553e0fb6"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "framed": {
+     "condition": {
+      "learned": true,
+      "result": "verified"
+     },
+     "learn": "learned",
+     "learner_unmapped": 0,
+     "validated": {
+      "0": 1,
+      "1": 1
+     }
+    }
+   },
+   "name": "NET_DVR_GET_TRAVERSE_PLANE_DETECTION",
+   "request": {
+    "channel_be16": 0,
+    "command": 1127424,
+    "family": 1660944386,
+    "size": 112,
+    "tail": "00000001004c0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 3360,
+   "shape": {
+    "body_fixed": [
+     [
+      0,
+      "05"
+     ],
+     [
+      1,
+      "60"
+     ]
+    ],
+    "path": "device",
+    "sdk": 3360,
+    "size": {
+     "abi_size": 1440,
+     "header": "none",
+     "how": "framed_be16_minus4",
+     "result": "accepted",
+     "wire_size": 1380
+    }
+   },
+   "spec_sha256": "5d0a6d4eeff14f0bce06f982c4290c615d56eebc9ae75beef431cf3465ee2c77",
+   "verified": true
+  },
+  "NET_DVR_GET_VCA_DETION_CFG_V40": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "8070f1edb1ac69fcd23a42e003850a9e7adca3406a67d819ccb5a216e53422d4"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "2c2e53add24fb270be919dfa378723834f6da5388ed0f1ce24dcb3dfe2ea7d48"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "7b6d9cba26bfc17edcc6a2c348010256249a8e0e9ea2379e9dc5d6e1bdcb74b1"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "0e8741f85eb1ed1476bc7f3a04e565127952ee1c64bd2f62b785ee44e09d3de6"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "cf93d812842e647ac6021a68d3e7b48bc0d572bfc66a87a234a292b25c9e9322"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "e5aab164adf9742673b0fac87c6fb2309544e663776cca082cb46bcd09b7f6bc"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "6cf721f6aeeeea25c08dad5873a50d55e0efb990a97c02ca76c80533849598b7"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "2a7f49d0c9a27516ec4f4e558e3e2711c5b5e52bde55c614f2acc86d199b1a72"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "728fb4cd2bc649da959d2de7ae1c7e24c5a3a1c011fdaa21b2715742267860a5"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "b49dab46d605a2a8cc70712d823dedac8190ac47e77903f7b6904fd0c817e7da"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "7484cf7a819b07a815be8e36212d370052237d7a58d8f575e705a5afdb1064a3"
+    },
+    {
+     "input": "detion0",
+     "sdk_sha256": "8eec043baaeeb79f2f491c09b67c205d8e214a9c55b8df7d8cabfc9c5e863637"
+    },
+    {
+     "input": "detion1",
+     "sdk_sha256": "3666c71e868d69c3691f1f3fb855ed51685a3127f8e1c3b1f01df977ecbf24f3"
+    },
+    {
+     "input": "detion2",
+     "sdk_sha256": "4687d1611493de6041aaf3b7fa9e67985d23969b3e6d87317347da36e3b3307e"
+    },
+    {
+     "input": "detion3",
+     "sdk_sha256": "9be49444ec0ad0eb6a8015af5fd4933101e6721660c7b1516603dba62a7acd09"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "framed": {
+     "extent": 31876,
+     "learn": "learned",
+     "learner_unmapped": 0,
+     "validated": {
+      "0": 1,
+      "1": 1,
+      "1468": 1,
+      "1469": 1,
+      "1470": 1,
+      "1471": 4,
+      "240": 1,
+      "241": 1,
+      "242": 12,
+      "568": 1,
+      "569": 1,
+      "570": 11
+     }
+    }
+   },
+   "name": "NET_DVR_GET_VCA_DETION_CFG_V40",
+   "request": {
+    "channel_be16": 0,
+    "command": 1139473,
+    "family": 1660944384,
+    "size": 112,
+    "tail": "00000001004c0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 5052,
+   "shape": {
+    "body_fixed": [
+     [
+      0,
+      "05"
+     ],
+     [
+      1,
+      "bc"
+     ],
+     [
+      240,
+      "00"
+     ],
+     [
+      241,
+      "00"
+     ],
+     [
+      242,
+      "00"
+     ],
+     [
+      568,
+      "00"
+     ],
+     [
+      569,
+      "00"
+     ],
+     [
+      570,
+      "00"
+     ],
+     [
+      1468,
+      "00"
+     ],
+     [
+      1469,
+      "00"
+     ],
+     [
+      1470,
+      "00"
+     ],
+     [
+      1471,
+      "00"
+     ],
+     [
+      243,
+      "25"
+     ],
+     [
+      571,
+      "50"
+     ]
+    ],
+    "path": "dvr",
+    "sdk": 5052,
+    "size": {
+     "abi_size": 31876,
+     "header": "none",
+     "how": "framed_be16_minus4",
+     "result": "accepted",
+     "wire_size": 1472
+    }
+   },
+   "spec_sha256": "b5c64d1055da388124898fc7726296b2dca63ad4682fd612555223c882dad36f",
+   "verified": true
+  },
+  "NET_DVR_GET_VCA_RULE_COLOR_CFG": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "9c4a689e75339cb54b98643fd15db6593ad4287b8d9825047cfdaa0402e959d2"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "300c0ea7c2ea0796b66735a404ffedb76613beff4605547832b3babd7dac8741"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "a0c4ea15629a16d67d8f985d8901ea0d4ee78e744c2bb6b65209474728329da3"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "7ed69ee5e5e19c9b75ec259cd9bafa2ea3046e4a81794f801c19d92bd07f7420"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "37cad7236ee292cfff6b342a5b829ad24f7497d526c36495e331069179e18d91"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "390d7aacdddc00dd7ce1813ace9d0ecc8427a14a41087498b4441657727d606e"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "d8c37172aa7cd0328f09233865ac7c8f3b9a5da4754e51639586e03c2ce82403"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "7dd4ecbc807fcccc9d848b1285731b35ac02cc35f0fc8f80ac617ae2e9dea534"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "18fd239c2c2e4e5e0a9055ebede906f98354bef6b0b53fa66b33a57b35b5cfd8"
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "9c4a689e75339cb54b98643fd15db6593ad4287b8d9825047cfdaa0402e959d2"
+    }
+   ],
+   "kind": "remote_view",
+   "log": {
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "raw_lengths": [
+     12583040
+    ],
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    },
+    "validated": {
+     "0": 1,
+     "1": 1,
+     "2": 1,
+     "20": 1,
+     "21": 1,
+     "22": 1,
+     "23": 1,
+     "3": 1
+    }
+   },
+   "name": "NET_DVR_GET_VCA_RULE_COLOR_CFG",
+   "request": {
+    "channel_be16": 0,
+    "command": 1048820,
+    "family": 1660944384,
+    "size": 168,
+    "tail": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 410,
+   "shape": {
+    "item_fixed": [
+     [
+      0,
+      "00"
+     ],
+     [
+      1,
+      "78"
+     ],
+     [
+      2,
+      "00"
+     ],
+     [
+      3,
+      "00"
+     ],
+     [
+      20,
+      "00"
+     ],
+     [
+      21,
+      "00"
+     ],
+     [
+      22,
+      "00"
+     ],
+     [
+      23,
+      "00"
+     ]
+    ],
+    "item_size": 124,
+    "sdk": 410,
+    "validated": {
+     "0": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "1": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "2": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "20": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "21": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "22": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "23": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "3": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "spec_sha256": "84ae6a6b68c6df817929dd684b798742f70e25b1c84bdf1a5230f21ed18349ad",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_VQD_DIAGNOSE_INFO": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "e431c00f564a195abed16db6a4eb369003d0bf9611a64e1734868e445826fbee"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "da19e1ec359888f24c81320da3b7aec5503a5e33dc9c264abcf43e7bebfbde66"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "890d9bdf2e58acefb74c4cc14c523b4dab83ce5652a89ae4502e609b8c17ce60"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "a9cf5ad475f1dd4fd42d236395e5e4e9ee1060d77b3ba666c91ab1cc0d383327"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "e0a9423efbfcb0550cdb3cac29fd58ad4eff165ca2065108ff5f67ed232f0ae9"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "9fc0d03c0cf08982208fc3eba919a8e44f7edc246a8ca17b40ad5ae801c4aa80"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "71ea7748b3f3a9bbd05ffead6cb233c49a1016aebb05526288c91f11a8080ec0"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "7bfb8af1c34bef2a56c4fa9d9aab2b9e219bae07f91ab8c823bcd1431d0817b4"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "6ea45cdff2cfa0724b77b1c50cccb179940b7aa905e135f0f7a1907398f5cddd"
+    },
+    {
+     "input": "validated_other",
+     "sdk_sha256": "e431c00f564a195abed16db6a4eb369003d0bf9611a64e1734868e445826fbee"
+    }
+   ],
+   "kind": "remote_view",
+   "log": {
+    "counts": {
+     "2": true,
+     "3": true,
+     "64": true,
+     "65": false
+    },
+    "ends": {
+     "data1001": [
+      1003
+     ],
+     "empty": [
+      1002
+     ],
+     "end1000": [
+      1003
+     ],
+     "failed1002": [
+      1003
+     ],
+     "one": [
+      1002
+     ],
+     "zero": [
+      1002
+     ]
+    },
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "status13": [
+     false,
+     23
+    ],
+    "statuses": {
+     "ends": {
+      "data1001": [
+       1003
+      ],
+      "empty": [
+       1002
+      ],
+      "end1000": [
+       1003
+      ],
+      "failed1002": [
+       1003
+      ],
+      "one": [
+       1002
+      ],
+      "zero": [
+       1002
+      ]
+     }
+    },
+    "two_blocks": true,
+    "validated": {
+     "0": 1,
+     "1": 1,
+     "2": 1
+    }
+   },
+   "name": "NET_DVR_GET_VQD_DIAGNOSE_INFO",
+   "request": {
+    "channel_be16": 0,
+    "command": 1139250,
+    "family": 1660944384,
+    "size": 36,
+    "tail": "00000000"
+   },
+   "sdk": 6408,
+   "shape": {
+    "item_fixed": [
+     [
+      0,
+      "00"
+     ],
+     [
+      1,
+      "40"
+     ],
+     [
+      2,
+      "00"
+     ]
+    ],
+    "item_size": 64,
+    "sdk": 6408,
+    "validated": {
+     "0": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "1": "0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "2": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "spec_sha256": "5b6bff48c4c3e9f15069018533d5ab295d56c417c192cb375e6aab35b0b9ca6d",
+   "statuses": {
+    "ends": {
+     "data1001": [
+      1003
+     ],
+     "empty": [
+      1002
+     ],
+     "end1000": [
+      1003
+     ],
+     "failed1002": [
+      1003
+     ],
+     "one": [
+      1002
+     ],
+     "zero": [
+      1002
+     ]
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_GET_VQD_LOOP_DIAGNOSE_CFG": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "0fca6bf7d185f1bb3005fb4f4282a87bcd6790ee36dae5ce9545cca7260ea109"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "72e6106748964be34df4fb12f9d4f93c461624a42be676c536af76fdadcc58c9"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "4757d32d334fa2af4e7bea9dd2a25432f9e5c90fae3c54a764fcc80b71a5c8b5"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "482cc6d88526bc8b240cc517f4b13ccf0930e77db1f212a72d5b1b0534af35dd"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "0125a36e49a969cb4ca4453680d384f41c7bfc9bb1051c67dbf8344ab7ffda97"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "8a4e48fc39150cc4b69c8e4e995f80a7d8a7071d2187504da44746aa4db1eec6"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "96113d7f4a4c15f14630f45f57544402247e617765dccc2450abc71c1e5b019f"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "82930ef912bb33bc3f04420f20a6ae6f75f9f1b368483a50172088106edb2c3e"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "ae212307602714db9820ec086ed468155d6abbca5ef72038c2fb61b454e0c5d0"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "81acb02ec2fd284da3c9b0e0ff1e139cdff317c20bd274e890348a185f23e84c"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "776f86da4019cf7bf5f40d13c3bd07fcacfd4f87f1e031541e40431530e36f34"
+    }
+   ],
+   "kind": "get_view",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "framed": {
+     "learn": "learned",
+     "learner_unmapped": 0,
+     "validated": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+     }
+    }
+   },
+   "name": "NET_DVR_GET_VQD_LOOP_DIAGNOSE_CFG",
+   "request": {
+    "channel_be16": 1,
+    "command": 1139248,
+    "family": 1660944386,
+    "size": 112,
+    "tail": "00000001004c0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 6406,
+   "shape": {
+    "body_fixed": [
+     [
+      0,
+      "03"
+     ],
+     [
+      1,
+      "bc"
+     ],
+     [
+      2,
+      "00"
+     ]
+    ],
+    "path": "device",
+    "sdk": 6406,
+    "size": {
+     "abi_size": 984,
+     "header": "none",
+     "how": "framed_be16_minus4",
+     "result": "accepted",
+     "wire_size": 960
+    }
+   },
+   "spec_sha256": "399756bb9dd931e1ce2059ff233b60bca01ce24d693ab1be3ec25f552250aef0",
+   "verified": true
+  },
+  "NET_DVR_SET_AID_RULECFG": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "random11",
+     "sdk_sha256": "ba1aca8cdfa4dd069ad8d5110dc957972a9e83c6815ec1ac3b4ce3c1485bad99"
+    },
+    {
+     "input": "random12",
+     "sdk_sha256": "87edb96030010409a2b53c5041f188ed67abf498e4cf263117fd820e43b686f1"
+    },
+    {
+     "input": "random13",
+     "sdk_sha256": "07e5e3178f19169943e354cecb23008dcd5eb5f7750b2eba0129e7dff97b7fb5"
+    },
+    {
+     "input": "random14",
+     "sdk_sha256": "7da6307e679b57e07f676c12c81efa39a62c9739c6669987b604f423d830a15f"
+    },
+    {
+     "input": "random15",
+     "sdk_sha256": "bcec123bedca58e9f549a249c2148505e651ca125aa621a3c01b3c5e3a6fa1d6"
+    },
+    {
+     "input": "random16",
+     "sdk_sha256": "43e9077a6799ec39a99f4b450aeb3add5a8a5090247d04ce3057a60e3204c1fb"
+    },
+    {
+     "input": "random17",
+     "sdk_sha256": "f3df01c768121299da3336998c26867eca45c0dae4b55c5f16e86d0f7e7a3b7f"
+    },
+    {
+     "input": "random18",
+     "sdk_sha256": "f427b9a8b49af3b553bb3f9fe50052ed77b79e869b050f5694b6b3bf7261a5f9"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "a9e13382cb9c70ffabd93a5b960f2ddac523cd3b8c70d3b6837f8f59a3536909"
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "abc871d418c2c9ddd8e4fbb2ff39368dbdde84cfa3b934a407a4cae33d0d384a"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "96e821240928f76d74dbe32bf96a42d2ed8f2a635d3a72e784d36d7a824beb12"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "ee2eda39426800bef0a7d6ded1ee1825d6fe2cefb154f400f80764ec12c8381d"
+    },
+    {
+     "input": "aid0",
+     "sdk_sha256": "c191392c5eb3ba819331f89839e9f6e1330c2da3b9f4030576aebcba6b331ef5"
+    },
+    {
+     "input": "aid1",
+     "sdk_sha256": "092bca3b8161057c180f7e4fb8185d1c1daa525976ea055bafdac946e62dc83a"
+    },
+    {
+     "input": "aid2",
+     "sdk_sha256": "19258d5b20661cee1d4ae2d3ee0d57289d153d51f5c1e221d371dd797ec82fb5"
+    }
+   ],
+   "extra_checks": {
+    "checks": [],
+    "gates": [],
+    "login_checks": [
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "synthetic",
+      "login_body": "0102030453594e5448455449433030303100000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true,
+      "tail_sha256": "4ee4b66a14eab21a2532884a84491a54af9b32d3f032874d7e3558855189dabb"
+     },
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "4ee4b66a14eab21a2532884a84491a54af9b32d3f032874d7e3558855189dabb"
+     },
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_78",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a212880363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "4ee4b66a14eab21a2532884a84491a54af9b32d3f032874d7e3558855189dabb"
+     },
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "4ee4b66a14eab21a2532884a84491a54af9b32d3f032874d7e3558855189dabb"
+     },
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement_gate_clear",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b231b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "4ee4b66a14eab21a2532884a84491a54af9b32d3f032874d7e3558855189dabb"
+     },
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_86",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960806e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "4ee4b66a14eab21a2532884a84491a54af9b32d3f032874d7e3558855189dabb"
+     }
+    ],
+    "verified": true
+   },
+   "kind": "set_serialize",
+   "log": {
+    "learn": "learned",
+    "learner_unmapped": 18
+   },
+   "name": "NET_DVR_SET_AID_RULECFG",
+   "request": {
+    "channel_be16": 1,
+    "command": 1048756,
+    "family": 1660944386,
+    "size": 2544,
+    "tail": "00000001cc090000510000004a53392f77000000080676e35c64a914c72893c48daf60d1ea501b06b00ee45be5a943f58b486db128073c6d7d32000000000000000000000000000000000000d9b18b8c000000000000f342110b2cdb0000000000003994bdb50000000000000000000080000000000000001e1ddc755a29795e41e5a17af7b573c109394e2c2000000000000000000000000000000000000000000000005f7352d1f2e2e9c56b6789988651a1b3c928bd5c4e5679763c0706d4b1c9e34da2c3ff2434def65c087209362539de8a047a5b228325068f0625d1dbfefcfefefbfefffdfefffefc00000000fdf7fefefffbfcfc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000061000000027c7297397a26753f76c05ce70eada59e3d5e627881cf5ac1505bc280a158c2407783315866000000000000000000000000000000000000565c83b2000000000000000000000000000000000000fffe000000c300000000000000000000000000000000049625ceb23ecfb6089a97a14c64b4a748ad26e8540000000000000000000000000000000000000000000000316f1c61e4f5f3801c6b6f89c90123b7cf89c2052166d2b134ab775f86510b6e8c997d6edc6be97e21bd53667bad86215babdc54412f6083ab07f580fef8fcfefefffefef5fffeff00000000fffffefffffcfffd000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005e0000005bccb296071a3119bd6350e09ee710477fcc33113e88aa84c3ac5fc152d69a41fa4ed8b309c20000000000000000000b0000000000000000324548dc00000000000000000000800000000000000000000000000000000000000000000000000000010000069c5d7d85504cf79f002455e2f158217aa120ee6e0000000000000000000000000000000000000000000000a5a6e71e263c6af2752ac3e03d3aca8a2af92a1ce081a022d10ce24364a3c5d5a95180b2add59cd78a0f9c7078618f304886df8927e12e42874a067efffcfefff2fffffffeddfefe00000000fefcfcfef0fccffc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e00000063cbdbfb263818bc0a9186ee591c4c369282a1087a95abd04acf7630e2604b69d703dad6756900000000000000000000000000000000000088b6625f000084000000ffff0e80000000000000a00000000000000000000000000000000000000057000000c092b755f1374fafc3f5dee718df707a2aeab7330c00000000000000000000000000000000000000000000009ceec8ddc7c681db3021c7ab1fc0a66f4557f4595f0ec671b7c0ee02c6182178f9fdcb92114ab8f3cb52b8c60369d169172b6b1f594b640e32a662defefcfcfefffefbeffefefeeb00000000fafefffefefefbff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000dc0000006ab8a9632db13ac6111afa108e24805f4e96b560c02c55bc6690fb54cd0d6792c40a65bf41ad0000000000000000000000000000000000004f643f429a9c000000000000000000010000018100010000852a0000000000000000000000000000a60c91f000071797e328ebf011b142b9bba1162911571a173c00000000000000000000000000000000000000000000009a2bbfc5b9179ab6c8587f479ed9e73d31fcd6f0700ddf89be96b95923c0a1577daa9d663fcc78a10c9987181b5a5af1a3df7351937325907a9af010fffcfbfcfafffffcfffffefe00000000fbfefffefffffffd00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c90000003c246c00000000000000000000000000000000000000000000000000000000000981529db05c0000000000000000000000000000000000009fe453ae000000000000000000000000000000000000ffeb0000000000000000022400000000000000000000bb8368e69a697cc3b148c7d259b3ec1fe6fdcd24a900000000000000000000000000000000000000000000000ff1761e964ec580283335ccd87f9078e97a0a8a80c778eefed0b0acf86f756904dc11b1350a56482431923297169c5f409f1431026ff6597a01a731fffffffefdeffefef7fefeff00000000ffffffffeefefeff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ca000000fe2545ef96723b1d044f61bc37ff017e962e44a6c6ed9eb2255eb8310c4a9b5d0c74b9b797b1000000000000000000000000000000000000dce85eb500000000000000000000000000000000a4fc0000000000000000000000000000000000000000000164da3c34f978a9b08bb0227c5dbbe680619b1f0b2f000000000000000000000000000000000000000000000042aa2a18a4fba8e70300b9d953f333a5487308f47f5b22899b0225deaae0b6af41b5b5ddc532091d4923f3634fbc4a54a87887d78e67e60c2c0cf254fefefffefafffffffefffefc00000000ffeef6fefffefefe00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c90000004846317fdda71a17eb4e217b348264f6862f443c8540b66b4f56903867e240c6f7835f6dedf00000000000000000000000000000000000009d9f2ee800000000000000000000000000000000000000000000000000000000e49000080000040100000000d3f22dd40ad170768e74cad234afced5d9cf4be51c0000000000000000000000000000000000000000000000c16ae7b211383544ce1b83e9282e35cf567c918adb3b25aa5acd77237e0ed930cdb3bb0a37d15536751b24b0201a3f9429722305474884039b28d55efafffefdfef7fbfefefffffb00000000fefbfafdfef9fcda000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 404,
+   "shape": {
+    "abi_size": 3596,
+    "body_size": 2508,
+    "cond_size": null,
+    "fixed": [
+     [
+      0,
+      "0c0e0000"
+     ]
+    ],
+    "path": "dvr",
+    "sdk": 404
+   },
+   "spec_sha256": "f6285300a8f62a87e6d6b71d4b190acf7075486f572afddfc440e2c00ab6da19",
+   "verified": true
+  },
+  "NET_DVR_SET_AID_RULECFG_V41": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "random11",
+     "sdk_sha256": "8e1c42369d74384cd6bc0eb5bb0552620031a6523372fbc2247ca04f4afd4459"
+    },
+    {
+     "input": "random12",
+     "sdk_sha256": "c68064974e9d21eed7fcca9878f0e2c64bac33f78cc9d6d93acff71330565cd1"
+    },
+    {
+     "input": "random13",
+     "sdk_sha256": "7fa9d3e0e6cd886044fe4a60e704e9176af117c3f9d864e2b0873c3e28da48ba"
+    },
+    {
+     "input": "random14",
+     "sdk_sha256": "18a42082019ecd242eab841ebbd1594099ae26a347936472fe6cd9a31f9d4084"
+    },
+    {
+     "input": "random15",
+     "sdk_sha256": "f246972e44be45068d99fa70fb6ffd0b3d57795195c545b32e6b10aa10b5ff0b"
+    },
+    {
+     "input": "random16",
+     "sdk_sha256": "eff8e9c7f174c1e8175fb830ce38528d8f66982da3a47498f5fb2637b79cbc67"
+    },
+    {
+     "input": "random17",
+     "sdk_sha256": "9bfdef5790101df32c03a292f0843290d10a90d7e14fac53dd77a3c556d4d8b7"
+    },
+    {
+     "input": "random18",
+     "sdk_sha256": "5f5de0783c5d9c682e4c5f9f0dc6bfaa3f095d9cca421ff701002ce3c366f3b8"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "a9e13382cb9c70ffabd93a5b960f2ddac523cd3b8c70d3b6837f8f59a3536909"
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "abc871d418c2c9ddd8e4fbb2ff39368dbdde84cfa3b934a407a4cae33d0d384a"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "d9db82fa1a90cbc12b650632b31d0ee90ff00b49c26e3b879e07d53c709fa2ae"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "39f522754c436c8ff0a1ba60703e1abfc61fef607af9a27ded13ce558377534f"
+    },
+    {
+     "input": "aid0",
+     "sdk_sha256": "548a67bbd5c9d83f869e486e4fced9eef117eec28bf0062f69c57e474d86a804"
+    },
+    {
+     "input": "aid1",
+     "sdk_sha256": "198931c8fa45cfbb499772ead17c5ce0fa06425652ebdad4061987b20d269902"
+    },
+    {
+     "input": "aid2",
+     "sdk_sha256": "d177a8d2d3e9067a6627e4c47bafd36a33d87faf77c205c58b2409aabda9ec42"
+    }
+   ],
+   "extra_checks": {
+    "checks": [],
+    "gates": [
+     {
+      "bit": 3,
+      "byte": 64,
+      "error": null
+     }
+    ],
+    "login_checks": [
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "synthetic",
+      "login_body": "0102030453594e5448455449433030303100000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true,
+      "tail_sha256": "dda43d1ea04a131595144b6a5f9b9ff38c9446a0bfe0454625e7a08a91745bed"
+     },
+     {
+      "commands": [
+       1134646
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": {
+       "bit": 3,
+       "byte": 64,
+       "error": null
+      },
+      "login": "mul",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "134cfea088b7fac7dc8b480b4d620eaeed85a2a77c4b7536a808ba6e9492db00"
+     },
+     {
+      "commands": [
+       1134646
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": {
+       "bit": 3,
+       "byte": 64,
+       "error": null
+      },
+      "login": "complement",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "134cfea088b7fac7dc8b480b4d620eaeed85a2a77c4b7536a808ba6e9492db00"
+     },
+     {
+      "commands": [
+       1134646
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": {
+       "bit": 3,
+       "byte": 64,
+       "error": null
+      },
+      "login": "complement_gate_clear",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b231b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "134cfea088b7fac7dc8b480b4d620eaeed85a2a77c4b7536a808ba6e9492db00"
+     },
+     {
+      "commands": [
+       1134646
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": {
+       "bit": 3,
+       "byte": 64,
+       "error": null
+      },
+      "login": "mul_78",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a212880363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "134cfea088b7fac7dc8b480b4d620eaeed85a2a77c4b7536a808ba6e9492db00"
+     },
+     {
+      "commands": [
+       1134646
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": {
+       "bit": 3,
+       "byte": 64,
+       "error": null
+      },
+      "login": "mul_86",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960806e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "134cfea088b7fac7dc8b480b4d620eaeed85a2a77c4b7536a808ba6e9492db00"
+     },
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_64_clear",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc600d4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "dda43d1ea04a131595144b6a5f9b9ff38c9446a0bfe0454625e7a08a91745bed"
+     },
+     {
+      "commands": [
+       1048756
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_64_clear_86",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc600d4dbe2e9f0f7fe050c131a21282f363d444b525960806e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "dda43d1ea04a131595144b6a5f9b9ff38c9446a0bfe0454625e7a08a91745bed"
+     }
+    ],
+    "verified": true
+   },
+   "kind": "set_serialize",
+   "log": {
+    "learn": "learned",
+    "learner_unmapped": 0
+   },
+   "name": "NET_DVR_SET_AID_RULECFG_V41",
+   "request": {
+    "channel_be16": 0,
+    "command": 1048756,
+    "family": 1660944384,
+    "size": 2544,
+    "tail": "00000001cc090000140000002243c398330000004340593780a9e92de06d8e60053980458ac1086f6cb8ed897a7a8eea3832cc8180afb11d53a300000000000000000000000000000000000060654a4600000000000000000000fbf60000000000000299000008010001000000001fd500003800fffa0000443d22fb722888ffa41349e13a33e4a33e0dee1e1f00000000000000000000000000000000000000000000008c31d272ba8a231d542cf128898046885d5df73f06632a9a486e89f3b2115e91a1bfc7dcb546a93bb81aa54d4448e51626cf796df77c47c928a89b01ffeefef4fff6fefcfffefeef00000000fefefffefefffffd00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c9000000332f996c267245a0ee00000000000000000000000000000000000000000000009ffc754d53880000000000000000000000000000000000007dc1e055000000000000000000003834000000000000000000000000000000000000000000000000000000003793bc1cc4ec2f359aa015e65c6324c32411a5cc680000000000000000000000000000000000000000000000618426d255652c3c384110485f3327e21f032dc5ae288c9582a8366c7021bf02df4206192d54b82ce6275b0f298a03d4795df68d8c8be3ca842d6010fffefffefeedfffffdfbfcfc00000000fbfcfffafcfffdff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009f000000046d2834f70791d439f3880ed23e53864bdd304e975ed867d0bfbf18c629f66ee6ca7fd9c13700000000000000000000000000000000000023994fe80000000000000000000000000000c0001cc900000000000000000000000000000000000000000000961be9335569619ee584f05749cad3c76a80d1614900000000000000000000000000000000000000000000007d82e5a331da3f5e3e80285d15f903ecebbdb251996f7565b89ffc54827f7c1c68e2f7b142adff69b3acb67a2cf4ac138ed7f6d88b7dc944337158cffefefcfffffdffecfef8feff00000000f6fefdfffafafdfe00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fe000000ddd5bceb3656ecad32e4dd62615b603b222c12d835c7d0f780a4f21d4b667c9ee1cf2784f1060000000000000000000000000000000000007b313bdf000000000000000000000000000000000000000000000000000000000000f8b3c66b000000000000a21688caa6f68f429438dbe0997069ae1a3c1f067f00000000000000000000000000000000000000000000001a58c633fcc9a9b75a284df0e121108597b9673958f1fe5f216ec9955c01a48de405d55e7e383c22eff5e682055c7ffd137b98f4c815498d36228fa4fffdfefefefcfbfefef9fefe00000000fdfcffffeceafeff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a600000095f3acf62f0502544385ceadb94bd34f28a08e9af981fc67bcfc426fbd478866a10efa80e19f0000000000000000000000000000000000002b4d94b400000000000000000000000000000000fb55cdf800000000cfb0000000000000000000000000ee380c1935902885300751d5aa2263b2847f4be540e52a0000000000000000000000000000000000000000000000125d7d4713b36b217f03acdb2d7da51d7d2f641a827e6b0258cfb57dd4d9293255379a5df48834b72ed9424c1c6b9bf3930cda3d612fc9ac294ff5f6fefcfffbddfffefefef6fffe00000000fffefefbfdfbffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c900000096a881e69a8e519626eb7795b35549e099739a8ded6576ae3cc5f0922b701042ef8a0a46afe0000000000000000000000000000000000000575cbe9e3e0a0000fd9c00000000000000000000002100000000de0000005d23000000000000000000000000703292a2ecbc85c3a7e7e70f59e0c72a8d66380671000000000000000000000000000000000000000000000081406aee63a8e86ac0836fd022b51df5e8eb4ad554df547f47737909460c07e4757f23b4534efa9c6dc5ab90ee17095f0622d3018ee6128462a4192efafffffffefffefcfffefad700000000fefff7fffdfdfcf700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d3000000c37d416ce161cab8d0f51bc15dcf8e84e23a3396434d05d81b9d089876f20dc97fbe67c4f1be000000000000000000000000000000000000ccd577be0000000080000000000000000000000000000000d7c00000000000000000000000000000000000007a1bce85eb5b59a66c58d151a4086244057e06fde8000000000000000000000000000000000000000000000034ea350cee780cda80e6364fd3996d9d8160efcd645da45f155f060edbe0e6e2b67e2bd080aa2c48efac7f5478cbfc94b2106aca6127df0152ca2c3bfffefffdfcfefbfefffcfffc00000000fffeffeff8fefef90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000070000000972957715f7f901a9d546fa7ce09bd5a95e319bba79ae2635ec6a5587f5eaae95b765126f2d1000000000000000000000000000000000000b215116f000000006e00000000000000000000000000000000000000000000000000000000000000000000004c7e335cc15c0c97ea9ceabff81e72d1db38b6113a00000000000000000000000000000000000000000000002a8217fed4b96e29ee8dec0c524a4b1b658d7d3ec6d71adf69c534e51871cd6ef6fda032d510a9c06ec1cbf918516861bb2e2929e4cd2d7fe9fca860fdfffffefffffbfffdfffffe00000000fffef7fdfcfcfdfe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 5014,
+   "shape": {
+    "abi_size": 5868,
+    "body_size": 2508,
+    "cond_size": null,
+    "fixed": [
+     [
+      0,
+      "ec160000"
+     ]
+    ],
+    "path": "dvr",
+    "sdk": 5014
+   },
+   "spec_sha256": "263d7a8cb98995cb112751e5373ddb785eeebdeb40e030d86755fa8189b03409",
+   "verified": true
+  },
+  "NET_DVR_SET_CALIBRATION": {
+   "base_result": "serialize_mismatch",
+   "checks": [
+    {
+     "input": "random11",
+     "sdk_sha256": "35df54cef29497e51c6301c78d6c553bc1e89f797d285452904a0206b8245a09"
+    },
+    {
+     "input": "random12",
+     "sdk_sha256": "3715095db5c87d90fde3a8e50995fc140ad98828e0c7e1a3dfd1f35d7a9ece35"
+    },
+    {
+     "input": "random13",
+     "sdk_sha256": "2ea09d37b1de9e70bb90837b07e20b97d55ee91eb76162b8cfeca6b4b23bc4c3"
+    },
+    {
+     "input": "random14",
+     "sdk_sha256": "095820fdf44e3acd7771aaf839410175e0164c254fa0b971a8a1eca581d0096f"
+    },
+    {
+     "input": "random15",
+     "sdk_sha256": "0d66a1d18e1459d6f739b81b613ddf2c84464007b7b1ec3f3ac759b201650af0"
+    },
+    {
+     "input": "random16",
+     "sdk_sha256": "0357f27d0b7fdea6669c4bcc5f29d72d84a2f716382ff9288661015c4fe037a0"
+    },
+    {
+     "input": "random17",
+     "sdk_sha256": "46d21e40a9c3ed2231b669460fb15354153f050ca65700dbf69d3aeff6db7c7c"
+    },
+    {
+     "input": "random18",
+     "sdk_sha256": "76e407504a4016e80773c0017fb3ca9afd8cbf18cab1ade8438d23a9ac24a351"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "f133348f68c8bdd95679786549fe5a7fcaa6408a969f092abf88e09223187eb9"
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "28f1efb331dcb5336ea8a5d1c139ba67f21dbb775076e939ed7d6cbff487b286"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "712335b840fb5b928323b8e0346be39a2dfd640ecaa5100866328d431cf11f2d"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "7e9e66cfecfe37be96400aa079870a9297d412b69a48faec8ef84678263a580f"
+    },
+    {
+     "input": "type0_bytes",
+     "sdk_sha256": "28f1efb331dcb5336ea8a5d1c139ba67f21dbb775076e939ed7d6cbff487b286"
+    },
+    {
+     "input": "type0_floats",
+     "sdk_sha256": "093b34c18b2e681209179c1f0f7975788eae42518b2aa981b636e3aa1b87df43"
+    },
+    {
+     "input": "type0_positive",
+     "sdk_sha256": "836585d8fb6a8fc91b941f00ea54eeafcaf9334a50959425b632dfe2b99c2782"
+    },
+    {
+     "input": "type0_small",
+     "sdk_sha256": "8cefbd71ef212fdc159f5b594160829e2eb890e5b0c65d1006679a617441045d"
+    },
+    {
+     "input": "type1_bytes",
+     "sdk_sha256": "6d01224991a594343d2649c5600cb30be83b5e351600e52bfa355e8dc0f6007f"
+    },
+    {
+     "input": "type1_floats",
+     "sdk_sha256": "12b32d1d0e5415d55db4ec1e99b3d14ac7ff8c53dcde2b7244fbe111084005bb"
+    },
+    {
+     "input": "type1_positive",
+     "sdk_sha256": "40e5b2122a736e477be04c61ee11253ec2db584e5afb290e805b297edadf963d"
+    },
+    {
+     "input": "type1_small",
+     "sdk_sha256": "1e18db9c98dbe58ba7370bfe575d6e8e6472ae7e67e4edb0be76540b832696a2"
+    },
+    {
+     "input": "type2_bytes",
+     "sdk_sha256": "ed41f2b5fe4602941ef49ac2756875cf3d6273e6d41fc09a884788384d4913f8"
+    },
+    {
+     "input": "type2_floats",
+     "sdk_sha256": "fa022a9dc5b672149283dcf913a4fa3e9d4ff6ec0219124c91a796af82cb3624"
+    },
+    {
+     "input": "type2_positive",
+     "sdk_sha256": "cb65cbc501e9943f259784276827069d294358d4328fc4f0512ac499593f7274"
+    },
+    {
+     "input": "type2_small",
+     "sdk_sha256": "0a4129a12fdc254a4f44be520556000bbf0576fb8a9dc1ce1873794a88a67460"
+    },
+    {
+     "input": "type3_bytes",
+     "sdk_sha256": "bc74e30545c8535104de526f5a788f23dc74e588429b25707b2feec53a69b589"
+    },
+    {
+     "input": "type3_floats",
+     "sdk_sha256": "96cc48bb57a784a840646e800099aa9ede6fd669c29ce1fe0fe2d05df2480ba6"
+    },
+    {
+     "input": "type3_positive",
+     "sdk_sha256": "3c63a8c27219420b47f1542751780d172d4e62a33bf04f792621e66f238f51e9"
+    },
+    {
+     "input": "type3_small",
+     "sdk_sha256": "ea415be4f56cd11478a2884719ce9e00f1481b744fa82c3428c957f03c3eae0b"
+    },
+    {
+     "input": "type4_bytes",
+     "sdk_sha256": "0c933f31b5d56431e9e5906e9bb235d913d8c120726234b43979092685027cfd"
+    },
+    {
+     "input": "type4_floats",
+     "sdk_sha256": "9457cd9e190f6f63b774801dfb01eeb8c1618240b70853d0b05638096bef899d"
+    },
+    {
+     "input": "type4_positive",
+     "sdk_sha256": "595f64ff5fcd05680a22ac2061d1f6d745d482d4c0db8b70d71c0f4027db2045"
+    },
+    {
+     "input": "type4_small",
+     "sdk_sha256": "aa34f62f58d8c15e6c1f161d24475a2b3841d2d6276ae48015243d176199ffeb"
+    },
+    {
+     "input": "type5_bytes",
+     "sdk_sha256": "79773fb1b005fe21f5f337f280a9f4b90bc83a53f75337e79f9b5566ace75752"
+    },
+    {
+     "input": "type5_floats",
+     "sdk_sha256": "dc7a56ac81e5ed5533132ebba52fd7514d4bbf60919844f6698f7358105a94ec"
+    },
+    {
+     "input": "type5_positive",
+     "sdk_sha256": "bbe629ef0df3c0e77a951eaf6566a17e38b348cb0cd46f0600c6e7fd34da2368"
+    },
+    {
+     "input": "type5_small",
+     "sdk_sha256": "7e99bc49ffbcad3692995c0fec53e416fbe6dffe52f7f0916321c1036f486459"
+    },
+    {
+     "input": "type6_bytes",
+     "sdk_sha256": "fc673a01065391e8c1e0e28b9971cbf09c1eb9d1be4a1a1a265ec30eda77ef79"
+    },
+    {
+     "input": "type6_floats",
+     "sdk_sha256": "c958c369243eb53f53199acf9158c324f2222023a2e66f1019be68843e425dde"
+    },
+    {
+     "input": "type6_positive",
+     "sdk_sha256": "8c4717f4c699dce76081818aebc0bdbf476c04d7589f4913d5762d8fc33f2365"
+    },
+    {
+     "input": "type6_small",
+     "sdk_sha256": "c9a457c26089e8b2f5c328a570d5d636894671fae19c7e5d0794396c25760748"
+    },
+    {
+     "input": "type7_bytes",
+     "sdk_sha256": "58b68e1aa10138b84abf66de45f850019076ddd5a1804d141da1e6e87cc0aab7"
+    },
+    {
+     "input": "type7_floats",
+     "sdk_sha256": "3a66acc809cfc1a6e73fa262ddbcd8ad37a8f86f70f88a8109c186ebe1fc3213"
+    },
+    {
+     "input": "type7_positive",
+     "sdk_sha256": "0071aa5fbdb71962c1a4071cb0fa14ed7c46b4cbfb4cb3c52868e896db412327"
+    },
+    {
+     "input": "type7_small",
+     "sdk_sha256": "ecd071843a657a9ee18cb5a8de5b419aa83e10e3093d3fb7fbecd45b72fb038b"
+    },
+    {
+     "input": "type8_bytes",
+     "sdk_sha256": "1afcb82462d1976d32019c3ebacaa1745eea991e72680382acc412c17379c8d5"
+    },
+    {
+     "input": "type8_floats",
+     "sdk_sha256": "2644333a62fae1ba46d9b2ae9d278f1e269966f1a3495e559b652dcccf8c4706"
+    },
+    {
+     "input": "type8_positive",
+     "sdk_sha256": "1e7f9515db28ab1663b2f0a44489dce45d11b5edf88c00ecd5cd47ee7621c886"
+    },
+    {
+     "input": "type8_small",
+     "sdk_sha256": "c510c75bb589766396cb217a78c022695e2202023c05d997224f4b8b7c9ae663"
+    },
+    {
+     "input": "type100_bytes",
+     "sdk_sha256": "0b92c492ff81b1bc81cf0a555fe89a9f23cffd98d562588b12e60518af89f989"
+    },
+    {
+     "input": "type100_floats",
+     "sdk_sha256": "52a80fd191f2dd9a1edb5b39984796deace8a1831c7496f7a206c2ba02c732b3"
+    },
+    {
+     "input": "type100_positive",
+     "sdk_sha256": "01649bb89ec5577251532aa66d774144d56783d5917a2a91d6de947deceb9c06"
+    },
+    {
+     "input": "type100_small",
+     "sdk_sha256": "bbd654fabcc24d36d66440ef4a8155116fdc51fced0d52e375ffde906fe53190"
+    },
+    {
+     "input": "type255_bytes",
+     "sdk_sha256": "0da63fcde526524aeea6ee1fa18dc87a2bc6c24eef39feb4fa28317e2445016c"
+    },
+    {
+     "input": "type255_floats",
+     "sdk_sha256": "bb296bbf157394d289f9e6de569dca1b9a4c0d9be10b1efac7b848f4889afabd"
+    },
+    {
+     "input": "type255_positive",
+     "sdk_sha256": "25309f5d7d404894d479cdb105576209def27501fe0a9893475fc1c8022f0475"
+    },
+    {
+     "input": "type255_small",
+     "sdk_sha256": "918f1366a2cccac82a0981030ddbab07039ee1bf44800c7ba82f2bef0d31f810"
+    },
+    {
+     "input": "type5_angles_zero",
+     "sdk_sha256": "0710a71ecdea0048a22deea31a8c3736692a266403a5394e4932ebb1173f4719"
+    },
+    {
+     "input": "type5_angles_edges",
+     "sdk_sha256": "b5cacd088dc5c1e39e9f7c04c4e35b5762153ccca285e8af13dbb7768c2544f9"
+    },
+    {
+     "input": "type5_angles_large",
+     "sdk_sha256": "a802828910e099802ff6b0182be1ccca28ec03d7e620ecba9ac94060a8e8e932"
+    },
+    {
+     "input": "type5_angles_nan",
+     "sdk_sha256": "a9494462f98e7355e478b8ab631c2fb0ef30c69105fa8a0045120c9cea3f7c56"
+    }
+   ],
+   "extra_checks": {
+    "checks": [],
+    "gates": [],
+    "login_checks": [
+     {
+      "commands": [
+       1048704
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "synthetic",
+      "login_body": "0102030453594e5448455449433030303100000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true,
+      "tail_sha256": "dfc32f562fe62f7c405bf8f6bc8eaa007641c0c1eee22219007733716360adc1"
+     },
+     {
+      "commands": [
+       1048704
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "dfc32f562fe62f7c405bf8f6bc8eaa007641c0c1eee22219007733716360adc1"
+     },
+     {
+      "commands": [
+       1048704
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_78",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a212880363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "dfc32f562fe62f7c405bf8f6bc8eaa007641c0c1eee22219007733716360adc1"
+     },
+     {
+      "commands": [
+       1048704
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "dfc32f562fe62f7c405bf8f6bc8eaa007641c0c1eee22219007733716360adc1"
+     },
+     {
+      "commands": [
+       1048704
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement_gate_clear",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b231b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "dfc32f562fe62f7c405bf8f6bc8eaa007641c0c1eee22219007733716360adc1"
+     },
+     {
+      "commands": [
+       1048704
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_86",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960806e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "dfc32f562fe62f7c405bf8f6bc8eaa007641c0c1eee22219007733716360adc1"
+     }
+    ],
+    "verified": true
+   },
+   "kind": "set_serialize",
+   "log": {
+    "arms": {
+     "1": {
+      "differing_cells": 0,
+      "kinds": [
+       "c",
+       "milli16",
+       "rect16",
+       "w"
+      ],
+      "rectangles": 5
+     },
+     "2": {
+      "differing_cells": 0,
+      "kinds": [
+       "c",
+       "milli16",
+       "milli32",
+       "orw",
+       "w",
+       "wc"
+      ],
+      "rectangles": 0
+     },
+     "3": {
+      "differing_cells": 0,
+      "kinds": [
+       "c",
+       "milli16",
+       "milli32",
+       "orw",
+       "rect16",
+       "w",
+       "wc"
+      ],
+      "rectangles": 4
+     },
+     "4": {
+      "differing_cells": 0,
+      "kinds": [
+       "c",
+       "milli16",
+       "milli32",
+       "w"
+      ],
+      "rectangles": 0
+     },
+     "5": {
+      "differing_cells": 0,
+      "kinds": [
+       "c",
+       "milli32",
+       "w"
+      ],
+      "rectangles": 0
+     },
+     "6": {
+      "differing_cells": 0,
+      "kinds": [
+       "c",
+       "milli16",
+       "w"
+      ],
+      "rectangles": 0
+     }
+    }
+   },
+   "name": "NET_DVR_SET_CALIBRATION",
+   "request": {
+    "channel_be16": 1,
+    "command": 1048704,
+    "family": 1660944386,
+    "size": 296,
+    "tail": "000000010000010493a50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 182,
+   "shape": {
+    "abi_size": 260,
+    "body_size": 260,
+    "cond_size": null,
+    "fixed": [
+     [
+      0,
+      "04010000"
+     ]
+    ],
+    "path": "dvr",
+    "sdk": 182
+   },
+   "spec_sha256": "d2c972004b14599fc5be5a45d20ccd4c6c05c5e7618f03ade57a4f2c34ad7de3",
+   "verified": true
+  },
+  "NET_DVR_SET_FACE_AND_TEMPLATE": {
+   "base_result": null,
+   "boundaries": [
+    {
+     "input": "over_max_48",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "over_max_36",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "size_180",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "type_2",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "type_4",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "dwsize_0",
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    {
+     "input": "dwsize_188",
+     "native_accepted": false,
+     "sdk_accepted": false
+    }
+   ],
+   "checks": [
+    {
+     "input": "seed11",
+     "sdk_sha256": "3186c333db6a0a4d94a6a7c648ece594cc26451d9f9836088ee83b2dc3adf268"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "ce8fd7603b5e28fa9c31f2fa1bd42145bfa300b1f2d1e6b1be4a137f4dc4ccb6"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "50c4ce1485bbc571cd46095db6f9f8f926ddb588cf6c3ceadd7e174085b86d55"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "03c45205abf7d893a7060febfbf6c000f85c47e85c58352f78ff231a60397734"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "dabb677bb48241cf71d9fd4219d3ea1586c41e62c0c97dee5c98b17b917762f0"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "9e73f8e5c83717484ba3fd31ef4bdc938859deec9557c89cb73117b941f4126b"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "53363e0424b67974cce62def8df35bfe89b404eb0031553a02bf05e6adfe3a35"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "f367ba5abdce8e49ccc2638964a9350498f5d7536fa306a8c3091c0981b7edb0"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "abea3dc1b972016ddcc557a7e1a044f2c03effc42018c3ebc2d10a6cc7d82f64"
+    },
+    {
+     "input": "frame_min",
+     "sdk_sha256": "bbb98571bd7abb195617ef502c64812f1d25d91e0c54e1bb173249ae19d06ebe"
+    },
+    {
+     "input": "seed11",
+     "sdk_sha256": "b65e49af1f51303c703440c7cf6091e66067cef5605782bb8b6a92ca13ae1750"
+    },
+    {
+     "input": "seed12",
+     "sdk_sha256": "887b0b1aa26c4dde897432ed72f811d6fa2272f327bbd0facba4983a25fbd579"
+    },
+    {
+     "input": "seed13",
+     "sdk_sha256": "c316625531b4627c3b8b934eb68d0a831b4952a23f716d0cee706fbfb967d0cd"
+    },
+    {
+     "input": "seed14",
+     "sdk_sha256": "9ba4277bdb2c30ed530af90dbcec03f1dc82bff029de7fd12c380bd92eac4530"
+    },
+    {
+     "input": "seed15",
+     "sdk_sha256": "e706430993563529521c24a59e5de5b7f095fca3a95dfa626b89bd903d43ba18"
+    },
+    {
+     "input": "seed16",
+     "sdk_sha256": "0bf0320263f6fe608a5011fac530798d3d0f8b250fe91e3816d50fc9b0692d8d"
+    },
+    {
+     "input": "seed17",
+     "sdk_sha256": "b98925a7fd85bfacc77dfd45ae20de734c18241ac2df163d36ebb11f7741b075"
+    },
+    {
+     "input": "seed18",
+     "sdk_sha256": "bea040bb8aea1860ad37d90c7c4145fde3db9858615d278274110613f33e8076"
+    },
+    {
+     "input": "zero_lengths",
+     "sdk_sha256": "5be537a95b1b0a3af8c8522dd54a45ef1983f84a6b169268bc1dfd2fbbbc510d"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "03b80f19b5644fe2e17522a0a31e594097d0333b9c7f04830533a9d85cdf01c1"
+    },
+    {
+     "input": "max_lengths",
+     "sdk_sha256": "ea82eabacaeab32f1c73a8028c4d93eeccecaed5c039ebfa105fe3c426354ba6"
+    }
+   ],
+   "kind": "remote_records",
+   "log": {
+    "flow": {
+     "events": [
+      [
+       2,
+       168
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "sent": true
+    },
+    "frame_below": {
+     "native_accepted": false,
+     "sdk_accepted": false
+    },
+    "larger_buffer_same_packet": true,
+    "request_equal": true,
+    "send_checks": [
+     {
+      "SDK_accepted": true,
+      "input": "seed11",
+      "native_equal": true,
+      "sdk_sha256": "b65e49af1f51303c703440c7cf6091e66067cef5605782bb8b6a92ca13ae1750"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "seed12",
+      "native_equal": true,
+      "sdk_sha256": "887b0b1aa26c4dde897432ed72f811d6fa2272f327bbd0facba4983a25fbd579"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "seed13",
+      "native_equal": true,
+      "sdk_sha256": "c316625531b4627c3b8b934eb68d0a831b4952a23f716d0cee706fbfb967d0cd"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "seed14",
+      "native_equal": true,
+      "sdk_sha256": "9ba4277bdb2c30ed530af90dbcec03f1dc82bff029de7fd12c380bd92eac4530"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "seed15",
+      "native_equal": true,
+      "sdk_sha256": "e706430993563529521c24a59e5de5b7f095fca3a95dfa626b89bd903d43ba18"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "seed16",
+      "native_equal": true,
+      "sdk_sha256": "0bf0320263f6fe608a5011fac530798d3d0f8b250fe91e3816d50fc9b0692d8d"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "seed17",
+      "native_equal": true,
+      "sdk_sha256": "b98925a7fd85bfacc77dfd45ae20de734c18241ac2df163d36ebb11f7741b075"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "seed18",
+      "native_equal": true,
+      "sdk_sha256": "bea040bb8aea1860ad37d90c7c4145fde3db9858615d278274110613f33e8076"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "zero_lengths",
+      "native_equal": true,
+      "sdk_sha256": "5be537a95b1b0a3af8c8522dd54a45ef1983f84a6b169268bc1dfd2fbbbc510d"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "ones",
+      "native_equal": true,
+      "sdk_sha256": "03b80f19b5644fe2e17522a0a31e594097d0333b9c7f04830533a9d85cdf01c1"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "max_lengths",
+      "native_equal": true,
+      "sdk_sha256": "ea82eabacaeab32f1c73a8028c4d93eeccecaed5c039ebfa105fe3c426354ba6"
+     }
+    ],
+    "send_edges": [
+     {
+      "input": "over_max_48",
+      "native_accepted": false,
+      "sdk_sent": false
+     },
+     {
+      "input": "over_max_36",
+      "native_accepted": false,
+      "sdk_sent": false
+     },
+     {
+      "input": "size_180",
+      "native_accepted": false,
+      "sdk_sent": false
+     },
+     {
+      "input": "type_2",
+      "native_accepted": false,
+      "sdk_sent": false
+     },
+     {
+      "input": "type_4",
+      "native_accepted": false,
+      "sdk_sent": false
+     },
+     {
+      "input": "dwsize_0",
+      "native_accepted": false,
+      "sdk_sent": false
+     },
+     {
+      "input": "dwsize_188",
+      "native_accepted": false,
+      "sdk_sent": false
+     }
+    ],
+    "start_checks": [
+     {
+      "SDK_accepted": true,
+      "input": "random1",
+      "native_equal": true,
+      "sdk_sha256": "5df19ad92d79a043997e941c0fc6a0d46c1a91b2af276228f066ff05eac18592"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random2",
+      "native_equal": true,
+      "sdk_sha256": "b50ba640b3596231f16493e7b729a8b8594d52e968e50f25b142fec1d6740309"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "random3",
+      "native_equal": true,
+      "sdk_sha256": "f675c9f7e7ac917213202dc34072600965c60be72a500170a5307ab58a5d54fc"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "ones",
+      "native_equal": true,
+      "sdk_sha256": "b9340ec6b8ab3753ca80a9be303afe3a7170c57c6f507c82ddfbb9f000c8171f"
+     },
+     {
+      "SDK_accepted": true,
+      "input": "zero",
+      "native_equal": true,
+      "sdk_sha256": "ac1dd5a2fdb7ba527c43210f1a89ef30baa66b14475d723df462c0bcab2c6aed"
+     }
+    ],
+    "start_learn": "learned",
+    "status_learn": "learned",
+    "status_validated": {
+     "1": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "statuses": {
+     "ack_end": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "e8030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "ack_failed": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     },
+     "status13": {
+      "error": 23,
+      "events": [],
+      "handle_ok": false
+     },
+     "unknown_kind": {
+      "error": 0,
+      "events": [
+       [
+        0,
+        "ea030000"
+       ]
+      ],
+      "handle_ok": true
+     }
+    }
+   },
+   "name": "NET_DVR_SET_FACE_AND_TEMPLATE",
+   "request": {
+    "channel_be16": 0,
+    "command": 1122486,
+    "family": 1660944384,
+    "size": 200,
+    "tail": "00a800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "sdk": 2524,
+   "shape": {
+    "sdk": 2524
+   },
+   "spec_sha256": "eeb1caaa7e27cbbf93afcf2757bd66f2e49272f239c9eb49f040260720dd786e",
+   "statuses": {
+    "ack_end": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "e8030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "ack_failed": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    },
+    "status13": {
+     "error": 23,
+     "events": [],
+     "handle_ok": false
+    },
+    "unknown_kind": {
+     "error": 0,
+     "events": [
+      [
+       0,
+       "ea030000"
+      ]
+     ],
+     "handle_ok": true
+    }
+   },
+   "verified": true
+  },
+  "NET_DVR_SET_FACE_DETECT": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "random11",
+     "sdk_sha256": "37e0ee8b2d4386689733bb84e926563b2794a222bbeba982317bcb6770646027"
+    },
+    {
+     "input": "random12",
+     "sdk_sha256": "3e340c3452030fdc659ae61c15735b67e8da26d7a555e78eddc7eb53d6dc692e"
+    },
+    {
+     "input": "random13",
+     "sdk_sha256": "c3ff79fe97e19234f305a821cdc7de5ab2c34783fadb510ae3b346d64d175f7f"
+    },
+    {
+     "input": "random14",
+     "sdk_sha256": "ff52a01810e16b19833a80a7ddba5a7ec918d5f8cf2796890edc3ab39487cb18"
+    },
+    {
+     "input": "random15",
+     "sdk_sha256": "f31ab383181c8f0edc87ee0aa9192d3ddb15adcf35e11c684b6fc0affd8d178d"
+    },
+    {
+     "input": "random16",
+     "sdk_sha256": "dd596c0b91d4ad9af4351e03c4df0981393dec59adaedb979dbe16298eedb6a9"
+    },
+    {
+     "input": "random17",
+     "sdk_sha256": "d292f9c184bbd4997313a13471f113a4c1c8f96d8166d34623121554a10be5ba"
+    },
+    {
+     "input": "random18",
+     "sdk_sha256": "64cad708218f4945987c516a10d94451a14f6b2b0d1008c04d80270f7bda3049"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "6a19c8ed3c28859882fb0bd59e2202a5c45e9a64fc8b347a475fbfa009e668bf"
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "b26093432acd299217dbdc434573bca67cb98c3b7d2337889c64bfbffde4836b"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "f908e25f7b8e7d0fe8421a186e69f34a30bf85639681804c62430da6e8c31629"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "a5820dc42dd0e053a14bb198fe6554d3fa87649c88c2e9d3d337aa82b7098a9d"
+    }
+   ],
+   "extra_checks": {
+    "checks": [],
+    "gates": [],
+    "login_checks": [
+     {
+      "commands": [
+       1126918
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "synthetic",
+      "login_body": "0102030453594e5448455449433030303100000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true,
+      "tail_sha256": "37e0ee8b2d4386689733bb84e926563b2794a222bbeba982317bcb6770646027"
+     },
+     {
+      "commands": [
+       1126918
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "37e0ee8b2d4386689733bb84e926563b2794a222bbeba982317bcb6770646027"
+     },
+     {
+      "commands": [
+       1126918
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_78",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a212880363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "37e0ee8b2d4386689733bb84e926563b2794a222bbeba982317bcb6770646027"
+     },
+     {
+      "commands": [
+       1126918
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "37e0ee8b2d4386689733bb84e926563b2794a222bbeba982317bcb6770646027"
+     },
+     {
+      "commands": [
+       1126918
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement_gate_clear",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b231b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "37e0ee8b2d4386689733bb84e926563b2794a222bbeba982317bcb6770646027"
+     },
+     {
+      "commands": [
+       1126918
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_86",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960806e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "37e0ee8b2d4386689733bb84e926563b2794a222bbeba982317bcb6770646027"
+     }
+    ],
+    "verified": true
+   },
+   "kind": "set_serialize",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "first": [
+     {
+      "channel_be16": 0,
+      "command": 1126918,
+      "family": 1660944386,
+      "size": 1004,
+      "tail": "00000001004c0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000037c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "validated": {}
+   },
+   "name": "NET_DVR_SET_FACE_DETECT",
+   "request": {
+    "channel_be16": 0,
+    "command": 1126918,
+    "family": 1660944386,
+    "size": 1004,
+    "tail": "00000001004c00008560b2fd00bdc1196d000000f6674c840000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000037c00000f4f8400222aa68c35800e4e243004cf20eb66e5c3d43208b67e98837d27b44bb9c57bd1592cfcff66a622c59c7c2ad8b4573aa2c36c4d40372914e6a572ef4dade1c9a35def520cf5ae04275dcabd8d0d575d808e712202877637979641f188737062e98ac0ef0e06aa6971802a494781393431ce1faaa659a90286a8f43ff11a309d203327fb37fa26dcf7b6ac2eecf5e17998e1e1139136190ff7274d4bd4458f375761be6111967fc7a54964ab4b0bd3be731765c36b1cd4295508452f3fe03e0b9875fa1a3b8f2606626df9ca8c70d79808877af6b3c1096dc382d32d966d1cf6329723accf2c0e7f48760e8ada15fade8db40cf64bda180789fc11969fa96620ca080d093c22200857288fabdf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fc9e690351e7c02a6d88a8a3d40fac2a40ee3af4f313fd497cd58c8e6859e9dfc099fdf3b0b92498e26de063e81e0ddbd74f0925496b8699e4f55c70cc49c47a826cd47a7a4c36c5031f80267ae2f316c88abc400d29954dcd81e2cafb851012bb8ae4924ea1483db0da3558161a64f86c628a4cb90a99bc770f4245689291945f4774766964cb59cba8b644eeb57e680a1ebf032c1afe2b3c18ca642001c782d1cc3081e62c1f61fc481d07bdbccd0134ebcfd86db58b56e13658abb6de92f8c05e2e20279f4ca2f7fb94c19df23b4ee7ef0668b56c382252d51a022a60e1db907c107c3eff795a0c0c9ebf629f3768464f061e44c46d92aa6cf44f2d2b2e2a2ff3a3ff6a753d7fbb3fdec03ab8c4b50e679a363fabf9c6ba6666c898ac31b4e862dbeecdf396c25d4231c484fea8800b505bcb8718db2981cba15d82dbf30171e25ef65d7d34172f6174eb0404b068b57b24058679b0a26515ec6d148b1fce2eb0939a542c891c5cb96c1d84e3203e34927b97d633163b286cf04d6c9e8d55236dbae71b9eacbb08d2cc05caad8dabb0703d5194aaa6e2661a539a6564e39adfa98e21f964c97fb1772c452f990afdb09c43c1553c9978011c3e52284feb6434c6bd906188702489e3c75c203ca84518a5659b8e95414978c7a572f1743b47106de96546fd8eac80f51ff68be8dade786967bb64669ca4278044a390be82ae439900d102a477932aee000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 3353,
+   "shape": {
+    "abi_size": 892,
+    "body_size": 972,
+    "cond_size": 76,
+    "fixed": [
+     [
+      0,
+      "4c000000"
+     ],
+     [
+      76,
+      "7c030000"
+     ]
+    ],
+    "path": "device",
+    "sdk": 3353
+   },
+   "spec_sha256": "f718b36de99dc3f72b4d27a2773b86cfcf38a407f99767b80204272130a101c5",
+   "verified": true
+  },
+  "NET_DVR_SET_RULECFG_V42": {
+   "base_result": "serialize_mismatch",
+   "checks": [
+    {
+     "input": "random11",
+     "sdk_sha256": "06f8d900b0df1c67f95b00c78aa38dadf23a726de597628645f78f2405124a13"
+    },
+    {
+     "input": "random12",
+     "sdk_sha256": "11e594d6a1b35758b1b6e840085c8c4769f89fb451ed7a6d77cb4dacaa0b9e0d"
+    },
+    {
+     "input": "random13",
+     "sdk_sha256": "e39ed5e5e09e60bd6cdfe6546a08fe025bbcf1576dab7dcee221705f68d364a5"
+    },
+    {
+     "input": "random14",
+     "sdk_sha256": "006a611180e60bd22e09858657f8c2d46e27d7e58058c278cf298126bdd1a99b"
+    },
+    {
+     "input": "random15",
+     "sdk_sha256": "21da7f34081e38504850102a73c769ab6f67c3ff79808d5a9a5a2a75ebf303fa"
+    },
+    {
+     "input": "random16",
+     "sdk_sha256": "d5dac46389777d6353cf0891f158fb1edd06a8f6c12c82674aa207afe8a344bc"
+    },
+    {
+     "input": "random17",
+     "sdk_sha256": "22f6d50b89955ea0f6fb4b1ef97ce83c9bd4ed23b6685975735d9493f01cdee1"
+    },
+    {
+     "input": "random18",
+     "sdk_sha256": "8d906e8bb56056419908c4b0a73c09763d82e9beddbfb39cd804df1350c48ace"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "67b49494c1be78d47a093eb3f46744cec2d321056ac839f79bda68fd643d651a"
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "e5564612620e7252dfec95af59b933cfc2ef7f012c68567e3f3f2d1aceb4a822"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "e17d9d9e063fd150930dc8e2d5cd050040988749c8c99d645d2c5771be183b94"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "2be1043782e969b465fd9c2f79aba14a90760e4e0e93761348528bf0fd0ad959"
+    },
+    {
+     "input": "rule42_lists0",
+     "sdk_sha256": "e88af8bc7ac0a6c5ee93f9f965cefdcb9e10bf5fa36c4916fd610cfa89387001"
+    },
+    {
+     "input": "rule42_lists1",
+     "sdk_sha256": "b7f9c6af0245efdcf6c5b4a995303ffee94ae117293610215f1c7a607838e39c"
+    },
+    {
+     "input": "rule42_lists2",
+     "sdk_sha256": "6750d5f27eea439c46ec508a19b1a647cb7cf59102efc607666795ea44581dd4"
+    },
+    {
+     "input": "rule42_lists3",
+     "sdk_sha256": "3d176c7e813a8bb2743c30a47e427e52438e5d0feeb002179d70960c89575934"
+    },
+    {
+     "input": "rule42_valid",
+     "sdk_sha256": "c312f3b9422e425ffdeda9e4e82c354a72c3e4638e3f8f2ca39dbc60a48682fd"
+    },
+    {
+     "input": "rule42_mixed",
+     "sdk_sha256": "34d688a32e27984800a3e78f5af6763a86ef11740b0018b7cafd33555eb3cd1c"
+    },
+    {
+     "input": "rule42_negative",
+     "sdk_sha256": "afd59c711c027a56facc7af5103a7ec0bc604299130e10ddf7906d213a316977"
+    },
+    {
+     "input": "rule42_small",
+     "sdk_sha256": "9afd03f2220c4a83e2a637698979fc8b1733df59ce4574d448ad32b6cb1209eb"
+    }
+   ],
+   "extra_checks": {},
+   "kind": "set_serialize",
+   "log": {
+    "rectangle_runs": 8,
+    "sequence": [
+     29,
+     28,
+     27,
+     26,
+     25,
+     24,
+     23,
+     22,
+     21,
+     20,
+     19,
+     18,
+     17,
+     16,
+     15,
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sequence_as_emulated": true
+   },
+   "name": "NET_DVR_SET_RULECFG_V42",
+   "request": {
+    "channel_be16": 0,
+    "command": 1048678,
+    "family": 1660944384,
+    "size": 1948,
+    "tail": "0000000001010001000007740d0000000275b3042e1d3535a945236aee096173e2722e829b5b3e2b43dae47f208a797e5042cba9d11512d900000000000000000000000000000000000000000000000000000000000000000000000000000000000006ccf6360000c6ad2b8fe9000000000000000cab4dc4e492589c79af51bd0f5eb206b7369a80c7a912a891930f08416e7146000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d1b0000000000000000000000000000000000001cf335e618a13bf343bbbed190aaeca82fb7a39ea33a8d99cdfea0587489f02af304b3f91e1559c78868c57d04146f50f96daa524fc620e3afa0f3a100000000000000000000000000000000000000000000000000000000000000006100000000000000e95e484a30ae599d5f8e5a4939dd91029de168c52ba228057cc80cb47b406b9c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000028f20000000000000000000000000000000000004a94b9b0a90461f86b76b07da618748d7cb7dbe2169c6863b8c2c48c5f6e4631db26458bead5022fafdd3666c4a66be8d4cf5f53f63c8e1449d55b4600000000000000000000000000000000000000000000000000000000000000001800000000000000549b51aa8fca5b8d3b1d2cf0e9fced751c541c36ed0eb4858c491133db0e4df30000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007d4000000000000000000000000000000000000d4919c00721f3d0514237df00d33f9b26d49b3b5256cf18c6b02125bec056987f72a165011ce437fa3bfc16dee4bfb9270e88c769205d7f51a38350c00000000000000000000000000000000000000000000000000000000000000005f0000000000000082a65e156b4a28a0d10d8dcda470e86535a23364fd93e15e509df5e51ed85ad4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007d74000000000000000000000000000000000000f0fd3aae5bdc1639b18242f080f07f669891d4181d47c239bf9800711ebd051d16b1491d0b79fbdbb12cda50af2d69e887c9e21a66b4853a8ed6de5c0000000000000000000000000000000000000000000000000000000000000000de00000000000000ada15ffa4db326beb41aa0b036d7a93a45c5ba20e06dc6ae524a71ae763adf800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000027e10000000000000000000000000000000000005b1c6f518ef807fc0e089afba92eeae30ed4ee1d975645890a7042b8f302ded41cd67141e3be2ae15869ddb0431462563b4c0cb61458f42151afece400000000000000000000000000000000000000000000000000000000000000005e00000000000000d958be55287e1b7f9b96bf0d3bb87a2982cdae5384485e4c773aee1a45502950000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003974000000000000000000000000000000000000bf0c0c60c04793c0df1174415c393cd40ed806a32b58f01b8b2ad830fbe4b70b8f35c63a15e8835c098821efb6acae6f6b4fc80af565ec232b5fcfe00000000000000000000000000000000000000000000000000000000000000000370000000000000080e55df8e9ec2b600e2ca2c52792c90b47c5f89b86a75c50d87cf156a96799a3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d0a000000000000000000000000000000000000d2b2f9107512097db67eb393fdc7dafd6d500b0d493a102f0335c5c902795e484fb5cc0088c268c73b2c09289082c4b69face4df8309503cddb7e2060000000000000000000000000000000000000000000000000000000000000000da0000000000000018a111b3dfdc4aba6ed9ccc995fe98e52c748aa299207dd973b72a7754adb8e90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000092ba00000000000000000000000000000000000047432c50e0f6c8629b371ba5f5ae9c53d34097c9c5a89be28a29df9c0d0cc60ac24673239622aa3a7da07bf2f5e32c59eff54b67d12a57e05f50db6c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 5050,
+   "shape": {
+    "abi_size": 16808,
+    "body_size": 1916,
+    "cond_size": 0,
+    "fixed": [
+     [
+      0,
+      "a8410000"
+     ]
+    ],
+    "path": "device",
+    "sdk": 5050
+   },
+   "spec_sha256": "ef83cad41b916a5c3953c0cb9ba33a91dfc101499916e5a87d1c2d9f6ff98d39",
+   "verified": true
+  },
+  "NET_DVR_SET_VCA_DETION_CFG_V40": {
+   "base_result": null,
+   "checks": [
+    {
+     "input": "random11",
+     "sdk_sha256": "8a2de5cfbb5a5a584ccabe15dc6c8ddbcc24683a5b9e7c144f25d5cd59de664c"
+    },
+    {
+     "input": "random12",
+     "sdk_sha256": "f51bab8d0f8a4d54989816b135807844be734ea273753af8daac0dcea0da5c96"
+    },
+    {
+     "input": "random13",
+     "sdk_sha256": "e1efc7233cf813e670ef8045a4e29dd864ad85dbeb6fa45e2b45e2e1ccbe025c"
+    },
+    {
+     "input": "random14",
+     "sdk_sha256": "8a5aa9fac0d339e12441b03bf59327052602af1d97ffb405e861b1985b282ccc"
+    },
+    {
+     "input": "random15",
+     "sdk_sha256": "178f6b01082b84b7c04154fe5a3f8a8e17c1d2b1c85089723cd4236d225f52f4"
+    },
+    {
+     "input": "random16",
+     "sdk_sha256": "0a8996f9099c6acea8661184cb630a04c4c59765b18bf10453a0edeb0b052310"
+    },
+    {
+     "input": "random17",
+     "sdk_sha256": "1abc4f4973515dfa1c55c93053b31cf9a20ffaacebca7d53e0579599fadec9c4"
+    },
+    {
+     "input": "random18",
+     "sdk_sha256": "85336dccf8e445b9b6f22e304d81233305d1187fdcdc5428ae73e68a34d0f66b"
+    },
+    {
+     "input": "ones",
+     "sdk_sha256": "d82706ba218d0305b68be4a47b3e0f4249fe1f8f041c832d00d4f6347ee1d31a"
+    },
+    {
+     "input": "zero",
+     "sdk_sha256": "48562f253fb8064f6ebe139bc6f1bd37141f7648a543c86b73da7c64ef71f7ba"
+    },
+    {
+     "input": "nul31",
+     "sdk_sha256": "c0e4a381254333b6457787d08ed7de70378c8c9d6dfe8f1e42e20d999216e2ed"
+    },
+    {
+     "input": "nul32",
+     "sdk_sha256": "a2eccb09dd425a66a97ebacbbd005aa406728352e8cc59e1f863503af0e2b517"
+    },
+    {
+     "input": "detion_lists0",
+     "sdk_sha256": "f1e9336d8ef435b53bc90a3f53b68f37800121a689b8862cfdc2c74b36acc5e1"
+    },
+    {
+     "input": "detion_lists1",
+     "sdk_sha256": "b48cf94f1e04dc7e93b00f7a1b38d1e70c4c512d2b94271cffeb04e210a59ed2"
+    },
+    {
+     "input": "detion_lists2",
+     "sdk_sha256": "1fcf32e479ddc363ad548886b1a811feb27532ecdadae600763301f60d2b90d9"
+    },
+    {
+     "input": "detion_lists3",
+     "sdk_sha256": "b136318557d377a2c5578347d9e6f90f252984174b8fc7f603b1af3515c827e2"
+    }
+   ],
+   "extra_checks": {
+    "checks": [],
+    "gates": [],
+    "login_checks": [
+     {
+      "commands": [
+       1139474
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "synthetic",
+      "login_body": "0102030453594e5448455449433030303100000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ok": true,
+      "tail_sha256": "5dd21dd12d556b14c431d10d824a56035ac9c3bad92159f8d2f4fa0d9eb1f720"
+     },
+     {
+      "commands": [
+       1139474
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "5dd21dd12d556b14c431d10d824a56035ac9c3bad92159f8d2f4fa0d9eb1f720"
+     },
+     {
+      "commands": [
+       1139474
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_78",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a212880363d444b525960676e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "5dd21dd12d556b14c431d10d824a56035ac9c3bad92159f8d2f4fa0d9eb1f720"
+     },
+     {
+      "commands": [
+       1139474
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b2b1b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "5dd21dd12d556b14c431d10d824a56035ac9c3bad92159f8d2f4fa0d9eb1f720"
+     },
+     {
+      "commands": [
+       1139474
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "complement_gate_clear",
+      "login_body": "11223344fbfaf9f8f7f6f5f4f3f2f1f0efeeedecebeae9e8e7e6e5e4e3e2e1e0dfdedddcdbdad9d8d7d6d5d4d3d2d1d0cfcecdcccbcac9c8c7c6c5c4c3c2c1c0bfbebdbcbbbab9b8b7b6b5b4b3b231b0afaeadacabaaa9a8a7a6a5a4a3a2a1a09f9e9d9c9b9a999897969594939291908f8e8d8c8b8a898887868584838281807f7e7d7c7b7a797877767574737271706f6e6d6c6b6a696867666564636261605f5e5d5c5b5a595857565554535251504f4e4d4c4b4a494847464544434241403f3e3d3c3b3a393837363534333231302f2e2d2c2b2a292827262524232221201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504",
+      "ok": true,
+      "tail_sha256": "5dd21dd12d556b14c431d10d824a56035ac9c3bad92159f8d2f4fa0d9eb1f720"
+     },
+     {
+      "commands": [
+       1139474
+      ],
+      "error": 0,
+      "expected": true,
+      "gate": null,
+      "login": "mul_86",
+      "login_body": "112233442930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960806e757c838a91989fa6adb4bbc2c9d0d7dee5ecf3fa01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3dae1e8eff6fd040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3ea",
+      "ok": true,
+      "tail_sha256": "5dd21dd12d556b14c431d10d824a56035ac9c3bad92159f8d2f4fa0d9eb1f720"
+     }
+    ],
+    "verified": true
+   },
+   "kind": "set_serialize",
+   "log": {
+    "differing_per_round": [
+     0
+    ],
+    "learn": "learned",
+    "learner_unmapped": 0,
+    "template": "00000001004c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "validated": {
+     "27520": 1,
+     "27521": 1,
+     "27522": 1,
+     "27523": 1
+    }
+   },
+   "name": "NET_DVR_SET_VCA_DETION_CFG_V40",
+   "request": {
+    "channel_be16": 0,
+    "command": 1139474,
+    "family": 1660944384,
+    "size": 1580,
+    "tail": "00000001004c000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005bc00009f000000f2c78b063d5ef3da9c68d55ed930791aa1c85e447aa2057f4abcef2013ef03cdd986caee291d6c51c4a399a4574ffd5fb5b1a8eeaec72543bea121ffe8e0dcfdb4e93850295aa392852f4711d2c7a798b80783779c657b67e4bb572bb10d445488edb3bb60406233fe2727b5e2cc9eda799f5a8fe914ced05df8d3df2c258c1ca5955a472b48f203e6fa8548ec36c34548286a6a434ef3a8564622117a1501264ba1f9225b9aae66d33efb32f319dfdf481bc525cc1a920567cb7a712e3cba97d55a22581c0199b5403398109bce4ac4daedbf256718a2c3999d93d65d15bed89906ea3c19c9355b000000405ce2685dd3435995b589f8dfbee1016cb7815d466e175a2dab2eb13370a1bd82b36ec8e0218bdb48fa10b552995f65ed7bc78c3f3a430e0f4f9e895b6ae3932d3ee2b9ac5a725770f54eb696938d3700bc7a360e08be987b4be860049b66ac5c3d6879488f3f57e2b6ec071797330f805078de96ff83128309d3c2c3b5e649f8e9790094710f6358f69dd7fb8920605b9db01c205982d69d2a1c6c6350435ee8d753ed6e46504ee444331567f07ccde1ef87e138417e36477ee9b572c11c1910022767dc8c6a2700d24d7b5ec628b3950e9752813b7e54ea067fba3a55b0b1978ba596209bbf46bc4b2cda0edca1556005071bfc16551f7df5add1d629dc6add000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001667a72f000000408c8b31ca35b0187c4286d22055d342d48fdb97bd5707a86891eefcd002a1df82b8c0fe346b4cb1cd057e8f2c93a6831feba4e0d94e3574704d5d938663263bd7ef0451ba3ec0e83b14d343a4af2338307cda09bb1f0bca5114ebc8ed42b364675483aa882f436e76f5c1b9d365c5841bcdc1641601696fe757187d97e8259637a58bc84e91d181a11a91db1d85dc2f1c129bd92a030d72a168af8bffecfb8826ffc532b7eaa4e122f221661c1b8aead642e63aab781630b92818432ccb3f8f76e9f805daa8984f0fec3390f2e0537bdf003794f4a10878dcc8014f07c883652e03874178c42aa13a2e6b16cc0f4988773b23ae4d44eec656a2f201d58c28daf1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f5dda4f030503b0779ece0ecf4221a4565df5d01ade3eae8a40d1a963a551d230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "request_equal": true,
+   "sdk": 5051,
+   "shape": {
+    "abi_size": 31876,
+    "body_size": 1468,
+    "cond_size": null,
+    "fixed": [
+     [
+      0,
+      "847c0000"
+     ],
+     [
+      27520,
+      "00"
+     ],
+     [
+      27521,
+      "00"
+     ],
+     [
+      27522,
+      "00"
+     ],
+     [
+      27523,
+      "00"
+     ]
+    ],
+    "path": "dvr",
+    "sdk": 5051
+   },
+   "spec_sha256": "7cca24f20c823cac74a3fc28f906408a7a8e367b32ab570c2a9675e6f0428a53",
+   "verified": true
+  }
+ },
+ "synthetic_only": true
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-25",
+  "scope": "optional_internal_SD_failure_metadata",
+  "future_attribution_only": true,
+  "old_eight_failures_reason": "incomplete_transfer",
+  "old_eight_failures_recovered": false,
+  "old_numeric_causes_reconstructed": false,
+  "private_fields": [
+    "enum_phase",
+    "enum_cause",
+    "bounded_byte_and_block_counts",
+    "header_and_EOF_flags",
+    "known_retry_attempt",
+    "existing_duration_validation"
+  ],
+  "identity_fields_logged_in_new_diagnostic": false,
+  "observer_failures_preserve_original_error_cleanup_and_ledger": true,
+  "SDK_default_or_HTTP_worker_candidate_gate_changed": false,
+  "wire_packets_parser_duration_quota_retry_rules_changed": false,
+  "production_deployed": false,
+  "physical_transfers_for_tests": 0,
+  "R2_focused_tests": 22,
+  "source_full_suite": "passed",
+  "join_token_scope": "numeric cycle/case, one gateway process only, resets at restart",
+  "source_python_tests": 791,
+  "source_node_tests": 36
+}

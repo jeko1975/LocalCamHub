@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-26",
+  "SDK_command": 3238,
+  "wire_SET": "0x113027",
+  "scope": "Private offline encoder and completion normalizer only",
+  "independent_SDK_synthetic_cases": 12,
+  "SDK_successes": 5,
+  "SDK_failures": 7,
+  "independent_owned_TCP_reference_cases": 10,
+  "root_guarded_TCP_tests": 12,
+  "root_owned_connections": 28,
+  "root_pure_tests_passed": 9,
+  "exact_request_bytes": 104,
+  "physical_apply_always_denied": false,
+  "measured_size_error17_pairs_only": [
+    [
+      67,
+      68
+    ],
+    [
+      68,
+      67
+    ]
+  ],
+  "unmeasured_size_combinations_have_no_SDK_error_mapping": true,
+  "word2_opaque_local_policy": true,
+  "SDK9_alone_proves_camera_rejection": false,
+  "SDK10_scope": "measured1000ms receive context only",
+  "authenticated_header_session_or_physical_effect_verified": false,
+  "full_SDK_contract_verified": false,
+  "runner_or_oracle_runtime_packaged": false,
+  "test_JSON_runtime_packaged": false,
+  "production_or_HTTP_worker_selection_changed": false,
+  "limits": [
+    "Exact68-byte input and channel1..64 are private policies, not universal device capability",
+    "BYTE255 transmission does not prove a usable volume or hardware effect",
+    "ACK success does not verify persistence, readback or physical speaker application",
+    "Guarded apply verified only against an owned loopback peer; physical SET with this serializer remains unverified"
+  ],
+  "reference": "https://open.hikvision.com/hardware/definitions/NET_DVR_GetErrorMsg.html",
+  "guarded_apply_added": "2026-11-26",
+  "guarded_apply_gate": "private argument _allow_write is True only; no HTTP route, worker request or settings default enables it",
+  "guarded_apply_audit": "native-speaker-set-audit.json"
+}

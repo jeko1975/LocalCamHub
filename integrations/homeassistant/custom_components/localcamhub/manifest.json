@@ -1,0 +1,13 @@
+{
+  "domain": "localcamhub",
+  "name": "LocalCamHub",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["webhook"],
+  "documentation": "https://github.com/jeko1975/LocalCamHub/blob/main/docs/SMART_HOME.md",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/jeko1975/LocalCamHub/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,1 @@
+{"detector": "yolo-v9-t-640-license-plates-end2end.onnx", "ocr": "cct_xs_v2_global.onnx", "detector_threshold": 0.45}

@@ -1,0 +1,833 @@
+{
+ "captured_utc": "2026-11-27T14:58:58Z",
+ "dll_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "login_socket": {
+  "connections": [
+   {
+    "closed": 0.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 0,
+    "opened": -0.44,
+    "requests": [
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [
+       "rsa_pkcs1"
+      ],
+      "prefix": "05013d4b00000101",
+      "size": 224
+     },
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [],
+      "prefix": "05013d4b00000101",
+      "size": 84
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 2.02,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 1,
+    "opened": 2.02,
+    "requests": [
+     {
+      "at": 2.02,
+      "command": "0x20500"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 4.03,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 2,
+    "opened": 4.02,
+    "requests": [
+     {
+      "at": 4.02,
+      "command": "0x10200"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 5.03,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 3,
+    "opened": 5.03,
+    "requests": [
+     {
+      "at": 5.03,
+      "command": "0x10100"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   }
+  ],
+  "https": 0,
+  "mode": 0,
+  "steps": {
+   "alive": {
+    "ok": true
+   },
+   "get_time": {
+    "error": 0,
+    "ok": true
+   },
+   "login": {
+    "error": 0,
+    "ok": true,
+    "seconds": 0.44
+   },
+   "logout": {
+    "ok": true
+   }
+  }
+ },
+ "login_socket_long_idle": {
+  "connections": [
+   {
+    "closed": 0.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 0,
+    "opened": -0.0,
+    "requests": [
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [
+       "rsa_pkcs1"
+      ],
+      "prefix": "05013d4b00000101",
+      "size": 224
+     },
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [],
+      "prefix": "05013d4b00000101",
+      "size": 84
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 20.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 1,
+    "opened": 20.0,
+    "requests": [
+     {
+      "at": 20.0,
+      "command": "0x20500"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 21.01,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 2,
+    "opened": 21.0,
+    "requests": [
+     {
+      "at": 21.01,
+      "command": "0x10200"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 22.01,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 3,
+    "opened": 22.01,
+    "requests": [
+     {
+      "at": 22.01,
+      "command": "0x10100"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   }
+  ],
+  "https": 0,
+  "mode": 0,
+  "steps": {
+   "alive": {
+    "ok": true
+   },
+   "get_time": {
+    "error": 0,
+    "ok": true
+   },
+   "login": {
+    "error": 0,
+    "ok": true,
+    "seconds": 0.0
+   },
+   "logout": {
+    "ok": true
+   }
+  }
+ },
+ "plain_device_https1": {
+  "connections": [
+   {
+    "closed": 0.0,
+    "closed_by": "device_no_tls",
+    "first_byte": "0x16",
+    "index": 0,
+    "opened": 0.0,
+    "requests": [],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": null
+   }
+  ],
+  "https": 1,
+  "mode": 0,
+  "steps": {
+   "login": {
+    "error": 159,
+    "ok": false,
+    "seconds": 0.0
+   }
+  }
+ },
+ "plain_device_https2": {
+  "connections": [
+   {
+    "closed": -0.0,
+    "closed_by": "device_no_tls",
+    "first_byte": "0x16",
+    "index": 0,
+    "opened": -0.0,
+    "requests": [],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 0.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 1,
+    "opened": -0.0,
+    "requests": [
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [
+       "rsa_pkcs1"
+      ],
+      "prefix": "05013d4b00000101",
+      "size": 224
+     },
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [],
+      "prefix": "05013d4b00000101",
+      "size": 84
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 2.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 2,
+    "opened": 2.0,
+    "requests": [
+     {
+      "at": 2.0,
+      "command": "0x20500"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 4.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 3,
+    "opened": 4.0,
+    "requests": [
+     {
+      "at": 4.0,
+      "command": "0x10200"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   },
+   {
+    "closed": 5.01,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x00",
+    "index": 4,
+    "opened": 5.01,
+    "requests": [
+     {
+      "at": 5.01,
+      "command": "0x10100"
+     }
+    ],
+    "tls": false,
+    "tls_error": null,
+    "tls_version": null
+   }
+  ],
+  "https": 2,
+  "mode": 0,
+  "steps": {
+   "alive": {
+    "ok": true
+   },
+   "get_time": {
+    "error": 0,
+    "ok": true
+   },
+   "login": {
+    "error": 0,
+    "ok": true,
+    "seconds": 0.0
+   },
+   "logout": {
+    "ok": true
+   }
+  }
+ },
+ "short_replies": {
+  "ability8": [
+   {
+    "error": 0,
+    "logins": 1,
+    "ok": true,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 0,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 8,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 15,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 23,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 13,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 0,
+    "status": 13,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 8,
+    "status": 13,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 151,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 0,
+    "status": 151,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 8,
+    "status": 151,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 151,
+    "word2": 151
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 0,
+    "status": 151,
+    "word2": 151
+   },
+   {
+    "error": 49,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 23,
+    "word2": 0
+   },
+   {
+    "error": 23,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 13,
+    "word2": 13
+   }
+  ],
+  "get_time": [
+   {
+    "error": 6,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 0,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 8,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 15,
+    "status": 1,
+    "word2": 0
+   },
+   {
+    "error": 23,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 13,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 0,
+    "status": 13,
+    "word2": 0
+   },
+   {
+    "error": 43,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 8,
+    "status": 13,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 151,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.1,
+    "size_word": 0,
+    "status": 151,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 8,
+    "status": 151,
+    "word2": 0
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 151,
+    "word2": 151
+   },
+   {
+    "error": 151,
+    "logins": 4,
+    "ok": false,
+    "requests": 3,
+    "seconds": 0.0,
+    "size_word": 0,
+    "status": 151,
+    "word2": 151
+   },
+   {
+    "error": 49,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 23,
+    "word2": 0
+   },
+   {
+    "error": 23,
+    "logins": 1,
+    "ok": false,
+    "requests": 1,
+    "seconds": 0.0,
+    "size_word": 16,
+    "status": 13,
+    "word2": 13
+   }
+  ]
+ },
+ "source": "original HCNetSDK, loopback fake devices only, synthetic values; no MAC, key or body stored",
+ "times": "seconds from the second login reply; device idle timeout 60 s",
+ "tls_device_https1": {
+  "connections": [
+   {
+    "closed": 0.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 0,
+    "opened": -0.04,
+    "requests": [
+     {
+      "at": -0.01,
+      "command": "0x10000",
+      "keys": [
+       "rsa_pkcs1"
+      ],
+      "prefix": "05013d4b00000101",
+      "size": 224
+     },
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [],
+      "prefix": "05013d4b00000101",
+      "size": 84
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   },
+   {
+    "closed": 2.02,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 1,
+    "opened": 2.0,
+    "requests": [
+     {
+      "at": 2.0,
+      "command": "0x20500"
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   },
+   {
+    "closed": 4.04,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 2,
+    "opened": 4.02,
+    "requests": [
+     {
+      "at": 4.02,
+      "command": "0x10200"
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   },
+   {
+    "closed": 5.08,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 3,
+    "opened": 5.04,
+    "requests": [
+     {
+      "at": 5.06,
+      "command": "0x10100"
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   }
+  ],
+  "https": 1,
+  "mode": 0,
+  "steps": {
+   "alive": {
+    "ok": true
+   },
+   "get_time": {
+    "error": 0,
+    "ok": true
+   },
+   "login": {
+    "error": 0,
+    "ok": true,
+    "seconds": 0.04
+   },
+   "logout": {
+    "ok": true
+   }
+  }
+ },
+ "tls_device_https2": {
+  "connections": [
+   {
+    "closed": 0.0,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 0,
+    "opened": -0.03,
+    "requests": [
+     {
+      "at": -0.02,
+      "command": "0x10000",
+      "keys": [
+       "rsa_pkcs1"
+      ],
+      "prefix": "05013d4b00000101",
+      "size": 224
+     },
+     {
+      "at": -0.0,
+      "command": "0x10000",
+      "keys": [],
+      "prefix": "05013d4b00000101",
+      "size": 84
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   },
+   {
+    "closed": 2.02,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 1,
+    "opened": 2.0,
+    "requests": [
+     {
+      "at": 2.0,
+      "command": "0x20500"
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   },
+   {
+    "closed": 4.04,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 2,
+    "opened": 4.02,
+    "requests": [
+     {
+      "at": 4.03,
+      "command": "0x10200"
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   },
+   {
+    "closed": 5.05,
+    "closed_by": "client_ConnectionResetError",
+    "first_byte": "0x16",
+    "index": 3,
+    "opened": 5.04,
+    "requests": [
+     {
+      "at": 5.04,
+      "command": "0x10100"
+     }
+    ],
+    "tls": true,
+    "tls_error": null,
+    "tls_version": "TLSv1.3"
+   }
+  ],
+  "https": 2,
+  "mode": 0,
+  "steps": {
+   "alive": {
+    "ok": true
+   },
+   "get_time": {
+    "error": 0,
+    "ok": true
+   },
+   "login": {
+    "error": 0,
+    "ok": true,
+    "seconds": 0.03
+   },
+   "logout": {
+    "ok": true
+   }
+  }
+ },
+ "tls_identity": {
+  "alive_packet": true,
+  "attempts": 1,
+  "every_connection_tls": true,
+  "login1_except_rsa_key": true,
+  "login2_proof": true,
+  "logout_packet": true,
+  "native_get_status_1": true,
+  "one_request_per_connection_after_login": true,
+  "time_get_packet": true
+ }
+}

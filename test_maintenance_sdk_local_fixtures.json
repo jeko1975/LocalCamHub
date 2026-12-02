@@ -1,0 +1,1525 @@
+{
+ "reference_sdk": "HCNetSDK V6.1.9.4 (DLL sha256 below)",
+ "DLL_sha256": "321e94072276fb70d5f6d36bf053f437fc157b9f62ba941d5b05401ce05a7f27",
+ "login_performed": false,
+ "socket_opened": false,
+ "synthetic_only": true,
+ "method": "fresh NET_DVR_Init, invalid first argument, 7 zeroed 64 KiB pointer arguments, last error primed with 12 then 47 before each call",
+ "not_probed": {
+  "NET_DVR_StartGetDevState": "first argument is a structure pointer; an integer -1 crashed the SDK (access violation)"
+ },
+ "cases": [
+  {
+   "name": "NET_DVR_AdapterUpgrade",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_AdapterUpgrade",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_AdapterUpgrade",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseFormatHandle",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseFormatHandle",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseFormatHandle",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseUpgradeHandle",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseUpgradeHandle",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseUpgradeHandle",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseUploadHandle",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseUploadHandle",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_CloseUploadHandle",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_DownloadControl",
+   "first_argument": -1,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_DownloadControl",
+   "first_argument": 0,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_DownloadControl",
+   "first_argument": 7,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_DownloadLogo",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_DownloadLogo",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_DownloadLogo",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_Matrix",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_Matrix",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_Matrix",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_V30",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_V30",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_V30",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_V50",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_V50",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindDVRLog_V50",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindLogClose",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindLogClose",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindLogClose",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindLogClose_V30",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindLogClose_V30",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindLogClose_V30",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_MATRIX",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_MATRIX",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_MATRIX",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_V30",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_V30",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_V30",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_V50",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_V50",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FindNextLog_V50",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FormatDisk",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FormatDisk",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FormatDisk",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FormatDisk_V50",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FormatDisk_V50",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_FormatDisk_V50",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile_EX",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile_EX",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile_EX",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile_V30",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile_V30",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetConfigFile_V30",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDVRWorkState",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDVRWorkState",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDVRWorkState",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDVRWorkState_V30",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDVRWorkState_V30",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDVRWorkState_V30",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadFileProgress",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadFileProgress",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadFileProgress",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadFileState",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadFileState",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadFileState",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadState",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadState",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadState",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadStateInfo",
+   "first_argument": -1,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadStateInfo",
+   "first_argument": 0,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetDownloadStateInfo",
+   "first_argument": 7,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetEmailTestProgress",
+   "first_argument": -1,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetEmailTestProgress",
+   "first_argument": 0,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetEmailTestProgress",
+   "first_argument": 7,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetFormatProgress",
+   "first_argument": -1,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetFormatProgress",
+   "first_argument": 0,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetFormatProgress",
+   "first_argument": 7,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetSadpInfoList",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetSadpInfoList",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetSadpInfoList",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUpgradeProgress",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUpgradeProgress",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUpgradeProgress",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUpgradeState",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUpgradeState",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUpgradeState",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUpgradeStep",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": -1
+  },
+  {
+   "name": "NET_DVR_GetUpgradeStep",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": -1
+  },
+  {
+   "name": "NET_DVR_GetUpgradeStep",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": -1
+  },
+  {
+   "name": "NET_DVR_GetUploadFileProgress",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadFileProgress",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadFileProgress",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadFileState",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadFileState",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadFileState",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadResult",
+   "first_argument": -1,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadResult",
+   "first_argument": 0,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadResult",
+   "first_argument": 7,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadState",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadState",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_GetUploadState",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_LogoSwitch",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_LogoSwitch",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_LogoSwitch",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_OpticalUpgrade",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_OpticalUpgrade",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_OpticalUpgrade",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_RebootDVR",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_RebootDVR",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_RebootDVR",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_RestoreConfig",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_RestoreConfig",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_RestoreConfig",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SaveConfig",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SaveConfig",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SaveConfig",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SetConfigFile",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SetConfigFile",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SetConfigFile",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SetConfigFile_EX",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SetConfigFile_EX",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_SetConfigFile_EX",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_ShutDownDVR",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_ShutDownDVR",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_ShutDownDVR",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDVRRecord",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDVRRecord",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDVRRecord",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDownload",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDownload",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDownload",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDownloadFile",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDownloadFile",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartDownloadFile",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartEmailTest",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartEmailTest",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartEmailTest",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartManualRecord",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartManualRecord",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartManualRecord",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartNetworkFlowTest",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartNetworkFlowTest",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartNetworkFlowTest",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartUpgrade",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartUpgrade",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartUpgrade",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartUploadFile",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartUploadFile",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StartUploadFile",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDVRRecord",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDVRRecord",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDVRRecord",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDownload",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDownload",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDownload",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDownloadFile",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDownloadFile",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopDownloadFile",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopEmailTest",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopEmailTest",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopEmailTest",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopGetDevState",
+   "first_argument": -1,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopGetDevState",
+   "first_argument": 0,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopGetDevState",
+   "first_argument": 7,
+   "return": 0,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopManualRecord",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopManualRecord",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopManualRecord",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopNetworkFlowTest",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopNetworkFlowTest",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopNetworkFlowTest",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopUpgrade",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopUpgrade",
+   "first_argument": 0,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopUpgrade",
+   "first_argument": 7,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopUploadFile",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopUploadFile",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_StopUploadFile",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UpdateSadpInfo",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UpdateSadpInfo",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UpdateSadpInfo",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade_V40",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade_V40",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade_V40",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade_V50",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade_V50",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_Upgrade_V50",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadClose",
+   "first_argument": -1,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadClose",
+   "first_argument": 0,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadClose",
+   "first_argument": 7,
+   "return": 0,
+   "error": "unchanged",
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadFile",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadFile",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadFile",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadFile_V40",
+   "first_argument": -1,
+   "return": -1,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadFile_V40",
+   "first_argument": 0,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadFile_V40",
+   "first_argument": 7,
+   "return": -1,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadLogo",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadLogo",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadLogo",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadLogo_NEW",
+   "first_argument": -1,
+   "return": 0,
+   "error": 17,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadLogo_NEW",
+   "first_argument": 0,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadLogo_NEW",
+   "first_argument": 7,
+   "return": 0,
+   "error": 47,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadSend",
+   "first_argument": -1,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadSend",
+   "first_argument": 0,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  },
+  {
+   "name": "NET_DVR_UploadSend",
+   "first_argument": 7,
+   "return": -1,
+   "error": 12,
+   "first_output_word_le": 0
+  }
+ ]
+}
