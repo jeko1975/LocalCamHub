@@ -316,6 +316,8 @@ def main(argv=None):
     files[Path('pyproject.toml')] = PYPROJECT
     files[Path('NOTICE')] = NOTICE
     files[Path('.gitignore')] = GITIGNORE
+    # Same line-ending rules as here: digest-checked fixtures must keep their exact bytes.
+    files[Path('.gitattributes')] = (ROOT / '.gitattributes').read_text(encoding='utf-8')
     for rel, text in files.items():
         if PRIVATE.search(text):
             raise SystemExit(f'{rel}: private reference left in the copy')
