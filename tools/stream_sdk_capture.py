@@ -8,7 +8,7 @@ G.711 payloads, the synthetic pyEzvizApi golden fixtures). No camera, no recordi
 
     python tools/stream_sdk_capture.py --sdk-dir <folder with HCNetSDK.dll> [--out FILE]
 
-Writes test_stream_sdk_fixtures.json (repository root by default), compared by
+Writes test_stream_sdk_fixtures.json (tests/fixtures/ by default), compared by
 test_native_stream_sdk_contract. Black-box only: inputs in, callback outputs recorded.
 
 1. TCP preview (dwLinkMode 0) with IMKH + synthetic PS: SetRealDataCallBack data and
@@ -42,7 +42,7 @@ import capture_io as cio  # noqa: E402
 import camera_native_stream_remux as remux  # noqa: E402
 import camera_native_stream_header as header  # noqa: E402
 
-FIXTURE = ROOT / 'test_stream_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_stream_sdk_fixtures.json'
 I, U, P = C.c_int32, C.c_uint32, C.c_void_p
 ACK = oracle.ACK
 ES_CALLBACK = C.CFUNCTYPE(None, I, P, P)

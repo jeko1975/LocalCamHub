@@ -75,9 +75,9 @@ Compila i campi, premi **Prova collegamento**, controlla il risultato e poi **Sa
 
 Le prove automatiche usano solo dati sintetici, senza foto reali, seriali o codici veri:
 
-- risposte SADP e ONVIF (`test_camera_discovery.py`);
-- autoconfigurazione con sonde simulate (`test_camera_autoconfig.py`);
-- interfaccia, con un QR d'etichetta sintetico (`test_camera_enrollment.js`, `test_qr_label_fixture.json`).
+- risposte SADP e ONVIF (`tests/test_camera_discovery.py`);
+- autoconfigurazione con sonde simulate (`tests/test_camera_autoconfig.py`);
+- interfaccia, con un QR d'etichetta sintetico (`tests/js/test_camera_enrollment.js`, `tests/fixtures/test_qr_label_fixture.json`).
 
 Il 2026-11-27 la ricerca e l'anteprima sono state provate in sola lettura sulla rete del proprietario, senza salvare nulla.
 

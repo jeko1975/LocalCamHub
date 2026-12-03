@@ -46,7 +46,7 @@ import camera_native_settings as settings  # noqa: E402
 import camera_native_ability as ability_codec  # noqa: E402
 import camera_native_stdxml as stdxml  # noqa: E402
 
-FIXTURE = ROOT / 'test_server_login_gates_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_server_login_gates_fixtures.json'
 I32, U32, P = oracle.I32, oracle.U32, C.c_void_p
 OUT = 1 << 16
 # panel group -> (GET number, SET number, channels)
@@ -175,7 +175,7 @@ def probe(sdk, patch, workdir):
         device.close()
 
 
-IMAGE_FIXTURE = ROOT / 'test_image_channel_tail_fixtures.json'
+IMAGE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_image_channel_tail_fixtures.json'
 IMAGE_CHANNELS = (1, 2, 3, 4, 13, 33)
 
 
@@ -222,7 +222,7 @@ def image_form(sdk):
     return rows
 
 
-DISKS_FIXTURE = ROOT / 'test_disks_login_form_fixtures.json'
+DISKS_FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_disks_login_form_fixtures.json'
 
 
 def disks_bodies():

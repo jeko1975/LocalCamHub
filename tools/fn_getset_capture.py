@@ -48,7 +48,7 @@ import bulk_config_capture as bc  # noqa: E402  (read-only reuse: bench calls, s
 import camera_native_bulk_config as bulk  # noqa: E402
 import camera_native_fn_getset as getset  # noqa: E402
 
-FIXTURE = ROOT / 'test_fn_getset_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_getset_sdk_fixtures.json'
 LAYOUTS = ROOT / 'camera_native_fn_getset_layouts.py'
 COVERAGE = ROOT / 'docs' / 'coverage' / 'fn_maintenance_getset.json'
 TARGETS = (

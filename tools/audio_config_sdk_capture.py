@@ -30,7 +30,7 @@ import sdk_oracle as oracle  # noqa: E402
 import maintenance_sdk_capture as method  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-FIXTURE = ROOT / 'test_audio_config_sdk_capture_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_audio_config_sdk_capture_fixtures.json'
 LAYOUT_MODULE = ROOT / 'camera_native_audio_config_layouts.py'
 # The 26 AUDIO/VOICE identifiers left open by docs/coverage/audio.json (SDK numbers
 # from docs/sdk-api-inventory.json).

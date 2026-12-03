@@ -31,7 +31,7 @@ import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 import alarm_sdk_capture as base  # noqa: E402
 
-FIXTURE = ROOT / 'test_serial_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_serial_sdk_fixtures.json'
 START, DIRECT = 0x30600, 0x30601
 PUSHES = [('mirror_channel1', struct.pack('!2I', 11, 1) + b'abc'), ('mirror_channel0', struct.pack('!2I', 11, 0) + b'def'),
           ('control_header', struct.pack('!4I', 19, 0, 1, 0) + b'ghi'), ('raw', b'RAWBYTES')]

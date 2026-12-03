@@ -7,7 +7,7 @@ input is synthetic. Relay mode is not offered here: no camera is ever contacted.
 
     python tools/preview_sdk_capture.py --sdk-dir <folder with HCNetSDK.dll> [--out FILE]
 
-Writes test_preview_sdk_capture_fixtures.json (repository root by default), which
+Writes test_preview_sdk_capture_fixtures.json (tests/fixtures/ by default), which
 test_native_preview_contract compares with camera_native_preview. When the bench
 login is refused it prints "not captured" and exits 2 without writing anything.
 
@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-FIXTURE = ROOT / 'test_preview_sdk_capture_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_preview_sdk_capture_fixtures.json'
 OPEN_TCP, OPEN_UDP, HEARTBEAT, JPEG, KEY_MAIN, KEY_SUB = 0x30000, 0x30001, 0x30006, 0x30009, 0x90100, 0x90101
 IMKH = b'IMKH' + bytes(range(1, 37))  # synthetic 40-byte system header, not a camera header
 PS_PACK = (b'\0\0\1\xba' + bytes((0x44, 0, 4, 0, 4, 1, 0, 0, 3, 0xF8))

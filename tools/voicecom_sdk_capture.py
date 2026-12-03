@@ -332,7 +332,7 @@ PC_AUDIO_SKIPPED = 'skipped: opens the PC microphone and audio output; pass --al
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     o.add_bench_arguments(parser)
-    parser.add_argument('--out', default=str(ROOT / 'test_voicecom_sdk_fixtures.json'))
+    parser.add_argument('--out', default=str(ROOT / 'tests' / 'fixtures' / 'test_voicecom_sdk_fixtures.json'))
     parser.add_argument('--seconds', type=float, default=3.0)
     parser.add_argument('--allow-pc-audio', action='store_true',
                         help='also run StartVoiceCom(_V30) and ClientAudioStart(_V30), which open the PC '

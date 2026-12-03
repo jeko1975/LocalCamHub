@@ -377,7 +377,7 @@ for _number in RECORD_GETS:
 def configure():
     """Point the shared pipeline at this block's targets and files (script runs only)."""
     base.TARGETS = TARGETS
-    base.FIXTURE = ROOT / 'test_fn_longconn_sdk_fixtures.json'
+    base.FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_longconn_sdk_fixtures.json'
     base.LAYOUTS = ROOT / 'camera_native_fn_longconn_layouts.py'
     base.COVERAGE = ROOT / 'docs' / 'coverage' / 'fn_longconn.json'
     base.BLOCKERS = BLOCKERS

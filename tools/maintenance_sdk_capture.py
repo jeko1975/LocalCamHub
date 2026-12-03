@@ -54,8 +54,8 @@ import sdk_oracle as oracle  # noqa: E402
 import camera_native_maintenance as target  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-LOCAL_FIXTURE = ROOT / 'test_maintenance_sdk_local_fixtures.json'
-CAPTURE_FIXTURE = ROOT / 'test_maintenance_sdk_capture_fixtures.json'
+LOCAL_FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_maintenance_sdk_local_fixtures.json'
+CAPTURE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_maintenance_sdk_capture_fixtures.json'
 INVALID_FIRST_ARGUMENTS = (-1, 0, 7)
 POINTER_ARGUMENTS = 7
 

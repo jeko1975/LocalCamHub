@@ -1,0 +1,41 @@
+/* Offline periodic microSD UI tests. Synthetic DOM and API, no media/cameras/SDK. */
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+function setup(config,eligible=[{key:'first',label:'First fixture',sd_events:true},{key:'second',label:'<img onerror=fixture>',sd_events:true},{key:'unsupported',label:'Not SD',sd_events:false}]){
+ const nodes=new Map(),requests=[],intervals=[];
+ class Element{
+  constructor(){this.children=[];this.dataset={};this.style={};this.hidden=false;this.open=false;this.value='';this.textContent='';this.listeners=new Map();this.fields=new Map();this.elements={namedItem:name=>{if(!this.fields.has(name))this.fields.set(name,new Element());return this.fields.get(name);}};}
+  set id(value){this._id=value;nodes.set(value,this);}get id(){return this._id||'';}
+  append(...items){this.children.push(...items);}before(){}replaceChildren(...items){this.children=items;}setAttribute(){}removeAttribute(){}addEventListener(name,fn){this.listeners.set(name,fn);}pause(){}load(){}play(){return Promise.resolve();}showModal(){this.open=true;}close(){this.open=false;this.listeners.get('close')?.();}reportValidity(){return true;}remove(){}
+  querySelector(){return this.elements.namedItem('submit');}querySelectorAll(selector){if(this!==nodes.get('archive-form'))return [];const source=selector.includes('live_motion_camera')?nodes.get('live-motion-cameras'):selector.includes('live_camera')?nodes.get('live-recording-cameras'):nodes.get('archive-days');const inputs=(source?.children||[]).flatMap(label=>label.children).filter(node=>node?.name);return selector.includes(':checked')?inputs.filter(node=>node.checked):inputs;}
+ }
+ const document={body:new Element(),createElement:()=>new Element(),createTextNode:text=>({textContent:text}),getElementById:id=>{if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);},addEventListener(){},querySelectorAll:()=>[]};
+ const clone=value=>JSON.parse(JSON.stringify(value));let current=clone(config),state={message:'Fixture ready',downloaded:7,errors:0};
+ const cameras=[{name:'cam-ip-first-1',label:'First fixture lens 1'},{name:'cam-ip-first-2',label:'First fixture lens 2'},{name:'cam-ip-second-1',label:'Second fixture'}];
+ const response=()=>({config:clone(current),cameras,...(eligible===undefined?{}:{sd_cameras:clone(eligible)}),live:{items:[]},status:clone(state)});
+ const context={navigator:{platform:'Win32'},window:{},document,AbortSignal,setInterval:fn=>{intervals.push(fn);return intervals.length;},clearInterval(){},setTimeout,confirm:()=>false,fetch:async(url,options)=>{const body=options?.body?JSON.parse(options.body):null;requests.push({url,body});if(url==='/api/archive'&&body)current={...current,...body};return {ok:true,status:200,json:async()=>url==='/api/video-network'?{saved:{port:9443},https_restart_required:false}:response()};}};
+ vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'..','..','site/events.js'),'utf8'),context);const form=nodes.get('archive-form');
+ return {nodes,requests,intervals,field:name=>form.elements.namedItem(name),open:()=>nodes.get('archive-config-open').onclick(),submit:()=>form.onsubmit({preventDefault(){}}),sd:()=>nodes.get('archive-sd-cameras').children.flatMap(n=>n.children).filter(n=>n.name==='sd_camera'),changeEligible:value=>{eligible=value;},setStatus:value=>{state=value;}};
+}
+const base=()=>({enabled:false,directory:'C:\fixture',max_gb:50,live_max_gb:50,times:['09:00','17:00'],weekdays:[0,2,4],live_enabled:true,live_format:'mkv',live_cameras:['cam-ip-first-2'],live_motion_cameras:['cam-ip-first-2'],live_motion_sensitivity:60,live_motion_padding:15});
+test('new configuration defaults initial recovery to seven days and leaves periodic copying disabled with no selected devices',async()=>{
+ const s=setup({...base(),sd_cameras:[]});await s.open();assert.equal(s.field('initial_days').value,7);assert.equal(s.field('enabled').checked,false);assert.deepEqual(s.sd().filter(n=>n.checked),[]);assert.deepEqual(s.sd().map(n=>n.value),['first','second']);assert.equal(s.nodes.get('archive-sd-cameras').children[1].children[1].textContent,' <img onerror=fixture>');assert.ok(!('innerHTML' in s.nodes.get('archive-sd-cameras').children[1]));await s.submit();assert.deepEqual(s.requests.find(r=>r.body).body.sd_cameras,[]);assert.equal(s.requests.find(r=>r.body).body.enabled,false);
+});
+test('legacy all selection and explicitly saved three-day recovery survive unrelated saves',async()=>{
+ for(const selection of [undefined,null]){const config={...base(),initial_days:3};if(selection===null)config.sd_cameras=null;const s=setup(config);await s.open();assert.equal(s.field('initial_days').value,3);assert.ok(s.sd().every(n=>n.checked));s.field('max_gb').value='60';await s.submit();const body=s.requests.find(r=>r.body).body;assert.equal(body.sd_cameras,null);assert.equal(body.initial_days,3);assert.equal(body.max_gb,60);}
+});
+test('device selection sends one device key without conflating its two recording lenses',async()=>{
+ const config={...base(),sd_cameras:['first'],initial_days:7},s=setup(config);await s.open();assert.equal(s.sd()[0].checked,true);assert.equal(s.sd()[1].checked,false);s.sd()[0].checked=false;s.sd()[0].onchange();s.sd()[1].checked=true;s.sd()[1].onchange();s.field('enabled').checked=true;await s.submit();const body=s.requests.find(r=>r.body).body;assert.deepEqual(body.sd_cameras,['second']);assert.deepEqual(body.live_cameras,config.live_cameras);assert.deepEqual(body.live_motion_cameras,config.live_motion_cameras);assert.equal(body.live_enabled,true);assert.equal(body.live_format,'mkv');assert.equal(body.max_gb,50);assert.equal(body.live_max_gb,50);assert.deepEqual(body.times,config.times);assert.deepEqual(body.weekdays,config.weekdays);assert.equal(body.enabled,true);
+});
+test('editing legacy selection allows an explicitly empty device list without enabling periodic copying',async()=>{
+ const s=setup(base());await s.open();for(const checkbox of s.sd()){checkbox.checked=false;checkbox.onchange();}await s.submit();const body=s.requests.find(r=>r.body).body;assert.deepEqual(body.sd_cameras,[]);assert.equal(body.enabled,false);
+});
+test('an older server without eligible-device metadata retains its existing selection by omitting the new key',async()=>{
+ const s=setup({...base(),sd_cameras:['first'],initial_days:3});s.changeEligible(undefined);await s.open();assert.equal(s.sd().length,0);assert.ok(s.nodes.get('archive-sd-cameras').children.some(n=>n.textContent.includes('server aggiornato')));await s.submit();const body=s.requests.find(r=>r.body).body;assert.ok(!Object.hasOwn(body,'sd_cameras'));assert.equal(body.initial_days,3);
+});
+test('polling progress does not reset unsaved device, schedule, recovery or quota choices',async()=>{
+ const s=setup({...base(),sd_cameras:['first'],initial_days:7});await s.open();s.sd()[1].checked=true;s.sd()[1].onchange();s.field('initial_days').value='12';s.field('times').value='10:30';s.field('max_gb').value='65';s.field('live_max_gb').value='80';s.setStatus({message:'Fixture advanced',downloaded:12,errors:1});await s.intervals.at(-1)();assert.equal(s.sd()[1].checked,true);assert.equal(s.field('initial_days').value,'12');assert.equal(s.field('times').value,'10:30');assert.equal(s.field('max_gb').value,'65');assert.equal(s.field('live_max_gb').value,'80');assert.match(s.nodes.get('archive-status').textContent,/12 video copiati/);assert.ok(!s.requests.some(r=>r.body));
+});
+test('markup explains first recovery, incremental copies, no quota re-download and retains independent quotas',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','..','site/video.html'),'utf8');assert.match(html,/id="archive-sd-cameras"/);assert.match(html,/name="initial_days"[^>]*min="1"[^>]*max="365"[^>]*value="7"/);assert.match(html,/primi|prima attivazione/);assert.match(html,/soltanto i nuovi video/);assert.match(html,/eliminati per quota non vengono riscaricati automaticamente/);assert.match(html,/riconoscimento è attivo/);assert.match(html,/disattivata finché non la attivi/);for(const name of ['max_gb','live_max_gb'])assert.match(html,new RegExp('name="'+name+'"[^>]*value="50"'));
+});

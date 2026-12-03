@@ -22,7 +22,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-for path in (ROOT, ROOT / 'tools'):
+for path in (ROOT, ROOT / 'tests', ROOT / 'tools'):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 import sdk_oracle as o  # noqa: E402
@@ -237,7 +237,7 @@ def masks(probe):
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--sdk-dir', required=True)
-    parser.add_argument('--out', default=str(ROOT / 'test_g7221_sdk_fixtures.json'))
+    parser.add_argument('--out', default=str(ROOT / 'tests' / 'fixtures' / 'test_g7221_sdk_fixtures.json'))
     return parser
 
 

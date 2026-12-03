@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 
-FIXTURE = ROOT / 'test_devfam_picture_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_devfam_picture_sdk_fixtures.json'
 WIRE = 0x111149
 BUFFER = 8192
 PICTURE = bytes(range(256)) * 4

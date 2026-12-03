@@ -36,7 +36,7 @@ import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 import sd_recordings_sdk as reference  # noqa: E402
 
-FIXTURE = ROOT / 'test_session_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_session_sdk_fixtures.json'
 I32, U32, U16, P = C.c_int32, C.c_uint32, C.c_uint16, C.c_void_p
 SENTINEL = 0xA5
 OUT_SIZE = 1024

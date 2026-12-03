@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-FIXTURE = ROOT / 'test_stdxml_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_stdxml_sdk_fixtures.json'
 I32, U32, P = C.c_int32, C.c_uint32, C.c_void_p
 STDXML = 0x117000
 XML = b'<?xml version="1.0" encoding="UTF-8"?><DeviceInfo version="2.0" xmlns="http://www.hikvision.com/ver20/XMLSchema"><model>SYN-1</model></DeviceInfo>'

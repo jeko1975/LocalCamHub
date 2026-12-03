@@ -1752,7 +1752,7 @@ base.CUSTOM_INPUTS[CAL_SET] = calibration_set_inputs
 def configure():
     """Point the shared pipeline at this block's targets and files (script runs only)."""
     base.TARGETS = TARGETS
-    base.FIXTURE = ROOT / 'test_fn_vca_getset_sdk_fixtures.json'
+    base.FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_vca_getset_sdk_fixtures.json'
     base.LAYOUTS = ROOT / 'camera_native_fn_vca_getset_layouts.py'
     base.COVERAGE = ROOT / 'docs' / 'coverage' / 'fn_vca_getset.json'
     base.BLOCKERS = BLOCKERS

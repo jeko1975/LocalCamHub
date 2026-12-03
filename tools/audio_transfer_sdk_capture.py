@@ -161,7 +161,7 @@ def _run(sdk, folder, mode, script, wav, polls, poll_gap, ack, listen, number):
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     o.add_bench_arguments(parser)
-    parser.add_argument('--out', default=str(ROOT / 'test_audio_transfer_sdk_fixtures.json'))
+    parser.add_argument('--out', default=str(ROOT / 'tests' / 'fixtures' / 'test_audio_transfer_sdk_fixtures.json'))
     return parser
 
 

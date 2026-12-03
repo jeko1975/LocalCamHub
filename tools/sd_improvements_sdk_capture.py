@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-FIXTURE = ROOT / 'test_sd_improvements_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_sd_improvements_sdk_fixtures.json'
 I32, U32, U8 = oracle.I32, oracle.U32, oracle.U8
 VOID = C.c_void_p
 SEARCH, OPEN_BY_TIME, START, KEEPALIVE = 0x111040, 0x30102, 0x30103, 0x30109

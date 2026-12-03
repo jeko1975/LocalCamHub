@@ -35,7 +35,7 @@ import capture_io as cio  # noqa: E402
 import camera_native_playback as wire  # noqa: E402
 import camera_native_playback_ext as ext  # noqa: E402
 
-FIXTURE = ROOT / 'test_playback_ext_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_playback_ext_sdk_fixtures.json'
 I32, U32 = oracle.I32, oracle.U32
 VOID = C.c_void_p
 ACK = struct.pack('!4I', 16, 1, 1, 0)

@@ -8,7 +8,7 @@ sent to the fake device only and never reach a camera.
 
     python tools/ptz_sdk_capture.py --sdk-dir <folder with HCNetSDK.dll> [--out FILE]
 
-Writes test_ptz_sdk_fixtures.json (repository root by default); the unit test
+Writes test_ptz_sdk_fixtures.json (tests/fixtures/ by default); the unit test
 test_native_ptz_sdk_contract.py then compares the native serializers with it without
 loading the SDK. For each call it records the SDK return value, GetLastError and every
 request the fake device received after login (command word, size, channel BE16 at
@@ -39,7 +39,7 @@ import camera_native_ptz_config as config  # noqa: E402
 import camera_native_ptz_struct as layouts  # noqa: E402
 
 I32, U32, U16, U8 = oracle.I32, oracle.U32, oracle.U16, oracle.U8
-OUT = ROOT / 'test_ptz_sdk_fixtures.json'
+OUT = ROOT / 'tests' / 'fixtures' / 'test_ptz_sdk_fixtures.json'
 P = C.c_void_p
 
 

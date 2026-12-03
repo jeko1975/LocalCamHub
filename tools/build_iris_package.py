@@ -20,6 +20,8 @@ import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+TEST_DIR = ROOT / 'tests'
+FIXTURE_DIR = TEST_DIR / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
 from check_public_tree import PRIVATE  # noqa: E402  same encoded list as the public tree check
 GPL = 'LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception'
@@ -240,10 +242,11 @@ BLOCKED = re.compile(r"""['"]tools['"]|sd_recordings_sdk|sdk_error|['"]library['
 
 
 def test_candidates(library):
-    support = {p.stem for p in ROOT.glob('*test_support.py')}
+    support = {p.stem for p in TEST_DIR.glob('*test_support.py')}
     local = {p.stem for p in ROOT.glob('*.py')}
+    local.update(p.stem for p in TEST_DIR.glob('*.py'))
     chosen = {}
-    for path in sorted(ROOT.glob('test_*.py')):
+    for path in sorted(TEST_DIR.glob('test_*.py')):
         text = path.read_text(encoding='utf-8')
         tree = ast.parse(text)
         names = set()
@@ -267,7 +270,7 @@ def test_candidates(library):
             if not ok:
                 del chosen[stem]
                 changed = True
-    blocked_support = {n for n in support if BLOCKED.search((ROOT / f'{n}.py').read_text(encoding='utf-8'))}
+    blocked_support = {n for n in support if BLOCKED.search((TEST_DIR / f'{n}.py').read_text(encoding='utf-8'))}
     changed = True
     while changed:
         changed = False
@@ -308,10 +311,11 @@ def main(argv=None):
     tests = [t for t in tests if t not in args.skip_tests]
     fixtures = set()
     for stem in tests + support:
-        text = (ROOT / f'{stem}.py').read_text(encoding='utf-8')
-        fixtures |= {name for name in re.findall(r"['\"]([\w.-]+\.(?:json|hex|bin))['\"]", text) if (ROOT / name).is_file()}
+        text = (TEST_DIR / f'{stem}.py').read_text(encoding='utf-8')
+        names = re.findall(r"['\"](?:fixtures/)?([\w.-]+\.(?:json|hex|bin))['\"]", text)
+        fixtures.update(name for name in names if (FIXTURE_DIR / name).is_file())
         files[Path('tests') / f'{stem}.py'] = relicense(rewrite(text), stem)
-    binary = {Path('tests') / name: (ROOT / name).read_bytes() for name in sorted(fixtures)}
+    binary = {Path('tests/fixtures') / name: (FIXTURE_DIR / name).read_bytes() for name in sorted(fixtures)}
     files[Path('README.md')] = readme()
     files[Path('pyproject.toml')] = PYPROJECT
     files[Path('NOTICE')] = NOTICE
@@ -336,7 +340,6 @@ def main(argv=None):
     for stem in library:
         target = target_of(stem)
         notice = re.sub(rf'\b{stem}\.py\b', target.replace('.', '/') + '.py', notice)
-    notice = notice.replace('test_stream_remux_fixtures.json', 'tests/test_stream_remux_fixtures.json')
     (out / 'third_party/pyezvizapi/NOTICE').write_text(notice, encoding='utf-8', newline='\n')
     print(f'{len(library)} modules, {len(tests)} test modules, {len(support)} support modules, {len(fixtures)} fixtures -> {out}')
     print('tests:', ' '.join(tests))

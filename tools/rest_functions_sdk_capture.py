@@ -42,7 +42,7 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 
-FIXTURE = ROOT / 'test_rest_functions_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_rest_functions_sdk_fixtures.json'
 U64 = C.c_uint64
 ACK = oracle.ACK
 STATUS = {'s0': struct.pack('!4I', 16, 1, 0, 0), 's2': struct.pack('!4I', 16, 1, 2, 0), 's13': struct.pack('!4I', 16, 1, 13, 0)}

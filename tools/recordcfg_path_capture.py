@@ -31,7 +31,7 @@ for _path in (ROOT, ROOT / 'tools'):
 import sdk_oracle as oracle  # noqa: E402
 import camera_native_recordcfg_set as target  # noqa: E402
 
-FIXTURE = ROOT / 'test_recordcfg_path_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_recordcfg_path_sdk_fixtures.json'
 SDK_GET, SDK_SET, SIZE = 1004, 1005, 508
 I32, U32 = oracle.I32, oracle.U32
 ACK = oracle.frame(1, 1)

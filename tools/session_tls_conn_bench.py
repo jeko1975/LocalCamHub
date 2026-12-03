@@ -22,7 +22,7 @@ only connection facts (times, command words, TLS flags, record types and lengths
 key, MAC, certificate or packet body.
 
     python tools/session_tls_conn_bench.py --sdk-dir <folder with HCNetSDK.dll>
-        [--output test_session_tls_conn_sdk_fixtures.json] [--only sdk|session_tls]
+        [--output tests/fixtures/test_session_tls_conn_sdk_fixtures.json] [--only sdk|session_tls]
 
 The ``session_tls`` part needs no DLL: the loopback test test_session_tls_conn.py runs it
 against the same fake device. Its clients: ``session_tls`` = the module as it is (since
@@ -58,7 +58,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import camera_native as native  # noqa: E402
 import camera_native_session_tls as tls  # noqa: E402
 
-FIXTURE = ROOT / 'test_session_tls_conn_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_session_tls_conn_sdk_fixtures.json'
 LOOPBACK = '127.0.0.1'
 LOGIN, LOGOUT, ALIVE, TIME_GET = 0x10000, 0x10100, 0x10200, 0x20500
 SYNTHETIC_HOST = '192.0.2.78'

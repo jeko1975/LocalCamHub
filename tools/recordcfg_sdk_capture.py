@@ -8,9 +8,9 @@ machine where the licensed SDK is installed. The SDK only ever logs in to
 contacted, and only synthetic structures are written.
 
     python tools/recordcfg_sdk_capture.py capture --sdk-dir <folder with HCNetSDK.dll>
-    python tools/recordcfg_sdk_capture.py compare [--fixtures test_recordcfg_sdk_contract_fixtures.json]
+    python tools/recordcfg_sdk_capture.py compare [--fixtures tests/fixtures/test_recordcfg_sdk_contract_fixtures.json]
 
-capture writes test_recordcfg_sdk_contract_fixtures.json in the repository root;
+capture writes test_recordcfg_sdk_contract_fixtures.json in tests/fixtures/;
 the test suite then compares it automatically (test_native_recordcfg_contract).
 This script was written without running the SDK (not available to its author):
 the loopback login emulation mirrors the native client and may need adjusting.
@@ -40,7 +40,7 @@ from sdk_oracle import SyntheticLogin  # noqa: E402
 import capture_io as cio  # noqa: E402
 
 LOOPBACK = '127.0.0.1'
-FIXTURE = ROOT / 'test_recordcfg_sdk_contract_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_recordcfg_sdk_contract_fixtures.json'
 CHALLENGE = b'0123456789abcdef'
 SEED = 12345678
 SESSION_ID = b'\1\2\3\4'

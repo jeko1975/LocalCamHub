@@ -18,7 +18,7 @@ relay option): the SDK talks exclusively to the fake device on 127.0.0.1.
 
     python tools/pyezvizapi_ptz_ack_capture.py --sdk-dir <folder with HCNetSDK.dll>
 
-Writes test_pyezvizapi_ptz_ack_fixtures.json (repository root by default) only after a
+Writes test_pyezvizapi_ptz_ack_fixtures.json (tests/fixtures/ by default) only after a
 complete capture. The auth word and header bytes 24:30 are not recorded.
 """
 import argparse
@@ -35,7 +35,7 @@ import capture_io as cio  # noqa: E402
 
 I32, U32 = oracle.I32, oracle.U32
 P = C.c_void_p
-OUT = ROOT / 'test_pyezvizapi_ptz_ack_fixtures.json'
+OUT = ROOT / 'tests' / 'fixtures' / 'test_pyezvizapi_ptz_ack_fixtures.json'
 PTZ_SPEED = 0x30203
 ABILITY = 0x11000
 GET1040 = 0x110040

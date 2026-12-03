@@ -140,12 +140,12 @@ Users can opt in from **Funzioni › Notifiche sul telefono** to receive standar
 ## Development and tests
 
 ```powershell
-python -W ignore -m unittest discover -p 'test_*.py'
-node --test test_access_media.js test_updates.js test_view_assignment.js test_integrations.js
+python -W ignore -m unittest discover -s tests -p 'test_*.py'
+node --test "tests/js/test_*.js"
 python tools/check_public_tree.py
 ```
 
-Tests use temporary directories, fake credentials and mocked cameras. They do not validate every physical camera. Node.js is only needed for JavaScript tests, not for running the application.
+Python tests are in [`tests/`](tests/), JavaScript tests in [`tests/js/`](tests/js/), and shared test data in [`tests/fixtures/`](tests/fixtures/). Tests use temporary directories, fake credentials and mocked cameras. They do not validate every physical camera. The JavaScript suite uses Node.js 22 or later.
 
 Editable installs serve `site/`; wheel installs include the same assets under `share/localcamhub/site`. All runtime configuration is separate under `--data-dir`; `LOCALCAMHUB_DATA_DIR` can supply its default. The camera SDK worker uses `LOCALCAMHUB_SDK_DIR`, set by the server to its own `data/sdk/`.
 

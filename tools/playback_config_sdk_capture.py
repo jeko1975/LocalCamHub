@@ -35,7 +35,7 @@ import sdk_families as families  # noqa: E402
 import maintenance_sdk_capture as method  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-FIXTURE = ROOT / 'test_playback_config_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_playback_config_sdk_fixtures.json'
 LAYOUT_MODULE = ROOT / 'camera_native_playback_layouts.py'
 
 

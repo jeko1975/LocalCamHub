@@ -29,7 +29,7 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 
-FIXTURE = ROOT / 'test_ccdparamcfg_channel_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_ccdparamcfg_channel_sdk_fixtures.json'
 SDK_GET, SDK_SET, SIZE = 1067, 1068, 152
 CHANNELS = (1, 2, 3, 4, 13, 33)
 I32, U32 = oracle.I32, oracle.U32

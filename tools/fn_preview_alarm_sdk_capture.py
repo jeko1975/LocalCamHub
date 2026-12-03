@@ -8,7 +8,7 @@ UDP datagrams are sent only to 127.0.0.1 and no multicast datagram is ever sent.
 
     python tools/fn_preview_alarm_sdk_capture.py --sdk-dir <folder with HCNetSDK.dll> [--with-rearm]
 
-Writes test_fn_preview_alarm_sdk_fixtures.json (repository root) which
+Writes test_fn_preview_alarm_sdk_fixtures.json (tests/fixtures/) which
 test_native_fn_preview_alarm compares with the native modules. Black-box technique only:
 reply size scans, one-byte perturbation, marker values, slow byte-by-byte sends to find
 how many bytes the SDK reads before it resets a connection. Recorded per request:
@@ -37,7 +37,7 @@ import alarm_sdk_capture as ac  # noqa: E402
 import playback_sdk_capture as ps  # noqa: E402
 import playback_ext_sdk_capture as pe  # noqa: E402
 
-FIXTURE = ROOT / 'test_fn_preview_alarm_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_preview_alarm_sdk_fixtures.json'
 ACK = oracle.ACK
 I, U, P, Q = C.c_int32, C.c_uint32, C.c_void_p, C.c_int64
 STATUS = {'s0': struct.pack('!4I', 16, 1, 0, 0), 's2': struct.pack('!4I', 16, 1, 2, 0), 's13': struct.pack('!4I', 16, 1, 13, 0),

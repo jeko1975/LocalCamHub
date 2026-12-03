@@ -27,7 +27,7 @@ bytes 30:32, and the tail after byte 32 (hex up to 8 KiB, else length+sha256).
 NEVER recorded: the auth word (SDK auth does not follow camera_native_auth), the
 client address/session bytes 16:24 and header bytes 24:30 (the client MAC).
 
-Writes test_config_sdk_wire_map.json in the repository root; test_native_config.py
+Writes test_config_sdk_wire_map.json in tests/fixtures/; test_native_config.py
 consumes it automatically. Exit code 2 and "NOT CAPTURED" when the bench login is
 unavailable (no file is written then).
 """
@@ -45,7 +45,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 
-OUT = ROOT / 'test_config_sdk_wire_map.json'
+OUT = ROOT / 'tests' / 'fixtures' / 'test_config_sdk_wire_map.json'
 INVENTORY = ROOT / 'docs' / 'sdk-api-inventory.json'
 BUFFER = 65536
 TAIL_LIMIT = 8192

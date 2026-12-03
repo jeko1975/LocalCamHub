@@ -38,7 +38,7 @@ import camera_native as native  # noqa: E402
 import camera_native_auth_sdk as auth_sdk  # noqa: E402
 import camera_native_session_v2 as v2  # noqa: E402
 
-FIXTURE = ROOT / 'test_session_lifetime_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_session_lifetime_sdk_fixtures.json'
 I32, U32 = C.c_int32, C.c_uint32
 SYNTHETIC_HOST = '192.0.2.77'
 TIME_GET, ALIVE, LOGOUT, LOGIN = 0x20500, 0x10200, 0x10100, 0x10000

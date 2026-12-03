@@ -48,7 +48,7 @@ import capture_io as cio  # noqa: E402
 from session_lifetime_bench import TimedLogin  # noqa: E402
 import camera_native_session_tls as tls  # noqa: E402
 
-FIXTURE = ROOT / 'test_session_socket_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_session_socket_sdk_fixtures.json'
 I32, U32 = C.c_int32, C.c_uint32
 LOGIN, LOGOUT, ALIVE, TIME_GET = 0x10000, 0x10100, 0x10200, 0x20500
 SYNTHETIC_HOST = '192.0.2.77'

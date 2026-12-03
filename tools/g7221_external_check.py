@@ -26,7 +26,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--executable', required=True)
     parser.add_argument('--arg', action='append', default=[], help='fixed argument passed to the program')
-    parser.add_argument('--fixtures', default=str(ROOT / 'test_g7221_sdk_fixtures.json'))
+    parser.add_argument('--fixtures', default=str(ROOT / 'tests' / 'fixtures' / 'test_g7221_sdk_fixtures.json'))
     parser.add_argument('--timeout', type=float, default=ext.DEFAULT_TIMEOUT)
     parser.add_argument('--json', action='store_true', help='print the full report as JSON')
     args = parser.parse_args(argv)

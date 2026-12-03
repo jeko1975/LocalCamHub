@@ -49,7 +49,7 @@ for _path in (ROOT, ROOT / 'tools'):
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-OUT = ROOT / 'test_ptz_sdk_extended_fixtures.json'
+OUT = ROOT / 'tests' / 'fixtures' / 'test_ptz_sdk_extended_fixtures.json'
 LAYOUT_MODULE = ROOT / 'camera_native_ptz_layouts.py'
 I32, U32, U16, U8 = oracle.I32, oracle.U32, oracle.U16, oracle.U8
 P = C.c_void_p

@@ -49,7 +49,7 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 
-FIXTURE = ROOT / 'test_sd_download_bench_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_sd_download_bench_fixtures.json'
 SYNTHETIC_HOST = '192.0.2.88'
 OPEN, START, KEEPALIVE = 0x30102, 0x30103, 0x30109
 SYSTEM = b'IMKH' + bytes(range(1, 37))

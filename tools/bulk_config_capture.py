@@ -69,8 +69,8 @@ import camera_native_bulk_config as bulk  # noqa: E402
 import bulk_config_refine as refiner  # noqa: E402
 
 INVENTORY = ROOT / 'docs' / 'sdk-api-inventory.json'
-WIRE_MAP = ROOT / 'test_config_sdk_wire_map.json'
-FIXTURE = ROOT / 'test_bulk_config_sdk_fixtures.json'
+WIRE_MAP = ROOT / 'tests' / 'fixtures' / 'test_config_sdk_wire_map.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_bulk_config_sdk_fixtures.json'
 LAYOUT_MODULE = ROOT / 'camera_native_bulk_config_layouts.py'
 COVERAGE = ROOT / 'docs' / 'coverage' / 'bulk_config.json'
 EXCLUDED_FAMILIES = frozenset({'ptz'})
@@ -3652,7 +3652,7 @@ def _journal_path(journal, name):
     return Path(journal) / (name + '.json')
 
 
-LOGIN_GATE_FIXTURE = ROOT / 'test_bulk_config_login_gate_fixtures.json'
+LOGIN_GATE_FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_bulk_config_login_gate_fixtures.json'
 LOGIN_GATE = {'byte': 86, 'bit': 7}
 LOGIN_GATE_INPUTS = ('random1', 'random2', 'random3', 'ones')  # a text field may be empty in one of them
 
@@ -3749,7 +3749,7 @@ def login_gates(args):
     return 0
 
 
-IPV6_FIXTURE = ROOT / 'test_bulk_config_ipv6_fixtures.json'
+IPV6_FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_bulk_config_ipv6_fixtures.json'
 IPV6_CASES = ('::1.2.3.4', '::ffff:0.0.0.0', '::ffff:10.20.30.40', '::', '1::', '::1', '::2:0', '::ffff:0:1',
               '1:0:0:2::3', '1::2:0:0:3', 'fe80::1:0:0:1', '0:0:0:0:0:0:1:0', '2001:db8::', '::0.0.1.2',
               '0:0:0:0:1::', 'ffff::', '::fffe:1.2.3.4', 'a:b:c:d:e:f:1:2', '0:1:0:1:0:1:0:1', '::1:0:0:0')

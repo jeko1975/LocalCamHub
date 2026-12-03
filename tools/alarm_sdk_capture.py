@@ -17,7 +17,7 @@ is contacted and every input is synthetic. It records:
 
     python tools/alarm_sdk_capture.py --sdk-dir <folder with HCNetSDK.dll> [--with-idle]
 
-It writes test_alarm_sdk_fixtures.json in the repository root; test_native_alarm_sdk_contract
+It writes test_alarm_sdk_fixtures.json in tests/fixtures/; test_native_alarm_sdk_contract
 then compares the native module with it. Exit code 2 and "not captured" when the SDK
 refuses the bench login. Relay mode is deliberately not offered here.
 """
@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-FIXTURE = ROOT / 'test_alarm_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_alarm_sdk_fixtures.json'
 ARM = 0x111020
 CONFIG = {  # SDK GET id: (wire GET word, ABI size, SET id, channel in tail)
     1024: (0x110050, 1020, 1025, True), 1026: (0x1100a0, 280, 1027, True),

@@ -27,7 +27,7 @@ import sdk_oracle as oracle  # noqa: E402
 import fn_maintenance_sdk_capture as fm  # noqa: E402
 import alarm_sdk_capture as ac  # noqa: E402
 
-FIXTURE = ROOT / 'test_alarm_login_gates_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_alarm_login_gates_fixtures.json'
 XML = b'<SubscribeEvent version="2.0" xmlns="http://www.isapi.org/ver20/XMLSchema"><eventMode>all</eventMode></SubscribeEvent>'
 
 

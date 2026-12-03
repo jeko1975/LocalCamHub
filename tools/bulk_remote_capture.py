@@ -78,7 +78,7 @@ import bulk_config_capture as cap  # noqa: E402
 import camera_native_bulk_config as bulk  # noqa: E402
 
 LAYOUT_MODULE = ROOT / 'camera_native_bulk_remote_layouts.py'
-FIXTURE = ROOT / 'test_bulk_remote_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_bulk_remote_sdk_fixtures.json'
 COVERAGE = ROOT / 'docs' / 'coverage' / 'bulk_remote.json'
 I32, U32, P = oracle.I32, oracle.U32, C.c_void_p
 CALLBACK = C.WINFUNCTYPE(None, U32, P, U32, P) if sys.platform == 'win32' else C.CFUNCTYPE(None, U32, P, U32, P)

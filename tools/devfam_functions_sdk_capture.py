@@ -52,7 +52,7 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 
-FIXTURE = ROOT / 'test_devfam_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_devfam_sdk_fixtures.json'
 LAYOUTS = ROOT / 'camera_native_devfam_layouts.py'
 U64 = C.c_uint64
 ACK = oracle.ACK
@@ -1633,7 +1633,7 @@ def coverage(args):
                         or item['name'] in OTHER_COVERED)}
                    | set(EXTRA_NAMES))
     out = []
-    rest = ROOT / 'test_rest_functions_sdk_fixtures.json'
+    rest = ROOT / 'tests' / 'fixtures' / 'test_rest_functions_sdk_fixtures.json'
     progress = json.loads(rest.read_text(encoding='utf-8'))['sections'].get('backup_progress') if rest.is_file() else None
     for name in scope:
         if name in VARIANTS:
@@ -1692,7 +1692,7 @@ def coverage(args):
         out.append({'name': name, 'kind': 'function', 'status': 'not_done', 'module': MODULES[family],
                     'evidence': 'Probed on the loopback bench, 2026-11-27 (tools/devfam_functions_sdk_capture.py notes).',
                     'blocker': BLOCKERS.get(name, 'Not captured.')})
-    picture = ROOT / 'test_devfam_picture_sdk_fixtures.json'
+    picture = ROOT / 'tests' / 'fixtures' / 'test_devfam_picture_sdk_fixtures.json'
     if picture.is_file():
         cases = json.loads(picture.read_text(encoding='utf-8'))['cases']
         for item in out:

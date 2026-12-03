@@ -47,7 +47,7 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 
-FIXTURE = ROOT / 'test_fn_maintenance_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_maintenance_sdk_fixtures.json'
 I32, U32, U16, VP = oracle.I32, oracle.U32, oracle.U16, C.c_void_p
 ACK = struct.pack('!4I', 16, 1, 1, 0)
 OTHER = frozenset((oracle.LOGIN, oracle.LOGOUT))
@@ -2722,7 +2722,7 @@ def capture(args):
 
 def compare(args):
     import unittest
-    suite = unittest.defaultTestLoader.loadTestsFromName('test_native_fn_maintenance')
+    suite = unittest.defaultTestLoader.discover(str(ROOT / 'tests'), pattern='test_native_fn_maintenance.py')
     return 0 if unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful() else 1
 
 

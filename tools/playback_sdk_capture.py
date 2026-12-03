@@ -33,7 +33,7 @@ import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 import camera_native_playback as wire  # noqa: E402
 
-FIXTURE = ROOT / 'test_playback_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_playback_sdk_fixtures.json'
 I32, U32, U8 = oracle.I32, oracle.U32, oracle.U8
 VOID = C.c_void_p
 START = datetime(2026, 5, 4, 10, 0, 0)

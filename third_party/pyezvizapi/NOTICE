@@ -17,7 +17,7 @@ base and seed terms around it were measured black-box by LocalCamHub contributor
 No proprietary SDK, vendor headers, keys, credentials or captured frames included.
 
 Portions of camera_native_stream_header.py and the hex fixtures in
-test_stream_remux_fixtures.json are adapted from the same project at revision
+tests/fixtures/test_stream_remux_fixtures.json are adapted from the same project at revision
 57be4a4fd27bbd50237cf7ceeecd2d9c2f34f772 (Apache License, Version 2.0):
 pyezvizapi/streaming/media/header.py (IMKH v1.1 layout and codec codes),
 pyezvizapi/streaming/local/packets.py and payloads.py (length-prefixed IDMX/RTP

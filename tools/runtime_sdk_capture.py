@@ -3,7 +3,7 @@
 
 NOT part of the runtime package and never imported by it. It loads the licensed
 HCNetSDK from a folder OUTSIDE the repository and records, into
-test_runtime_sdk_fixtures.json (repository root):
+test_runtime_sdk_fixtures.json (tests/fixtures/):
 
 * version words (GetSDKVersion / GetSDKBuildVersion);
 * NET_DVR_GetErrorMsg text for every error code the SDK can be driven to report;
@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 
-FIXTURE = ROOT / 'test_runtime_sdk_fixtures.json'
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_runtime_sdk_fixtures.json'
 I32, U32, P = C.c_int32, C.c_uint32, C.c_void_p
 SENTINEL = 0xA5
 # Status ranges tried on the first login reply. Every code below the first bound and
