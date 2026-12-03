@@ -7,9 +7,10 @@ from pathlib import Path
 import struct
 import unittest
 
-import camera_native_preview_client as client
-import camera_native_stream_header as header
-import camera_native_stream_remux as remux
+from localcamhub_app.cameras.hikvision import camera_native_preview_client as client
+from localcamhub_app.cameras.hikvision import camera_native_stream_header as header
+from localcamhub_app.cameras.hikvision import camera_native_stream_remux as remux
+from runtime_test_support import runtime_source
 
 FIXTURES = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_stream_remux_fixtures.json').read_text(encoding='utf-8'))
 # Values asserted by pyEzvizApi tests/streaming/test_stream_conformance.py @ 57be4a4f (PR #287).
@@ -187,7 +188,7 @@ class Header(unittest.TestCase):
 
     def test_apache_attribution(self):
         here = Path(__file__).resolve().parents[1]; revision = '57be4a4fd27bbd50237cf7ceeecd2d9c2f34f772'
-        head = (here / 'camera_native_stream_header.py').read_text(encoding='utf-8')[:1500]
+        head = runtime_source('camera_native_stream_header.py').read_text(encoding='utf-8')[:1500]
         self.assertTrue(head.startswith('# SPDX-License-Identifier: Apache-2.0'))
         self.assertIn(revision, head); self.assertIn('third_party/pyezvizapi/NOTICE', head)
         notice = (here / 'third_party' / 'pyezvizapi' / 'NOTICE').read_text(encoding='utf-8')

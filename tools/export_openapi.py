@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import api_v1  # noqa: E402
+from localcamhub_app.server import api_v1  # noqa: E402
 
 
 def main():

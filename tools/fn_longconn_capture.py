@@ -193,7 +193,7 @@ def record_get(args, bench, row):
     import ctypes as C
     import struct
     import bulk_remote_capture as rc
-    import camera_native_fn_vca_getset as vca
+    from localcamhub_app.cameras.hikvision import camera_native_fn_vca_getset as vca
     number = int(row['sdk']); info = RECORD_GETS[number]
     log = {}
     if info['in_size'] and not info.get('constant_start'):
@@ -378,7 +378,7 @@ def configure():
     """Point the shared pipeline at this block's targets and files (script runs only)."""
     base.TARGETS = TARGETS
     base.FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_longconn_sdk_fixtures.json'
-    base.LAYOUTS = ROOT / 'camera_native_fn_longconn_layouts.py'
+    base.LAYOUTS = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_fn_longconn_layouts.py'
     base.COVERAGE = ROOT / 'docs' / 'coverage' / 'fn_longconn.json'
     base.BLOCKERS = BLOCKERS
     base.REFINE_SCRIPT = str(Path(__file__).resolve())

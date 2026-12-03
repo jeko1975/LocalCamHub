@@ -8,7 +8,8 @@ own as [IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib) (Apache-
 - Development happens in a private repository. The public repository receives a reviewed
   snapshot of `main` with a new history: the private history is never pushed.
 - IrisOpenVideoLib is generated with `python tools/build_iris_package.py OUT_DIR`, which
-  copies the native modules into the package `iris`, drops the optional vendor SDK adapter
+  copies the camera modules from `localcamhub_app/cameras/` into the package `iris`,
+  drops the optional vendor SDK adapter
   and keeps only tests that need no LocalCamHub module. The generated tree has Python
   tests in `tests/` and their reference data in `tests/fixtures/`.
 

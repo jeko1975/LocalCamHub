@@ -12,9 +12,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import plate_live_postprocess as live
-import plate_secondpass
-from plate_replay_permit import HistoricalPermit
+from localcamhub_app.plates import plate_live_postprocess as live
+from localcamhub_app.plates import plate_secondpass
+from localcamhub_app.plates.plate_replay_permit import HistoricalPermit
 
 
 class Archive:
@@ -166,7 +166,7 @@ class LivePostprocessTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.rows('plate_live_ocr_queue')[0][3],'pending');self.assertEqual(Engine.closed,1)
 
     async def test_real_record_deduplicates_prior_live_row_before_allocating_snapshot(self):
-        from plate_recognition import Recognition as RealRecognition
+        from localcamhub_app.plates.plate_recognition import Recognition as RealRecognition
         await self.service.close()
         archive=Archive(self.temp.name)
         real=RealRecognition(self.temp.name,lambda:[],lambda path:None,archive)

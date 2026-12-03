@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 import sys
 import unittest
-import camera_native_recordcfg_set as target
-import camera_native_recordcfg_contract as contract
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_set as target
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_contract as contract
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'

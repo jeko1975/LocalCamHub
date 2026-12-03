@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native_ccdparamcfg_set as target
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as target
 
 DATA = (Path(__file__).resolve().parent / 'fixtures' / 'test_ccdparamcfg_sdk_contract_fixtures.json').read_bytes()
 if hashlib.sha256(DATA).hexdigest() != '73a0c9652c8189f324e5903d59828d58a6c34b869a8b262d8855371f79fa1746':

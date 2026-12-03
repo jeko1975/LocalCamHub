@@ -55,8 +55,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native as native  # noqa: E402
-import camera_native_session_tls as tls  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_session_tls as tls  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_session_tls_conn_sdk_fixtures.json'
 LOOPBACK = '127.0.0.1'
@@ -633,7 +633,7 @@ class SdkBench:
         return {'connect_ms': connect_ms, 'attempts': attempts, 'recv_ms': recv_ms}
 
     def login(self, device):
-        import sd_recordings_sdk as reference
+        from localcamhub_app.cameras import sd_recordings_sdk as reference
         login = reference.Login(); login.address = LOOPBACK.encode('ascii'); login.port = device.port
         login.username = b'synthetic'; login.password = b'synthetic-only'; login.https = 1; login.mode = 0
         info = C.create_string_buffer(1024)

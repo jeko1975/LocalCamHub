@@ -6,7 +6,7 @@ import hashlib
 
 # The generators live in the runtime module (its owner self-test needs them without
 # this test-only file); re-exported here under their historical names.
-from camera_native_g7221_external import (  # noqa: E402
+from localcamhub_app.cameras.hikvision.camera_native_g7221_external import (  # noqa: E402
     G7221_DECODER_CASES, G7221_ENCODER_CASES, _xorshift, vector_code_bytes as code_bytes,
     vector_decoder_input as decoder_input, vector_pcm as pcm, vector_samples as samples)
 

@@ -8,6 +8,9 @@ fotogrammi, ritagli, etichette e risultati grezzi restano fuori dal repository
 
 ## Pipeline misurata
 
+Nel checkout attuale il worker sorgente si avvia dalla root con
+`python -m localcamhub_app.plates.plate_worker --models <cartella-modelli>`.
+
 È quella del codice di questo ramo, senza scorciatoie:
 
 1. FFmpeg con gli argomenti di produzione (`-threads 1`, `fps=1/1`, mjpeg `-q:v 3`) ma

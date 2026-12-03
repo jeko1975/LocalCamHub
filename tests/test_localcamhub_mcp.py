@@ -19,7 +19,7 @@ from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
-import localcamhub_mcp as lm
+from localcamhub_app.client import localcamhub_mcp as lm
 
 HAS_MCP = importlib.util.find_spec('mcp') is not None
 TOKEN = 'lch_0123456789ab_' + 'A' * 21 + '-' + 'b' * 20 + '_'

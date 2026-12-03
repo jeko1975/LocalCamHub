@@ -5,7 +5,7 @@ import json
 import time
 import unittest
 from unittest.mock import patch
-import access_registry as access
+from localcamhub_app.server import access_registry as access
 import test_remote_admin as fixtures
 
 class Recovery(unittest.IsolatedAsyncioTestCase):

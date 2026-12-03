@@ -20,12 +20,12 @@ import time
 import unittest
 from unittest import mock
 
-import camera_native as native
-import camera_native_devfam as devfam
-import camera_native_playback as native_playback
-import camera_native_playback_rest as rest
-import camera_native_serial as serial
-import camera_native_voicecom as voicecom
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_devfam as devfam
+from localcamhub_app.cameras.hikvision import camera_native_playback as native_playback
+from localcamhub_app.cameras.hikvision import camera_native_playback_rest as rest
+from localcamhub_app.cameras.hikvision import camera_native_serial as serial
+from localcamhub_app.cameras.hikvision import camera_native_voicecom as voicecom
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -254,7 +254,7 @@ class BackupProgress(unittest.TestCase):
 
 class ResponseCallbacks(unittest.TestCase):
     def test_setters_accept_anything_and_never_call_back_like_the_sdk(self):
-        import camera_native_preview_ext as preview_ext
+        from localcamhub_app.cameras.hikvision import camera_native_preview_ext as preview_ext
         section = SECTIONS['response_callbacks']
         for setter, holder in (('NET_DVR_SetPreviewResponseCallBack', preview_ext.PreviewResponseCallbacks()),
                                ('NET_DVR_SetPlaybackResponseCallBack', rest.PlaybackResponseCallbacks())):
@@ -269,7 +269,7 @@ class ResponseCallbacks(unittest.TestCase):
                 self.assertEqual(calls, [])
 
     def test_preview_request_packet_comes_from_the_compared_layout(self):
-        import camera_native_preview_ext as preview_ext
+        from localcamhub_app.cameras.hikvision import camera_native_preview_ext as preview_ext
         packet = preview_ext.preview_request(Stub(), 1, bytes(1024))
         self.assertEqual(struct.unpack_from('!I', packet, 12)[0], 0x30000)
         self.assertEqual(len(packet), 32 + devfam.FUNCTIONS['NET_DVR_PreviewRequest']['request']['out_size'] - 2)
@@ -280,7 +280,7 @@ class ResponseCallbacks(unittest.TestCase):
 class PassiveRequests(unittest.TestCase):
     """PreviewRequest / PlaybackRequest after the ACK: no stream, only the request token."""
     def calls(self):
-        import camera_native_preview_ext as preview_ext
+        from localcamhub_app.cameras.hikvision import camera_native_preview_ext as preview_ext
         playback = lambda form: bytes(devfam_capture.base_virtual(devfam_capture.SPECS['NET_DVR_PlaybackRequest:%d' % form][2]))
         return {'NET_DVR_PreviewRequest': lambda stub, **o: preview_ext.send_preview_request(stub, 1, bytes(1024), **o),
                 'NET_DVR_PlaybackRequest:1': lambda stub, **o: rest.playback_request(stub, playback(1), **o),
@@ -349,7 +349,7 @@ class RtspDataPlane(unittest.TestCase):
 class ClientRenderWindowless(unittest.TestCase):
     """The nine client-render calls without a play window, as the SDK answered on the bench."""
     def test_windowless_answers_match_the_sdk(self):
-        import camera_native_render_client as render
+        from localcamhub_app.cameras.hikvision import camera_native_render_client as render
         section = SECTIONS['client_render_windowless']
         compared = 0
         for case, kind in (('preview_no_window', 'preview'), ('playback_no_window', 'playback'), ('unknown_handle', None)):
@@ -381,7 +381,7 @@ class ClientRenderWindowless(unittest.TestCase):
             render.windowless('NET_DVR_RefreshPlay', 'window')
 
     def test_private_data_is_extracted_without_drawing(self):
-        import camera_native_render_client as render
+        from localcamhub_app.cameras.hikvision import camera_native_render_client as render
         pack = b'\x00\x00\x01\xba' + bytes((0x44, 0, 4, 0, 4, 1, 0, 0, 3, 0xF8))
         pts = 90000
         stamp = bytes((0x21 | ((pts >> 29) & 0x0E), (pts >> 22) & 0xFF, ((pts >> 14) & 0xFE) | 1, (pts >> 7) & 0xFF, ((pts << 1) & 0xFE) | 1))
@@ -398,7 +398,7 @@ class HandleCalls(unittest.TestCase):
     KINDS = (('preview_tcp', 'preview'), ('preview_udp', 'preview'), ('playback', 'playback'), ('unknown_handle', None))
 
     def test_answers_match_the_sdk_for_every_native_handle_kind(self):
-        import camera_native_preview_ext as ext
+        from localcamhub_app.cameras.hikvision import camera_native_preview_ext as ext
         section = SECTIONS['handle_calls']; compared = 0
         for case, kind in self.KINDS:
             self.assertEqual(section[case]['handle_ok'], kind is not None)
@@ -418,8 +418,8 @@ class HandleCalls(unittest.TestCase):
             ext.handle_call('NET_DVR_SetESCallBack', 'preview')
 
     def test_transparent_callback_delivers_every_byte_as_type_2(self):
-        import camera_native_preview as preview
-        import camera_native_preview_ext as ext
+        from localcamhub_app.cameras.hikvision import camera_native_preview as preview
+        from localcamhub_app.cameras.hikvision import camera_native_preview_ext as ext
         sdk = SECTIONS['handle_calls']['transparent_from_start']
         self.assertEqual(sdk['set'], {'err': 0, 'ret': 1}); self.assertTrue(sdk['received_equals_sent'])
         self.assertEqual({c[0] for c in sdk['calls']}, {2}); self.assertEqual(sdk['user_values'], [0x55])

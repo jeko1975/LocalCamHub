@@ -5,7 +5,7 @@ from pathlib import Path
 import threading
 import unittest
 from unittest.mock import patch
-import ip_cameras
+from localcamhub_app.cameras import ip_cameras
 import test_plate_access as fixtures
 
 

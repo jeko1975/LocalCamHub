@@ -8,10 +8,10 @@ import tempfile
 import unittest
 import zipfile
 from unittest.mock import patch
-import client_updates
-import access_registry as access
+from localcamhub_app.client import client_updates
+from localcamhub_app.server import access_registry as access
 import test_remote_admin as fixtures
-import video_server as video
+from localcamhub_app.server import video_server as video
 
 
 class Passwords(unittest.TestCase):

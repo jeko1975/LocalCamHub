@@ -10,10 +10,10 @@ import threading
 import unittest
 from unittest.mock import patch
 
-import camera_native_preview as preview
-import camera_native_rtp as rtp
-import camera_native_stream_header as header
-import camera_native_stream_remux as remux
+from localcamhub_app.cameras.hikvision import camera_native_preview as preview
+from localcamhub_app.cameras.hikvision import camera_native_rtp as rtp
+from localcamhub_app.cameras.hikvision import camera_native_stream_header as header
+from localcamhub_app.cameras.hikvision import camera_native_stream_remux as remux
 from test_native_preview import Base, PreviewCamera
 
 SDK = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_stream_sdk_fixtures.json').read_text(encoding='utf-8'))
@@ -70,7 +70,7 @@ class SdkDataCallback(unittest.TestCase):
 
     def test_frame_assembler_accepts_the_existing_psdemuxer_packets(self):
         """The proposed set_es_callback(frames=True) feeds PsDemuxer EsPackets to FrameAssembler."""
-        import camera_native_preview_client as client
+        from localcamhub_app.cameras.hikvision import camera_native_preview_client as client
         case = SDK['es_preview']['synthetic_h264_g711']; sent = [bytes.fromhex(h) for h in case['sent_hex']]
         demuxer = client.PsDemuxer(); assembler = remux.FrameAssembler(video_codec='h264'); frames = []
         for chunk in [client.strip_imkh(sent[0])] + sent[1:]:
@@ -139,7 +139,7 @@ class NativePreviewLoopback(Base):
                 done.set()
         with PreviewCamera(stream=[x for chunk in sent for x in (.01, chunk)]) as camera:
             device = self.session(camera)
-            with patch('sd_recordings_sdk.library', side_effect=AssertionError('SDK')):
+            with patch('localcamhub_app.cameras.sd_recordings_sdk.library', side_effect=AssertionError('SDK')):
                 handle = preview.real_play(device, 1, callback=callback)
                 self.assertTrue(done.wait(5)); handle.stop()
         sdk_frames = frames_of_chunks([bytes.fromhex(d) for _, d in case['data_callbacks']])

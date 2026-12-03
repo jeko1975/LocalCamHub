@@ -16,15 +16,16 @@ import threading
 import time
 import unittest
 from PIL import Image
-import camera_native as native
-import camera_native_alarm as alarm
-import camera_native_alarm_listen as listen
-import camera_native_playback_rest as rest
-import camera_native_preview as preview
-import camera_native_preview_ext as ext
-import camera_native_render_client as render
-from camera_native_auth import auth_word
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_alarm as alarm
+from localcamhub_app.cameras.hikvision import camera_native_alarm_listen as listen
+from localcamhub_app.cameras.hikvision import camera_native_playback_rest as rest
+from localcamhub_app.cameras.hikvision import camera_native_preview as preview
+from localcamhub_app.cameras.hikvision import camera_native_preview_ext as ext
+from localcamhub_app.cameras.hikvision import camera_native_render_client as render
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word
 import native_control_test_support as support
+from runtime_test_support import RUNTIME_SOURCES, runtime_source
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_fn_preview_alarm_sdk_fixtures.json'
 ACK = struct.pack('!4I', 16, 1, 1, 0)
@@ -486,12 +487,11 @@ class PlaybackRest(unittest.TestCase):
 
 class Isolation(unittest.TestCase):
     def test_new_modules_do_not_load_the_sdk_and_no_route_imports_them(self):
-        root = Path(__file__).resolve().parents[1]
         names = ('camera_native_preview_ext', 'camera_native_render_client', 'camera_native_alarm_listen', 'camera_native_playback_rest')
         for name in names:
-            source = (root / (name + '.py')).read_text(encoding='utf-8')
+            source = runtime_source(name).read_text(encoding='utf-8')
             self.assertNotIn('ctypes', source); self.assertNotIn('sd_recordings_sdk', source); self.assertNotIn('HCNetSDK.dll', source)
-        for path in root.glob('*.py'):
+        for path in RUNTIME_SOURCES:
             if path.name.startswith(('test_', 'camera_native_')):
                 continue
             text = path.read_text(encoding='utf-8', errors='replace')

@@ -6,8 +6,8 @@ import sys
 import unittest
 from unittest.mock import patch
 
-import plate_live_postprocess as live
-import plate_secondpass
+from localcamhub_app.plates import plate_live_postprocess as live
+from localcamhub_app.plates import plate_secondpass
 import test_plate_live_postprocess as fixtures
 
 class Review(unittest.IsolatedAsyncioTestCase):
@@ -53,7 +53,7 @@ class Review(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.rows('plate_live_ocr_done'))
 
     async def test_late_live_result_deduplicates_prior_postprocess_passage(self):
-        from plate_recognition import Recognition
+        from localcamhub_app.plates.plate_recognition import Recognition
         real=Recognition(self.temp.name,lambda:[],lambda path:None,self.recognition.archive)
         real.config=self.recognition.config;real.config_revision=0
         name='cam-ip-fixture-1';stamp=(datetime.now(timezone.utc)-timedelta(seconds=5)).isoformat(timespec='seconds')

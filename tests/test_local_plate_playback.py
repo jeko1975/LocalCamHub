@@ -6,8 +6,8 @@ import threading
 import os
 import unittest
 from unittest.mock import patch,MagicMock
-import camera_archive
-import recording_routes
+from localcamhub_app.server import camera_archive
+from localcamhub_app.server import recording_routes
 import test_plate_groups as fixtures
 
 

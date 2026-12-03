@@ -7,8 +7,8 @@ telecamera finta in loopback e un SDK finto in memoria: nessuna telecamera reale
 """
 import struct
 import unittest
-import camera_control as control
-import camera_native_piccfg_v30 as picture_v30
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras.hikvision import camera_native_piccfg_v30 as picture_v30
 from native_control_test_support import ROW,FakeCamera,FakeSDK,no_vendor_sdk,wire_blobs
 
 GET,SET=0x110010,0x110011
@@ -175,7 +175,7 @@ class Protection(unittest.TestCase):
 
 class Helpers(unittest.TestCase):
     def test_wire_table_matches_the_native_view(self):
-        import camera_native_settings as settings
+        from localcamhub_app.cameras.hikvision import camera_native_settings as settings
         wire=bytes(range(256))*8;wire=struct.pack('!I',1968)+wire[4:1968]
         view=settings.view('osd',wire)
         fields={'name':(4,'text'),'show_name':(104,'I'),'name_x':(108,'H'),'name_y':(110,'H'),'show_date':(7676,'I'),'date_x':(7680,'H'),'date_y':(7682,'H'),

@@ -3,9 +3,9 @@ from contextlib import contextmanager
 import hashlib,json,random,struct,sys,unittest
 from pathlib import Path
 from unittest.mock import patch
-import camera_native_piccfg_v30 as candidate
-import camera_native_settings as existing
-import sd_recordings as sd
+from localcamhub_app.cameras.hikvision import camera_native_piccfg_v30 as candidate
+from localcamhub_app.cameras.hikvision import camera_native_settings as existing
+from localcamhub_app.cameras import sd_recordings as sd
 ROOT=Path(__file__).resolve().parents[1]
 
 def fixture():

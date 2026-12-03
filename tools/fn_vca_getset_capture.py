@@ -1054,7 +1054,7 @@ def face_record_set(args, bench, row):
     import struct
     import time
     import bulk_remote_capture as rc
-    import camera_native_fn_vca_getset as vca
+    from localcamhub_app.cameras.hikvision import camera_native_fn_vca_getset as vca
     number = int(row['sdk']); info = RECORD_SPECS[number]; send_spec = info['send']; status_spec = info['status']
     log = {}
     remote, out_row, spec, start_ok, _run_start = record_start(bench, row, info, log)
@@ -1290,7 +1290,7 @@ def face_records(args, bench, row):
     import random
     import struct
     import bulk_remote_capture as rc
-    import camera_native_fn_vca_getset as vca
+    from localcamhub_app.cameras.hikvision import camera_native_fn_vca_getset as vca
     number = int(row['sdk']); info = RECORD_SPECS[number]; record = info['record']
     log = {}
     remote, out_row, spec, start_ok, run_start = record_start(bench, row, info, log)
@@ -1479,7 +1479,7 @@ def heatmap_get(args, bench, row):
     import struct
     import time
     import bulk_remote_capture as rc
-    import camera_native_fn_vca_getset as vca
+    from localcamhub_app.cameras.hikvision import camera_native_fn_vca_getset as vca
     number = int(row['sdk'])
     info = {'in_size': 152, 'start_fixed': [], 'start_bitmap': None}
     log = {}
@@ -1623,7 +1623,7 @@ def vqd_get(args, bench, row):
     import random
     import struct
     import bulk_remote_capture as rc
-    import camera_native_bulk_remote as remote_codec
+    from localcamhub_app.cameras.hikvision import camera_native_bulk_remote as remote_codec
     oracle = base.oracle
     number = int(row['sdk'])
     remote = rc.Remote(bench.sdk, bench.device, bench.uid, number, 0)
@@ -1753,7 +1753,7 @@ def configure():
     """Point the shared pipeline at this block's targets and files (script runs only)."""
     base.TARGETS = TARGETS
     base.FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_vca_getset_sdk_fixtures.json'
-    base.LAYOUTS = ROOT / 'camera_native_fn_vca_getset_layouts.py'
+    base.LAYOUTS = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_fn_vca_getset_layouts.py'
     base.COVERAGE = ROOT / 'docs' / 'coverage' / 'fn_vca_getset.json'
     base.BLOCKERS = BLOCKERS
     base.REFINE_SCRIPT = str(Path(__file__).resolve())

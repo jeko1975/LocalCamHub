@@ -5,8 +5,8 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native_piccfg_set as encoder
-import camera_native_piccfg_contract as contract
+from localcamhub_app.cameras.hikvision import camera_native_piccfg_set as encoder
+from localcamhub_app.cameras.hikvision import camera_native_piccfg_contract as contract
 
 DATA=(Path(__file__).resolve().parent / 'fixtures' / 'test_piccfg_sdk_contract_fixtures.json').read_bytes()
 if hashlib.sha256(DATA).hexdigest()!='e608bef3d30639086c73a73c7a1610197c99fef65d6d999adf375a9ce22234fa':raise ValueError('Synthetic fixture mismatch.')

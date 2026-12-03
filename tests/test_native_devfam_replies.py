@@ -22,10 +22,10 @@ import threading
 import time
 import unittest
 
-import camera_native_devfam as devfam
-import camera_native_devfam_face as face
-import camera_native_devfam_misc as misc
-import camera_native_devfam_vca as vca
+from localcamhub_app.cameras.hikvision import camera_native_devfam as devfam
+from localcamhub_app.cameras.hikvision import camera_native_devfam_face as face
+from localcamhub_app.cameras.hikvision import camera_native_devfam_misc as misc
+from localcamhub_app.cameras.hikvision import camera_native_devfam_vca as vca
 from test_native_t1 import FAMILY, LoopWire
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -352,7 +352,7 @@ class LinkAddr(unittest.TestCase):
     SECTION = SECTIONS['link_addr']
 
     def test_local_address_matches_the_sdk(self):
-        import camera_native_preview_ext as ext
+        from localcamhub_app.cameras.hikvision import camera_native_preview_ext as ext
         # The SDK fixture tells the local address (127.0.0.1) from the remote one only because
         # the fake device listened on 127.0.0.2; ports cannot show it, since GetLinkAddr writes
         # the address alone. Without a second loopback address the comparison is skipped.

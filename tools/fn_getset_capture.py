@@ -45,11 +45,11 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 import bulk_config_capture as bc  # noqa: E402  (read-only reuse: bench calls, survey)
-import camera_native_bulk_config as bulk  # noqa: E402
-import camera_native_fn_getset as getset  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_getset as getset  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_fn_getset_sdk_fixtures.json'
-LAYOUTS = ROOT / 'camera_native_fn_getset_layouts.py'
+LAYOUTS = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_fn_getset_layouts.py'
 COVERAGE = ROOT / 'docs' / 'coverage' / 'fn_maintenance_getset.json'
 TARGETS = (
     'NET_DVR_SET_USERCFG', 'NET_DVR_GET_SECURITY_CFG', 'NET_DVR_SET_USERCFG_EX', 'NET_DVR_GET_USERCFG_V30', 'NET_DVR_SET_USERCFG_V30',
@@ -1496,7 +1496,7 @@ def login_info(sdk_dir):
     and channel arguments."""
     import ctypes as C
     import session_sdk_capture as session
-    import camera_native_session_api as session_api
+    from localcamhub_app.cameras.hikvision import camera_native_session_api as session_api
     sdk = oracle.Sdk.load(sdk_dir)
     get = sdk.fn('NET_DVR_GetDVRConfig', [oracle.I32, oracle.U32, oracle.I32, C.c_void_p, oracle.U32, C.POINTER(oracle.U32)], oracle.I32)
     plain = oracle.SyntheticLogin()

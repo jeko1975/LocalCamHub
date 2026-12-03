@@ -14,7 +14,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native_fn_longconn as longconn  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_longconn as longconn  # noqa: E402
 import fn_longconn_capture as lt  # noqa: E402
 import fn_vca_getset_capture as vt  # noqa: E402
 
@@ -86,7 +86,7 @@ class Records(unittest.TestCase):
         self.assertEqual(longconn.record_view(longconn.RECORDS[4193], b'\x01\x02')['structure'], bytes(528))
 
     def test_read_records_on_loopback(self):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
         import native_control_test_support as support
         for name, row in self.rows():
             number, spec = row['sdk'], longconn.RECORDS[row['sdk']]

@@ -165,7 +165,7 @@ def login(sdk, device, username=b'synthetic', password=b'synthetic-only', mode=1
     tools = Path(__file__).resolve().parent
     if str(tools.parent) not in sys.path:
         sys.path.insert(0, str(tools.parent))
-    import sd_recordings_sdk as reference
+    from localcamhub_app.cameras import sd_recordings_sdk as reference
     info = reference.Login(); info.address = LOOPBACK.encode('ascii'); info.port = device.port
     info.username, info.password, info.mode = username, password, mode
     out = C.create_string_buffer(1024)

@@ -4,7 +4,7 @@ import hashlib
 import random
 import struct
 import unittest
-import camera_native_video_input_effect as candidate
+from localcamhub_app.cameras.hikvision import camera_native_video_input_effect as candidate
 
 
 def fixture(mode=255, values=(11, 22, 33, 44, 55, 66)):

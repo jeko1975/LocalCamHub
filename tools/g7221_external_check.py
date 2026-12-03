@@ -19,7 +19,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-import camera_native_g7221_external as ext  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_g7221_external as ext  # noqa: E402
 
 
 def main(argv=None):

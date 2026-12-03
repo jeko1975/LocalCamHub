@@ -15,12 +15,13 @@ import time
 import unittest
 from unittest import mock
 from xml.etree import ElementTree as ET
-import camera_native as native
-import camera_native_settings as existing
-import camera_native_recordcfg_set as target
-import camera_native_recordcfg_v30 as reader
-import sd_recordings
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_settings as existing
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_set as target
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_v30 as reader
+from localcamhub_app.cameras import sd_recordings
 from test_native_recordcfg_contract import wire
+from runtime_test_support import RUNTIME_SOURCES
 
 ACK = struct.pack('!4I', 16, 0x5a5a, 1, 0)
 ACK_7F = struct.pack('!4I', 17, 0, 1, 99) + b'\x7f'
@@ -318,18 +319,17 @@ class GuardTests(unittest.TestCase):
         # Agganciato: l'unico modulo applicativo che la nomina e' camera_native_settings
         # (Settings._write_recording), raggiungibile solo da camera_control.run(...,
         # _native_settings=True). Rotte, worker e default: test_native_write_gate.
-        root = Path(__file__).resolve().parents[1]
-        naming = {path.name for path in root.glob('*.py') if not path.name.startswith('test_')
+        naming = {path.name for path in RUNTIME_SOURCES if not path.name.startswith('test_')
                   and path.name != 'camera_native_recordcfg_set.py' and 'camera_native_recordcfg_set' in path.read_text(encoding='utf-8-sig')}
         self.assertEqual(naming, {'camera_native_settings.py'})
-        import camera_native_settings
+        from localcamhub_app.cameras.hikvision import camera_native_settings
         self.assertEqual(camera_native_settings.WRITERS['recording'], '_write_recording')
 
 
 class SchemaParityTests(unittest.TestCase):
     """The writer covers exactly the fields camera_control.schema exposes."""
     def setUp(self):
-        import camera_control
+        from localcamhub_app.cameras import camera_control
         self.control = camera_control;self.raw = original_wire();self.view = existing.view('recording', self.raw)
         self.fields, _ = camera_control.schema('recording', self.view, ET.Element('native'))
 

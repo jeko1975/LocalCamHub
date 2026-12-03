@@ -4,8 +4,10 @@ from pathlib import Path
 import hashlib,json,shutil,sys,tempfile,unittest
 from unittest.mock import patch,MagicMock
 import pywintypes
-import avvia_vid,avvia_vid_update,video_certificate
-import video_server as video
+from localcamhub_app.client import avvia_vid
+from localcamhub_app.client import avvia_vid_update
+from localcamhub_app.shared import video_certificate
+from localcamhub_app.server import video_server as video
 
 class LocalUpdate(unittest.TestCase):
     def setUp(self):

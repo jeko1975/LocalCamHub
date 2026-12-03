@@ -10,7 +10,7 @@ Manage IP cameras and browser webcams on a private local network.
 
 LocalCamHub provides a camera wall, separate webcam/IP views, custom camera selections, named view and permission profiles, remote administration, registered stations, and per-user/per-station permissions. Compatible cameras expose PTZ and internal settings. Internal settings, microSD event playback/download and scheduled archive acquisition use the native Python LAN protocol on compatible Hikvision/EZVIZ cameras; no vendor SDK is needed. The official Hikvision HCNetSDK remains supported as an optional, administrator-selected backend (see [Hikvision backend](#hikvision-backend-native-or-official-sdk)).
 
-The camera code is growing into **IrisOpenVideoLib**, an open multi-brand camera library (Apache-2.0) of which Hikvision/EZVIZ is the first driver. It is published on its own at [github.com/jeko1975/IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib); see also [iris/README.md](iris/README.md) and [docs/LIBRARY_ARCHITECTURE.md](docs/LIBRARY_ARCHITECTURE.md). Until the migration described there is done, LocalCamHub keeps its own copy of the modules (`camera_native_*.py`).
+The camera code is growing into **IrisOpenVideoLib**, an open multi-brand camera library (Apache-2.0) of which Hikvision/EZVIZ is the first driver. It is published on its own at [github.com/jeko1975/IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib); see also [iris/README.md](iris/README.md) and [docs/LIBRARY_ARCHITECTURE.md](docs/LIBRARY_ARCHITECTURE.md). Until the migration described there is done, LocalCamHub keeps its own copy of the modules in [`localcamhub_app/cameras/hikvision/`](localcamhub_app/cameras/hikvision/).
 
 The interface currently uses Italian labels. The server targets **Windows**, Python 3.12 or newer. Clients use a current browser on Windows, macOS or Linux. Other server operating systems and cameras not yet tested are not claimed as supported.
 
@@ -65,7 +65,7 @@ Default network ports: HTTPS TCP 9443 and WebRTC UDP 8189 on the chosen server a
 
 On the server, open **Utenti e PC**. For a personal remote administrator, use **Accesso utente → Crea primo amministratore** and read the one-time code from the protected `data/admin_setup.txt`. No setup code is returned by the API and no administrator password is preconfigured.
 
-Add cameras using **Configura telecamere**. The sample `ip_cameras.ini.example` contains no real address or credentials. Camera rights are separate: view, recordings, movement and configuration. When user and station permissions both exist, only their intersection is granted. Existing sessions are rechecked on revocation.
+Add cameras using **Configura telecamere**. The [sample camera configuration](examples/ip_cameras.ini.example) contains no real address or credentials. Camera rights are separate: view, recordings, movement and configuration. When user and station permissions both exist, only their intersection is granted. Existing sessions are rechecked on revocation.
 
 Stations are identified by a persistent browser cookie, not by a submitted name or address. Renaming Windows or a station label does not change its identity. Using another browser/profile or deleting browser data creates a new station. Administrators can assign named view profiles to already connected stations. The **Meet: solo la propria webcam** shortcut limits webcam access while preserving IP camera permissions.
 
@@ -135,9 +135,11 @@ Other programs integrate through the versioned API under `/api/v1/` on the same 
 
 ## Phone notifications (Web Push)
 
-Users can opt in from **Funzioni › Notifiche sul telefono** to receive standard Web Push notifications (VAPID, RFC 8030/8291/8292) on Android and on iOS/iPadOS 16.4+ from the Home Screen web app. Rules are per user and device: cameras, motion time windows, recognized plates (all or a watch list), camera offline/online, archive/microSD errors and low disk (administrators), quiet hours and debounce. Camera permissions are re-checked before every send; plate text and previews are off by default. The phone must trust the gateway certificate: `localcamhub.py phone-ca` prepares a name-constrained local CA (LAN addresses only) and a second HTTPS port for phones (default 9444), leaving `server.crt` and Windows PCs unchanged; the CA is installed once per phone. The server needs outbound HTTPS to the browser push services. Alternative channels (ntfy, Telegram, Pushover, Home Assistant webhook) are prepared but disabled. See [PUSH_NOTIFICATIONS](docs/PUSH_NOTIFICATIONS.md) and `push.ini.example`.
+Users can opt in from **Funzioni › Notifiche sul telefono** to receive standard Web Push notifications (VAPID, RFC 8030/8291/8292) on Android and on iOS/iPadOS 16.4+ from the Home Screen web app. Rules are per user and device: cameras, motion time windows, recognized plates (all or a watch list), camera offline/online, archive/microSD errors and low disk (administrators), quiet hours and debounce. Camera permissions are re-checked before every send; plate text and previews are off by default. The phone must trust the gateway certificate: `localcamhub.py phone-ca` prepares a name-constrained local CA (LAN addresses only) and a second HTTPS port for phones (default 9444), leaving `server.crt` and Windows PCs unchanged; the CA is installed once per phone. The server needs outbound HTTPS to the browser push services. Alternative channels (ntfy, Telegram, Pushover, Home Assistant webhook) are prepared but disabled. See [PUSH_NOTIFICATIONS](docs/PUSH_NOTIFICATIONS.md) and the [sample push configuration](examples/push.ini.example).
 
 ## Development and tests
+
+The application package separates the [server](localcamhub_app/server/), [clients](localcamhub_app/client/), [camera support](localcamhub_app/cameras/), and [license plate recognition](localcamhub_app/plates/). Configuration examples are in [`examples/`](examples/).
 
 ```powershell
 python -W ignore -m unittest discover -s tests -p 'test_*.py'
@@ -179,7 +181,7 @@ firewall rules. Initialization also accepts `--port`, `--rtc-port`, `--webrtc-po
 
 ## Client desktop, access and recognized plates
 
-The native Windows desktop client is included as `avvia_vid.py` and `avvia_vid.spec`.
+Run the Windows desktop client with `avvia_vid.py` or build it with `avvia_vid.spec`.
 Install optional client dependencies with `pip install ".[client]"` and build using
 its spec. Place the verified executable in the server data folder under
 `client-binary/avvia_vid.exe`. **Distribuisci client** prepares a ZIP with the server

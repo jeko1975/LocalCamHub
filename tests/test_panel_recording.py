@@ -10,12 +10,12 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-import access_registry as access
-import camera_archive
-import stream_recordings
-import video_engine
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.server import access_registry as access
+from localcamhub_app.server import camera_archive
+from localcamhub_app.cameras import stream_recordings
+from localcamhub_app.server import video_engine
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 import test_recordings as fixtures
 
 

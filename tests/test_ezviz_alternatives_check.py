@@ -11,7 +11,7 @@ import socket
 import struct
 import tempfile
 import unittest
-import camera_native_ezviz_isapi as ez
+from localcamhub_app.cameras.hikvision import camera_native_ezviz_isapi as ez
 from native_control_test_support import ROW, frame
 from test_native_config import ConfigCamera
 

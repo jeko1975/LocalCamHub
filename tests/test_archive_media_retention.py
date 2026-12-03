@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
-import camera_archive
-import plate_recognition
+from localcamhub_app.server import camera_archive
+from localcamhub_app.plates import plate_recognition
 
 
 class MediaRetention(unittest.TestCase):

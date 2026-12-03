@@ -3,7 +3,7 @@
 import asyncio
 from contextlib import contextmanager
 import unittest
-from plate_replay_permit import HistoricalPermit,PermitBusy,PermitClosed
+from localcamhub_app.plates.plate_replay_permit import HistoricalPermit,PermitBusy,PermitClosed
 
 class Permit(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):self.permit=HistoricalPermit();self.tasks=[]

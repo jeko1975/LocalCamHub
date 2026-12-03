@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native_compresscfg_contract as target
+from localcamhub_app.cameras.hikvision import camera_native_compresscfg_contract as target
 
 DATA = (Path(__file__).resolve().parent / 'fixtures' / 'test_compresscfg_sdk_contract_fixtures.json').read_bytes()
 if hashlib.sha256(DATA).hexdigest() != '9b93706ecc7111c1b1a0354cdb9ea80b5f2b00e7f7ac92ef2f36f7b7bc13bcd7':

@@ -4,13 +4,11 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import tempfile
-import sys
 import unittest
 from unittest.mock import patch
 import test_remote_admin as fixtures
-from access_routes import access
-if not (Path(__file__).resolve().parents[1]/'client_auth.py').is_file():sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import client_auth
+from localcamhub_app.server.access_routes import access
+from localcamhub_app.client import client_auth
 
 class Recovery(unittest.TestCase):
     def setUp(self):

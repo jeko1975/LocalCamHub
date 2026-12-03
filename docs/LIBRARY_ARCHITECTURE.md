@@ -13,7 +13,7 @@ rules new work follows until the restructuring described below is done.
 
 | Layer | Today | Brand-specific? |
 | --- | --- | --- |
-| Hikvision/EZVIZ native protocol (port 8000) | `camera_native_*.py`, about 150 modules, measured against HCNetSDK on the loopback bench and partly on real cameras | Yes, deep driver |
+| Hikvision/EZVIZ native protocol (port 8000) | [`localcamhub_app/cameras/hikvision/`](../localcamhub_app/cameras/hikvision/), measured against HCNetSDK on the loopback bench and partly on real cameras | Yes, deep driver |
 | Hikvision ISAPI over the native tunnel | `camera_native_stdxml.py`, `camera_native_ezviz_isapi.py` | Yes |
 | ONVIF (device, media, PTZ) | `camera_onvif.py` | No, shared protocol |
 | RTSP live and recording | `video_engine.py`, `stream_recordings.py`, MediaMTX | No |
@@ -70,8 +70,7 @@ Evidence statuses stay the same for every driver (`implemented_loopback`,
 
 ## Migration, in order
 
-The steps do not start while the SDK coverage sessions are still writing the
-`camera_native_*` modules, to avoid moving files under them.
+The application groups its camera modules under `localcamhub_app/cameras/`. The Iris exporter reads that layout and produces the standalone `iris` package. The driver registry and the switch to the standalone library follow the steps below.
 
 1. Driver registry and capability model: one place that maps a camera row to
    its driver and capabilities; replace the inline provider checks listed
@@ -88,7 +87,7 @@ The steps do not start while the SDK coverage sessions are still writing the
 - Decided 2026-12-02: the library is published on its own as
   [IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib) under Apache-2.0,
   built from this repository with `python tools/build_iris_package.py OUT_DIR` (package
-  `iris`, no vendor SDK adapter). Until step 3 above, LocalCamHub keeps its own copies
+  `iris`, no vendor SDK adapter). Until step 3 above, LocalCamHub keeps its own copies in `localcamhub_app/cameras/`
   and the library is refreshed by rebuilding it.
 - Which brands come next, which depends on the cameras available for physical
   verification.

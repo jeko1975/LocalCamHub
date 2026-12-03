@@ -10,9 +10,9 @@ import sys
 import tempfile
 import time
 import unittest
-import camera_native_g7221 as framing
-import camera_native_g7221_external as ext
-import camera_native_voicetalk as talk
+from localcamhub_app.cameras.hikvision import camera_native_g7221 as framing
+from localcamhub_app.cameras.hikvision import camera_native_g7221_external as ext
+from localcamhub_app.cameras.hikvision import camera_native_voicetalk as talk
 
 HERE = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -207,7 +207,7 @@ class Paths(unittest.TestCase):
     def test_unsafe_paths_are_refused(self):
         for bad in (None, '', 'g7221.exe', Path('relative/g7221.exe'), 42,
                     str(HERE / 'missing-g7221.exe'), str(HERE),
-                    str(HERE / 'camera_native_g7221_external.py')):   # exists, but inside the tree
+                    str(Path(ext.__file__))):   # exists, but inside the tree
             with self.subTest(bad=bad), self.assertRaises(ext.G7221ExternalError):
                 ext.G7221ExternalEncoder(bad)
 
@@ -282,7 +282,7 @@ class SelfTest(FakeProgramCase):
         script = (
             'import sys, json\n'
             'sys.modules["audio_codec_test_support"] = None\n'
-            'import camera_native_g7221_external as ext\n'
+            'from localcamhub_app.cameras.hikvision import camera_native_g7221_external as ext\n'
             'report = ext.verify_against_sdk_fixtures(sys.argv[1], sys.argv[2], arguments=[sys.argv[3]])\n'
             'print("REPORT " + json.dumps({"checked": report["checked"], "encoder": len(report["encoder"])}))\n')
         import subprocess

@@ -262,7 +262,7 @@ class Capture:
 
 
 def logouts(sdk):
-    import sd_recordings_sdk as reference
+    from localcamhub_app.cameras import sd_recordings_sdk as reference
     login_fn = sdk.fn('NET_DVR_Login_V40', [C.POINTER(reference.Login), C.c_void_p], I32)
     logout_fn = sdk.fn('NET_DVR_Logout', [I32], I32)
     cases = []
@@ -331,7 +331,7 @@ def compare(args):
     path = Path(args.fixtures)
     if not path.is_file():
         print('not captured: no fixture file'); return 0
-    import camera_native_sd_improvements as improved
+    from localcamhub_app.cameras.hikvision import camera_native_sd_improvements as improved
     data = json.loads(path.read_text(encoding='utf-8'))
     bad = improved.compare_sdk_fixture(data)
     for name, reason in bad:

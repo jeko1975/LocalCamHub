@@ -47,11 +47,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import camera_native as native  # noqa: E402
-import camera_native_alt_reads as alt  # noqa: E402
-import camera_native_config as cfg  # noqa: E402
-import camera_native_ezviz_isapi as ezviz  # noqa: E402
-import camera_native_stdxml as stdxml  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_alt_reads as alt  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_config as cfg  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ezviz_isapi as ezviz  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as stdxml  # noqa: E402
 
 LOGIN, LOGOUT = 0x10000, 0x10100
 TUNNEL_GET = stdxml.METHOD_COMMANDS['GET']

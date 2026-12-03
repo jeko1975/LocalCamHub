@@ -10,9 +10,9 @@ import unittest
 from unittest.mock import patch
 import test_plate_access as access_fixtures
 
-from camera_archive import Archive
-from plate_recognition import Recognition
-from plate_history import cutoff,Changed,Denied,PlateHistory
+from localcamhub_app.server.camera_archive import Archive
+from localcamhub_app.plates.plate_recognition import Recognition
+from localcamhub_app.plates.plate_history import cutoff,Changed,Denied,PlateHistory
 
 NOW=datetime(2026,10,26,12,tzinfo=timezone.utc)
 CROP=b'\xff\xd8synthetic-crop\xff\xd9'

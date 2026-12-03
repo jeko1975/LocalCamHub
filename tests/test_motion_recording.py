@@ -11,10 +11,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import camera_archive as ca
-import motion_recording as mr
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.server import camera_archive as ca
+from localcamhub_app.server import motion_recording as mr
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 
 
 NAME='cam-ip-fixture-1'

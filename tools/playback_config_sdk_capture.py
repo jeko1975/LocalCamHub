@@ -36,7 +36,7 @@ import maintenance_sdk_capture as method  # noqa: E402
 import capture_io as cio  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_playback_config_sdk_fixtures.json'
-LAYOUT_MODULE = ROOT / 'camera_native_playback_layouts.py'
+LAYOUT_MODULE = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_playback_layouts.py'
 
 
 def family_commands():
@@ -55,7 +55,7 @@ _HEADER = {'be32': 'u32', 'be16': 'u16', None: 'none'}
 def table_sizes(number):
     """Reply sizes and size word the SDK accepted in the earlier config capture
     (camera_native_config_table, GET rows), or ()."""
-    import camera_native_config_table as table
+    from localcamhub_app.cameras.hikvision import camera_native_config_table as table
     for direction, sdk, _name, _wire, _family, _tail, _header, sizes, word in table.ROWS:
         if direction == 'GET' and sdk == number and sizes:
             return [(size, _HEADER.get(word, 'none')) for size in sizes]

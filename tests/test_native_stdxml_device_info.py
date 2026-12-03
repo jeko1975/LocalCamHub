@@ -3,8 +3,8 @@
 """Device-info XML fixtures only, no cameras, configuration or SDK loading."""
 import unittest
 from unittest.mock import patch
-import camera_native_stdxml as xml
-from camera_native import NativeError
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as xml
+from localcamhub_app.cameras.hikvision.camera_native import NativeError
 from test_native_stdxml import frame,Device,FixtureCase
 
 NS='http://www.hikvision.com/ver20/XMLSchema'

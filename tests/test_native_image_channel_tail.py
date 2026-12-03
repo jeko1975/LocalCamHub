@@ -10,8 +10,8 @@ from pathlib import Path
 import struct
 import unittest
 
-import camera_native_ccdparamcfg as reader
-import camera_native_ccdparamcfg_set as writer
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg as reader
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as writer
 
 DATA = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_image_channel_tail_fixtures.json').read_text(encoding='utf-8'))
 

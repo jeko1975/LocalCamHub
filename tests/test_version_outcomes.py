@@ -5,7 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 import asyncio,json,sqlite3,unittest
 from unittest.mock import patch
-import plate_backfill,plate_secondpass
+from localcamhub_app.plates import plate_backfill
+from localcamhub_app.plates import plate_secondpass
 import test_plate_backfill as fixtures
 
 class Outcomes(unittest.IsolatedAsyncioTestCase):

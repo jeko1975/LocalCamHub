@@ -17,9 +17,10 @@ import subprocess
 import sys
 import unittest
 from unittest.mock import patch
-import camera_control as control
-import camera_native_settings as settings
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras.hikvision import camera_native_settings as settings
 from native_control_test_support import ROW,FakeCamera,FakeSDK,no_vendor_sdk
+from runtime_test_support import RUNTIME_SOURCES, imports_in, module_name
 
 HERE=Path(__file__).resolve().parents[1]
 APPLY={'image':'camera_native_ccdparamcfg_set','osd':'camera_native_piccfg_set','motion':'camera_native_piccfg_set',
@@ -41,14 +42,9 @@ ENTRY_POINTS=('camera_routes','recording_routes','access_routes','video_server',
               'native_recordings','stream_recordings','motion_recording','camera_archive','camera_control')
 
 def sources():
-    for path in sorted(list(HERE.glob('*.py'))+list((HERE/'tools').glob('*.py'))):
-        name=path.relative_to(HERE).as_posix()
+    for path in sorted((*RUNTIME_SOURCES, *(HERE/'tools').glob('*.py'))):
+        name=path.name if path in RUNTIME_SOURCES else path.relative_to(HERE).as_posix()
         if not path.name.startswith('test_'):yield name,ast.parse(path.read_text(encoding='utf-8-sig'))
-
-def imported(tree):
-    for node in ast.walk(tree):
-        if isinstance(node,ast.Import):yield from (alias.name for alias in node.names)
-        elif isinstance(node,ast.ImportFrom) and node.module:yield node.module
 
 def calls(tree):
     return [node for node in ast.walk(tree) if isinstance(node,ast.Call)]
@@ -57,7 +53,7 @@ class StaticGate(unittest.TestCase):
     def test_only_native_settings_imports_the_apply_modules(self):
         importers={}
         for name,tree in sources():
-            for module in set(imported(tree))&MODULES:importers.setdefault(module,set()).add(name)
+            for module in set(imports_in(tree))&MODULES:importers.setdefault(module,set()).add(name)
         for module in MODULES:
             with self.subTest(module=module):
                 outside=importers.get(module,set())-{module+'.py'}-COMPANIONS
@@ -80,7 +76,7 @@ class StaticGate(unittest.TestCase):
         self.assertEqual(writers,{'camera_control.py','camera_native_control_session.py'})
         # Solo lo strumento di prova fisica del proprietario seleziona il percorso nativo.
         self.assertEqual(selectors,{PHYSICAL_TOOL})
-        tree=ast.parse((HERE/'camera_control.py').read_text(encoding='utf-8-sig'))
+        tree=ast.parse(Path(control.__file__).read_text(encoding='utf-8-sig'))
         functions={node.name:node for node in ast.walk(tree) if isinstance(node,ast.FunctionDef)}
         writing=[name for name,function in functions.items() if any(isinstance(c.func,ast.Attribute) and c.func.attr=='write_blob' for c in calls(function))]
         self.assertEqual(writing,['save_group'])
@@ -88,7 +84,7 @@ class StaticGate(unittest.TestCase):
         self.assertEqual(functions['run'].args.kwonlyargs[0].arg,'_native_settings');self.assertIsNone(functions['run'].args.kw_defaults[0].value)
 
     def test_native_default_groups_is_a_code_constant_never_derived_from_a_request(self):
-        tree=ast.parse((HERE/'camera_control.py').read_text(encoding='utf-8-sig'))
+        tree=ast.parse(Path(control.__file__).read_text(encoding='utf-8-sig'))
         assigned=[node for node in ast.walk(tree) if isinstance(node,(ast.Assign,ast.AugAssign,ast.AnnAssign))
                   and any(isinstance(t,ast.Name) and t.id=='NATIVE_DEFAULT_GROUPS' for t in (node.targets if isinstance(node,ast.Assign) else [node.target]))]
         self.assertEqual(len(assigned),1);self.assertIn(assigned[0],tree.body)
@@ -118,7 +114,7 @@ class StaticGate(unittest.TestCase):
     def test_relrec_confirmation_reaches_only_the_save_group_check(self):
         # Protezione osd/motion: il campo di conferma arriva solo a save_group come booleano esatto e non
         # entra nella scelta della via, nelle sessioni o nelle scritture (nessun permesso in piu').
-        tree=ast.parse((HERE/'camera_control.py').read_text(encoding='utf-8-sig'))
+        tree=ast.parse(Path(control.__file__).read_text(encoding='utf-8-sig'))
         functions={node.name:node for node in ast.walk(tree) if isinstance(node,ast.FunctionDef)}
         def mentions(node):return any(isinstance(n,ast.Constant) and n.value=='confirm_relrec_loss' or isinstance(n,(ast.Name,ast.arg)) and getattr(n,'id',getattr(n,'arg',None))=='confirm_relrec_loss'
                                       or isinstance(n,ast.keyword) and n.arg=='confirm_relrec_loss' for n in ast.walk(node))
@@ -132,7 +128,7 @@ class StaticGate(unittest.TestCase):
         self.assertEqual(users,{'camera_control.py','camera_routes.py'})
 
     def test_physical_tool_is_never_imported_and_never_collected_by_the_suite(self):
-        importers={name for name,tree in sources() if any('native_physical_check' in module for module in imported(tree))}
+        importers={name for name,tree in sources() if any('native_physical_check' in module for module in imports_in(tree))}
         self.assertEqual(importers,set())
         tool=HERE/PHYSICAL_TOOL;self.assertFalse(tool.name.startswith('test_'));self.assertFalse((HERE/'tools'/'__init__.py').exists())
         tree=ast.parse(tool.read_text(encoding='utf-8-sig'))
@@ -145,8 +141,8 @@ class StaticGate(unittest.TestCase):
 
 class DynamicGate(unittest.TestCase):
     def test_routes_and_workers_import_no_apply_module(self):
-        script=('import json,sys\nimport '+','.join(ENTRY_POINTS)+'\n'
-                'print("RESULT:"+json.dumps(sorted(m for m in sys.modules if m.startswith("camera_native"))))')
+        script=('import json,sys\nimport '+','.join(map(module_name,ENTRY_POINTS))+'\n'
+                'print("RESULT:"+json.dumps(sorted(m.rsplit(".",1)[-1] for m in sys.modules if m.startswith("localcamhub_app.cameras.hikvision.camera_native"))))')
         process=subprocess.run([sys.executable,'-c',script],cwd=str(HERE),capture_output=True,timeout=120)
         line=next((l for l in process.stdout.decode('utf-8','replace').splitlines() if l.startswith('RESULT:')),None)
         self.assertIsNotNone(line,process.stderr.decode('utf-8','replace')[-2000:])
@@ -160,7 +156,7 @@ class DynamicGate(unittest.TestCase):
                 {'confirm_relrec_loss':True,'_native_settings':True})
         for group,(key,value) in cases.items():
             for extra in extras:
-                spies={module:patch.object(importlib.import_module(module),'apply',wraps=importlib.import_module(module).apply) for module in MODULES}
+                spies={module:patch.object(importlib.import_module(module_name(module)),'apply',wraps=importlib.import_module(module_name(module)).apply) for module in MODULES}
                 mocks={module:spy.start() for module,spy in spies.items()};fake=FakeSDK()
                 try:
                     with self.subTest(group=group,extra=sorted(extra)),FakeCamera() as camera,fake.installed():
@@ -177,7 +173,7 @@ class DynamicGate(unittest.TestCase):
         # default dal 2026-11-30) e la apply nativa e' raggiunta una sola volta.
         import importlib
         for group,(key,value) in {'osd':('date_x',600),'motion':('sensitivity',60)}.items():
-            spy=patch.object(importlib.import_module(APPLY[group]),'apply',wraps=importlib.import_module(APPLY[group]).apply)
+            spy=patch.object(importlib.import_module(module_name(APPLY[group])),'apply',wraps=importlib.import_module(module_name(APPLY[group])).apply)
             mock=spy.start();fake=FakeSDK();row=dict(ROW,model='CS-C6N-R200-1Q5WFL')
             try:
                 with self.subTest(group=group),FakeCamera() as camera,fake.installed():
@@ -190,7 +186,7 @@ class DynamicGate(unittest.TestCase):
     def test_image_on_a_later_lens_reaches_the_native_apply_for_that_lens(self):
         # 2026-11-30: GET1067/SET1068 con il canale nella testata, come l'SDK; nessuna via SDK.
         import importlib
-        spy=patch.object(importlib.import_module(APPLY['image']),'apply',wraps=importlib.import_module(APPLY['image']).apply)
+        spy=patch.object(importlib.import_module(module_name(APPLY['image'])),'apply',wraps=importlib.import_module(module_name(APPLY['image'])).apply)
         mock=spy.start();fake=FakeSDK(model='C90')
         try:
             with FakeCamera(model='C90') as camera,fake.installed():
@@ -204,7 +200,7 @@ class DynamicGate(unittest.TestCase):
         import importlib
         cases={'image':('brightness',51),'osd':('date_x',600),'motion':('sensitivity',60),'encoding':('main_bitrate',4096),'speaker':('volume',65),'recording':('pre',5)}
         for group,(key,value) in cases.items():
-            spies={module:patch.object(importlib.import_module(module),'apply',wraps=importlib.import_module(module).apply) for module in MODULES}
+            spies={module:patch.object(importlib.import_module(module_name(module)),'apply',wraps=importlib.import_module(module_name(module)).apply) for module in MODULES}
             mocks={module:spy.start() for module,spy in spies.items()}
             try:
                 with self.subTest(group=group),FakeCamera() as camera,no_vendor_sdk():

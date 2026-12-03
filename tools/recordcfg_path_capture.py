@@ -29,7 +29,7 @@ for _path in (ROOT, ROOT / 'tools'):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
-import camera_native_recordcfg_set as target  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_set as target  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_recordcfg_path_sdk_fixtures.json'
 SDK_GET, SDK_SET, SIZE = 1004, 1005, 508

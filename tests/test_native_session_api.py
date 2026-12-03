@@ -14,10 +14,10 @@ import unittest
 from unittest.mock import patch
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
-import camera_native as native
-import camera_native_runtime as rt
-import camera_native_session_api as api
-from camera_native_auth import word_elapsed
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_runtime as rt
+from localcamhub_app.cameras.hikvision import camera_native_session_api as api
+from localcamhub_app.cameras.hikvision.camera_native_auth import word_elapsed
 
 FIXTURE = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_session_sdk_fixtures.json').read_text(encoding='utf-8'))
 TEST_HOST = '192.0.2.77'

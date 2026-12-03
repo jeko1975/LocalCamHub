@@ -32,8 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
-import camera_native_playback as wire  # noqa: E402
-import camera_native_playback_ext as ext  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback as wire  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback_ext as ext  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_playback_ext_sdk_fixtures.json'
 I32, U32 = oracle.I32, oracle.U32

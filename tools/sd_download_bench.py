@@ -192,8 +192,8 @@ def describe_file(path, expected):
 
 def run_native(script, expected):
     """Production native_recordings.download_raw against the bench device (no SDK)."""
-    import camera_native as native
-    import native_recordings
+    from localcamhub_app.cameras.hikvision import camera_native as native
+    from localcamhub_app.cameras import native_recordings
     device = ScriptDevice(script)
 
     def connect(address, timeout=None, *args, **kwargs):
@@ -251,7 +251,7 @@ class _PositionLog:
 
 
 def run_sdk(sdk_dir, script, expected):
-    import sd_recordings_sdk as sdk
+    from localcamhub_app.cameras import sd_recordings_sdk as sdk
     device = ScriptDevice(script)
     sdk.SDK_DIRECTORY = Path(sdk_dir)
     lib = sdk.library(); proxy = _PositionLog(lib)

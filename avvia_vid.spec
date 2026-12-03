@@ -5,8 +5,14 @@ base = Path(SPECPATH)
 a = Analysis(
     [str(base / 'avvia_vid.py')], pathex=[str(base)],
     binaries=[], datas=[(str(base/'site/logo.png'),'assets')],
-    hiddenimports=['avvia_vid', 'avvia_vid_update', 'video_certificate', 'client_auth', 'client_updates',
-                   'pystray._win32','PIL.Image','win32com.shell.shell','win32com.shell.shellcon'],
+    hiddenimports=[
+        'localcamhub_app.client.avvia_vid',
+        'localcamhub_app.client.avvia_vid_update',
+        'localcamhub_app.shared.video_certificate',
+        'localcamhub_app.client.client_auth',
+        'localcamhub_app.client.client_updates',
+        'pystray._win32', 'PIL.Image', 'win32com.shell.shell', 'win32com.shell.shellcon',
+    ],
     hookspath=[], hooksconfig={}, runtime_hooks=[],
     excludes=['torch','torchvision','torchaudio','transformers','tokenizers','sentencepiece',
               'huggingface_hub','hf_xet','safetensors','datasets','tensorflow','cv2','scipy',

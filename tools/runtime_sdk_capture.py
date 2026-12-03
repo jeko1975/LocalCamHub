@@ -118,7 +118,7 @@ class Capture:
         return number.value, (text or b'').decode('latin-1')
 
     def status_login(self, status):
-        import sd_recordings_sdk as reference
+        from localcamhub_app.cameras import sd_recordings_sdk as reference
         with oracle.FakeDevice(login=StatusLogin(status)) as device:
             login = reference.Login(); login.address = b'127.0.0.1'; login.port = device.port
             login.username = b'synthetic'; login.password = b'synthetic-only'
@@ -221,7 +221,7 @@ class Capture:
         return {label: out}
 
     def login_with(self, device_or_port):
-        import sd_recordings_sdk as reference
+        from localcamhub_app.cameras import sd_recordings_sdk as reference
         port = device_or_port if isinstance(device_or_port, int) else device_or_port.port
         login = reference.Login(); login.address = b'127.0.0.1'; login.port = port
         login.username = b'synthetic'; login.password = b'synthetic-only'

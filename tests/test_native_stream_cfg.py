@@ -10,7 +10,7 @@ import struct
 import sys
 import unittest
 
-import camera_native_stream_cfg as stream_cfg
+from localcamhub_app.cameras.hikvision import camera_native_stream_cfg as stream_cfg
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'

@@ -1,5 +1,5 @@
 import unittest
-import camera_native_audio_input_set as target
+from localcamhub_app.cameras.hikvision import camera_native_audio_input_set as target
 
 # Synthetic SDK oracle bytes only: no private header or camera configuration.
 HEADER = bytes.fromhex('0000002c6300000268ddb2e6001132020100007f0102030400505631964e0001')

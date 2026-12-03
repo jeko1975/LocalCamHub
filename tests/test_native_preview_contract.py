@@ -9,8 +9,8 @@ bench PC's MAC; neither is recorded in the fixture. Pure: no socket, no DLL.
 import json
 from pathlib import Path
 import unittest
-import camera_native as native
-import camera_native_preview as preview
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_preview as preview
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_preview_sdk_capture_fixtures.json'
 

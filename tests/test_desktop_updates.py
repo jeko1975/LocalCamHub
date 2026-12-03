@@ -3,17 +3,15 @@
 import hashlib
 import json
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-if (Path(__file__).resolve().parents[1]/'avvia_vid.py').is_file():sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import avvia_vid_update as updater
-import client_auth
-import client_updates
+from localcamhub_app.client import avvia_vid_update as updater
+from localcamhub_app.client import client_auth
+from localcamhub_app.client import client_updates
 import test_recordings as fixtures
-import video_server as video
+from localcamhub_app.server import video_server as video
 
 
 class Desktop(unittest.TestCase):

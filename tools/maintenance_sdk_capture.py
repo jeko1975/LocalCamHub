@@ -51,7 +51,7 @@ for _path in (ROOT, ROOT / 'tools'):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
-import camera_native_maintenance as target  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_maintenance as target  # noqa: E402
 import capture_io as cio  # noqa: E402
 
 LOCAL_FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_maintenance_sdk_local_fixtures.json'
@@ -115,7 +115,7 @@ def local(args):
 
 import random  # noqa: E402
 import sdk_families as families  # noqa: E402
-import camera_native_maintenance_config as config  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as config  # noqa: E402
 
 MAX_BODY = 65536
 SEEDS = (1, 2, 3)
@@ -579,7 +579,7 @@ def capture(args):
     return 0
 
 
-LAYOUT_MODULE = ROOT / 'camera_native_maintenance_layouts.py'
+LAYOUT_MODULE = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_maintenance_layouts.py'
 
 
 def generate(args):

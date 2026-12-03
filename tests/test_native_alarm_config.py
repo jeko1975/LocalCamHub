@@ -3,7 +3,7 @@
 from contextlib import contextmanager
 import struct
 import unittest
-import camera_native_alarm_config as config
+from localcamhub_app.cameras.hikvision import camera_native_alarm_config as config
 
 
 class Wire:

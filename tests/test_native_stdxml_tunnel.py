@@ -8,8 +8,8 @@ from pathlib import Path
 import struct
 import unittest
 from unittest.mock import patch
-import camera_native as native
-import camera_native_stdxml as xml
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as xml
 from test_native_session_api import FakeCamera, TEST_HOST, frame, ready_api
 
 FIXTURE = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_stdxml_sdk_fixtures.json').read_text(encoding='utf-8'))

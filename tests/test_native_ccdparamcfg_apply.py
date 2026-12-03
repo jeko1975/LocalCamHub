@@ -11,10 +11,11 @@ import threading
 import time
 import unittest
 from unittest import mock
-import camera_native as native
-import camera_native_ccdparamcfg as reader
-import camera_native_ccdparamcfg_set as target
-from sd_recordings import RecordingError
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg as reader
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as target
+from localcamhub_app.cameras.sd_recordings import RecordingError
+from runtime_test_support import runtime_source
 
 DATA = (Path(__file__).resolve().parent / 'fixtures' / 'test_ccdparamcfg_sdk_contract_fixtures.json').read_bytes()
 if hashlib.sha256(DATA).hexdigest() != '73a0c9652c8189f324e5903d59828d58a6c34b869a8b262d8855371f79fa1746':
@@ -372,10 +373,9 @@ class GuardedApplyTests(unittest.TestCase):
         self.assertTrue(issubclass(target.WriteRefused, RecordingError))
 
     def test_no_HTTP_or_worker_module_reaches_the_write(self):
-        root = Path(__file__).resolve().parents[1]
         for name in ('sd_recordings.py', 'camera_routes.py', 'recording_routes.py', 'access_routes.py',
                      'video_server.py', 'video_engine.py'):
-            text = (root / name).read_text(encoding='utf-8', errors='replace')
+            text = runtime_source(name).read_text(encoding='utf-8', errors='replace')
             self.assertNotIn('_allow_write', text, name)
             self.assertNotIn('camera_native_ccdparamcfg_set', text, name)
             self.assertNotIn('_native_settings', text, name)

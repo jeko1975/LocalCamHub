@@ -11,9 +11,9 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native as native
-import camera_native_audio_config as audio
-import camera_native_maintenance_config as layout
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_audio_config as audio
+from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as layout
 import native_control_test_support as support
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_audio_config_sdk_capture_fixtures.json'

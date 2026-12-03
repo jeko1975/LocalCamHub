@@ -5,13 +5,13 @@ import base64
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime,timezone,timedelta
-import camera_archive
-import stream_recordings
+from localcamhub_app.server import camera_archive
+from localcamhub_app.cameras import stream_recordings
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-import plate_recognition as plates
+from localcamhub_app.plates import plate_recognition as plates
 import test_recordings as fixtures
 
 
@@ -180,7 +180,7 @@ class Recognition(unittest.TestCase):
 class Routes(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         await fixtures.Routes.asyncSetUp(self)
-        from access_routes import access
+        from localcamhub_app.server.access_routes import access
         registry=self.client.server.app['access_service'].registry
         session,pc,token=registry.connect(None,None,'Postazione targhe di prova','127.0.0.1')
         device=registry.subject(session)[0]

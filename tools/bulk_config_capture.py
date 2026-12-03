@@ -65,13 +65,13 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 import maintenance_sdk_capture as mcap  # noqa: E402  (read-only reuse of fields/channel_form/infer)
-import camera_native_bulk_config as bulk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk  # noqa: E402
 import bulk_config_refine as refiner  # noqa: E402
 
 INVENTORY = ROOT / 'docs' / 'sdk-api-inventory.json'
 WIRE_MAP = ROOT / 'tests' / 'fixtures' / 'test_config_sdk_wire_map.json'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_bulk_config_sdk_fixtures.json'
-LAYOUT_MODULE = ROOT / 'camera_native_bulk_config_layouts.py'
+LAYOUT_MODULE = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_bulk_config_layouts.py'
 COVERAGE = ROOT / 'docs' / 'coverage' / 'bulk_config.json'
 EXCLUDED_FAMILIES = frozenset({'ptz'})
 # PTZ identifiers the PTZ capture left not_done: retried here with the second pass.
@@ -1269,7 +1269,7 @@ LINEAR_LIMIT = 8192
 def table_candidates(number):
     """Reply sizes tools/config_sdk_capture.py measured for this GET (camera_native_config_table)."""
     try:
-        import camera_native_config_table as table
+        from localcamhub_app.cameras.hikvision import camera_native_config_table as table
     except ImportError:  # pragma: no cover
         return []
     return [(size, WORDS.get(row[8], 'none')) for row in table.ROWS if row[0] == 'GET' and row[1] == number for size in row[7]]
@@ -3706,7 +3706,7 @@ def login_gates(args):
     STD SET layout is sent the same structure / XML under both logins; a different tail
     marks the row (``login_gate`` in the layouts: the native writer refuses when the bit is
     set). Writes test_bulk_config_login_gate_fixtures.json."""
-    import camera_native_bulk_config_layouts as layouts
+    from localcamhub_app.cameras.hikvision import camera_native_bulk_config_layouts as layouts
     sdk = oracle.Sdk.load(args.sdk_dir)
     sdk.fn('NET_DVR_SetRecvTimeOut', [U32], I32)(1000)
     device = oracle.FakeDevice(None)
@@ -3759,7 +3759,7 @@ def ipv6_text_capture(args):
     """IPv6 text the SDK writes for a 'v6' cell (GET_PU_STREAMCFG view) for edge-case
     addresses; the test compares camera_native_bulk_config.ipv6_text with it."""
     import ipaddress
-    import camera_native_bulk_config_layouts as layouts
+    from localcamhub_app.cameras.hikvision import camera_native_bulk_config_layouts as layouts
     number = next(n for n, spec in sorted(layouts.GETS.items()) if spec['name'] == 'NET_DVR_GET_PU_STREAMCFG')
     spec = layouts.GETS[number]; cell = next(seg for seg in spec['view'] if seg[2] == 'v6')
     rows = {}

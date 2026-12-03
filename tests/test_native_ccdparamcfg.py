@@ -3,10 +3,10 @@ from contextlib import contextmanager
 from pathlib import Path
 import hashlib,json,random,struct,sys,unittest
 from unittest.mock import patch
-import camera_native_ccdparamcfg as candidate
-import camera_native_settings as existing
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg as candidate
+from localcamhub_app.cameras.hikvision import camera_native_settings as existing
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 
 ROOT=Path(__file__).resolve().parents[1]
 def fixture():

@@ -6,19 +6,19 @@ import ctypes as C
 from ctypes import wintypes as W
 import dataclasses,hashlib,os,struct,subprocess,sys,tempfile,threading,time,unittest
 from unittest.mock import patch
-import camera_native as native
-import native_recordings as provider
-import sd_recordings as pipeline
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras import native_recordings as provider
+from localcamhub_app.cameras import sd_recordings as pipeline
 import native_sd_test_support as protocol
 from native_sd_test_support import (BINARY,ROW,fixture,fixture_path,event,wire_factory,frame,block,SYSTEM,NameSession,decode_evidence,exact_fixture_check,FixtureMismatch,media_tests,windows_tests,process_tests,MEDIA_AVAILABLE,MEDIA_REASON)
-from camera_native_sd_publication import OwnedFile,ReadSeal
-from camera_native_sd_validation import validate_full_decode,_run_bounded,hash_file,MediaValidationError,MediaValidationCancelled,MediaValidationDeadline
-from camera_native_sd_streams import read_schema,fingerprints,StreamPreservationError
-import camera_native_sd_validation as validation
-import camera_native_sd_streams as streams
+from localcamhub_app.cameras.hikvision.camera_native_sd_publication import OwnedFile,ReadSeal
+from localcamhub_app.cameras.hikvision.camera_native_sd_validation import validate_full_decode,_run_bounded,hash_file,MediaValidationError,MediaValidationCancelled,MediaValidationDeadline
+from localcamhub_app.cameras.hikvision.camera_native_sd_streams import read_schema,fingerprints,StreamPreservationError
+from localcamhub_app.cameras.hikvision import camera_native_sd_validation as validation
+from localcamhub_app.cameras.hikvision import camera_native_sd_streams as streams
 ROOT=Path(__file__).resolve().parents[1]
 RESULTS=[]
-from camera_native_sd_by_time import download_verified,ScopedWire
+from localcamhub_app.cameras.hikvision.camera_native_sd_by_time import download_verified,ScopedWire
 
 @media_tests
 class Composition(unittest.TestCase):

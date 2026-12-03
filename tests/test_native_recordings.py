@@ -7,11 +7,11 @@ from pathlib import Path
 from unittest.mock import patch
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import padding
-import camera_native as native
-import camera_native_auth as auth
-import native_recordings as recordings
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_auth as auth
+from localcamhub_app.cameras import native_recordings as recordings
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 
 ROW={'host':'192.0.2.55','username':'fake-user','password':'only-for-offline-tests'}
 def packet(family,status=0,body=b'',size=None):return struct.pack('!4I',len(body)+16 if size is None else size,family,status,0)+body
@@ -259,7 +259,7 @@ class Integration(unittest.TestCase):
 
     def test_script_worker_preserves_adapter_exception_types_without_network(self):
         payload={'operation':'list','row':dict(ROW,host='not-an-ip'),'start':'2026-01-01T00:00:00Z','end':'2026-01-01T01:00:00Z'}
-        process=subprocess.run([sys.executable,str(Path(sd.__file__).resolve()),'--sd-worker'],input=json.dumps(payload).encode(),capture_output=True,timeout=10)
+        process=subprocess.run([sys.executable,'-m',sd.__name__,'--sd-worker'],input=json.dumps(payload).encode(),capture_output=True,timeout=10)
         result=json.loads(next(line[len(b'NG_SD_RESULT:'):] for line in process.stdout.splitlines() if line.startswith(b'NG_SD_RESULT:')))
         self.assertFalse(result['ok']);self.assertIn('Accesso SD non configurato',result['message']);self.assertNotIn(ROW['password'],str(result))
 

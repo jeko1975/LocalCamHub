@@ -5,8 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-import camera_archive
-import stream_recordings
+from localcamhub_app.server import camera_archive
+from localcamhub_app.cameras import stream_recordings
 import test_archive_media_retention as fixture
 
 MiB=1024**2

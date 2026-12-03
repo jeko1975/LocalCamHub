@@ -8,12 +8,12 @@ import sys
 import time
 import unittest
 from unittest.mock import patch
-import camera_native_ptz as ptz
-import camera_native_ptz_api as api
-import camera_native_ptz_struct as layouts
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz
+from localcamhub_app.cameras.hikvision import camera_native_ptz_api as api
+from localcamhub_app.cameras.hikvision import camera_native_ptz_struct as layouts
 import native_control_test_support as support
 import native_ptz_test_support as fake
-from sd_recordings import RecordingError
+from localcamhub_app.cameras.sd_recordings import RecordingError
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'

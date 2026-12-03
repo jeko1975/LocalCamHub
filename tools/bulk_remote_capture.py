@@ -75,9 +75,9 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 import bulk_config_capture as cap  # noqa: E402
-import camera_native_bulk_config as bulk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk  # noqa: E402
 
-LAYOUT_MODULE = ROOT / 'camera_native_bulk_remote_layouts.py'
+LAYOUT_MODULE = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_bulk_remote_layouts.py'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_bulk_remote_sdk_fixtures.json'
 COVERAGE = ROOT / 'docs' / 'coverage' / 'bulk_remote.json'
 I32, U32, P = oracle.I32, oracle.U32, C.c_void_p

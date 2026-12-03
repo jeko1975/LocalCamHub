@@ -1243,7 +1243,7 @@ def download_flow(x):
 @case
 def download_type_flows(x):
     """The type-1 data flow (BE32 total, type-20 blocks, end 21/22) replayed on every StartDownload type."""
-    from camera_native_fn_layouts import DOWNLOAD_TYPES
+    from localcamhub_app.cameras.hikvision.camera_native_fn_layouts import DOWNLOAD_TYPES
     download = x.fn('NET_DVR_StartDownload', [I32, U32, VP, U32, C.c_char_p]); stop = x.fn('NET_DVR_StopDownload', [I32])
     dstate = x.fn('NET_DVR_GetDownloadState', [I32, C.POINTER(U32)])
     data = DOWNLOAD_DATA
@@ -1349,7 +1349,7 @@ def upload_send(x):
     """UploadSend(lUploadHandle, NET_DVR_SEND_PARAM_IN*, out*) on UploadFile_V40 handles and
     GetUploadResult(handle, out, size): raw bytes streamed after the start ACK, byte map of the
     parameter structure, the result buffer threshold and content."""
-    from camera_native_fn_layouts import UPLOAD_TYPES
+    from localcamhub_app.cameras.hikvision.camera_native_fn_layouts import UPLOAD_TYPES
     up40 = x.fn('NET_DVR_UploadFile_V40', [I32, U32, VP, U32, C.c_char_p, VP, U32]); close = x.fn('NET_DVR_UploadClose', [I32])
     send = x.fn('NET_DVR_UploadSend', [I32, VP, VP]); result_fn = x.fn('NET_DVR_GetUploadResult', [I32, VP, U32])
     state = x.fn('NET_DVR_GetUploadState', [I32, C.POINTER(U32)])
@@ -2080,7 +2080,7 @@ def stop_contracts(x):
                       'first': first, 'second': second, 'after_stop': extra, 'bad_handle': bad, 'requests': [r['command'] for r in x.requests(.1)]}
     download = x.fn('NET_DVR_StartDownload', [I32, U32, VP, U32, C.c_char_p]); stop_download = x.fn('NET_DVR_StopDownload', [I32])
     dstate = x.fn('NET_DVR_GetDownloadState', [I32, C.POINTER(U32)])
-    from camera_native_fn_layouts import DOWNLOAD_TYPES, UPLOAD_TYPES
+    from localcamhub_app.cameras.hikvision.camera_native_fn_layouts import DOWNLOAD_TYPES, UPLOAD_TYPES
 
     def state_after(handle):
         value = U32(0xAA); return [dstate(handle, C.byref(value)), x.error()]
@@ -2370,7 +2370,7 @@ def local(args):
 
 # ====================================================================== generate
 
-LAYOUTS = ROOT / 'camera_native_fn_layouts.py'
+LAYOUTS = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_fn_layouts.py'
 VIEW_SOURCES = {'work_state': ('NET_DVR_GetDVRWorkState', 0x40000), 'upnp_nat': ('NET_DVR_GetUpnpNatState', 0x11610d),
                 'rtsp': ('NET_DVR_GetRtspConfig', 0x20c02), 'device_status_1618': ('NET_DVR_GetDeviceStatus', 0x1119b1)}
 UNTOUCHED = 0xEE  # output buffers were pre-filled with 0xEE: constant 0xEE = byte not written by the SDK
@@ -2449,7 +2449,7 @@ FAMILY_WORD = 0x63000000
 
 def std_rule(row, api, channel, xml=b''):
     """The native STD request rule (camera_native_fn_std.request), for the generator check."""
-    import camera_native_stdxml as stdxml
+    from localcamhub_app.cameras.hikvision import camera_native_stdxml as stdxml
     method, template, header, family_one, family_other = row
     line = ('%s %s\r\n' % (method, template.format(channel=channel))).encode('ascii')
     tail = b'\0' * 8 + stdxml._block(line) + (stdxml._block(xml) if api in ('set', 'control') and xml else b'')
@@ -2474,7 +2474,7 @@ def explain_float_fields(segments):
 
 def remote_control_table(rows):
     """REMOTE_CONTROL entries whose map reproduces every check tail byte for byte."""
-    import camera_native_fn_common as common
+    from localcamhub_app.cameras.hikvision import camera_native_fn_common as common
     table = {}
     for row in rows:
         command = row['command']
@@ -2514,7 +2514,7 @@ def remote_control_table(rows):
 
 def checked_map(learned):
     """Segments of a learn_map() result when every check body reproduces the SDK output."""
-    import camera_native_fn_common as common
+    from localcamhub_app.cameras.hikvision import camera_native_fn_common as common
     if not learned or learned.get('unmapped') != 0 or not learned.get('segments'):
         return None
     segments = [tuple(item) for item in learned['segments']]
@@ -2534,7 +2534,7 @@ def checked_map(learned):
 
 def generate(args):
     data = json.loads(Path(args.fixtures).read_text(encoding='utf-8'))['cases']
-    import camera_native_fn_common as config
+    from localcamhub_app.cameras.hikvision import camera_native_fn_common as config
     views = {}
     for name, (function, command) in VIEW_SOURCES.items():
         view = data['device_views'][name]['view']

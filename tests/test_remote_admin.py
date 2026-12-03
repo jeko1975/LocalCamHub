@@ -10,9 +10,9 @@ import unittest
 from unittest.mock import patch
 from aiohttp import web
 from aiohttp.test_utils import TestClient,TestServer
-import access_routes
-import access_registry as access
-import video_server as video
+from localcamhub_app.server import access_routes
+from localcamhub_app.server import access_registry as access
+from localcamhub_app.server import video_server as video
 import test_access as fixtures
 
 def code(registry):

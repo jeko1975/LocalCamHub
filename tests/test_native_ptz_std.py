@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native_ptz_config as config
-import camera_native_ptz_std as std
-import camera_native_stdxml as stdxml
+from localcamhub_app.cameras.hikvision import camera_native_ptz_config as config
+from localcamhub_app.cameras.hikvision import camera_native_ptz_std as std
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as stdxml
 import native_control_test_support as support
 import native_ptz_test_support as fake
 

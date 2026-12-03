@@ -6,9 +6,9 @@ import sys
 import unittest
 from unittest.mock import patch
 import test_remote_admin as fixtures
-import access_registry as access
+from localcamhub_app.server import access_registry as access
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-import client_auth as native
+from localcamhub_app.client import client_auth as native
 
 class Desktop(unittest.IsolatedAsyncioTestCase):
     asyncSetUp=fixtures.Routes.asyncSetUp

@@ -8,8 +8,8 @@ import struct
 import subprocess
 import unittest
 from unittest.mock import patch
-import camera_native_aac as aac
-import camera_native_aac_codec as codec
+from localcamhub_app.cameras.hikvision import camera_native_aac as aac
+from localcamhub_app.cameras.hikvision import camera_native_aac_codec as codec
 
 
 def frame(payload=b'\1' * 31):

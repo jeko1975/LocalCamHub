@@ -10,10 +10,10 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native_ptz as ptz
-import camera_native_ptz_api as api
-import camera_native_ptz_config as config
-import camera_native_ptz_struct as layouts
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz
+from localcamhub_app.cameras.hikvision import camera_native_ptz_api as api
+from localcamhub_app.cameras.hikvision import camera_native_ptz_config as config
+from localcamhub_app.cameras.hikvision import camera_native_ptz_struct as layouts
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_ptz_sdk_fixtures.json'
 DATA = json.loads(FIXTURE.read_text(encoding='utf-8'))

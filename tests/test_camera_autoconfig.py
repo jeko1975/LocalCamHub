@@ -9,10 +9,10 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 from aiohttp import web
 from aiohttp.test_utils import TestClient,TestServer
-import camera_autoconfig as auto
-import camera_native as native
-import camera_routes
-from sd_recordings import RecordingError
+from localcamhub_app.cameras import camera_autoconfig as auto
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.server import camera_routes
+from localcamhub_app.cameras.sd_recordings import RecordingError
 
 CONFIG={'ip':'192.0.2.1','lan_network':'192.0.2.0/29'}
 SECRET='fixture-local-secret'
@@ -98,11 +98,11 @@ class FakeOnvif:
 
 class OnvifProbe(unittest.TestCase):
     def test_profiles_become_main_and_sub_paths_for_each_real_source(self):
-        with patch('camera_onvif.Onvif',FakeOnvif):value=auto.onvif_probe(work(),80,float('inf'))
+        with patch('localcamhub_app.cameras.camera_onvif.Onvif',FakeOnvif):value=auto.onvif_probe(work(),80,float('inf'))
         self.assertTrue(value['ok']);self.assertEqual((value['manufacturer'],value['model'],value['serial']),('Acme','X-1','FAKE-0001'))
         self.assertEqual(value['sources'],[{'main':'/live/main?token=1','sub':'/live/sub','port':554,'ptz':True,'audio':True}])
     def test_refused_account_is_reported_without_details(self):
-        with patch('camera_onvif.Onvif',FakeOnvif):self.assertEqual(auto.onvif_probe(work(password='fixture-other'),80,float('inf')),{'ok':False,'reason':'refused'})
+        with patch('localcamhub_app.cameras.camera_onvif.Onvif',FakeOnvif):self.assertEqual(auto.onvif_probe(work(password='fixture-other'),80,float('inf')),{'ok':False,'reason':'refused'})
 
 class NativeProbe(unittest.TestCase):
     def failing(self,message):

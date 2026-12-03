@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from PIL import Image
-import branding_store as branding
+from localcamhub_app.server import branding_store as branding
 import test_remote_admin as fixtures
 
 def png():

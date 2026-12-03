@@ -13,9 +13,9 @@ import tempfile
 import time
 import unittest
 import wave
-import camera_native_audio as g711
-import camera_native_voicecom as voicecom
-import camera_native_voicetalk as talk
+from localcamhub_app.cameras.hikvision import camera_native_audio as g711
+from localcamhub_app.cameras.hikvision import camera_native_voicecom as voicecom
+from localcamhub_app.cameras.hikvision import camera_native_voicetalk as talk
 from test_native_voicetalk import LoopbackDevice, Peer, wait_streams
 
 FIXTURE = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_voicecom_sdk_fixtures.json').read_text(encoding='utf-8'))

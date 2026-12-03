@@ -5,26 +5,20 @@ import ast
 from pathlib import Path
 import re
 import unittest
+from runtime_test_support import RUNTIME_MODULES as MODULES, imports_in
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = (ROOT / 'docs' / 'SERVER_SDK_SURFACE.md').read_text(encoding='utf-8')
 ENTRY_POINTS = ('localcamhub', 'video_server', 'client', 'avvia_vid', 'avvia_vid_update', 'localcamhub_mcp',
                 'plate_worker', 'plate_worker_alt')
-MODULES = {path.stem: path for path in ROOT.glob('*.py')}
 
 
 def imports(path):
-    found = set()
-    for node in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
-        if isinstance(node, ast.Import):
-            found.update(alias.name.split('.')[0] for alias in node.names)
-        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
-            found.add(node.module.split('.')[0])
-    return {name for name in found if name in MODULES}
+    return imports_in(ast.parse(path.read_text(encoding='utf-8-sig'))) & MODULES.keys()
 
 
 def reachable():
-    seen, stack = set(), [name for name in ENTRY_POINTS if name in MODULES]
+    seen, stack = set(), list(ENTRY_POINTS)
     while stack:
         name = stack.pop()
         if name not in seen:
@@ -55,7 +49,7 @@ class ServerSdkSurface(unittest.TestCase):
         self.assertEqual(len(self.documented), 19)
 
     def test_sd_search_is_native_and_the_download_follows_the_documented_flag(self):
-        import sd_recordings
+        from localcamhub_app.cameras import sd_recordings
         for name in ('recording_routes', 'stream_recordings', 'camera_archive', 'motion_recording', 'camera_routes'):
             self.assertNotIn('sd_recordings_sdk', imports(MODULES[name]), name)
         text = MODULES['sd_recordings'].read_text(encoding='utf-8')
@@ -67,7 +61,7 @@ class ServerSdkSurface(unittest.TestCase):
         self.assertIn('**nativo in produzione** (`WORKER_DOWNLOAD_SDK = False`)', DOC)
 
     def test_settings_paths_are_as_documented(self):
-        import camera_control as control
+        from localcamhub_app.cameras import camera_control as control
         self.assertEqual(control.NATIVE_DEFAULT_GROUPS, frozenset(control.GROUPS))
         for key in control.GROUPS:
             for lens in (1, 2, 3, 4):
@@ -79,8 +73,8 @@ class ServerSdkSurface(unittest.TestCase):
         # After the production switch the only routes to sd_recordings_sdk are the two documented ways
         # back: _native_settings=False (Python-only argument of camera_control.run) and
         # WORKER_DOWNLOAD_SDK=True. Every other reached module leaves the adapter alone.
-        import camera_control as control
-        import sd_recordings
+        from localcamhub_app.cameras import camera_control as control
+        from localcamhub_app.cameras import sd_recordings
         self.assertFalse(sd_recordings.WORKER_DOWNLOAD_SDK)
         self.assertEqual({control.settings_path(key, lens) for key in control.GROUPS for lens in (1, 2, 3, 4)}, {'native'})
         sdk_session_callers = {name for name in self.reached

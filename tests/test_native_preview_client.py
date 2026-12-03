@@ -8,7 +8,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from PIL import Image
-import camera_native_preview_client as client
+from localcamhub_app.cameras.hikvision import camera_native_preview_client as client
 import native_sd_test_support as media
 from test_native_preview import IMKH, PACK, pes
 

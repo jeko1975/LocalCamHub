@@ -17,8 +17,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native_bulk_config as bulk  # noqa: E402
-import camera_native_fn_getset as getset  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_getset as getset  # noqa: E402
 import fn_getset_capture as tool  # noqa: E402
 
 FIXTURE = FIXTURE_DIR / 'test_fn_getset_sdk_fixtures.json'
@@ -513,7 +513,7 @@ class MultiDevice(Stub):
 
     @contextmanager
     def wire(self):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
         reply = self.replies.pop(0)
         wire = Wire([reply] if reply is not None else [])
         if reply is None:

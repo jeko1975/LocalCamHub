@@ -6,9 +6,9 @@ import json
 import struct
 import unittest
 from unittest.mock import patch
-import camera_native as native
-import camera_native_ezviz_isapi as ez
-import camera_native_stdxml as stdxml
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_ezviz_isapi as ez
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as stdxml
 from native_control_test_support import frame
 from test_native_config import ConfigCamera, session
 

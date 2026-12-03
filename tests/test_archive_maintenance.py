@@ -14,8 +14,8 @@ from unittest.mock import patch
 
 SOURCE=Path(os.environ.get('ARCHIVE_TEST_SOURCE',Path(__file__).resolve().parents[1]))
 sys.path.append(str(SOURCE))
-import camera_archive
-import archive_maintenance as maintenance
+from localcamhub_app.server import camera_archive
+from localcamhub_app.server import archive_maintenance as maintenance
 
 
 class Cleanup(unittest.TestCase):

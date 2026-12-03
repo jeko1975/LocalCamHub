@@ -14,9 +14,9 @@ from fractions import Fraction
 import atexit,hashlib,hmac,importlib.util,os,shutil,socket,struct,subprocess,tempfile,threading,time,unittest,unittest.mock
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import padding
-import camera_native as native
-import native_recordings as provider
-from camera_native_sd_by_time import ScopedWire
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras import native_recordings as provider
+from localcamhub_app.cameras.hikvision.camera_native_sd_by_time import ScopedWire
 
 WINDOWS=os.name=='nt'
 HAS_JOBS=WINDOWS and importlib.util.find_spec('win32job') is not None

@@ -2,6 +2,7 @@
 """camera_native_session_tls: SessionV2 over TLS on a loopback fake camera (self-signed
 certificate generated in a temporary folder), against the bench capture of the original
 SDK with byHttps. No DLL, no real camera."""
+import ast
 import datetime as dt
 import ipaddress
 import json
@@ -17,9 +18,10 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
-import camera_native as native
-import camera_native_session_tls as tls
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_session_tls as tls
 import test_native_session_v2 as base
+from runtime_test_support import RUNTIME_SOURCES, imports_in
 
 FIXTURE = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_session_socket_sdk_fixtures.json').read_text(encoding='utf-8'))
 _CONNECT = socket.create_connection
@@ -253,15 +255,20 @@ class SessionTlsLoopback(Fixture):
 
     def test_server_does_not_use_session_tls(self):
         """Owner decision: no new native hook (routes, workers) before full coverage."""
-        root = Path(__file__).resolve().parents[1]
-        for path in sorted(root.glob('*.py')):
-            if path.name.startswith('test_') or path.name.endswith('_test_support.py') or path.name == 'camera_native_session_tls.py':
+        blocked_modules = {'camera_native_session_tls', tls.__name__}
+        for path in RUNTIME_SOURCES:
+            if path.name == 'camera_native_session_tls.py':
                 continue
-            text = path.read_text(encoding='utf-8-sig')
             with self.subTest(module=path.name):
-                for needle in ('import camera_native_session_tls', 'from camera_native_session_tls', 'SessionTls(',
-                               "import_module('camera_native_session_tls"):
-                    self.assertNotIn(needle, text)
+                tree = ast.parse(path.read_text(encoding='utf-8-sig'), filename=str(path))
+                self.assertNotIn('camera_native_session_tls', imports_in(tree))
+                for node in ast.walk(tree):
+                    if not isinstance(node, ast.Call):
+                        continue
+                    name = node.func.id if isinstance(node.func, ast.Name) else getattr(node.func, 'attr', None)
+                    self.assertNotEqual(name, 'SessionTls')
+                    if name in {'__import__', 'import_module'} and node.args and isinstance(node.args[0], ast.Constant):
+                        self.assertNotIn(node.args[0].value, blocked_modules)
 
     def test_wrap_hook_sees_plaintext_requests(self):
         clock = base.Clock(); seen = []

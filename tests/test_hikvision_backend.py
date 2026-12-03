@@ -8,8 +8,8 @@ import os
 import unittest
 from unittest.mock import patch
 
-import camera_backend
-import camera_control as control
+from localcamhub_app.cameras import camera_backend
+from localcamhub_app.cameras import camera_control as control
 
 
 class BackendChoice(unittest.TestCase):

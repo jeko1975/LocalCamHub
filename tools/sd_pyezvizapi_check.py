@@ -34,9 +34,9 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native as native  # noqa: E402
-import camera_native_sd_improvements as sdi  # noqa: E402
-import native_recordings as recordings  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_sd_improvements as sdi  # noqa: E402
+from localcamhub_app.cameras import native_recordings as recordings  # noqa: E402
 from physical_read_check import load_row  # noqa: E402
 
 ALLOWED = frozenset({0x10000, 0x20500, 0x111040, 0x30102, 0x30103, 0x30109, 0x10100, 0x10200})
@@ -82,7 +82,7 @@ def read_only_commands():
             raise SystemExit('guard_refused: command 0x%x is not read-only.' % number)
         return original(self, number, tail)
     native.Session.command = command
-    import camera_native_session_v2 as v2
+    from localcamhub_app.cameras.hikvision import camera_native_session_v2 as v2
     original_v2 = v2.SessionV2.command
 
     def command_v2(self, number, tail=b''):

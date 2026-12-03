@@ -330,11 +330,11 @@ def capture_reply(bench, case, candidates):
 
 def reference_sizes():
     sys.path.insert(0, str(ROOT))
-    import camera_native_config as engine
+    from localcamhub_app.cameras.hikvision import camera_native_config as engine
     return {entry.sdk: set(entry.sizes) for entry in engine.REFERENCE_ENTRIES if entry.direction == 'GET'}
 
 
-TABLE = ROOT / 'camera_native_config_table.py'
+TABLE = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_config_table.py'
 
 
 def emit_table(data, path=TABLE):

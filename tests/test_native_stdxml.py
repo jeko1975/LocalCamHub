@@ -6,8 +6,8 @@ import json
 import struct
 import unittest
 from unittest.mock import patch
-import camera_native_stdxml as xml
-from camera_native import NativeError, NativeNetworkError, Wire as RealWire
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as xml
+from localcamhub_app.cameras.hikvision.camera_native import NativeError, NativeNetworkError, Wire as RealWire
 
 GOOD = b'{"servicesSwitch":{"hiksdk":1,"web":0,"rtsp":1}}'
 
@@ -193,7 +193,7 @@ class NativeWireBoundaryTests(FixtureCase):
         self.assertTrue(result['rtsp']);self.assertTrue(sock.closed);self.assertIsNone(wire.sock)
     def test_real_constructor_receives_short_command_connect_budget(self):
         device,unused_wire=self.device(frame());sock=unused_wire.sock
-        with patch.object(xml,'Wire',RealWire),patch('camera_native.socket.create_connection',return_value=sock) as connect,patch.object(xml.time,'monotonic',return_value=100):
+        with patch.object(xml,'Wire',RealWire),patch('localcamhub_app.cameras.hikvision.camera_native.socket.create_connection',return_value=sock) as connect,patch.object(xml.time,'monotonic',return_value=100):
             self.assertTrue(xml.read(device,timeout_seconds=.1)['rtsp'])
         self.assertEqual(connect.call_args.args,((device.host,8000),))
         self.assertAlmostEqual(connect.call_args.kwargs['timeout'],.1)

@@ -46,7 +46,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
 from session_lifetime_bench import TimedLogin  # noqa: E402
-import camera_native_session_tls as tls  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_session_tls as tls  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_session_socket_sdk_fixtures.json'
 I32, U32 = C.c_int32, C.c_uint32
@@ -220,7 +220,7 @@ class Bench:
         self.logout = self.sdk.fn('NET_DVR_Logout', [I32], I32)
 
     def login(self, device, *, https=0, mode=0):
-        import sd_recordings_sdk as reference
+        from localcamhub_app.cameras import sd_recordings_sdk as reference
         login = reference.Login(); login.address = oracle.LOOPBACK.encode('ascii'); login.port = device.port
         login.username = b'synthetic'; login.password = b'synthetic-only'; login.https = https; login.mode = mode
         info = C.create_string_buffer(1024)
@@ -300,7 +300,7 @@ class Bench:
 
     def short_replies(self):
         """SDK result for a 16-byte reply with the given (size word, second word, status)."""
-        import camera_native_ability as ability
+        from localcamhub_app.cameras.hikvision import camera_native_ability as ability
         get_ability = self.sdk.fn('NET_DVR_GetDeviceAbility', [I32, U32, C.c_void_p, U32, C.c_void_p, U32], I32)
         xml = ability.request(8, 'AudioVideoCompressInfo', 1)[4:]
         out = {}

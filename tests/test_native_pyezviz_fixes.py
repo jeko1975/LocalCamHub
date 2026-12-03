@@ -11,13 +11,13 @@ import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-import camera_control as control
-import camera_native as native
-import camera_native_auth as auth
-import camera_native_control_session as control_session
-import camera_native_errors as errors
-import native_recordings as recordings
-import sd_recordings as sd
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_auth as auth
+from localcamhub_app.cameras.hikvision import camera_native_control_session as control_session
+from localcamhub_app.cameras.hikvision import camera_native_errors as errors
+from localcamhub_app.cameras import native_recordings as recordings
+from localcamhub_app.cameras import sd_recordings as sd
 from native_control_test_support import ROW, FakeCamera, FakeSDK, public, no_vendor_sdk
 import native_control_test_support as support
 import native_sd_test_support as sd_support
@@ -253,7 +253,7 @@ class Logout(unittest.TestCase):
     def test_status_other_than_1_is_recorded_and_logged(self):
         with FakeCamera(status={0x10100: 0}) as camera:
             session = native.Session(ROW).login()
-            with self.assertLogs('camera_native', 'WARNING') as logs:
+            with self.assertLogs(native.log, 'WARNING') as logs:
                 session.close()
         self.assertEqual(session.logout_status, 0); self.assertIsNone(session.session_id)
         self.assertIn('potrebbe restare aperta', logs.output[0]); self.assertNotIn(ROW['host'], logs.output[0])
@@ -261,13 +261,13 @@ class Logout(unittest.TestCase):
     def test_no_reply_is_recorded_as_none(self):
         with FakeCamera(close={0x10100}) as camera:
             session = native.Session(ROW).login()
-            with self.assertLogs('camera_native', 'WARNING'):
+            with self.assertLogs(native.log, 'WARNING'):
                 session.close()
         self.assertIsNone(session.logout_status)
 
     def test_logout_is_sent_after_cancellation(self):
         # Prima: Wire.check rifiutava il logout con stop impostato e la sessione restava aperta.
-        import camera_native_session_v2 as v2
+        from localcamhub_app.cameras.hikvision import camera_native_session_v2 as v2
         for factory in (native.Session, v2.SessionV2):
             stop = threading.Event()
             with self.subTest(factory=factory.__name__), FakeCamera() as camera:

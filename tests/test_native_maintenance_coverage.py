@@ -8,8 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_families as families  # noqa: E402
-import camera_native_maintenance as maintenance  # noqa: E402
-import camera_native_maintenance_config as config  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_maintenance as maintenance  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as config  # noqa: E402
 
 STATUSES = {'implemented_loopback', 'sdk_compared', 'not_applicable_available_devices', 'client_side_python_equivalent', 'not_done'}
 ENTRIES = json.loads((ROOT / 'docs' / 'coverage' / 'maintenance.json').read_text(encoding='utf-8'))

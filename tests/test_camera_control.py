@@ -11,10 +11,10 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 from aiohttp import web
 from aiohttp.test_utils import TestClient,TestServer
-import camera_control as control
-from camera_onvif import Onvif
-import camera_routes
-import sd_recordings as sd
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras.camera_onvif import Onvif
+from localcamhub_app.server import camera_routes
+from localcamhub_app.cameras import sd_recordings as sd
 
 ROW={'host':'192.168.50.55','username':'test-user','password':'test-only','enabled':True}
 
@@ -90,7 +90,7 @@ class NativeDefault(unittest.TestCase):
     CHANGES={'image':('brightness',51),'osd':('date_x',600),'motion':('sensitivity',60),'encoding':('main_bitrate',4096),'speaker':('volume',65),'recording':('pre',5)}
     def setUp(self):
         from native_control_test_support import ROW as row,FakeCamera,FakeSDK,public
-        import camera_native_settings as settings
+        from localcamhub_app.cameras.hikvision import camera_native_settings as settings
         self.row=row;self.FakeCamera=FakeCamera;self.FakeSDK=FakeSDK;self.public=public
         self.native_gets={group:values[0] for group,values in settings.GROUPS.items()}
     @staticmethod
@@ -163,7 +163,7 @@ class NativeDefault(unittest.TestCase):
                 self.assertEqual((camera.sets,fake.saved),([],[]))
 
     def test_no_silent_fallback_between_paths(self):
-        import camera_native_errors as errors
+        from localcamhub_app.cameras.hikvision import camera_native_errors as errors
         # Sessione nativa rifiutata: l'errore arriva all'interfaccia e l'SDK non viene aperto.
         fake=self.FakeSDK(model='C6N')
         with self.FakeCamera(model='C6N',password='another-synthetic') as camera,fake.installed():
@@ -212,7 +212,7 @@ class Motion(unittest.TestCase):
             def request(self,*args,**kwargs):pass
             def getresponse(self):return Reply()
             def close(self):pass
-        with patch('camera_onvif.http.client.HTTPConnection',return_value=Connection()) as connection:
+        with patch('localcamhub_app.cameras.camera_onvif.http.client.HTTPConnection',return_value=Connection()) as connection:
             device.call('device','GetSystemDateAndTime',auth=False)
         connection.assert_called_once_with(ROW['host'],2020,timeout=8)
 
@@ -223,7 +223,7 @@ class Motion(unittest.TestCase):
             def call(service,method,content):
                 calls.append((method,content))
                 if method=='ContinuousMove' and fail:raise sd.RecordingError('reply lost')
-            with patch.object(device,'capabilities',return_value=cap),patch.object(device,'call',side_effect=call),patch('camera_onvif.time.sleep'):
+            with patch.object(device,'capabilities',return_value=cap),patch.object(device,'call',side_effect=call),patch('localcamhub_app.cameras.camera_onvif.time.sleep'):
                 if fail:
                     with self.assertRaises(sd.RecordingError):device.move(1,'left',.2,.1)
                 else:device.move(1,'left',.2,.1)

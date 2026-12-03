@@ -8,7 +8,7 @@ import struct
 import tempfile
 import threading
 import unittest
-import camera_native_runtime as rt
+from localcamhub_app.cameras.hikvision import camera_native_runtime as rt
 
 FIXTURE = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_runtime_sdk_fixtures.json').read_text(encoding='utf-8'))
 

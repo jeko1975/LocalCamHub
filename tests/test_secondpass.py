@@ -5,9 +5,9 @@ from datetime import datetime,timezone,timedelta
 from contextlib import contextmanager
 from unittest.mock import patch
 import hashlib,json,sqlite3,tempfile,unittest
-import plate_secondpass as second
-import plate_recognition
-import camera_archive
+from localcamhub_app.plates import plate_secondpass as second
+from localcamhub_app.plates import plate_recognition
+from localcamhub_app.server import camera_archive
 
 CHANNEL='cam-ip-one-1'
 CONFIG={'interval':1,'confidence':.8,'confirmations':2,'retention_days':14,'cameras':{CHANNEL:{'enabled':True,'roi':[0,0,1,1]}}}

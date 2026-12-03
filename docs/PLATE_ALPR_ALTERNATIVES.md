@@ -154,7 +154,8 @@ fotogramma 4K (~25 MB).
 
 ## 5. Integrazione: `plate_worker_alt.py`
 
-Adattatore separato, che **non** modifica `plate_worker.py`:
+Avvia l’adattatore dalla root con
+`python -m localcamhub_app.plates.plate_worker_alt --models <cartella-modelli>`.
 
 - usa solo onnxruntime, OpenCV e NumPy. Detector (`yolo_v9_e2e` o `ultralytics`) e OCR (`slots`
   stile fast-plate-ocr, oppure `ctc` stile PP-OCR) si compongono in `alt_engine.json`, accanto

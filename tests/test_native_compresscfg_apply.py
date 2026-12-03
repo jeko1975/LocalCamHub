@@ -17,12 +17,12 @@ import time
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
-import camera_native as native
-from camera_native_auth import auth_word
-import camera_native_compresscfg_set as target
-import camera_native_compresscfg_v30 as v30
-import camera_control as control
-import sd_recordings
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word
+from localcamhub_app.cameras.hikvision import camera_native_compresscfg_set as target
+from localcamhub_app.cameras.hikvision import camera_native_compresscfg_v30 as v30
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras import sd_recordings
 
 DATA=(Path(__file__).resolve().parent / 'fixtures' / 'test_compresscfg_sdk_contract_fixtures.json').read_bytes()
 if hashlib.sha256(DATA).hexdigest()!='9b93706ecc7111c1b1a0354cdb9ea80b5f2b00e7f7ac92ef2f36f7b7bc13bcd7':

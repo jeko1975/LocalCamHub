@@ -6,12 +6,13 @@ import re
 import struct
 import unittest
 from unittest.mock import patch
-import camera_control as control
-import camera_native as native
-import camera_native_control_session as control_session
-import camera_native_errors as errors
-import sd_recordings as sd
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_control_session as control_session
+from localcamhub_app.cameras.hikvision import camera_native_errors as errors
+from localcamhub_app.cameras import sd_recordings as sd
 from native_control_test_support import ROW,FakeCamera,FakeSDK,frame,no_vendor_sdk,wire_blobs
+from runtime_test_support import runtime_source
 
 # Testi usati solo da ricerca/scaricamento microSD, mai da camera_control.
 SD_ONLY={
@@ -52,7 +53,7 @@ class Table(unittest.TestCase):
     def test_every_native_error_text_is_classified(self):
         found=set()
         for name in ('camera_native.py','camera_native_settings.py'):
-            source=(Path(__file__).resolve().parents[1]/name).read_text(encoding='utf-8')
+            source=runtime_source(name).read_text(encoding='utf-8')
             found|=set(re.findall(r"(?:Native\w*Error|RecordingError)\('([^']+)'\)",source))
         self.assertTrue(found)
         self.assertEqual({text for text in found if text not in errors.NATIVE_MESSAGES}-SD_ONLY-UNCHANGED,set())

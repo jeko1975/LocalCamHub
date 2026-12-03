@@ -12,11 +12,11 @@ from contextlib import contextmanager
 import struct
 import threading
 import time
-from camera_native_auth import auth_word
-import camera_native as native
-import camera_native_ptz as ptz
-import camera_native_ptz_api as api
-import camera_native_ptz_config as config
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz
+from localcamhub_app.cameras.hikvision import camera_native_ptz_api as api
+from localcamhub_app.cameras.hikvision import camera_native_ptz_config as config
 import native_control_test_support as support
 
 ACK = support.frame(1, 1)

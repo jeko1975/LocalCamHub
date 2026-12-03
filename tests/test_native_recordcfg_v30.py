@@ -2,8 +2,8 @@
 from contextlib import contextmanager
 from pathlib import Path
 import struct,unittest
-import camera_native_settings as existing
-import camera_native_recordcfg_v30 as candidate
+from localcamhub_app.cameras.hikvision import camera_native_settings as existing
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_v30 as candidate
 
 def fixture():
     raw=bytearray(508);struct.pack_into('!I',raw,0,508);struct.pack_into('!I',raw,4,1)

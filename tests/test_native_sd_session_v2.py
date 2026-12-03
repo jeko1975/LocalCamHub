@@ -14,12 +14,12 @@ import tempfile
 import threading
 import unittest
 from unittest.mock import patch
-import camera_native as native
-import camera_native_auth as auth
-import camera_native_auth_sdk as auth_sdk
-import camera_native_session_v2 as v2
-import native_recordings as recordings
-import sd_recordings as sd
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_auth as auth
+from localcamhub_app.cameras.hikvision import camera_native_auth_sdk as auth_sdk
+from localcamhub_app.cameras.hikvision import camera_native_session_v2 as v2
+from localcamhub_app.cameras import native_recordings as recordings
+from localcamhub_app.cameras import sd_recordings as sd
 from native_sd_test_support import LoopbackCamera, ROW, frame, block
 
 MEDIA = b'\0\0\1\xba' + b'synthetic-video' * 400

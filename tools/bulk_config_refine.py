@@ -20,7 +20,7 @@ generated only when every compared input matches byte for byte.
 from __future__ import annotations
 import struct
 
-import camera_native_bulk_config as bulk
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk
 
 MAX_TABLE_CELLS = 24
 DIVISORS = (1000, 10000, 100, 10, 1000000, 1)

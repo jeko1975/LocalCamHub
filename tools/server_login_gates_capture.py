@@ -42,9 +42,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'tools')]
 import sdk_oracle as oracle  # noqa: E402
 import fn_maintenance_sdk_capture as fm  # noqa: E402
 import playback_sdk_capture as pb  # noqa: E402
-import camera_native_settings as settings  # noqa: E402
-import camera_native_ability as ability_codec  # noqa: E402
-import camera_native_stdxml as stdxml  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_settings as settings  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ability as ability_codec  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as stdxml  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_server_login_gates_fixtures.json'
 I32, U32, P = oracle.I32, oracle.U32, C.c_void_p

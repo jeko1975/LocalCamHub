@@ -14,7 +14,7 @@ import sys
 import threading
 import unittest
 
-import camera_native_resolve as resolve
+from localcamhub_app.cameras.hikvision import camera_native_resolve as resolve
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'

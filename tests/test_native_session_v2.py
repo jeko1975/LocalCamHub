@@ -14,12 +14,12 @@ import unittest
 from unittest.mock import patch
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import padding
-import camera_native as native
-import camera_native_auth_sdk as auth_sdk
-import camera_native_keepalive as keepalive
-import camera_native_runtime as rt
-import camera_native_session_api as api
-import camera_native_session_v2 as v2
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_auth_sdk as auth_sdk
+from localcamhub_app.cameras.hikvision import camera_native_keepalive as keepalive
+from localcamhub_app.cameras.hikvision import camera_native_runtime as rt
+from localcamhub_app.cameras.hikvision import camera_native_session_api as api
+from localcamhub_app.cameras.hikvision import camera_native_session_v2 as v2
 
 FIXTURE = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_session_lifetime_sdk_fixtures.json').read_text(encoding='utf-8'))
 TEST_HOST = '192.0.2.77'
@@ -368,8 +368,8 @@ class ReloginAwareReaders(unittest.TestCase):
     re-login decision must still apply to them."""
 
     def test_alt_reads_shape_read_relogs_and_resends(self):
-        import camera_native_alt_reads as alt
-        import camera_native_config as cfg
+        from localcamhub_app.cameras.hikvision import camera_native_alt_reads as alt
+        from localcamhub_app.cameras.hikvision import camera_native_config as cfg
         wire = cfg.lookup(165, 'GET').wire
         clock = Clock()
         with FakeCamera(clock, statuses={wire: [151]}, replies={wire: frame(1, 1, struct.pack('<I', 148) + bytes(144))}) as camera:
@@ -382,7 +382,7 @@ class ReloginAwareReaders(unittest.TestCase):
                                                  '%#x@10203002' % wire, '0x10100@10203002'])
 
     def test_ezviz_isapi_fetch_relogs_and_resends(self):
-        import camera_native_ezviz_isapi as ez
+        from localcamhub_app.cameras.hikvision import camera_native_ezviz_isapi as ez
         payload = b'{"servicesSwitch":{"hiksdk":1}}'
         body = struct.pack('<3I', 12 + len(payload), 0, 1) + payload
         clock = Clock()

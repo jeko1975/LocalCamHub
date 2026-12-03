@@ -8,9 +8,9 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
-import client_msi
-import client_updates
-import video_server as video
+from localcamhub_app.client import client_msi
+from localcamhub_app.client import client_updates
+from localcamhub_app.server import video_server as video
 
 @unittest.skipUnless(os.name=='nt','Windows Installer authoring is Windows-only')
 class Msi(unittest.TestCase):

@@ -16,11 +16,11 @@ from unittest.mock import patch
 
 from PIL import Image as PILImage
 
-import plate_backfill
-import plate_frame_prep
-import plate_recognition
-import plate_secondpass
-import plate_worker as worker
+from localcamhub_app.plates import plate_backfill
+from localcamhub_app.plates import plate_frame_prep
+from localcamhub_app.plates import plate_recognition
+from localcamhub_app.plates import plate_secondpass
+from localcamhub_app.plates import plate_worker as worker
 import test_plate_backfill as replay_fixtures
 
 

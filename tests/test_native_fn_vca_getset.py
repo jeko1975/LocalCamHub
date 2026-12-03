@@ -16,7 +16,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native_fn_vca_getset as vca  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_vca_getset as vca  # noqa: E402
 import fn_vca_getset_capture  # noqa: E402,F401  (registers the per-identifier check inputs)
 import fn_getset_capture as tool  # noqa: E402
 
@@ -73,7 +73,7 @@ class GetViews(unittest.TestCase):
         self.assertEqual(vca.sdk_view(183, bytes(body))[8:], bytes(spec['abi_size'] - 8))  # not a calibration type
 
     def test_framed_replies_are_refused_without_the_frame(self):
-        import camera_native_fn_getset as getset
+        from localcamhub_app.cameras.hikvision import camera_native_fn_getset as getset
         # measured: BE16 (length - 4) at 0 and, for DEFOCUSPARAM, byte 2 = 0; other replies refused natively
         for number in (3356, 3360, 3362, 3364, 6406):
             spec = vca.GETS[number]
@@ -147,7 +147,7 @@ class SetSerializations(unittest.TestCase):
         self.assertGreaterEqual(compared, 1)
 
     def test_calibration_set_float_rules(self):
-        import camera_native_fn_getset as getset
+        from localcamhub_app.cameras.hikvision import camera_native_fn_getset as getset
         # BE32 thousandths (measured values) and the 64-bit WORD conversion
         for value, wire in ((2.0005, 2001), (-0.0004, 1), (4294967.0, 4294967041), (1e9, 3567583233), (-1.0, 4294966296), (float('nan'), 0)):
             self.assertEqual(getset.milli32(value), wire, value)
@@ -177,7 +177,7 @@ class SetSerializations(unittest.TestCase):
 
 
     def test_aid_bitmaps_names_and_v41_login_gate(self):
-        import camera_native_fn_getset as getset
+        from localcamhub_app.cameras.hikvision import camera_native_fn_getset as getset
         # measured: wire byte k // 8 |= structure byte k << k % 8 (the raw byte), per rule from wire 204 / 220;
         # names stop at the first NUL
         structure = bytearray(3596); struct.pack_into('<I', structure, 0, 3596)
@@ -200,7 +200,7 @@ class SetSerializations(unittest.TestCase):
 
 
     def test_detion_set_lists_and_validated_word(self):
-        import camera_native_fn_getset as getset
+        from localcamhub_app.cameras.hikvision import camera_native_fn_getset as getset
         # measured: LE32 lists at 240 / 16756 -> BE32 count (index of the first 0xFFFFFFFF), then the
         # entries as BE32, 0xFFFFFFFF from the terminator on; the LE32 at 27520 must be 0
         structure = bytearray(31876); struct.pack_into('<I', structure, 0, 31876)
@@ -226,7 +226,7 @@ class RemoteViews(unittest.TestCase):
         return found
 
     def test_items_and_start_request_equal_the_sdk(self):
-        import camera_native_bulk_remote as remote
+        from localcamhub_app.cameras.hikvision import camera_native_bulk_remote as remote
         import fn_vca_getset_capture as vt
         for name, row in self.rows():
             spec, shape = vca.REMOTES[row['sdk']], row['shape']
@@ -258,10 +258,10 @@ class RemoteViews(unittest.TestCase):
                         remote.items_of(spec, two)
 
     def test_read_remote_on_loopback(self):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
         import native_control_test_support as support
         import fn_vca_getset_capture as vt
-        import camera_native_bulk_remote as remote
+        from localcamhub_app.cameras.hikvision import camera_native_bulk_remote as remote
         for name, row in self.rows():
             number, spec, shape = row['sdk'], vca.REMOTES[row['sdk']], row['shape']
             inputs = dict(vt.remote_inputs(number, shape['item_size'], [tuple(x) for x in shape['item_fixed']], shape['validated']))
@@ -333,7 +333,7 @@ class Records(unittest.TestCase):
     def test_start_bitmap(self):
         # GET_FACE (measured): the LE32 at 40 of the start structure, 0..511, sets bit max(v, 1) - 1 of the
         # 64-byte bitmap at request tail 36; 512 and over are refused locally by the SDK (17)
-        import camera_native_bulk_remote as remote
+        from localcamhub_app.cameras.hikvision import camera_native_bulk_remote as remote
         specs = [spec for spec in vca.RECORDS.values() if spec.get('start_bitmap')]
         self.assertEqual([spec['name'] for spec in specs], ['NET_DVR_GET_FACE'])
         for spec in specs:
@@ -355,7 +355,7 @@ class Records(unittest.TestCase):
                 vca.start_bitmap_tail(spec, b'\x00' * spec['in_size'])
 
     def test_read_records_on_loopback(self):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
         import native_control_test_support as support
         import fn_vca_getset_capture as vt
         for name, row in self.rows():
@@ -432,7 +432,7 @@ class RecordSet(unittest.TestCase):
         self.assertEqual(packet[32:].hex(), row['request']['tail'])
 
     def test_write_record_on_loopback(self):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
         import native_control_test_support as support
         import fn_vca_getset_capture as vt
         spec = vca.RECORDS[self.NUMBER]

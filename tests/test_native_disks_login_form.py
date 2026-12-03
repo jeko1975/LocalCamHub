@@ -11,7 +11,7 @@ import struct
 import sys
 import unittest
 
-import camera_native_diagnostics as diagnostics
+from localcamhub_app.cameras.hikvision import camera_native_diagnostics as diagnostics
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'

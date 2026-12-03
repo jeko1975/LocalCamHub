@@ -1,7 +1,7 @@
 # Copyright (C) 2026 LocalCamHub contributors; SPDX-License-Identifier: LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception
 from pathlib import Path
 base=Path(SPECPATH)
-a=Analysis([str(base/'plate_worker.py')],pathex=[str(base)],binaries=[],datas=[],hiddenimports=[],hookspath=[],hooksconfig={},runtime_hooks=[],excludes=['torch','torchvision','torchaudio','tensorflow','transformers','scipy','sklearn','matplotlib','pandas','numba','llvmlite','pyarrow','IPython','jedi','notebook','tkinter','PyQt5','PyQt6','PySide2','PySide6','pythonnet','clr','clr_loader','psutil','setuptools','cffi','pycparser'],noarchive=False,optimize=0)
+a=Analysis([str(base/'localcamhub_app/plates/plate_worker.py')],pathex=[str(base)],binaries=[],datas=[],hiddenimports=[],hookspath=[],hooksconfig={},runtime_hooks=[],excludes=['torch','torchvision','torchaudio','tensorflow','transformers','scipy','sklearn','matplotlib','pandas','numba','llvmlite','pyarrow','IPython','jedi','notebook','tkinter','PyQt5','PyQt6','PySide2','PySide6','pythonnet','clr','clr_loader','psutil','setuptools','cffi','pycparser'],noarchive=False,optimize=0)
 required_ocr_modules={'fast_alpr','fast_plate_ocr','open_image_models','onnxruntime','numpy','cv2'}
 collected_ocr_modules={entry[0] for entry in a.pure}
 # OpenCV's hook collects its loader as package data and the extension as a binary.

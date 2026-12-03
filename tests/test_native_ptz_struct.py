@@ -2,8 +2,8 @@
 """PTZ structure codecs: sizes, byte order, strict validation. No SDK, no network."""
 import struct
 import unittest
-import camera_native_ptz as ptz
-import camera_native_ptz_struct as layouts
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz
+from localcamhub_app.cameras.hikvision import camera_native_ptz_struct as layouts
 
 
 class Sizes(unittest.TestCase):

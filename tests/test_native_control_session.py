@@ -3,13 +3,13 @@
 import time
 import unittest
 from unittest.mock import patch
-import camera_control as control
-import camera_native as native
-import camera_native_ability as ability
-import camera_native_control_session as control_session
-import camera_native_errors as errors
-import camera_native_settings as settings
-import sd_recordings as sd
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_ability as ability
+from localcamhub_app.cameras.hikvision import camera_native_control_session as control_session
+from localcamhub_app.cameras.hikvision import camera_native_errors as errors
+from localcamhub_app.cameras.hikvision import camera_native_settings as settings
+from localcamhub_app.cameras import sd_recordings as sd
 from native_control_test_support import ROW,FakeCamera,FakeSDK,no_vendor_sdk,public
 
 GETS={value[0] for value in settings.GROUPS.values()}

@@ -197,7 +197,7 @@ Il bus è quello dell'API v1 (`api_v1.EventBus` in `app['event_bus']`, ramo `api
 | `push_notifications.py` | Rotte `/api/push/*`, valutazione dei permessi, sonde stato camere e archivio, anteprime |
 | `push_channels.py` | Adattatori ntfy, Telegram, Pushover e webhook Home Assistant, tutti spenti |
 | `site/push.js`, `site/sw.js`, `site/manifest.webmanifest`, `site/icon-192.png`, `site/icon-512.png` | Pannello "Notifiche sul telefono", service worker e PWA |
-| `push.ini.example` | Modello delle impostazioni: il `push.ini` reale non va nel repository |
+| `examples/push.ini.example` | Modello delle impostazioni: il `push.ini` reale non va nel repository |
 | `phone_ca.py` | CA locale per i telefoni, certificato del gateway sulla porta `phone_port`, rinnovo, rotte `/phone-ca.crt` e `/api/phone-ca` (§2.5) |
 
 ### Punti di aggancio minimi nei file esistenti
@@ -323,7 +323,7 @@ Revocano subito, anche per i messaggi già in coda, per i nuovi tentativi e per 
 |---|---|
 | `push_vapid.json` | Chiave privata VAPID P-256. Il file nasce vuoto e si protegge prima di scrivere la chiave. Mai nel repository: `.gitignore` e `tools/check_public_tree.py` lo bloccano |
 | `push_subscriptions.json` | Endpoint, chiavi del browser, soggetto, regole, impronta del token di rinnovo (il token in chiaro sta solo nel telefono). Bloccato come sopra |
-| `push.ini` | Impostazioni ed eventuali token dei canali esterni. È un `.ini`, quindi già escluso. Modello: `push.ini.example` |
+| `push.ini` | Impostazioni ed eventuali token dei canali esterni. È un `.ini`, quindi già escluso. Modello: [`examples/push.ini.example`](../examples/push.ini.example) |
 
 I log riportano solo l'id interno dell'iscrizione e il nome del servizio (es. `fcm.googleapis.com`). Non compaiono mai:
 
@@ -333,7 +333,7 @@ I log riportano solo l'id interno dell'iscrizione e il nome del servizio (es. `f
 
 ## 8. Canali alternativi (spenti)
 
-Si configurano in `push.ini` (vedi `push.ini.example`) e si attivano solo con `enabled = true`. Ognuno:
+Si configurano in `push.ini` (vedi l’[esempio](../examples/push.ini.example)) e si attivano solo con `enabled = true`. Ognuno:
 
 - filtra per `kinds` e `cameras`;
 - ha il proprio antirimbalzo;

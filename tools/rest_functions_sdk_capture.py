@@ -739,7 +739,7 @@ def section_client_render_windowless(ctx):
     tools/preview_sdk_capture.py (playback: header block 19 and media blocks 20)."""
     import preview_sdk_capture as pc
     import playback_sdk_capture as ps
-    import camera_native_playback as wire
+    from localcamhub_app.cameras.hikvision import camera_native_playback as wire
     preview = pc.Bench(ctx.sdk)
     window = _hidden_window()
 
@@ -846,7 +846,7 @@ def section_handle_calls(ctx):
     import fn_preview_alarm_sdk_capture as raw
     import preview_sdk_capture as pc
     import playback_sdk_capture as ps
-    import camera_native_playback as wire
+    from localcamhub_app.cameras.hikvision import camera_native_playback as wire
     preview = pc.Bench(ctx.sdk); window = _hidden_window(); fired = []
     STD = C.WINFUNCTYPE(None, C.c_int32, C.c_uint32, C.c_void_p, C.c_uint32, C.c_void_p)
     ES = C.WINFUNCTYPE(None, C.c_int32, C.c_void_p, C.c_void_p)
@@ -1492,7 +1492,7 @@ def section_link_addr(ctx):
     crashed): never called."""
     import preview_sdk_capture as pc
     import playback_sdk_capture as ps
-    import camera_native_playback as wire
+    from localcamhub_app.cameras.hikvision import camera_native_playback as wire
     preview = pc.Bench(ctx.sdk); out = {}
     saved = oracle.LOOPBACK; oracle.LOOPBACK = _LoopbackPair('127.0.0.2')
     try:
@@ -1597,7 +1597,7 @@ def section_file_by_name_v50(ctx):
     import hashlib
     import tempfile
     import playback_sdk_capture as ps
-    import camera_native_playback as wire
+    from localcamhub_app.cameras.hikvision import camera_native_playback as wire
     v50 = ctx.sdk.fn('NET_DVR_GetFileByName_V50', [C.c_int32, C.c_void_p], C.c_int32)
     legacy = ctx.sdk.fn('NET_DVR_GetFileByName', [C.c_int32, C.c_char_p, C.c_char_p], C.c_int32)
     stop = ctx.sdk.fn('NET_DVR_StopGetFile', [C.c_int32], C.c_int32)
@@ -1743,7 +1743,7 @@ def section_legacy_entry_points(ctx):
     import preview_sdk_capture as pc
     import playback_sdk_capture as ps
     import playback_ext_sdk_capture as pe
-    import camera_native_playback as wire
+    from localcamhub_app.cameras.hikvision import camera_native_playback as wire
     CB = C.WINFUNCTYPE(None, C.c_int32, C.c_uint32, C.c_void_p, C.c_uint32, C.c_uint32)
     CB_V40 = C.WINFUNCTYPE(None, C.c_int32, C.c_uint32, C.c_void_p, C.c_uint32, C.c_void_p)
     out = {}
@@ -1866,7 +1866,7 @@ def section_file_outputs(ctx):
     import preview_sdk_capture as pc
     import playback_sdk_capture as ps
     import playback_ext_sdk_capture as pe
-    import camera_native_playback as wire
+    from localcamhub_app.cameras.hikvision import camera_native_playback as wire
     folder = tempfile.mkdtemp(prefix='fileout-'); out = {}
     preview = pc.Bench(ctx.sdk); window = _hidden_window(); ack = struct.pack('!4I', 16, 1, 1, 0)
 
@@ -3844,7 +3844,7 @@ def section_download_state_info(ctx):
             out['points'].append({'download_state': [result, value.value], 'rows': rows})
         ctx.sdk.fn('NET_DVR_StopDownload', [oracle.I32], oracle.I32)(handle)
         out['after_stop'] = call(handle, 140, 140)
-        from camera_native_fn_layouts import DOWNLOAD_TYPES
+        from localcamhub_app.cameras.hikvision.camera_native_fn_layouts import DOWNLOAD_TYPES
         types = {}
         for download_type, (command, _form) in sorted(DOWNLOAD_TYPES.items()):
             device.handlers.clear(); device.handlers[command] = lambda packet, dev: [oracle.frame(1, 1, struct.pack('!I', 4096)), oracle.block(20, bytes(1024)), 2.0]

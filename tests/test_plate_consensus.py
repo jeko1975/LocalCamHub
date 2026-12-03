@@ -6,9 +6,9 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-import camera_archive
-import plate_recognition as plates
-import plate_secondpass
+from localcamhub_app.server import camera_archive
+from localcamhub_app.plates import plate_recognition as plates
+from localcamhub_app.plates import plate_secondpass
 from test_recordings import ROW
 
 NAME='cam-ip-fixture-1'

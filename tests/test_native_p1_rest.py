@@ -16,9 +16,9 @@ import sys
 import time
 import unittest
 
-import camera_native_playback as wire
-import camera_native_playback_rest as rest
-import camera_native_preview_ext as ext
+from localcamhub_app.cameras.hikvision import camera_native_playback as wire
+from localcamhub_app.cameras.hikvision import camera_native_playback_rest as rest
+from localcamhub_app.cameras.hikvision import camera_native_preview_ext as ext
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -124,7 +124,7 @@ class RealPlayLegacy(unittest.TestCase):
     SECTION = SECTIONS['realplay_legacy']
 
     def test_tcp_open_matches_the_sdk(self):
-        import camera_native_preview as preview
+        from localcamhub_app.cameras.hikvision import camera_native_preview as preview
         for form, rows in self.SECTION.items():
             for (channel, mode) in capture.LEGACY_LINKS:
                 row = rows['%d/%#x' % (channel, mode)]
@@ -192,7 +192,7 @@ class FileOutputs(unittest.TestCase):
         import hashlib
         import tempfile
         from unittest import mock
-        import camera_native_playback_session as playback
+        from localcamhub_app.cameras.hikvision import camera_native_playback_session as playback
         import test_native_playback_session as fake
         import playback_sdk_capture as ps
         sdk = self.SECTION['playback']['before_start']
@@ -213,7 +213,7 @@ class FileOutputs(unittest.TestCase):
     def test_capture_jpeg_file_equals_the_sdk_file(self):
         import hashlib
         import tempfile
-        import camera_native_preview as preview
+        from localcamhub_app.cameras.hikvision import camera_native_preview as preview
         import test_native_preview as fake
         jpeg = bytes.fromhex(self.SECTION['jpeg_hex'])
         sdk = self.SECTION['capture_jpeg']['jpeg/none']
@@ -240,7 +240,7 @@ class FileOutputs(unittest.TestCase):
     def test_stop_playback_save_follows_the_sdk(self):
         import tempfile
         from unittest import mock
-        import camera_native_playback_session as playback
+        from localcamhub_app.cameras.hikvision import camera_native_playback_session as playback
         import test_native_playback_session as fake
         import playback_sdk_capture as ps
         rows = self.SECTION['playback']
@@ -261,7 +261,7 @@ class FileOutputs(unittest.TestCase):
 
     def test_capture_jpeg_status13_gives_23(self):
         import tempfile
-        import camera_native_preview as preview
+        from localcamhub_app.cameras.hikvision import camera_native_preview as preview
         import test_native_preview as fake
         self.assertEqual(self.SECTION['capture_jpeg']['status13/none'], dict(self.SECTION['capture_jpeg']['status13/none'], ok=0, err=23))
         for label in ('status13', 'status13_with_body'):

@@ -12,7 +12,7 @@ Serve Python 3.12 o successivo. L'SDK MCP è un extra opzionale:
 pip install "localcamhub[mcp]"
 ```
 
-oppure, se si usa solo il file `localcamhub_mcp.py` copiato a mano:
+oppure, per un’installazione con il solo file, copia [il modulo MCP](../localcamhub_app/client/localcamhub_mcp.py) e installa le dipendenze:
 
 ```
 pip install mcp aiohttp
@@ -79,7 +79,7 @@ In `claude_desktop_config.json` (menu Impostazioni > Sviluppatore > Modifica con
 }
 ```
 
-Se il modulo non è installato con pip, usa il percorso del file, per esempio `"args": ["D:\\LocalCamHub\\localcamhub_mcp.py"]`, e come `command` il Python in cui hai installato `mcp`. Riavvia Claude Desktop dopo la modifica.
+Se il modulo non è installato con pip, usa il percorso del file, per esempio `"args": ["D:\\LocalCamHub\\localcamhub_mcp.py"]`, e come `command` il Python in cui hai installato `mcp`. Questo percorso può puntare al launcher del checkout completo o a una copia del modulo indicato sopra. Riavvia Claude Desktop dopo la modifica.
 
 ### Claude Code
 

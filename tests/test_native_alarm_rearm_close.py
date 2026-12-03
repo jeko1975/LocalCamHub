@@ -3,8 +3,8 @@
 Fake channels only: no socket, no camera, no DLL."""
 import threading
 import unittest
-import camera_native_alarm as alarm
-import camera_native_alarm_listen as listen
+from localcamhub_app.cameras.hikvision import camera_native_alarm as alarm
+from localcamhub_app.cameras.hikvision import camera_native_alarm_listen as listen
 
 
 class FakeChannel:

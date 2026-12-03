@@ -3,7 +3,9 @@
 from pathlib import Path
 from copy import deepcopy
 import json,tempfile,unittest
-import localcamhub,client,access_registry
+from localcamhub_app.server import localcamhub
+from localcamhub_app.client import client
+from localcamhub_app.server import access_registry
 class Standalone(unittest.TestCase):
     def test_network_requires_explicit_private_subnet_and_rejects_other_hosts(self):
         self.assertEqual(localcamhub.validate_network('127.0.0.1'),('127.0.0.1','127.0.0.0/8'))

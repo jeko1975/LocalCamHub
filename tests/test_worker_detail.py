@@ -3,7 +3,7 @@
 import base64,io,json,sys,unittest
 from types import SimpleNamespace as O
 from unittest.mock import patch
-import plate_worker as worker
+from localcamhub_app.plates import plate_worker as worker
 
 class Image:
     def __init__(self,height=100,width=200):self.shape=(height,width,3)

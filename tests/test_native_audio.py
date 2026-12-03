@@ -6,7 +6,7 @@ from pathlib import Path
 import hashlib
 import struct
 import unittest
-import camera_native_audio as audio
+from localcamhub_app.cameras.hikvision import camera_native_audio as audio
 
 # Digests of synthetic reference outputs from HCNetSDK Windows x64. No DLL,
 # captured speech, camera credentials or vendor source is required by tests.

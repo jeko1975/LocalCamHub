@@ -8,8 +8,8 @@ network except loopback peers created by the tests themselves.
 import json
 from pathlib import Path
 import unittest
-import camera_native_alarm as alarm
-import camera_native_alarm_config as config
+from localcamhub_app.cameras.hikvision import camera_native_alarm as alarm
+from localcamhub_app.cameras.hikvision import camera_native_alarm_config as config
 from test_native_alarm import Device
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_alarm_sdk_fixtures.json'

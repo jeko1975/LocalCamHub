@@ -8,9 +8,9 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native as native
-import camera_native_header_reply as hr
-import camera_native_ptz as ptz
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_header_reply as hr
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz
 
 FIXTURE = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_pyezvizapi_ptz_ack_fixtures.json').read_text(encoding='utf-8'))
 # Tails pyEzvizApi PR #457 recorded from the vendor SDK driving a CS-C6N-R101 (PR text).
@@ -175,7 +175,7 @@ class AgainstSessionBench(unittest.TestCase):
                     self.assertTrue(row['ok'])
 
     def test_relogin_statuses_match_session_v2_and_camera_native(self):
-        import camera_native_session_v2 as v2
+        from localcamhub_app.cameras.hikvision import camera_native_session_v2 as v2
         self.assertEqual(hr.RELOGIN_STATUSES, v2.RELOGIN_STATUSES); self.assertEqual(hr.RELOGIN_STATUSES, native.RELOGIN_STATUSES)
 
     def test_short_header_cannot_masquerade_as_rejection(self):

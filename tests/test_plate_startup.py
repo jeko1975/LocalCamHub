@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 
 from aiohttp import web
-import plate_recognition
+from localcamhub_app.plates import plate_recognition
 
 
 class PlateStartupTests(unittest.IsolatedAsyncioTestCase):

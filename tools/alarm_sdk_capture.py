@@ -151,7 +151,7 @@ class Bench:
                                 'length': length, 'buffer': raw.hex(), 'alarm_data': extra.hex(), 'user': user})
 
     def login(self, device):
-        import sd_recordings_sdk as reference
+        from localcamhub_app.cameras import sd_recordings_sdk as reference
         login = reference.Login(); login.address = oracle.LOOPBACK.encode('ascii'); login.port = device.port
         login.username = b'synthetic'; login.password = b'synthetic-only'
         info = C.create_string_buffer(1024)

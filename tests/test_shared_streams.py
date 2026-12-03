@@ -8,12 +8,12 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock,MagicMock,patch
 from aiohttp.test_utils import TestClient,TestServer
-import camera_feeds as feeds
-import ip_cameras
-import plate_recognition as plates
-import stream_recordings as recording
-import video_engine
-import video_server as video
+from localcamhub_app.cameras import camera_feeds as feeds
+from localcamhub_app.cameras import ip_cameras
+from localcamhub_app.plates import plate_recognition as plates
+from localcamhub_app.cameras import stream_recordings as recording
+from localcamhub_app.server import video_engine
+from localcamhub_app.server import video_server as video
 from test_recordings import ROW
 from test_video import Response
 

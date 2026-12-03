@@ -10,11 +10,11 @@ import threading
 import time
 import unittest
 import audio_codec_test_support as vectors
-import camera_native as protocol
-import camera_native_aac as aac
-import camera_native_audio as g711
-import camera_native_g726 as g726
-import camera_native_voicetalk as talk
+from localcamhub_app.cameras.hikvision import camera_native as protocol
+from localcamhub_app.cameras.hikvision import camera_native_aac as aac
+from localcamhub_app.cameras.hikvision import camera_native_audio as g711
+from localcamhub_app.cameras.hikvision import camera_native_g726 as g726
+from localcamhub_app.cameras.hikvision import camera_native_voicetalk as talk
 
 FIXTURES = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_audio_codec_sdk_fixtures.json').read_text(encoding='utf-8'))
 VOICE = {item['name']: item for item in FIXTURES['voice']['scenarios']}

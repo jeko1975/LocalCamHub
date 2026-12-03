@@ -8,10 +8,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from aiohttp.test_utils import TestClient,TestServer
-import access_registry as access
-import access_routes
-import video_server as video
-import sd_recordings as sd
+from localcamhub_app.server import access_registry as access
+from localcamhub_app.server import access_routes
+from localcamhub_app.server import video_server as video
+from localcamhub_app.cameras import sd_recordings as sd
 
 ACL={'all':[], 'cameras':{'ip:test':['view','recordings','ptz','configure']}}
 ROW={'label':'Telecamera prova','host':'192.168.1.55','username':'fixture','password':'fixture-only','enabled':True,'paths':'/ch1/main','mode':'direct','port':554,'model':'','note':''}

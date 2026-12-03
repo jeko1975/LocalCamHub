@@ -2,8 +2,8 @@ from pathlib import Path
 import json
 import struct
 import unittest
-import camera_native_audio_input_contract as target
-import camera_native_audio_input_set as encoder
+from localcamhub_app.cameras.hikvision import camera_native_audio_input_contract as target
+from localcamhub_app.cameras.hikvision import camera_native_audio_input_set as encoder
 
 FIXTURES=json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_audioinput_sdk_contract_fixtures.json').read_text(encoding='utf-8'))['cases']
 def frame(status=1,returned=0,payload=b'',opaque=0):

@@ -8,7 +8,7 @@ import struct
 import threading
 import time
 import unittest
-import camera_native_alarm as alarm
+from localcamhub_app.cameras.hikvision import camera_native_alarm as alarm
 
 DOC_HOST = '192.0.2.10'
 
@@ -349,7 +349,7 @@ class LoginGates(unittest.TestCase):
     def test_gated_logins_are_refused_before_any_io(self):
         def connect(*_args):
             raise AssertionError('connection opened')
-        import camera_native_alarm_listen as listen
+        from localcamhub_app.cameras.hikvision import camera_native_alarm_listen as listen
         for byte, bit in alarm.ARM_LOGIN_GATES:
             with self.assertRaises(alarm.ArmingNotMeasured):
                 alarm.AlarmChannel(self.login(byte, bit), alarm.MessageCallbacks(), _allow_arming=True, _connect=connect).open()

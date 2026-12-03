@@ -22,9 +22,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import padding
-import camera_native as native
-import camera_native_settings as settings
-from camera_native_auth import auth_word,word_elapsed
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_settings as settings
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word,word_elapsed
 
 TEST_HOST='192.0.2.55'
 ROW={'provider':'hikvision','host':TEST_HOST,'username':'synthetic','password':'synthetic-only','model':'synthetic'}
@@ -97,7 +97,7 @@ def model_capabilities():
     return {'C6N':c6n,'H8c':h8c,'C90':c90}
 
 def _image_wire():
-    import camera_native_ccdparamcfg_set as ccd
+    from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as ccd
     cases=json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_ccdparamcfg_sdk_contract_fixtures.json').read_bytes())['cases']
     sdk=bytearray.fromhex(next(c for c in cases if c['name']=='same_input_channel1')['input_hex'])
     # Valori a meta' scala per luminosita'/contrasto/nitidezza/saturazione ed esposizione 1000 us.
@@ -105,7 +105,7 @@ def _image_wire():
     return ccd.encode_payload(bytes(sdk))
 
 def _picture_wire(seed):
-    import camera_native_piccfg_set as picture
+    from localcamhub_app.cameras.hikvision import camera_native_piccfg_set as picture
     rng=random.Random(seed);w=bytearray(rng.randbytes(picture.WIRE_SIZE))
     struct.pack_into('!I',w,0,picture.WIRE_SIZE);w[4:36]=b'SYNTHETIC-CAM'.ljust(32,b'\0');w[112:116]=b'\0\0\0\1';w[360:608]=bytes(248)
     for start,end in picture.ZERO_WIRE_RANGES:w[start:end]=bytes(end-start)
@@ -147,7 +147,7 @@ def wire_blobs(seed=0):
 def sdk_view(group,wire):
     """Vista che l'SDK restituisce per una GET (encoding: normalizzazione verificata sulle camere)."""
     if group=='encoding':
-        import camera_native_compresscfg_v30 as compresscfg_v30
+        from localcamhub_app.cameras.hikvision import camera_native_compresscfg_v30 as compresscfg_v30
         return compresscfg_v30.sdk_view(wire)
     return settings.view(group,wire)
 
@@ -290,7 +290,7 @@ class FakeSDK:
         self.unsupported_groups={'recording'} if 'unsupported' in spec else set()
         self.login_error=login_error;self.read_error=read_error;self.read_errors=dict(read_errors or {});self.ability_error=ability_error;self.set_error=set_error
         self.last=0;self.requests=[];self.logouts=0;self.saved=[];self.logins=0;self.reads=[];self.writes=[]
-        import camera_control as control
+        from localcamhub_app.cameras import camera_control as control
         sdk_groups={values[0]:group for group,values in control.GROUPS.items()}
         def fail(code):self.last=code;return 0
         def login(login,info):
@@ -322,7 +322,7 @@ class FakeSDK:
     @contextmanager
     def installed(self):
         # The SDK adapter lives in sd_recordings_sdk; sd_recordings only re-exports it by name.
-        import sd_recordings_sdk as sdk
+        from localcamhub_app.cameras import sd_recordings_sdk as sdk
         with patch.object(sdk,'library',return_value=self.lib):yield self.lib
 
 @contextmanager
@@ -332,8 +332,8 @@ def no_vendor_sdk(message='SDK caricato'):
     sd_recordings riesporta library/session per nome: un patch su sd_recordings
     soltanto non raggiungerebbe le chiamate interne di sd_recordings_sdk.
     """
-    import sd_recordings as sd
-    import sd_recordings_sdk as sdk
+    from localcamhub_app.cameras import sd_recordings as sd
+    from localcamhub_app.cameras import sd_recordings_sdk as sdk
     with patch.object(sdk,'library',side_effect=AssertionError(message)),patch.object(sd,'library',side_effect=AssertionError(message)),\
          patch.object(sdk,'session',side_effect=AssertionError(message)),patch.object(sd,'session',side_effect=AssertionError(message)):yield
 

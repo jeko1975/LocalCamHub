@@ -39,8 +39,8 @@ import sdk_oracle as oracle  # noqa: E402
 import preview_sdk_capture as pc  # noqa: E402
 import fn_preview_alarm_sdk_capture as fa  # noqa: E402
 import capture_io as cio  # noqa: E402
-import camera_native_stream_remux as remux  # noqa: E402
-import camera_native_stream_header as header  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_stream_remux as remux  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_stream_header as header  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_stream_sdk_fixtures.json'
 I, U, P = C.c_int32, C.c_uint32, C.c_void_p

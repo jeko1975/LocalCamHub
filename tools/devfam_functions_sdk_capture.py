@@ -53,7 +53,7 @@ for _path in (ROOT, ROOT / 'tools'):
 import sdk_oracle as oracle  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_devfam_sdk_fixtures.json'
-LAYOUTS = ROOT / 'camera_native_devfam_layouts.py'
+LAYOUTS = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_devfam_layouts.py'
 U64 = C.c_uint64
 ACK = oracle.ACK
 SLACK = 65536
@@ -371,7 +371,7 @@ def infer(patterns_, outputs, size):
 
 
 def apply(segments, source, size, rules=(), strings=()):
-    import camera_native_maintenance_config as config
+    from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as config
     out = bytearray(config.apply_segments(segments, source, size, rules))
     for start, length in strings:  # same post-processing as camera_native_devfam.apply_segments
         end = out.find(bytes(1), start, start + length)
@@ -679,7 +679,7 @@ def apply_bits(out, source, bits):
     """Set the bits fed by single input bytes (rule 'eq1': the byte equals 1)."""
     if not bits or bits.get('result') != 'found':
         return out
-    import camera_native_devfam as native_devfam
+    from localcamhub_app.cameras.hikvision import camera_native_devfam as native_devfam
     return native_devfam.apply_bits(out, source, bits['map'], bits['rule'])
 
 
@@ -812,7 +812,7 @@ def native_tail(learned, data):
                 return None
     out = apply(layout['segments'], data, learned['out_size'], layout['rules'], layout.get('strings', ()))
     if layout.get('grid'):
-        import camera_native_devfam as native_devfam
+        from localcamhub_app.cameras.hikvision import camera_native_devfam as native_devfam
         out = native_devfam.apply_grid(out, data, layout['grid'])
     return apply_bits(out, data, learned.get('bits'))
 
@@ -1841,7 +1841,7 @@ def generate(args):
 
 def compare(args):
     """Native serializers / parsers against every sample of the fixture."""
-    import camera_native_devfam as native_devfam
+    from localcamhub_app.cameras.hikvision import camera_native_devfam as native_devfam
     data = json.loads(Path(args.fixtures).read_text(encoding='utf-8')); bad = 0; total = 0
     for name, row in data['functions'].items():
         if row['result'] != 'verified':

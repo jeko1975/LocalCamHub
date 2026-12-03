@@ -11,10 +11,11 @@ from pathlib import Path
 import random
 import struct
 import unittest
-import camera_native as native
-import camera_native_bulk_config as bulk
-import camera_native_bulk_remote as remote
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk
+from localcamhub_app.cameras.hikvision import camera_native_bulk_remote as remote
 import native_control_test_support as support
+from runtime_test_support import RUNTIME_SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -283,7 +284,7 @@ class Coverage(unittest.TestCase):
         # it; what matters is that no module reached from the server entry points does.
         import test_server_sdk_surface as surface
         self.assertNotIn('camera_native_bulk_remote', surface.reachable())
-        for path in ROOT.glob('*.py'):
+        for path in RUNTIME_SOURCES:
             if path.name.startswith(('test_', 'camera_native_bulk', 'camera_native_fn_')) or path.name == 'native_control_test_support.py':
                 continue
             self.assertNotIn('camera_native_bulk_remote', path.read_text(encoding='utf-8', errors='ignore'), path.name)

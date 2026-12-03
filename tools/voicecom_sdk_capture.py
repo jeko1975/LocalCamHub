@@ -45,7 +45,7 @@ import capture_io as cio  # noqa: E402
 GET_COMPRESSION, START_V30, START_LEGACY = 0x110044, 0x111030, 0x30500
 CODEC_REPLY = {'mulaw': (1, 5), 'alaw': (2, 5), 'g726': (6, 5), 'g722': (0, 1), 'aac': (7, 1)}
 # Synthetic device->PC silence per codec (payload of one receive block).
-import camera_native_audio as g711  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_audio as g711  # noqa: E402
 
 # Synthetic device->PC audio per codec (payload of one receive block): a very quiet
 # 500 Hz tone (amplitude 48 of 32767) for G.711, silence for G.726.

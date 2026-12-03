@@ -14,10 +14,10 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-import camera_native as native
-import camera_native_playback as wire
-import camera_native_playback_session as playback
-from camera_native_auth import auth_word
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_playback as wire
+from localcamhub_app.cameras.hikvision import camera_native_playback_session as playback
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word
 
 HOST = '192.0.2.55'
 SESSION_ID, SEED, KEY = b'\1\2\3\4', 12345678, b'0123456789abcdef'

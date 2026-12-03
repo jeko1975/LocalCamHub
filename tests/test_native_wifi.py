@@ -4,11 +4,11 @@ import json
 import struct
 import unittest
 from unittest.mock import patch
-import camera_native as protocol
-import camera_native_diagnostics as diagnostics
-import camera_native_wifi as wifi
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.cameras.hikvision import camera_native as protocol
+from localcamhub_app.cameras.hikvision import camera_native_diagnostics as diagnostics
+from localcamhub_app.cameras.hikvision import camera_native_wifi as wifi
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 
 def scan_reply():
     raw=bytearray(1048);struct.pack_into('!2I',raw,0,1048,3)

@@ -49,9 +49,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native as native  # noqa: E402
-import camera_native_session_tls as tls  # noqa: E402
-import ip_cameras  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_session_tls as tls  # noqa: E402
+from localcamhub_app.cameras import ip_cameras  # noqa: E402
 import physical_read_check as prc  # noqa: E402
 import session_tls_conn_bench as conn_bench  # noqa: E402
 

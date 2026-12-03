@@ -4,7 +4,7 @@
 import ast
 from pathlib import Path
 import unittest
-import camera_native_download_name as names
+from localcamhub_app.cameras.hikvision import camera_native_download_name as names
 
 
 class DownloadNameTests(unittest.TestCase):

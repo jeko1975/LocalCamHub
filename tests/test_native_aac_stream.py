@@ -12,8 +12,8 @@ import struct
 import threading
 import time
 import unittest
-import camera_native_aac as aac
-import camera_native_aac_stream as stream
+from localcamhub_app.cameras.hikvision import camera_native_aac as aac
+from localcamhub_app.cameras.hikvision import camera_native_aac_stream as stream
 
 
 def adts(payload=b'\1' * 31):

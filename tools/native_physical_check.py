@@ -58,10 +58,10 @@ def setup_imports(sdk_dir):
         raise SystemExit('Indicare --sdk-dir o LOCALCAMHUB_SDK_DIR (SDK fuori dal repository).')
     sys.path.insert(0, str(ROOT))
     global control, settings, sd, settings_session
-    import camera_control as control
-    import camera_native_settings as settings
-    import sd_recordings as sd
-    from camera_native_control_session import session as settings_session
+    from localcamhub_app.cameras import camera_control as control
+    from localcamhub_app.cameras.hikvision import camera_native_settings as settings
+    from localcamhub_app.cameras import sd_recordings as sd
+    from localcamhub_app.cameras.hikvision.camera_native_control_session import session as settings_session
 
 
 def load_row(ini, name):
@@ -636,20 +636,20 @@ class HoldingRelay:
 def native_no_change_tail(key, channel, wire):
     """Coda (dopo l'intestazione) della SET nativa "senza modifiche" costruita come la apply."""
     if key == 'speaker':
-        import camera_native_audioout_volume_set as module
+        from localcamhub_app.cameras.hikvision import camera_native_audioout_volume_set as module
         return module.encode_request(bytes(32), channel, struct.pack('<I', 68) + wire[4:5] + bytes(63))[32:]
     if key == 'image':
-        import camera_native_ccdparamcfg as reader
-        import camera_native_ccdparamcfg_set as module
+        from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg as reader
+        from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as module
         return module.encode_request(bytes(32), channel, reader.sdk_view(wire), module.SIZE)[32:]
     if key in ('osd', 'motion'):
-        import camera_native_piccfg_set as module
-        import camera_native_piccfg_v30 as reader
+        from localcamhub_app.cameras.hikvision import camera_native_piccfg_set as module
+        from localcamhub_app.cameras.hikvision import camera_native_piccfg_v30 as reader
         return module.encode_settings_request(bytes(32), channel, reader.sdk_view(wire))[32:]
     if key == 'encoding':
-        import camera_native_compresscfg_set as module
+        from localcamhub_app.cameras.hikvision import camera_native_compresscfg_set as module
         return module.encode_request(bytes(32), channel, module.sdk_view(wire))[32:]
-    import camera_native_recordcfg_set as module
+    from localcamhub_app.cameras.hikvision import camera_native_recordcfg_set as module
     return module.encode_request(bytes(32), channel, module.wire_to_abi(wire))[32:]
 
 

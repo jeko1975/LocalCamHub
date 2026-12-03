@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
 import physical_read_check as prc  # noqa: E402
 import session_lifetime_check as check  # noqa: E402
 from test_native_session_v2 import MAC, PASSWORD, TEST_HOST, USER, Clock, FakeCamera  # noqa: E402

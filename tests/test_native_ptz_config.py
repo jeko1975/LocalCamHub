@@ -2,12 +2,12 @@
 """PTZ configuration GET/SET on a loopback TCP fake camera. No SDK, no real camera."""
 import struct
 import unittest
-import camera_native_ptz_config as config
-import camera_native_ptz_measured as measured
-import camera_native_ptz_struct as layouts
+from localcamhub_app.cameras.hikvision import camera_native_ptz_config as config
+from localcamhub_app.cameras.hikvision import camera_native_ptz_measured as measured
+from localcamhub_app.cameras.hikvision import camera_native_ptz_struct as layouts
 import native_control_test_support as support
 import native_ptz_test_support as fake
-from sd_recordings import RecordingError
+from localcamhub_app.cameras.sd_recordings import RecordingError
 
 P = config.PROFILES
 

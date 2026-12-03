@@ -11,7 +11,7 @@ import struct
 import threading
 import time
 import unittest
-import camera_native_audio_files as files
+from localcamhub_app.cameras.hikvision import camera_native_audio_files as files
 from test_native_voicetalk import LoopbackDevice, _exact
 
 DATA = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_audio_transfer_sdk_fixtures.json').read_text(encoding='utf-8'))

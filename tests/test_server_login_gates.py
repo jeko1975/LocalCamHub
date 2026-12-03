@@ -36,7 +36,7 @@ PENDING_DIFF = set()
 def device_info_ignores_login_cells(bit):
     """GET_DEVICECFG_V40: the SDK writes login bytes 63/64 into structure bytes 133/137; the native
     device_info() must not depend on those reply bytes (it does not report those fields)."""
-    import camera_native_diagnostics as diagnostics
+    from localcamhub_app.cameras.hikvision import camera_native_diagnostics as diagnostics
     body = bytearray(180); struct.pack_into('!I', body, 0, 180); body[140:145] = b'BENCH'
     base = diagnostics.device_info(bytes(body))
     for offset in (133, 137):
@@ -53,9 +53,9 @@ def image_form_equals_the_sdk(bit, call):
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
     import server_login_gates_capture as capture
-    import camera_native_ccdparamcfg as reader
-    import camera_native_ccdparamcfg_set as writer
-    import camera_native_settings as settings
+    from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg as reader
+    from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as writer
+    from localcamhub_app.cameras.hikvision import camera_native_settings as settings
     login = bytearray(DATA['login_body_size']); login[65] |= 0x08
 
     class Device:
@@ -78,7 +78,7 @@ def image_form_equals_the_sdk(bit, call):
 def disks_form_equals_the_sdk(bit, call):
     """64.4: the native disk GET under that login equals the SDK's request (lChannel 0xFFFFFFFF)."""
     import hashlib
-    import camera_native_diagnostics as diagnostics
+    from localcamhub_app.cameras.hikvision import camera_native_diagnostics as diagnostics
     login = bytearray(DATA['login_body_size']); login[64] |= 0x10
 
     class Device:
@@ -94,7 +94,7 @@ def disks_form_equals_the_sdk(bit, call):
 
 def declared(call):
     module, name, expected = PRODUCTION_GATES[call]
-    return getattr(importlib.import_module(module), name, None) == expected
+    return getattr(importlib.import_module(f'localcamhub_app.cameras.hikvision.{module}'), name, None) == expected
 
 
 class ServerLoginGates(unittest.TestCase):

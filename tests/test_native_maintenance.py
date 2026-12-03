@@ -6,9 +6,10 @@ from pathlib import Path
 import struct
 import unittest
 from unittest.mock import patch
-import camera_native as native
-import camera_native_maintenance as maintenance
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_maintenance as maintenance
 import native_control_test_support as support
+from runtime_test_support import RUNTIME_SOURCES
 
 NOW = datetime(2026, 11, 27, 10, 20, 30)
 
@@ -73,7 +74,7 @@ class Users(unittest.TestCase):
             maintenance.users_from_sdk_view(users_abi(), include_addresses=1)
 
     def test_wire_user_read_is_refused_before_any_io(self):
-        import camera_native_maintenance_config as config
+        from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as config
         if maintenance.SDK_GET_USERCFG_V30 in config.GETS:
             self.skipTest('GET 1006 layout verified')
         class NoIO:
@@ -232,8 +233,7 @@ class LocalContract(unittest.TestCase):
 
 class Isolation(unittest.TestCase):
     def test_no_production_module_imports_the_candidate(self):
-        root = Path(__file__).resolve().parents[1]
-        for path in root.glob('*.py'):
+        for path in RUNTIME_SOURCES:
             if path.name.startswith(('test_', 'camera_native_maintenance')) or path.name == 'native_control_test_support.py':
                 continue
             text = path.read_text(encoding='utf-8', errors='replace')
@@ -243,14 +243,14 @@ class Isolation(unittest.TestCase):
 class WorkStateV30Parity(unittest.TestCase):
     """GetDVRWorkState_V30: the SDK fails with error 43 on the eight-slot layout."""
     def test_six_slot_layout_is_decoded_like_the_sdk(self):
-        import camera_native_diagnostics as diagnostics
+        from localcamhub_app.cameras.hikvision import camera_native_diagnostics as diagnostics
         from unittest import mock
         with mock.patch.object(diagnostics.Diagnostics, '_read', return_value=bytes(11704)):
             state = maintenance.Maintenance(object()).work_state_v30()
         self.assertEqual(state, diagnostics.work_state(bytes(11704)))
 
     def test_eight_slot_layout_fails_with_sdk_error_43_but_full_read_works(self):
-        import camera_native_diagnostics as diagnostics
+        from localcamhub_app.cameras.hikvision import camera_native_diagnostics as diagnostics
         from unittest import mock
         with mock.patch.object(diagnostics.Diagnostics, '_read', return_value=bytes(14776)):
             with self.assertRaises(maintenance.MaintenanceError) as caught:

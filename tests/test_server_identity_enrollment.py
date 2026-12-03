@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import tempfile
 import unittest
 from aiohttp import web
-import access_routes
+from localcamhub_app.server import access_routes
 access=access_routes.access
 
 

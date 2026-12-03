@@ -13,11 +13,12 @@ import threading
 import time
 import unittest
 from unittest.mock import patch
-import camera_native as native
-import camera_native_sd_improvements as sdi
-import camera_native_session_v2 as v2
-import sd_recordings as sd
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_sd_improvements as sdi
+from localcamhub_app.cameras.hikvision import camera_native_session_v2 as v2
+from localcamhub_app.cameras import sd_recordings as sd
 from native_sd_test_support import LoopbackCamera, ROW, SYSTEM, block, frame
+from runtime_test_support import runtime_source
 
 HERE = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -387,7 +388,7 @@ class Catalog(unittest.TestCase):
 class NotWired(unittest.TestCase):
     def test_production_does_not_import_the_candidate(self):
         for name in ('camera_native.py', 'native_recordings.py', 'sd_recordings.py', 'camera_native_session_v2.py'):
-            self.assertNotIn('camera_native_sd_improvements', (HERE / name).read_text(encoding='utf-8'))
+            self.assertNotIn('camera_native_sd_improvements', runtime_source(name).read_text(encoding='utf-8'))
 
 
 class CheckToolOffline(unittest.TestCase):

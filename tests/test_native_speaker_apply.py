@@ -16,10 +16,10 @@ import time
 import unittest
 from unittest.mock import patch
 
-import camera_native as native
-from camera_native_auth import auth_word
-import camera_native_audioout_volume_set as speaker
-import camera_native_audio_input_set as audio_input
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word
+from localcamhub_app.cameras.hikvision import camera_native_audioout_volume_set as speaker
+from localcamhub_app.cameras.hikvision import camera_native_audio_input_set as audio_input
 
 HERE=Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -328,7 +328,7 @@ import unittest,test_native_speaker_apply as t
 case=t.AudioInput('test_success_and_measured_SDK_tail');result=unittest.TestResult();case.run(result)
 case2=t.SpeakerSuccess('test_success_rereads_and_reports_new_revision');case2.run(result)
 print(json.dumps({'ok':result.wasSuccessful(),'run':result.testsRun,'loaded':loaded,
-    'modules':sorted(m for m in sys.modules if m in ('camera_control','sd_recordings') or 'hcnet' in m.lower())}))
+    'modules':sorted(m for m in sys.modules if m in ('localcamhub_app.cameras.camera_control','localcamhub_app.cameras.sd_recordings') or 'hcnet' in m.lower())}))
 '''
 
 class NoVendorLibrary(unittest.TestCase):

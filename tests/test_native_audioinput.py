@@ -3,7 +3,7 @@ import hashlib
 import random
 import struct
 import unittest
-import camera_native_audioinput as candidate
+from localcamhub_app.cameras.hikvision import camera_native_audioinput as candidate
 
 class FakeWire:
     def __init__(self, reply): self.reply=reply; self.sent=[]

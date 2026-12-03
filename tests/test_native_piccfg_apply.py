@@ -17,13 +17,13 @@ import time
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
-import camera_native as native
-import camera_native_piccfg_set as target
-import camera_native_piccfg_v30 as reader
-import camera_native_settings as existing
-import sd_recordings
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_piccfg_set as target
+from localcamhub_app.cameras.hikvision import camera_native_piccfg_v30 as reader
+from localcamhub_app.cameras.hikvision import camera_native_settings as existing
+from localcamhub_app.cameras import sd_recordings
+from runtime_test_support import runtime_source
 
-ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 DATA = (FIXTURE_DIR/'test_piccfg_sdk_contract_fixtures.json').read_bytes()
 if hashlib.sha256(DATA).hexdigest() != 'e608bef3d30639086c73a73c7a1610197c99fef65d6d999adf375a9ce22234fa':
@@ -211,7 +211,7 @@ class ExtendedSerializerTests(unittest.TestCase):
             with self.assertRaises(target.InputPolicyError):target.encode_settings_payload(bad)
 
     def test_fields_cover_every_exposed_panel_field(self):
-        import camera_control as control
+        from localcamhub_app.cameras import camera_control as control
         caps = ET.fromstring('<VideoPicAbility><OSD/><MotionDetection><sensitivityLevel><Min>0</Min><Max>5</Max>'
                              '</sensitivityLevel></MotionDetection></VideoPicAbility>')
         sizes = {'text':32, 'I':4, 'H':2, 'B':1, 'grid':6144, 'schedule':224}
@@ -237,7 +237,7 @@ class GateTests(Guarded):
     def test_no_route_or_worker_reaches_the_write(self):
         for name in ('camera_routes.py','recording_routes.py','access_routes.py','localcamhub.py',
                      'video_server.py','plate_worker.py','client.py'):
-            text = (ROOT/name).read_text(encoding='utf-8')
+            text = runtime_source(name).read_text(encoding='utf-8')
             self.assertNotIn('piccfg_set', text);self.assertNotIn('_allow_write', text)
 
 

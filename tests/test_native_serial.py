@@ -11,7 +11,7 @@ import socket
 import struct
 import threading
 import unittest
-import camera_native_serial as serial
+from localcamhub_app.cameras.hikvision import camera_native_serial as serial
 from test_native_alarm import DOC_HOST, Device, wait
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_serial_sdk_fixtures.json'

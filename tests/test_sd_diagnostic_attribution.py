@@ -5,10 +5,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 import io,json,os,re,struct,subprocess,sys,tempfile,time,unittest
-import camera_native as native
-import native_recordings as provider
-import sd_recordings as sd
-import camera_archive as archive
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras import native_recordings as provider
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.server import camera_archive as archive
 
 ROW={'host':'192.0.2.55','username':'synthetic','password':'synthetic-only','enabled':True,'label':'synthetic'}
 EVENT={'native_size':2048,'native_name':b'synthetic','channel':1,'start':'2026-01-01T00:00:00Z','end':'2026-01-01T00:00:20Z'}
@@ -182,7 +182,7 @@ class ArchiveJoin(unittest.TestCase):
                 self.assertNotIn('synthetic',json.dumps(value));self.assertNotIn('192.0.2.55',json.dumps(value))
             self.assertEqual((engine.state['downloaded'],engine.state['errors']),(1,2))
     def test_new_process_counter_scope_is_explicitly_not_persistent(self):
-        output=subprocess.check_output([sys.executable,'-c','import sd_recordings as s; print(s.next_diagnostic_cycle())'],timeout=5)
+        output=subprocess.check_output([sys.executable,'-c','from localcamhub_app.cameras import sd_recordings as s; print(s.next_diagnostic_cycle())'],timeout=5)
         self.assertEqual(output.strip(),b'1')
 
 class ObserverHardening(unittest.TestCase):

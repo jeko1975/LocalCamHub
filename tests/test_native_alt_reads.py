@@ -3,8 +3,8 @@
 selector verdict. Loopback fake camera only; never a real camera or the vendor DLL."""
 import struct
 import unittest
-import camera_native_alt_reads as alt
-import camera_native_config as cfg
+from localcamhub_app.cameras.hikvision import camera_native_alt_reads as alt
+from localcamhub_app.cameras.hikvision import camera_native_config as cfg
 from native_control_test_support import frame
 from test_native_config import ConfigCamera, session
 

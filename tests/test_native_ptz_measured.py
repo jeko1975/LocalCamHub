@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native_ptz_config as config
-import camera_native_ptz_layouts as table
-import camera_native_ptz_measured as measured
+from localcamhub_app.cameras.hikvision import camera_native_ptz_config as config
+from localcamhub_app.cameras.hikvision import camera_native_ptz_layouts as table
+from localcamhub_app.cameras.hikvision import camera_native_ptz_measured as measured
 import native_ptz_test_support as fake
-from sd_recordings import RecordingError
+from localcamhub_app.cameras.sd_recordings import RecordingError
 
 DATA = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_ptz_sdk_extended_fixtures.json').read_text(encoding='utf-8'))
 

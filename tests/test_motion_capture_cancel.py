@@ -7,7 +7,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
-import stream_recordings as streams
+from localcamhub_app.cameras import stream_recordings as streams
 
 
 class FakeJob:

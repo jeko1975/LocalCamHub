@@ -9,9 +9,9 @@ import json
 from pathlib import Path
 import unittest
 import audio_codec_test_support as vectors
-import camera_native_audio as g711
-import camera_native_g7221 as g7221
-import camera_native_voicetalk as talk
+from localcamhub_app.cameras.hikvision import camera_native_audio as g711
+from localcamhub_app.cameras.hikvision import camera_native_g7221 as g7221
+from localcamhub_app.cameras.hikvision import camera_native_voicetalk as talk
 
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 FIXTURES = json.loads((FIXTURE_DIR / 'test_g7221_sdk_fixtures.json').read_text(encoding='utf-8'))

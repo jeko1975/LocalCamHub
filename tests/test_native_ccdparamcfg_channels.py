@@ -11,8 +11,8 @@ from pathlib import Path
 import random
 import struct
 import unittest
-import camera_native_ccdparamcfg as reader
-import camera_native_ccdparamcfg_set as writer
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg as reader
+from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as writer
 import test_native_ccdparamcfg_apply as apply_support
 
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -91,7 +91,7 @@ class SecondLensLoopback(unittest.TestCase):
     def test_settings_read_blob_asks_the_second_lens_and_keeps_the_first_on_its_path(self):
         # camera_native_settings.Settings.read_blob (shared reader of camera_control): a later
         # lens must send its own channel, not reread the first lens.
-        import camera_native_settings as settings
+        from localcamhub_app.cameras.hikvision import camera_native_settings as settings
         for lens, expected in ((2, {2}), (1, None)):
             with self.subTest(lens=lens):
                 camera = apply_support.FakeCamera(apply_support.wire_state())

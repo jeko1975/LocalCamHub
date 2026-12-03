@@ -39,7 +39,7 @@ for _path in (ROOT, ROOT / 'tools'):
         sys.path.insert(0, str(_path))
 import sdk_oracle as oracle  # noqa: E402
 import bulk_config_capture as cap  # noqa: E402
-import camera_native_bulk_config as bulk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk  # noqa: E402
 
 MAX_IN = 16384
 LINE = re.compile(rb'^    <([A-Za-z0-9_]+)>([^<]*)</\1>$')

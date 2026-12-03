@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from aiohttp.test_utils import TestClient, TestServer
-import ip_cameras as cameras
-import video_server as video
+from localcamhub_app.cameras import ip_cameras as cameras
+from localcamhub_app.server import video_server as video
 
 
 PIN=hashlib.sha256(b'fixture-certificate').hexdigest()  # impronta finta, nessun certificato reale

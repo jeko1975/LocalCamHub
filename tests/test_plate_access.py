@@ -8,7 +8,7 @@ import base64
 import unittest
 import test_access as access_tests
 import test_recordings as fixtures
-from access_routes import access
+from localcamhub_app.server.access_routes import access
 
 class Registry(unittest.TestCase):
     setUp=access_tests.Registry.setUp

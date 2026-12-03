@@ -5,12 +5,12 @@ import threading
 import time
 import unittest
 from unittest.mock import patch,Mock
-import camera_native as protocol
-import camera_native_ptz as ptz
-import camera_native_settings as settings
-import camera_control as control
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.cameras.hikvision import camera_native as protocol
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz
+from localcamhub_app.cameras.hikvision import camera_native_settings as settings
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 
 class Wire:
     def __init__(self,device,emergency=False):self.device=device;self.emergency=emergency;self.deadline=time.monotonic()+10

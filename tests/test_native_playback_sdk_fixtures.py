@@ -15,7 +15,7 @@ FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
 import playback_sdk_capture as capture  # noqa: E402
 import sdk_families as families  # noqa: E402
-import camera_native_playback as wire  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback as wire  # noqa: E402
 
 FIXTURE = FIXTURE_DIR / 'test_playback_sdk_fixtures.json'
 COVERAGE = ROOT / 'docs' / 'coverage' / 'playback.json'

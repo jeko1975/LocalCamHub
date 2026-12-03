@@ -4,9 +4,9 @@ from contextlib import contextmanager
 import struct
 import unittest
 
-import camera_native_settings as existing
-from sd_recordings import RecordingError
-import camera_native_audioout_volume as candidate
+from localcamhub_app.cameras.hikvision import camera_native_settings as existing
+from localcamhub_app.cameras.sd_recordings import RecordingError
+from localcamhub_app.cameras.hikvision import camera_native_audioout_volume as candidate
 
 def fixture(volume=50):
     raw=bytearray(range(68))

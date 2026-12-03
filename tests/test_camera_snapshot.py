@@ -7,9 +7,9 @@ from urllib.error import URLError
 from xml.etree import ElementTree as ET
 import unittest
 from PIL import Image
-import camera_snapshot as snapshot
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.cameras import camera_snapshot as snapshot
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 
 ROW={'host':'192.0.2.20','username':'fixture','password':'fixture-only'}
 URL='http://192.0.2.20/onvif-http/snapshot?Profile_1'

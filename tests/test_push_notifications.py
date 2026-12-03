@@ -20,13 +20,13 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 from cryptography.hazmat.primitives.asymmetric import ec
 
-import access_routes
-import push_channels
-import push_notifications
-import push_rules
-import push_sender
-import push_store
-import webpush_crypto as crypto
+from localcamhub_app.server import access_routes
+from localcamhub_app.server import push_channels
+from localcamhub_app.server import push_notifications
+from localcamhub_app.server import push_rules
+from localcamhub_app.server import push_sender
+from localcamhub_app.server import push_store
+from localcamhub_app.server import webpush_crypto as crypto
 
 ROW = {'label': 'Ingresso', 'host': '192.168.1.55', 'username': 'fixture', 'password': 'fixture-only', 'enabled': True,
        'paths': '/ch1/main', 'mode': 'direct', 'port': 554, 'model': '', 'note': '', 'provider': 'hikvision'}

@@ -19,7 +19,7 @@ from pathlib import Path
 import sys
 import unittest
 
-import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native as native
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -84,7 +84,7 @@ class NativeAgainstSdk(unittest.TestCase):
                 self.assertEqual(DATA['cases'][name]['sdk']['outcome'], 'ok')
 
     def test_second_header_is_counted(self):
-        import native_recordings  # noqa: F401  (the production path used by run_native)
+        from localcamhub_app.cameras import native_recordings  # noqa: F401  (the production path used by run_native)
         mine = self.run_case('second_header_then_end')
         self.assertEqual(mine['outcome'], 'ok'); self.assertEqual(mine['returned'], len(bench.expected_bytes()) + 40)
 
@@ -104,7 +104,7 @@ class OpenWindow(unittest.TestCase):
                 self.assertEqual(self.seconds(row['sdk']['open_window']), 10)
 
     def test_native_window_follows_the_flag(self):
-        import native_recordings
+        from localcamhub_app.cameras import native_recordings
         expected = 10 if getattr(native_recordings, 'REQUEST_END_AS_SDK', False) else 10 + bench.NATIVE_TAIL
         mine = bench.run_native(bench.cases()['complete'][0], bench.expected_bytes())
         self.assertEqual(self.seconds(mine['open_window']), expected)

@@ -4,7 +4,7 @@ import base64
 import json
 import unittest
 
-import plate_worker_alt as alt
+from localcamhub_app.plates import plate_worker_alt as alt
 
 
 class FakeImage:

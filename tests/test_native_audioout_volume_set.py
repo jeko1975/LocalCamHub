@@ -1,7 +1,7 @@
 """Pure SET3238 encoder regression fixtures; no transport, sockets or SDK."""
 from pathlib import Path
 import json,struct,unittest
-import camera_native_audioout_volume_set as target
+from localcamhub_app.cameras.hikvision import camera_native_audioout_volume_set as target
 
 CASES=json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_audioout_sdk_contract_fixtures.json').read_text(encoding='utf-8'))['cases']
 HEADER=bytes.fromhex(next(case['request']['header_hex'] for case in CASES if case['request']))

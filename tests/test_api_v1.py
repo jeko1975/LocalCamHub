@@ -15,12 +15,12 @@ from unittest.mock import patch
 
 from aiohttp.test_utils import TestClient, TestServer
 
-import access_registry as access
-import access_routes
-import api_tokens
-import api_v1
-import motion_recording
-import video_server as video
+from localcamhub_app.server import access_registry as access
+from localcamhub_app.server import access_routes
+from localcamhub_app.server import api_tokens
+from localcamhub_app.server import api_v1
+from localcamhub_app.server import motion_recording
+from localcamhub_app.server import video_server as video
 import test_access as fixtures
 
 ACL = {'all': [], 'cameras': {'ip:test': ['view', 'recordings', 'ptz', 'configure'], 'ip:viewonly': ['view']}}

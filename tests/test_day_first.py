@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime,timedelta,timezone
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
-import camera_archive
+from localcamhub_app.server import camera_archive
 import test_plate_backfill as fixture
 
 class Calendar(unittest.TestCase):

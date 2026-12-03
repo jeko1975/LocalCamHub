@@ -6,11 +6,11 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 from types import SimpleNamespace
 from PIL import Image
-import camera_archive as archive
-import plate_live_postprocess as post
-import plate_recognition
-import plate_secondpass
-from plate_replay_permit import HistoricalPermit
+from localcamhub_app.server import camera_archive as archive
+from localcamhub_app.plates import plate_live_postprocess as post
+from localcamhub_app.plates import plate_recognition
+from localcamhub_app.plates import plate_secondpass
+from localcamhub_app.plates.plate_replay_permit import HistoricalPermit
 from test_plate_live_postprocess import Engine
 
 ROW=dict(label='Synthetic',enabled=True,host='192.168.50.55',username='synthetic',password='synthetic-only',paths='/one',provider='hikvision',port='554')

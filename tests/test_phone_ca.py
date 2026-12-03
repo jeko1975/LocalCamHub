@@ -19,8 +19,8 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509 import verification
 from cryptography.x509.oid import NameOID
 
-import localcamhub
-import phone_ca
+from localcamhub_app.server import localcamhub
+from localcamhub_app.server import phone_ca
 
 IP = '192.168.1.10'
 CONFIG = {'ip': IP, 'lan_network': '192.168.1.0/24', 'port': 9443, 'rtc_port': 8189, 'webrtc_port': 8889,

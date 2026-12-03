@@ -31,7 +31,7 @@ import maintenance_sdk_capture as method  # noqa: E402
 import capture_io as cio  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'test_audio_config_sdk_capture_fixtures.json'
-LAYOUT_MODULE = ROOT / 'camera_native_audio_config_layouts.py'
+LAYOUT_MODULE = ROOT / 'localcamhub_app/cameras/hikvision/camera_native_audio_config_layouts.py'
 # The 26 AUDIO/VOICE identifiers left open by docs/coverage/audio.json (SDK numbers
 # from docs/sdk-api-inventory.json).
 COMMANDS = {
@@ -56,8 +56,8 @@ def _known_size_first(original):
     and fixed-size structures of this family then never show the 6/43 boundary. The
     reply size the SDK accepted in tools/config_sdk_capture.py (camera_native_config_table)
     is tried first, with its own size-word form; the generic search is the fallback."""
-    import camera_native_config_table as table
-    import camera_native_maintenance_config as layout
+    from localcamhub_app.cameras.hikvision import camera_native_config_table as table
+    from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as layout
     known = {(row[1]): (row[7], row[8]) for row in table.ROWS if row[0] == 'GET'}
 
     def search(bench, number, wire):

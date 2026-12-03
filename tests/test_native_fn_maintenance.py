@@ -17,13 +17,13 @@ import tempfile
 import unittest
 from unittest import mock
 
-import camera_native_fn_device as device_fn
-import camera_native_fn_files as files
-import camera_native_fn_logs as logs
-import camera_native_fn_runtime as runtime_fn
-import camera_native_fn_std as std
-from camera_native_fn_common import OptInRequired
-import camera_native_runtime
+from localcamhub_app.cameras.hikvision import camera_native_fn_device as device_fn
+from localcamhub_app.cameras.hikvision import camera_native_fn_files as files
+from localcamhub_app.cameras.hikvision import camera_native_fn_logs as logs
+from localcamhub_app.cameras.hikvision import camera_native_fn_runtime as runtime_fn
+from localcamhub_app.cameras.hikvision import camera_native_fn_std as std
+from localcamhub_app.cameras.hikvision.camera_native_fn_common import OptInRequired
+from localcamhub_app.cameras.hikvision import camera_native_runtime
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_fn_maintenance_sdk_fixtures.json'
 CASES = json.loads(FIXTURE.read_text(encoding='utf-8'))['cases']
@@ -476,7 +476,7 @@ def split_blocks(data):
 class ClosingWire(ScriptedWire):
     """Scripted wire whose end behaves like a closed connection (camera_native.NativeError)."""
     def read(self, count):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
         if len(self.data) < count:
             raise native.NativeError('closed')
         return super().read(count)
@@ -695,7 +695,7 @@ class Sadp(unittest.TestCase):
 
 class RemoteControl(unittest.TestCase):
     def test_requests_equal_the_sdk(self):
-        from camera_native_fn_layouts import REMOTE_CONTROL
+        from localcamhub_app.cameras.hikvision.camera_native_fn_layouts import REMOTE_CONTROL
         rows = {row['command']: row for row in CASES['remote_control_maps']['rows']}
         compared = 0
         for command, entry in REMOTE_CONTROL.items():
@@ -732,7 +732,7 @@ class RemoteControl(unittest.TestCase):
         with self.assertRaises(device_fn.DeviceFunctionError) as raised:
             device_fn.remote_control_packet(FakeDevice(), 1)
         self.assertEqual(raised.exception.sdk_error, 17)
-        from camera_native_fn_layouts import REMOTE_CONTROL
+        from localcamhub_app.cameras.hikvision.camera_native_fn_layouts import REMOTE_CONTROL
         fixed = [c for c, e in REMOTE_CONTROL.items() if e != 'local' and e['dwsize']]
         for command in fixed:
             with self.assertRaises(device_fn.DeviceFunctionError) as raised:
@@ -820,7 +820,7 @@ class StdWrites(unittest.TestCase):
                     self.assertTrue(row['ok'], "il nativo accetta una risposta che l'SDK rifiuta")
 
     def test_closed_connection_is_uncertain(self):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
 
         class Wire:
             def send(self, data):

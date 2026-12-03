@@ -5,7 +5,7 @@ import unittest
 
 from PIL import Image, ImageDraw, ImageFilter
 
-import plate_frame_prep as prep
+from localcamhub_app.plates import plate_frame_prep as prep
 
 
 def scene(width=1920, height=1080, light=200, plate=(900, 600, 990, 620)):

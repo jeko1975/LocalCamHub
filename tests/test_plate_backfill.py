@@ -10,9 +10,9 @@ import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-import camera_archive
-import plate_backfill
-import plate_recognition
+from localcamhub_app.server import camera_archive
+from localcamhub_app.plates import plate_backfill
+from localcamhub_app.plates import plate_recognition
 
 class Replay(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):

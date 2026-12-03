@@ -296,7 +296,7 @@ class Sdk:
 
     @contextmanager
     def login(self, device, username=b'synthetic', password=b'synthetic-only'):
-        import sd_recordings_sdk as reference
+        from localcamhub_app.cameras import sd_recordings_sdk as reference
         login = reference.Login(); login.address = LOOPBACK.encode('ascii'); login.port = device.port
         login.username = username; login.password = password
         info = C.create_string_buffer(1024)

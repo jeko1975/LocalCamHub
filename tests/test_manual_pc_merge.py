@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from access_routes import access
+from localcamhub_app.server.access_routes import access
 import test_remote_admin as fixtures
 
 

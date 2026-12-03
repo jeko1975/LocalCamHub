@@ -171,7 +171,7 @@ class LoginFailure(unittest.TestCase):
 
             def NET_DVR_Cleanup(self):
                 return 1
-        import sd_recordings as sd
+        from localcamhub_app.cameras import sd_recordings as sd
         self.assertEqual(self.run_tool('recordcfg_sdk_capture', load_sdk=lambda folder: (Lib(), sd, '0' * 64)), cio.LOGIN_FAILED)
         self.assertTrue(module)
 

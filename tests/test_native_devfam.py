@@ -15,13 +15,14 @@ import struct
 import sys
 import unittest
 
-import camera_native as native
-import camera_native_devfam as devfam
-import camera_native_devfam_face as face
-import camera_native_devfam_misc as misc
-import camera_native_devfam_vca as vca
-import camera_native_playback_rest as rest
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_devfam as devfam
+from localcamhub_app.cameras.hikvision import camera_native_devfam_face as face
+from localcamhub_app.cameras.hikvision import camera_native_devfam_misc as misc
+from localcamhub_app.cameras.hikvision import camera_native_devfam_vca as vca
+from localcamhub_app.cameras.hikvision import camera_native_playback_rest as rest
 import native_control_test_support as support
+from runtime_test_support import runtime_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -452,8 +453,8 @@ class CoverageFile(unittest.TestCase):
         self.assertEqual(sorted(set(capture.BLOCKERS) & set(capture.OTHER_COVERED)), [])
 
     def test_new_files_carry_the_license_notice(self):
-        for path in [ROOT / 'camera_native_devfam.py', ROOT / 'camera_native_devfam_vca.py', ROOT / 'camera_native_devfam_face.py',
-                     ROOT / 'camera_native_devfam_misc.py', ROOT / 'camera_native_devfam_layouts.py',
+        for path in [runtime_source('camera_native_devfam.py'), runtime_source('camera_native_devfam_vca.py'), runtime_source('camera_native_devfam_face.py'),
+                     runtime_source('camera_native_devfam_misc.py'), runtime_source('camera_native_devfam_layouts.py'),
                      ROOT / 'tools' / 'devfam_functions_sdk_capture.py', Path(__file__)]:
             self.assertTrue(path.read_text(encoding='utf-8').startswith(
                 '# SPDX-License-Identifier: LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception'), path.name)

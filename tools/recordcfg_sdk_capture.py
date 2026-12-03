@@ -31,10 +31,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cryptography.hazmat.primitives import serialization  # noqa: E402
 from cryptography.hazmat.primitives.asymmetric import padding  # noqa: E402
-from camera_native_auth import auth_word  # noqa: E402
-import camera_native_recordcfg_set as target  # noqa: E402
-import camera_native_recordcfg_contract as contract  # noqa: E402
-import camera_native_recordcfg_v30 as reader  # noqa: E402
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_set as target  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_contract as contract  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_v30 as reader  # noqa: E402
 sys.path.insert(0, str(ROOT / 'tools'))
 from sdk_oracle import SyntheticLogin  # noqa: E402
 import capture_io as cio  # noqa: E402
@@ -133,7 +133,7 @@ def load_sdk(folder):
         raise SystemExit('HCNetSDK.dll not found in --sdk-dir.')
     for path in (folder, folder / 'HCNetSDKCom'):
         if path.is_dir():os.add_dll_directory(str(path))
-    import sd_recordings as sd
+    from localcamhub_app.cameras import sd_recordings as sd
     lib = C.WinDLL(str(dll))
     for name, args, result in (('NET_DVR_Init', [], sd.I32), ('NET_DVR_Cleanup', [], sd.I32), ('NET_DVR_GetLastError', [], sd.U32),
                                ('NET_DVR_SetConnectTime', [sd.U32, sd.U32], sd.I32), ('NET_DVR_SetRecvTimeOut', [sd.U32], sd.I32),

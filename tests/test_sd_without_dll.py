@@ -10,16 +10,17 @@ from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-import camera_native as native
-import native_recordings as recordings
-import sd_recordings as sd
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras import native_recordings as recordings
+from localcamhub_app.cameras import sd_recordings as sd
 from native_sd_test_support import LoopbackCamera,ROW
+from runtime_test_support import RUNTIME_SOURCES, imported_names, runtime_source
 
 HERE=Path(__file__).resolve().parents[1]
 UTC=timezone.utc
 MEDIA=b'\0\0\1\xba'+b'synthetic-video'*700
 SD_FLOW_SOURCES=('sd_recordings.py','native_recordings.py','camera_native.py','camera_native_auth.py',
-    *sorted(p.name for p in HERE.glob('camera_native_sd_*.py')),'camera_native_download_name.py','camera_native_download_name_transport.py',
+    *sorted(p.name for p in RUNTIME_SOURCES if p.name.startswith('camera_native_sd_')),'camera_native_download_name.py','camera_native_download_name_transport.py',
     'camera_native_session_v2.py','camera_native_auth_sdk.py')
 SYSTEM_LIBRARIES=frozenset({'kernel32','iphlpapi'})
 
@@ -32,14 +33,14 @@ def vendor_sdk_forbidden():
     def refuse(*args,**kwargs):
         if len(args)>1 and isinstance(args[1],str) and args[1].lower() in SYSTEM_LIBRARIES:return original(*args,**kwargs)
         attempts.append(args[1:2]);raise AssertionError('Il flusso SD ha tentato di caricare una DLL.')
-    missing=object();previous=sys.modules.get('sd_recordings_sdk',missing)
-    sys.modules['sd_recordings_sdk']=None  # import -> ImportError
+    missing=object();previous=sys.modules.get('localcamhub_app.cameras.sd_recordings_sdk',missing)
+    sys.modules['localcamhub_app.cameras.sd_recordings_sdk']=None  # import -> ImportError
     try:
         with patch.object(ctypes.CDLL,'__init__',refuse),patch.object(os,'add_dll_directory',refuse,create=True):
             yield attempts
     finally:
-        if previous is missing:sys.modules.pop('sd_recordings_sdk',None)
-        else:sys.modules['sd_recordings_sdk']=previous
+        if previous is missing:sys.modules.pop('localcamhub_app.cameras.sd_recordings_sdk',None)
+        else:sys.modules['localcamhub_app.cameras.sd_recordings_sdk']=previous
 
 def utc(local):return local.astimezone(UTC)  # naive local wall clock -> aware UTC
 
@@ -108,7 +109,7 @@ class WorkerFlow(unittest.TestCase):
 
     def test_worker_download_flag_true_goes_back_to_the_original_sdk(self):
         # Via di ritorno tenuta per qualche giorno: WORKER_DOWNLOAD_SDK=True usa sd_recordings_sdk.download_raw.
-        import sd_recordings_sdk
+        from localcamhub_app.cameras import sd_recordings_sdk
         with patch.object(sd,'WORKER_DOWNLOAD_SDK',True):calls=self.worker_download()
         self.assertEqual(calls,[(False,sd_recordings_sdk.download_raw,b'clip')])
 
@@ -213,7 +214,7 @@ class Transfer(unittest.TestCase):
 class SdkComparison(unittest.TestCase):
     """The isolated SDK adapter stays usable as an explicit comparison tool."""
     def test_sdk_and_native_catalogs_match_for_the_same_synthetic_files(self):
-        import sd_recordings_sdk as sdk
+        from localcamhub_app.cameras import sd_recordings_sdk as sdk
         offset=timedelta(minutes=2);base=past_local()+offset
         midnight=(datetime.now()-timedelta(days=2)).replace(hour=0,minute=0,second=0,microsecond=0)+offset
         files={1:[(b'a.mp4',base,base+timedelta(minutes=7,seconds=13),700000),(b'm.mp4',midnight-timedelta(seconds=150),midnight+timedelta(seconds=190),340000)],
@@ -236,8 +237,8 @@ class SdkComparison(unittest.TestCase):
         with LoopbackCamera(files,MEDIA,clock_offset=offset):actual=recordings.list_events(ROW,start,end)
         self.assertEqual(actual,expected);self.assertGreater(len(actual),3)
     def test_legacy_symbols_remain_importable_from_sd_recordings(self):
-        import sd_recordings_sdk as sdk
-        import camera_control
+        from localcamhub_app.cameras import sd_recordings_sdk as sdk
+        from localcamhub_app.cameras import camera_control
         for name in ('session','library','sdk_error','Login','Time','FindCondition','PlayCondition','Found','SDK_DIRECTORY'):
             self.assertIs(getattr(sd,name),getattr(sdk,name),name)
         self.assertIs(sd.U32,ctypes.c_uint32);self.assertIs(sd.I32,ctypes.c_int32);self.assertIs(camera_control.sd,sd)
@@ -248,7 +249,7 @@ class Isolation(unittest.TestCase):
     def test_sd_flow_sources_do_not_reference_the_vendor_library(self):
         loaders={'WinDLL','CDLL','OleDLL','PyDLL','LoadLibrary','LoadLibraryW','LoadLibraryExW'}
         for name in SD_FLOW_SOURCES:
-            tree=ast.parse((HERE/name).read_text(encoding='utf-8'))
+            tree=ast.parse(runtime_source(name).read_text(encoding='utf-8'))
             docstrings={id(n.body[0].value) for n in ast.walk(tree) if isinstance(n,(ast.Module,ast.ClassDef,ast.FunctionDef,ast.AsyncFunctionDef)) and n.body and isinstance(n.body[0],ast.Expr) and isinstance(n.body[0].value,ast.Constant)}
             functions=[f for f in ast.walk(tree) if isinstance(f,(ast.FunctionDef,ast.AsyncFunctionDef))]
             with self.subTest(name=name):
@@ -259,8 +260,7 @@ class Isolation(unittest.TestCase):
                     if isinstance(node,ast.Call) and getattr(node.func,'id',getattr(node.func,'attr',None)) in loaders:
                         # Only the Windows system library used by the private READ seal is allowed.
                         self.assertTrue(node.args and isinstance(node.args[0],ast.Constant) and node.args[0].value=='kernel32',ast.dump(node))
-                    names=[a.name for a in node.names] if isinstance(node,ast.Import) else [node.module or ''] if isinstance(node,ast.ImportFrom) else []
-                    if 'sd_recordings_sdk' in names:
+                    if 'sd_recordings_sdk' in imported_names(node):
                         # Only the lazy compatibility re-export and the worker download
                         # (WORKER_DOWNLOAD_SDK, owner decision 2026-11-30) may name the adapter.
                         self.assertEqual(name,'sd_recordings.py')
@@ -277,7 +277,8 @@ from datetime import datetime,timedelta,timezone
 from pathlib import Path
 import tempfile
 from unittest.mock import patch
-import sd_recordings as sd,native_recordings,camera_archive,recording_routes,stream_recordings,motion_recording
+from localcamhub_app.cameras import sd_recordings as sd, native_recordings, stream_recordings
+from localcamhub_app.server import camera_archive, recording_routes, motion_recording
 sys.path.insert(0, str(Path.cwd() / "tests"))
 from native_sd_test_support import LoopbackCamera,ROW
 base=(datetime.now()-timedelta(hours=3)).replace(second=0,microsecond=0)
@@ -289,7 +290,7 @@ with LoopbackCamera(files,b'\0\0\1\xba'+b'v'*5000) as camera:
     with tempfile.TemporaryDirectory() as folder,patch.object(sd.subprocess,'Popen',side_effect=RuntimeError('converter reached')):
         try:sd._download(ROW,found[0],Path(folder)/'clip.part','unused',10**7)
         except RuntimeError as error:reached=str(error)
-print('RESULT:'+json.dumps({'events':events,'listed':len(found),'reached':reached,'sdk_module':'sd_recordings_sdk' in sys.modules,'sdk_loaded':sd._sdk is not None}))
+print('RESULT:'+json.dumps({'events':events,'listed':len(found),'reached':reached,'sdk_module':'localcamhub_app.cameras.sd_recordings_sdk' in sys.modules,'sdk_loaded':sd._sdk is not None}))
 '''
         process=subprocess.run([sys.executable,'-c',script],cwd=str(HERE),capture_output=True,timeout=120)
         line=next((l for l in process.stdout.decode('utf-8','replace').splitlines() if l.startswith('RESULT:')),None)

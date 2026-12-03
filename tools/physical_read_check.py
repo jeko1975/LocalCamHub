@@ -51,35 +51,35 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import camera_native as native  # noqa: E402
-import camera_native_ability_types as ability  # noqa: E402
-import camera_native_alarm as alarm  # noqa: E402
-import camera_native_alarm_config as alarm_cfg  # noqa: E402
-import camera_native_audio_config as audio_cfg  # noqa: E402
-import camera_native_bulk_config as bulk  # noqa: E402
-import camera_native_config as cfg  # noqa: E402
-import camera_native_diagnostics as diagnostics  # noqa: E402
-import camera_native_fn_device as fn_device  # noqa: E402
-import camera_native_fn_getset as getset  # noqa: E402
-import camera_native_fn_logs as fn_logs  # noqa: E402
-import camera_native_fn_std as fn_std  # noqa: E402
-import camera_native_playback_config as playback_cfg  # noqa: E402
-import camera_native_ptz_measured as ptz_measured  # noqa: E402
-import camera_native_maintenance as maintenance  # noqa: E402
-import camera_native_maintenance_config as mcfg  # noqa: E402
-import camera_native_maintenance_layouts as mlayouts  # noqa: E402
-import camera_native_playback as pwire  # noqa: E402
-import camera_native_playback_session as playback  # noqa: E402
-import camera_native_preview as preview  # noqa: E402
-import camera_native_ptz as ptz  # noqa: E402
-import camera_native_ptz_api as ptz_api  # noqa: E402
-import camera_native_ptz_config as ptz_config  # noqa: E402
-import camera_native_ptz_struct as ptz_layouts  # noqa: E402
-import camera_native_runtime as runtime_module  # noqa: E402
-import camera_native_session_api as session_api  # noqa: E402
-import camera_native_stdxml as stdxml  # noqa: E402
-import camera_native_voicetalk as voicetalk  # noqa: E402
-import camera_native_wifi as wifi  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ability_types as ability  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_alarm as alarm  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_alarm_config as alarm_cfg  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_audio_config as audio_cfg  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_config as cfg  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_diagnostics as diagnostics  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_device as fn_device  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_getset as getset  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_logs as fn_logs  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_fn_std as fn_std  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback_config as playback_cfg  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz_measured as ptz_measured  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_maintenance as maintenance  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as mcfg  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_maintenance_layouts as mlayouts  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback as pwire  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback_session as playback  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_preview as preview  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz_api as ptz_api  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz_config as ptz_config  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz_struct as ptz_layouts  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_runtime as runtime_module  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_session_api as session_api  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_stdxml as stdxml  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_voicetalk as voicetalk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_wifi as wifi  # noqa: E402
 
 I32, U32, U16, U8, P = C.c_int32, C.c_uint32, C.c_uint16, C.c_uint8, C.c_void_p
 LOGIN, LOGOUT, ALIVE = 0x10000, 0x10100, 0x10200
@@ -470,7 +470,7 @@ def sdk_library(sdk_dir):
     os.environ['LOCALCAMHUB_SDK_DIR'] = str(Path(sdk_dir).resolve())
     if ROOT in Path(sdk_dir).resolve().parents or Path(sdk_dir).resolve() == ROOT:
         raise SystemExit('SDK inside the repository: refused.')
-    import sd_recordings_sdk as reference
+    from localcamhub_app.cameras import sd_recordings_sdk as reference
     reference.SDK_DIRECTORY = Path(sdk_dir).resolve()
     lib = reference.library()
     signatures = {

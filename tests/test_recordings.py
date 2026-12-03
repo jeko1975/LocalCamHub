@@ -11,11 +11,11 @@ from unittest.mock import patch
 from types import SimpleNamespace
 import asyncio
 from aiohttp.test_utils import TestClient,TestServer
-import camera_archive as archive
-import sd_recordings as sd
-import sd_recordings_sdk as sdk
-import video_server as video
-import ip_cameras
+from localcamhub_app.server import camera_archive as archive
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk as sdk
+from localcamhub_app.server import video_server as video
+from localcamhub_app.cameras import ip_cameras
 from test_video import Backend
 
 ROW={'label':'Camera test','host':'192.168.50.55','username':'test-user','password':'test-only',

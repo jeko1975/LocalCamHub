@@ -4,7 +4,7 @@ import base64,io,json,sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace as O
 from unittest.mock import patch
-import plate_worker as worker
+from localcamhub_app.plates import plate_worker as worker
 
 ALPHABET='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_'
 

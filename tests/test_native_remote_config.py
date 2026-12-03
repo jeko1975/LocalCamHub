@@ -7,8 +7,8 @@ block kinds are measured. Never a camera, never the vendor DLL.
 import struct
 import unittest
 
-import camera_native_config as config
-import camera_native_remote_config as remote
+from localcamhub_app.cameras.hikvision import camera_native_config as config
+from localcamhub_app.cameras.hikvision import camera_native_remote_config as remote
 from native_control_test_support import frame
 from test_native_config import ConfigCamera, session
 

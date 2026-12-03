@@ -12,9 +12,9 @@ from pathlib import Path
 import random
 import struct
 import unittest
-import camera_native as native
-import camera_native_maintenance as maintenance
-import camera_native_maintenance_config as config
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_maintenance as maintenance
+from localcamhub_app.cameras.hikvision import camera_native_maintenance_config as config
 import native_control_test_support as support
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures' / 'test_maintenance_sdk_capture_fixtures.json'

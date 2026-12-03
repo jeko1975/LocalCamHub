@@ -4,6 +4,7 @@ module headers, third_party/pyezvizapi/NOTICE and THIRD_PARTY.md."""
 from pathlib import Path
 import re
 import unittest
+from runtime_test_support import runtime_source
 
 HERE = Path(__file__).resolve().parents[1]
 NOTICE = (HERE / 'third_party' / 'pyezvizapi' / 'NOTICE').read_text(encoding='utf-8')
@@ -22,7 +23,7 @@ class PyEzvizApiAttribution(unittest.TestCase):
     def test_module_headers_keep_the_apache_licence_and_point_to_the_notice(self):
         for name, revision in MODULES.items():
             with self.subTest(module=name):
-                head = (HERE / name).read_text(encoding='utf-8')[:1200]
+                head = runtime_source(name).read_text(encoding='utf-8')[:1200]
                 self.assertTrue(head.startswith('# SPDX-License-Identifier: Apache-2.0'))
                 self.assertIn(revision[:8], head)
                 self.assertIn('third_party/pyezvizapi/NOTICE', head)

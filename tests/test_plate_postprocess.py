@@ -5,7 +5,8 @@ from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from types import SimpleNamespace
 from unittest.mock import patch
-import camera_archive,plate_backfill
+from localcamhub_app.server import camera_archive
+from localcamhub_app.plates import plate_backfill
 import test_plate_backfill as replay_fixtures
 
 class QueueTests(unittest.IsolatedAsyncioTestCase):

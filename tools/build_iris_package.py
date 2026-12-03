@@ -20,13 +20,14 @@ import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+APP_PACKAGE = 'localcamhub_app'
+APP_DIR = ROOT / APP_PACKAGE
+CAMERAS_DIR = APP_DIR / 'cameras'
 TEST_DIR = ROOT / 'tests'
 FIXTURE_DIR = TEST_DIR / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
 from check_public_tree import PRIVATE  # noqa: E402  same encoded list as the public tree check
 GPL = 'LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception'
-APP = {'camera_control', 'sd_recordings', 'sd_recordings_sdk', 'camera_backend', 'native_recordings', 'camera_routes',
-       'camera_archive', 'ip_cameras', 'camera_autoconfig', 'video_engine'}
 
 
 def target_of(stem):
@@ -40,13 +41,52 @@ def target_of(stem):
             'sd_recordings': 'iris.core.errors'}.get(stem)
 
 
-def library_modules():
-    stems = sorted(p.stem for p in ROOT.glob('camera_native*.py'))
-    return stems + ['camera_onvif', 'camera_snapshot', 'camera_discovery']
+def library_sources():
+    paths = sorted((CAMERAS_DIR / 'hikvision').glob('camera_native*.py'))
+    paths.extend(CAMERAS_DIR / f'{name}.py' for name in ('camera_onvif', 'camera_snapshot', 'camera_discovery'))
+    return {path.stem: path for path in paths}
 
 
-def rewrite(source, extra=()):
+def app_modules():
+    """Map dotted LocalCamHub module names to the stems used for export rules."""
+    return {'.'.join(path.relative_to(ROOT).with_suffix('').parts): path.stem
+            for path in APP_DIR.rglob('*.py') if path.stem != '__init__'}
+
+
+def app_references(source, module_names):
+    """Normalize absolute LocalCamHub imports and string references for export."""
+    package_ref = rf'{APP_PACKAGE}\b(?:\.\w+)*'
+
+    def from_module(match):
+        name = module_names.get(match[2])
+        return f'{match[1]}from {name} import' if name else match[0]
+
+    source = re.sub(rf'^([ \t]*)from ({package_ref}) import\b', from_module, source, flags=re.M)
+
+    def from_package(match):
+        name = module_names.get(f'{match[2]}.{match[3]}')
+        return f'{match[1]}import {name}{match[4] or ""}' if name else match[0]
+
+    source = re.sub(rf'^([ \t]*)from ({package_ref}) import (\w+)( as \w+)?(?=[ \t]*(?:#.*)?$)',
+                    from_package, source, flags=re.M)
+
+    def quoted(match):
+        dotted = match[2]
+        if not dotted.endswith('.py'):
+            module = dotted
+            while '.' in module:
+                if module in module_names:
+                    return match[1] + module_names[module] + dotted[len(module):]
+                module = module.rsplit('.', 1)[0]
+        return match[0]
+
+    return re.sub(rf"""(['"])({package_ref})(?=['"])""", quoted, source)
+
+
+def rewrite(source, module_names):
     """Point imports and dotted string references at the package."""
+    source = app_references(source, module_names)
+
     def module(match):
         indent, name, alias = match.group(1), match.group(2), match.group(3)
         target = target_of(name)
@@ -69,8 +109,10 @@ def rewrite(source, extra=()):
         return f'{quote}{target}{tail}' if target and tail != '.py' else match.group(0)
     source = re.sub(r"""(['"])(camera_native\w*|camera_onvif|camera_snapshot|camera_discovery|camera_control|sd_recordings)(\.py|['".])""",
                     quoted, source)
-    for old, new in extra:
-        source = source.replace(old, new)
+    imports = set(re.findall(r'^[ \t]*(?:import|from) (\w+)', source, flags=re.M))
+    remaining = imports & ({APP_PACKAGE} | set(module_names.values()))
+    if remaining:
+        raise SystemExit(f'LocalCamHub dependencies left in export: {", ".join(sorted(remaining))}')
     return source
 
 
@@ -116,9 +158,9 @@ class RetryableRecordingError(RecordingError):
 '''
 
 
-def settings_groups():
+def settings_groups(module_names):
     """camera_control without the SDK adapter: schema, encode/decode, native group state and save."""
-    source = (ROOT / 'camera_control.py').read_text(encoding='utf-8')
+    source = app_references((CAMERAS_DIR / 'camera_control.py').read_text(encoding='utf-8'), module_names)
     tree = ast.parse(source)
     lines = source.split('\n')
     drop = {'signatures', 'settings_path', '_settings_session', 'run'}
@@ -241,13 +283,13 @@ BLOCKED = re.compile(r"""['"]tools['"]|sd_recordings_sdk|sdk_error|['"]library['
                      r"""|['"]session['"]|errors=['"]replace['"]|native_(?:control|ptz|sd)_test_support""")
 
 
-def test_candidates(library):
+def test_candidates(library, module_names):
     support = {p.stem for p in TEST_DIR.glob('*test_support.py')}
-    local = {p.stem for p in ROOT.glob('*.py')}
+    local = {APP_PACKAGE, *module_names.values()}
     local.update(p.stem for p in TEST_DIR.glob('*.py'))
     chosen = {}
     for path in sorted(TEST_DIR.glob('test_*.py')):
-        text = path.read_text(encoding='utf-8')
+        text = app_references(path.read_text(encoding='utf-8'), module_names)
         tree = ast.parse(text)
         names = set()
         for node in ast.walk(tree):
@@ -296,25 +338,31 @@ def main(argv=None):
         raise SystemExit(f'{out} is not empty: choose a new folder')
     if ROOT in out.parents or out == ROOT:
         raise SystemExit('the output must be outside this repository')
-    library = library_modules()
+    library = library_sources()
+    module_names = app_modules()
     files = {}
-    for stem in library:
+    for stem, path in library.items():
         target = target_of(stem)
-        text = (ROOT / f'{stem}.py').read_text(encoding='utf-8')
-        files[Path(*target.split('.')).with_suffix('.py')] = relicense(rewrite(text), stem)
-    files[Path('iris/hikvision/settings_groups.py')] = rewrite(settings_groups())
+        text = path.read_text(encoding='utf-8')
+        if stem == 'camera_native_g7221_external':
+            app_root = 'ROOT = Path(__file__).resolve().parents[3]\n'
+            if app_root not in text:
+                raise SystemExit(f'{path.name}: application root expression changed')
+            text = text.replace(app_root, 'ROOT = Path(__file__).resolve().parents[2]\n', 1)
+        files[Path(*target.split('.')).with_suffix('.py')] = relicense(rewrite(text, module_names), stem)
+    files[Path('iris/hikvision/settings_groups.py')] = rewrite(settings_groups(module_names), module_names)
     files[Path('iris/core/errors.py')] = ERRORS
     for package in ('iris', 'iris/core', 'iris/hikvision', 'iris/onvif'):
         files[Path(package) / '__init__.py'] = '# SPDX-License-Identifier: Apache-2.0\n' + (
             '"""IrisOpenVideoLib: open multi-brand IP camera library."""\n__version__ = "0.1.0"\n' if package == 'iris' else '')
-    tests, support = test_candidates(set(library))
+    tests, support = test_candidates(set(library), module_names)
     tests = [t for t in tests if t not in args.skip_tests]
     fixtures = set()
     for stem in tests + support:
         text = (TEST_DIR / f'{stem}.py').read_text(encoding='utf-8')
         names = re.findall(r"['\"](?:fixtures/)?([\w.-]+\.(?:json|hex|bin))['\"]", text)
         fixtures.update(name for name in names if (FIXTURE_DIR / name).is_file())
-        files[Path('tests') / f'{stem}.py'] = relicense(rewrite(text), stem)
+        files[Path('tests') / f'{stem}.py'] = relicense(rewrite(text, module_names), stem)
     binary = {Path('tests/fixtures') / name: (FIXTURE_DIR / name).read_bytes() for name in sorted(fixtures)}
     files[Path('README.md')] = readme()
     files[Path('pyproject.toml')] = PYPROJECT

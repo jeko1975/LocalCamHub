@@ -34,9 +34,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
 import capture_io as cio  # noqa: E402
-import camera_native_ptz as ptz  # noqa: E402
-import camera_native_ptz_config as config  # noqa: E402
-import camera_native_ptz_struct as layouts  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz as ptz  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz_config as config  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_ptz_struct as layouts  # noqa: E402
 
 I32, U32, U16, U8 = oracle.I32, oracle.U32, oracle.U16, oracle.U8
 OUT = ROOT / 'tests' / 'fixtures' / 'test_ptz_sdk_fixtures.json'

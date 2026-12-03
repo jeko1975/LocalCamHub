@@ -3,7 +3,7 @@
 """Exact synthetic SDK OPEN ACK/START fixtures; no DLL/network/file activity."""
 import struct
 import unittest
-import camera_native_download_name as names
+from localcamhub_app.cameras.hikvision import camera_native_download_name as names
 
 POS=bytes.fromhex('00000010290000000000000100000000')
 NEG=struct.pack('!4I',44,0x3a000000,18,0)+b'\0'*24+struct.pack('!I',40)

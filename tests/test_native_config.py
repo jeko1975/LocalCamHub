@@ -15,9 +15,10 @@ import time
 import unittest
 from unittest.mock import patch
 
-import camera_native as native
-import camera_native_config as config
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_config as config
 from native_control_test_support import ROW, FakeCamera, frame
+from runtime_test_support import imports_in, runtime_source
 
 HERE = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -53,7 +54,7 @@ class ConfigCamera(FakeCamera):
                 if command in self.replies:
                     # authentication check of the parent, without its reply
                     ident = body[4:8]
-                    from camera_native_auth import auth_word
+                    from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word
                     from native_control_test_support import CHALLENGE
                     with self.lock:
                         seed = self.sessions.get(ident)
@@ -167,9 +168,11 @@ class RequestFramingTests(unittest.TestCase):
 
         Header bytes 8:12 (auth) and 24:30 (client MAC) are not compared: see sdk_oracle.
         """
-        import camera_native_ccdparamcfg_set as ccd, camera_native_compresscfg_set as compress
-        import camera_native_audioout_volume_set as speaker, camera_native_audio_input_set as audio_in
-        import camera_native_piccfg_set as picture
+        from localcamhub_app.cameras.hikvision import camera_native_ccdparamcfg_set as ccd
+        from localcamhub_app.cameras.hikvision import camera_native_compresscfg_set as compress
+        from localcamhub_app.cameras.hikvision import camera_native_audioout_volume_set as speaker
+        from localcamhub_app.cameras.hikvision import camera_native_audio_input_set as audio_in
+        from localcamhub_app.cameras.hikvision import camera_native_piccfg_set as picture
         files = {1068: ('test_ccdparamcfg_sdk_contract_fixtures.json', ccd.encode_payload),
                  1041: ('test_compresscfg_sdk_contract_fixtures.json', compress.encode_payload),
                  3238: ('test_audioout_sdk_contract_fixtures.json', lambda raw, cap: speaker.encode_payload(raw, capacity=cap)),
@@ -474,7 +477,7 @@ class SdkWireMapTests(unittest.TestCase):
                 continue
             case = cases[sdk]; size = case['first_non17_dwSize']
             module = GROUP_SERIALIZERS[e.abi_group]
-            encode = getattr(importlib.import_module(module), 'encode_payload')
+            encode = getattr(importlib.import_module(f'localcamhub_app.cameras.hikvision.{module}'), 'encode_payload')
             for label, channel in (('ch1_zero', 1), ('ch1_pattern', 1), ('ch2_zero', 2)):
                 abi_size = {1003: 7752, 1005: 508, 1041: 116, 1068: 152, 3202: 8, 3238: 68}[sdk]
                 abi = capture.set_input(label, size, abi_size=abi_size)
@@ -509,19 +512,16 @@ class SdkWireMapTests(unittest.TestCase):
 class NoVendorLibraryTests(unittest.TestCase):
     def test_modules_never_import_ctypes_sdk_or_control_paths(self):
         for name in ('camera_native_config.py', 'camera_native_remote_config.py', 'camera_native_config_table.py'):
-            path = HERE / name
-            if not path.is_file():
-                continue
+            path = runtime_source(name)
             tree = ast.parse(path.read_text(encoding='utf-8'))
-            modules = {alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
-            modules |= {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.module}
+            modules = imports_in(tree)
             with self.subTest(module=name):
                 self.assertFalse(modules & {'ctypes', 'sd_recordings', 'sd_recordings_sdk', 'camera_control', 'camera_native_settings'})
                 self.assertNotIn('importlib', modules)
 
     def test_fresh_interpreter_loads_no_vendor_code(self):
-        script = ('import json,sys\nimport camera_native_config,camera_native_remote_config\n'
-                  'print("RESULT:"+json.dumps(sorted(m for m in sys.modules if m in ("ctypes","sd_recordings_sdk","sd_recordings","camera_control") or m.endswith("_set"))))')
+        script = ('import json,sys\nfrom localcamhub_app.cameras.hikvision import camera_native_config,camera_native_remote_config\n'
+                  'print("RESULT:"+json.dumps(sorted(name for name in (m.rsplit(".",1)[-1] for m in sys.modules) if name in ("ctypes","sd_recordings_sdk","sd_recordings","camera_control") or name.endswith("_set"))))')
         process = subprocess.run([sys.executable, '-c', script], cwd=str(HERE), capture_output=True, timeout=120)
         line = next((l for l in process.stdout.decode('utf-8', 'replace').splitlines() if l.startswith('RESULT:')), None)
         self.assertIsNotNone(line, process.stderr.decode('utf-8', 'replace')[-2000:])
@@ -531,7 +531,7 @@ class NoVendorLibraryTests(unittest.TestCase):
 class NoReplyParity(unittest.TestCase):
     """No reply after the send -> the SDK error the original SDK reports (bench 2026-11-27)."""
     def test_closed_and_silent_connections_map_to_sdk_errors_9_and_10(self):
-        import camera_native as native
+        from localcamhub_app.cameras.hikvision import camera_native as native
         from contextlib import contextmanager
         class Wire:
             def __init__(self, error): self.error = error

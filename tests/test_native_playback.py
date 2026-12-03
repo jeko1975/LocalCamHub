@@ -2,13 +2,13 @@
 """Pure tests of camera_native_playback: serializers, parsers, guards. No I/O, no SDK."""
 import ast
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 import struct
 import unittest
 
-import camera_native as native
-import camera_native_download_name as by_name
-import camera_native_playback as wire
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_download_name as by_name
+from localcamhub_app.cameras.hikvision import camera_native_playback as wire
+from runtime_test_support import imports_in, runtime_source
 
 START = datetime(2026, 5, 4, 10, 0, 0)
 END = datetime(2026, 5, 4, 10, 5, 0)
@@ -203,9 +203,8 @@ class PurityTests(unittest.TestCase):
                                 ('camera_native_playback_session.py', {'contextlib', 'pathlib', 'threading', 'time', 'camera_native', 'camera_native_playback',
                                                        'camera_native_playback_ext'}),
                                 ('camera_native_playback_ext.py', {'calendar', 'datetime', 'struct', 'camera_native_playback'})):
-            tree = ast.parse((Path(__file__).resolve().parents[1] / module).read_text(encoding='utf-8'))
-            imports = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-            imports |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+            tree = ast.parse(runtime_source(module).read_text(encoding='utf-8'))
+            imports = imports_in(tree)
             with self.subTest(module=module):
                 self.assertLessEqual(imports, allowed)
 

@@ -15,8 +15,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
-import camera_native as native  # noqa: E402
-import camera_native_session_tls as tls  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_session_tls as tls  # noqa: E402
 import session_tls_conn_bench as bench  # noqa: E402
 import session_tls_check as check  # noqa: E402
 

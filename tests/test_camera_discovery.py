@@ -7,9 +7,9 @@ import unittest
 from unittest.mock import AsyncMock, patch
 from aiohttp import web
 from aiohttp.test_utils import TestClient,TestServer
-import camera_discovery as discovery
-import camera_routes
-import sd_recordings as sd
+from localcamhub_app.cameras import camera_discovery as discovery
+from localcamhub_app.server import camera_routes
+from localcamhub_app.cameras import sd_recordings as sd
 
 CONFIG={'ip':'192.0.2.1','lan_network':'192.0.2.0/29'}
 MESSAGE='urn:uuid:owner-test'

@@ -5,7 +5,7 @@ import sys
 from types import SimpleNamespace as O
 import unittest
 from unittest.mock import patch
-import plate_worker as worker
+from localcamhub_app.plates import plate_worker as worker
 
 
 def pixel(x,y):return (x%251,y%251,(x+3*y)%251)

@@ -17,8 +17,8 @@ import threading
 import time
 import unittest
 
-import camera_native_fn_files as files
-import camera_native_upload as upload
+from localcamhub_app.cameras.hikvision import camera_native_fn_files as files
+from localcamhub_app.cameras.hikvision import camera_native_upload as upload
 from test_native_t1 import Device
 
 ROOT = Path(__file__).resolve().parents[1]

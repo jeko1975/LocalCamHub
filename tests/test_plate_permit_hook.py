@@ -6,9 +6,9 @@ from pathlib import Path
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-import plate_backfill
+from localcamhub_app.plates import plate_backfill
 import test_plate_backfill as fixture
-from plate_replay_permit import PermitClosed
+from localcamhub_app.plates.plate_replay_permit import PermitClosed
 
 class Hook(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):

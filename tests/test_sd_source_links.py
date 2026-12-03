@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-import plate_secondpass
+from localcamhub_app.plates import plate_secondpass
 import test_plate_groups as fixtures
 
 

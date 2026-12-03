@@ -15,15 +15,16 @@ import sys
 import threading
 import unittest
 import unittest.mock
+from runtime_test_support import imports_in
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
 sys.path.insert(0, str(ROOT / 'tools'))
 import playback_ext_sdk_capture as capture  # noqa: E402
-import camera_native as native  # noqa: E402
-import camera_native_playback as wire  # noqa: E402
-import camera_native_playback_ext as ext  # noqa: E402
-import camera_native_playback_session as playback  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback as wire  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback_ext as ext  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback_session as playback  # noqa: E402
 from test_native_playback_session import HOST, session  # noqa: E402
 
 FIXTURE = FIXTURE_DIR / 'test_playback_ext_sdk_fixtures.json'
@@ -159,9 +160,8 @@ class FixtureTests(unittest.TestCase):
 
 class PureTests(unittest.TestCase):
     def test_pure_module_has_no_io(self):
-        tree = ast.parse((ROOT / 'camera_native_playback_ext.py').read_text(encoding='utf-8'))
-        imports = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
-        imports |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+        tree = ast.parse(Path(ext.__file__).read_text(encoding='utf-8'))
+        imports = imports_in(tree)
         self.assertLessEqual(imports, {'calendar', 'datetime', 'struct', 'camera_native_playback'})
 
     def test_event_tail_shape(self):

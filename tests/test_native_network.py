@@ -6,11 +6,11 @@ import json
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
-import camera_native as protocol
-import camera_native_network as network
-import camera_native_settings as settings
-import sd_recordings as sd
-import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
+from localcamhub_app.cameras.hikvision import camera_native as protocol
+from localcamhub_app.cameras.hikvision import camera_native_network as network
+from localcamhub_app.cameras.hikvision import camera_native_settings as settings
+from localcamhub_app.cameras import sd_recordings as sd
+from localcamhub_app.cameras import sd_recordings_sdk  # the DLL loader lives here; sd_recordings only re-exports it
 
 
 class NetworkPreparation(unittest.TestCase):

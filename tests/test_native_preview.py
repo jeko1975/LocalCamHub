@@ -9,10 +9,11 @@ import time
 import unittest
 from unittest.mock import patch
 from PIL import Image
-import camera_native as native
-import camera_native_preview as preview
-from camera_native_auth import auth_word
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_preview as preview
+from localcamhub_app.cameras.hikvision.camera_native_auth import auth_word
 import native_control_test_support as support
+from runtime_test_support import RUNTIME_SOURCES, runtime_source
 
 ACK = struct.pack('!4I', 16, 1, 1, 0)
 IMKH = b'IMKH' + bytes(range(1, 37))
@@ -131,7 +132,7 @@ class Stream(Base):
                 done.set()
         with PreviewCamera(stream=[.05, chunks[0], .05, chunks[1], .05, chunks[2]]) as camera:
             device = self.session(camera)
-            with patch('sd_recordings_sdk.library', side_effect=AssertionError('SDK')):
+            with patch('localcamhub_app.cameras.sd_recordings_sdk.library', side_effect=AssertionError('SDK')):
                 handle = preview.real_play(device, 1, 'sub', callback=callback, user='u')
                 self.assertTrue(done.wait(5))
                 self.assertEqual(handle.stop(), 'stopped')
@@ -285,14 +286,13 @@ class OneShot(Base):
 
 class Isolation(unittest.TestCase):
     def test_module_does_not_load_the_sdk_and_no_route_imports_it(self):
-        root = Path(__file__).resolve().parents[1]
         for name in ('camera_native_preview.py', 'camera_native_preview_client.py'):
-            source = (root / name).read_text(encoding='utf-8')
+            source = runtime_source(name).read_text(encoding='utf-8')
             self.assertNotIn('ctypes', source); self.assertNotIn('sd_recordings_sdk', source); self.assertNotIn('HCNetSDK.dll', source)
         # The private PTZ facade uses a native preview as lRealHandle (SDK-measured handle
         # variants); it is itself private: no other non-test module may import it.
         private = {'camera_native_ptz_api.py', 'native_ptz_test_support.py'}
-        for path in root.glob('*.py'):
+        for path in RUNTIME_SOURCES:
             # camera_native_render_* are private client-side helpers of the same family
             if (path.name.startswith(('test_', 'camera_native_preview', 'camera_native_render'))
                     or path.name in private):

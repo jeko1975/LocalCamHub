@@ -4,7 +4,7 @@ import configparser,hashlib,json,shutil,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from aiohttp.test_utils import TestClient,TestServer
-import video_server as video
+from localcamhub_app.server import video_server as video
 class Response:
     def __init__(self,status,data=None,headers=None,body=b''):
         self.status=status;self.data=data;self.headers=headers or {};self.body=body

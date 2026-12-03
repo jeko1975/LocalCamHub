@@ -8,8 +8,8 @@ import struct
 import threading
 import unittest
 
-import camera_native_rtp as rtp
-import camera_native_stream_remux as remux
+from localcamhub_app.cameras.hikvision import camera_native_rtp as rtp
+from localcamhub_app.cameras.hikvision import camera_native_stream_remux as remux
 
 FIXTURES = json.loads((Path(__file__).resolve().parent / 'fixtures' / 'test_stream_remux_fixtures.json').read_text(encoding='utf-8'))
 # Expected Annex-B asserted by pyEzvizApi tests/streaming/test_stream_conformance.py @ 57be4a4f (PR #287).

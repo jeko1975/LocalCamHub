@@ -6,10 +6,10 @@ import struct
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
-import camera_control as control
-import camera_native as protocol
-import camera_native_settings as native
-import sd_recordings as sd
+from localcamhub_app.cameras import camera_control as control
+from localcamhub_app.cameras.hikvision import camera_native as protocol
+from localcamhub_app.cameras.hikvision import camera_native_settings as native
+from localcamhub_app.cameras import sd_recordings as sd
 from native_control_test_support import PHYSICAL_ACK,ROW,FakeCamera,frame,no_vendor_sdk,wire_blobs
 
 class Codec(unittest.TestCase):

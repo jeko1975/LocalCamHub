@@ -12,9 +12,10 @@ import json
 from pathlib import Path
 import struct
 import unittest
-import camera_native as native
-import camera_native_bulk_config as bulk
+from localcamhub_app.cameras.hikvision import camera_native as native
+from localcamhub_app.cameras.hikvision import camera_native_bulk_config as bulk
 import native_control_test_support as support
+from runtime_test_support import runtime_source
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = Path(__file__).resolve().parent / 'fixtures'
@@ -994,10 +995,9 @@ class Coverage(unittest.TestCase):
 
     def test_module_is_not_used_by_production(self):
         for name in ('camera_control.py', 'camera_routes.py', 'video_server.py', 'camera_native.py', 'camera_native_settings.py'):
-            path = ROOT / name
-            if path.is_file():
-                with self.subTest(file=name):
-                    self.assertNotIn('camera_native_bulk_config', path.read_text(encoding='utf-8'))
+            path = runtime_source(name)
+            with self.subTest(file=name):
+                self.assertNotIn('camera_native_bulk_config', path.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

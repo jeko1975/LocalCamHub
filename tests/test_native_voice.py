@@ -5,9 +5,9 @@ from contextlib import contextmanager
 import struct
 import unittest
 from unittest.mock import patch
-import camera_native_audio as audio
-import camera_native as protocol
-import camera_native_voice as voice
+from localcamhub_app.cameras.hikvision import camera_native_audio as audio
+from localcamhub_app.cameras.hikvision import camera_native as protocol
+from localcamhub_app.cameras.hikvision import camera_native_voice as voice
 
 
 class Device:

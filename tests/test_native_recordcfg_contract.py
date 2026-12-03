@@ -10,9 +10,9 @@ from pathlib import Path
 import random
 import struct
 import unittest
-import camera_native_recordcfg_contract as contract
-import camera_native_recordcfg_set as target
-import camera_native_recordcfg_v30 as reader
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_contract as contract
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_set as target
+from localcamhub_app.cameras.hikvision import camera_native_recordcfg_v30 as reader
 
 FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'test_recordcfg_sdk_contract_fixtures.json'
 HEADER = bytes(range(32))

@@ -36,10 +36,10 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
 import sdk_oracle as oracle  # noqa: E402
-import camera_native as native  # noqa: E402
-import camera_native_auth as auth  # noqa: E402
-import camera_native_auth_sdk as auth_sdk  # noqa: E402
-import camera_native_playback as playback  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native as native  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_auth as auth  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_auth_sdk as auth_sdk  # noqa: E402
+from localcamhub_app.cameras.hikvision import camera_native_playback as playback  # noqa: E402
 
 I32, U32 = C.c_int32, C.c_uint32
 HOST = '192.0.2.77'
