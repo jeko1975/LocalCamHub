@@ -1,6 +1,10 @@
 # LocalCamHub
 
+<img src="assets/brand/localcamhub-logo.png" alt="LocalCamHub logo" width="420">
+
 Manage IP cameras and browser webcams on a private local network.
+
+[Project icon](assets/brand/localcamhub-icon.png)
 
 **Public pre-release.** Code license: **GPLv3 only with a specific HCNetSDK additional permission**; read [LICENSE](LICENSE) and [HCNetSDK-EXCEPTION.txt](HCNetSDK-EXCEPTION.txt) together. By default LocalCamHub uses the open [IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib) camera protocols and needs no vendor SDK. The official Hikvision HCNetSDK stays supported as an optional backend: it is never bundled, and each administrator who wants it downloads it from the supplier under the supplier's own terms (see [Hikvision backend](#hikvision-backend-native-or-official-sdk) and [THIRD_PARTY.md](THIRD_PARTY.md)).
 
@@ -9,6 +13,18 @@ LocalCamHub provides a camera wall, separate webcam/IP views, custom camera sele
 The camera code is growing into **IrisOpenVideoLib**, an open multi-brand camera library (Apache-2.0) of which Hikvision/EZVIZ is the first driver. It is published on its own at [github.com/jeko1975/IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib); see also [iris/README.md](iris/README.md) and [docs/LIBRARY_ARCHITECTURE.md](docs/LIBRARY_ARCHITECTURE.md). Until the migration described there is done, LocalCamHub keeps its own copy of the modules (`camera_native_*.py`).
 
 The interface currently uses Italian labels. The server targets **Windows**, Python 3.12 or newer. Clients use a current browser on Windows, macOS or Linux. Other server operating systems and cameras not yet tested are not claimed as supported.
+
+## Screenshots
+
+Screenshots from a local demo with synthetic camera feeds and recordings.
+
+### Live camera wall
+
+![LocalCamHub live camera wall with four demo camera feeds](docs/screenshots/live-dashboard.webp)
+
+### Recorded events
+
+![LocalCamHub recorded events with a demo recording and the list of available clips](docs/screenshots/recorded-events.webp)
 
 ## Install from source
 
