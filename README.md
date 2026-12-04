@@ -8,23 +8,144 @@ Manage IP cameras and browser webcams on a private local network.
 
 **Public pre-release.** Code license: **GPLv3 only with a specific HCNetSDK additional permission**; read [LICENSE](LICENSE) and [HCNetSDK-EXCEPTION.txt](HCNetSDK-EXCEPTION.txt) together. By default LocalCamHub uses the open [IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib) camera protocols and needs no vendor SDK. The official Hikvision HCNetSDK stays supported as an optional backend: it is never bundled, and each administrator who wants it downloads it from the supplier under the supplier's own terms (see [Hikvision backend](#hikvision-backend-native-or-official-sdk) and [THIRD_PARTY.md](THIRD_PARTY.md)).
 
-LocalCamHub provides a camera wall, separate webcam/IP views, custom camera selections, named view and permission profiles, remote administration, registered stations, and per-user/per-station permissions. Compatible cameras expose PTZ and internal settings. Internal settings, microSD event playback/download and scheduled archive acquisition use the native Python LAN protocol on compatible Hikvision/EZVIZ cameras; no vendor SDK is needed. The official Hikvision HCNetSDK remains supported as an optional, administrator-selected backend (see [Hikvision backend](#hikvision-backend-native-or-official-sdk)).
-
 The camera code is growing into **IrisOpenVideoLib**, an open multi-brand camera library (Apache-2.0) of which Hikvision/EZVIZ is the first driver. It is published on its own at [github.com/jeko1975/IrisOpenVideoLib](https://github.com/jeko1975/IrisOpenVideoLib); see also [iris/README.md](iris/README.md) and [docs/LIBRARY_ARCHITECTURE.md](docs/LIBRARY_ARCHITECTURE.md). Until the migration described there is done, LocalCamHub keeps its own copy of the modules in [`localcamhub_app/cameras/hikvision/`](localcamhub_app/cameras/hikvision/).
 
 The interface currently uses Italian labels. The server targets **Windows**, Python 3.12 or newer. Clients use a current browser on Windows, macOS or Linux. Other server operating systems and cameras not yet tested are not claimed as supported.
 
+## Features
+
+### Live cameras, webcams and personal panels
+
+- Watch IP cameras and browser-published PC webcams over WebRTC on the LAN. Switch between the full wall, IP cameras, Meet webcams and a personal panel. A browser can join as a viewer or publish its webcam. Webcam microphones start muted and require both server consent and an explicit action on the client.
+- Build named camera groups, drag tiles to reorder them or move them between groups, and choose 1×, 2× or 4× tile sizes. Save named view profiles and assign them to workstations. Each recipient sees the cameras they have permission to view.
+
+### Camera enrollment and device controls
+
+- Find cameras on the LAN with ONVIF WS-Discovery or SADP, with optional TCP checks. Add a camera using its local account, scan its label QR from a photo in the browser, or enter its connection details manually. Review the proposed configuration before saving. [Camera enrollment](docs/CAMERA_ENROLLMENT.it.md)
+- Select individual lenses on supported multi-lens cameras. Use ONVIF pan, tilt, zoom, preset positions and home position as the device supports them. Movement steps stop automatically. Different permissions control movement and internal settings.
+- Read and change supported Hikvision/EZVIZ image, OSD, motion, encoding, speaker volume and microSD recording settings. The native Iris backend is the default, with the separately installed HCNetSDK as an option. Tapo and generic devices can use compatible ONVIF and RTSP functions. Tapo support has been checked with synthetic tests. [Hikvision/EZVIZ capabilities](docs/SERVER_SDK_SURFACE.md) · [Tapo support](docs/TAPO_SUPPORT.md)
+
+### Events, recording and recovery
+
+- Search, play and download clips from the server archive or a compatible camera’s microSD. Schedule new microSD copies by camera, day and time, with an initial catch-up period. Manual historical recovery proceeds by calendar day and resumes from per-camera progress. [Calendar-day recovery](docs/DAY_FIRST_RECOVERY.md)
+- Record selected RTSP channels as video-only segments in MP4 with H.264 conversion or MKV with the original codec. Optional motion optimization can discard new static segments while keeping neighboring intervals and known license plate events. [Motion-optimized recording](docs/MOTION_RECORDING.md)
+- Set independent storage quotas for continuous recordings and microSD copies. Rotation removes the oldest eligible videos managed by LocalCamHub. The archive panel also exposes storage diagnostics and configurable gateway and video-engine ports.
+
+### Local license plate recognition
+
+- Enable optional CPU recognition per IP channel. Set the area of interest, accepted plate format, confidence and confirmations. The worker uses locally supplied models. Recognition can run on live frames and newly copied microSD clips, with optional post-processing of new continuous recordings with motion. Channels can use existing videos or dedicated server recording. [Recognition settings and sources](docs/PLATE_HISTORY_AND_PERIODIC_SD.md)
+- Search by full or partial plate text, date and camera. Open a plate to see its grouped passages, recognition confidence, cropped plate, complete frame and linked clip. Playback can seek near the reading time. When the archived copy is unavailable, the history can look for the original on the same camera and lens where microSD access is supported. [Grouped history](docs/GROUPED_PLATES.md) · [Plate search](docs/PLATE_SEARCH.md)
+- Apply owner-confirmed corrections through the protected server configuration while preserving the original OCR reading. The history flags inferred associations for human review and groups multiple readings from the same archived file. Access to plate history is opt-in and limited to cameras with effective recording permission. Reading and image retention is configurable.
+
+### Users, workstations and desktop client
+
+- Approve and manage workstations with persistent identities. Assign named permission and view profiles, set camera rights for live video, recordings, movement and configuration, and merge duplicate workstation records. When both user and workstation rules apply, access is limited to the intersection. The Meet shortcut can limit webcam access to the user’s own camera while keeping IP-camera permissions.
+- Distribute the optional Windows desktop app as a per-user MSI or ZIP with the gateway URL, public certificate and integrity manifest. It supports verified updates, Startup and persistent workstation enrollment. The gateway also supports a custom application name and icon and refreshes the web interface after an update. [Windows installers](docs/CLIENT_INSTALLERS.md) · [Desktop recovery](docs/DESKTOP_RECOVERY.md)
+
+### Phone notifications and integrations
+
+- Enable Web Push per user and device on supported Android browsers and iOS/iPadOS Home Screen web apps. Rules cover motion, plate watchlists, camera availability, archive errors and low disk space, with schedule and quiet-hour controls. Plate text and previews are off by default. [Phone notifications](docs/PUSH_NOTIFICATIONS.md)
+- Use scoped, expiring HTTPS API tokens for camera status, snapshots, receive-only WebRTC, events, plate search, recordings, diagnostics, read-only settings and authorized PTZ. The API offers Server-Sent Events, signed outbound webhooks and OpenAPI. An optional MCP server lets assistants use the same scoped API. The Home Assistant integration exposes local camera, motion and diagnostic entities with optional plate and PTZ access. [API v1](docs/API.md) · [MCP](docs/MCP.md) · [Home Assistant](integrations/homeassistant/README.md)
+
 ## Screenshots
 
-Screenshots from a local demo with synthetic camera feeds and recordings.
+These screenshots come from a local demo of the application. Camera views and
+clips use AI-generated scenes. The local OCR worker read the fictional plate
+text in generated vehicle images. Devices, accounts, events and camera replies
+are demonstration data.
 
-### Live camera wall
+### Live camera wall and personal panels
 
 ![LocalCamHub live camera wall with four demo camera feeds](docs/screenshots/live-dashboard.webp)
 
-### Recorded events
+<details>
+<summary>Webcam Meet, personal panels and saved view profiles</summary>
+
+![Webcam Meet view with two simulated workstations and audio muted](docs/screenshots/webcam-meet.webp)
+
+![Personal panel with named camera groups and tile layouts](docs/screenshots/personal-panels.webp)
+
+![Saved view profiles available to assign to workstations](docs/screenshots/view-profiles.webp)
+
+</details>
+
+### Camera enrollment and device controls
+
+![Camera enrollment with LAN discovery results and guided setup](docs/screenshots/camera-enrollment.webp)
+
+<details>
+<summary>Guided setup, PTZ, presets and per-lens settings</summary>
+
+![Guided enrollment with a local camera account and a QR-photo option](docs/screenshots/camera-guided-setup.webp)
+
+![Camera preview, PTZ controls, preset locations and per-lens image settings](docs/screenshots/camera-controls.webp)
+
+</details>
+
+### Playback, recording and recovery
 
 ![LocalCamHub recorded events with a demo recording and the list of available clips](docs/screenshots/recorded-events.webp)
+
+<details>
+<summary>Scheduled microSD copies and continuous recording</summary>
+
+![Archive settings for camera selection, scheduled microSD copies and historical recovery](docs/screenshots/archive-configuration.webp)
+
+![Continuous recording settings with motion optimization and retention controls](docs/screenshots/archive-motion.webp)
+
+</details>
+
+### License plate recognition
+
+![Recognized plate history showing a partial search and grouped passages from generated vehicle scenes](docs/screenshots/plate-history.webp)
+
+<details>
+<summary>Passage details, linked playback and recognition settings</summary>
+
+![Grouped plate passages with OCR confidence, cropped plate and original frame](docs/screenshots/plate-passage.webp)
+
+![Playback of the demo archive clip linked to a recognized plate passage](docs/screenshots/plate-playback.webp)
+
+![Per-camera license plate recognition settings with reading area and recorded-video sources](docs/screenshots/plate-configuration.webp)
+
+</details>
+
+### Users, workstations and permissions
+
+<details>
+<summary>Workstation enrollment and per-camera access</summary>
+
+![Workstation administration with admission, view profiles and station permissions](docs/screenshots/access-permissions.webp)
+
+![User permissions matrix for live video, recordings, movement and settings per camera](docs/screenshots/access-users.webp)
+
+![Preview of a workstation merge with the names, permissions and profiles to keep](docs/screenshots/access-merge.webp)
+
+</details>
+
+<details>
+<summary>Windows client distribution and branding</summary>
+
+![Client distribution panel with a prepared demo installer and verified update settings](docs/screenshots/desktop-distribution.webp)
+
+![Branding editor with the demo display name, custom icon and access policy options](docs/screenshots/branding.webp)
+
+</details>
+
+### Phone notifications and integrations
+
+<details>
+<summary>Web Push rules, API tokens and MCP</summary>
+
+![Phone alert rules for motion, plates, camera status and archive events](docs/screenshots/phone-notifications.webp)
+
+![Integration settings with scoped API tokens and access expiry](docs/screenshots/api-integrations.webp)
+
+![Signed webhook setup and a disabled demo destination](docs/screenshots/webhook-integrations.webp)
+
+![MCP integration screen for connecting an assistant to the gateway](docs/screenshots/mcp-integration.webp)
+
+</details>
 
 ## Install from source
 
@@ -165,9 +286,9 @@ codec). FFmpeg is required; this path never uses the vendor SDK. Recordings use
 approximately one-minute segments with possible brief reconnection gaps. This is
 not a guarantee of gapless capture. MP4 conversion consumes server CPU.
 
-Direct recordings and scheduled microSD copies share the archive directory and
-quota, deleting the oldest managed videos first. Foreign files count but are never
-deleted. Preview cache has its own existing limit. Choose **Server** in the event
+Direct recordings and scheduled microSD copies can share the archive directory.
+Each uses its own quota and rotates the oldest eligible managed videos first.
+Unrelated files count against quota. The preview cache has its own limit. Choose **Server** in the event
 viewer to browse/download these recordings. Scheduling and initial history apply
 to SD retrieval; direct recording starts at activation.
 
@@ -214,11 +335,13 @@ have retroactive screenshots. Archived videos open near the reading time. If no 
 then prepares playback through the existing SD adapter. Missing, ongoing or
 overwritten recordings are reported clearly.
 
-Crops share the existing archive quota and oldest-managed-file rotation. If no
+Crops and full frames count toward the microSD quota and follow the configured
+plate-history retention. Video rotation can remove a linked clip while its
+reading and images are still available. If no
 archive folder was configured, the first crop creates `recordings` within the
 server data directory, preserving the configured quota and leaving SD/live
-recording disabled. Reading metadata/crops expire after the chosen retention
-(default seven days). Rotated crops or videos may be absent while text remains.
+recording disabled. Reading metadata and images expire after the chosen retention
+(default seven days). Older text-only readings may have no image.
 Automatic readings require visual confirmation; no plate accuracy guarantee or
 full physical-camera validation is claimed.
 
@@ -261,7 +384,7 @@ resolved before a merge can proceed.
 ### Native SD transport
 
 The SD worker now calls `native_recordings` / `camera_native`; no camera, credential,
-key or vendor binary is embedded. Existing event identifiers and the shared quota
+key or vendor binary is embedded. Existing event identifiers and archive accounting
 remain compatible. An explicit transfer-end block and verified MP4 duration are
 required; incomplete files are discarded. Native keyframe preroll is retained so
 the requested recording tail is not cut off. Network failures are retryable; bad
