@@ -83,9 +83,36 @@ are demonstration data.
 ### PTZ and per-lens camera controls
 
 Compatible IP cameras show a live preview, movement and zoom controls, and saved
-positions. The settings tabs cover image, video, motion detection and recording.
+positions. The screenshots below use a generated camera preview and sample
+settings. Available controls depend on the camera and selected lens.
 
-![IP camera control panel showing the live preview, PTZ pad, saved positions and per-lens settings](docs/screenshots/camera-controls.webp)
+#### Image
+
+The **Immagine** tab shows brightness, contrast, saturation, sharpness, day/night
+mode and backlight compensation.
+
+![Immagine tab with picture settings, a generated camera preview, PTZ controls and saved positions](docs/screenshots/camera-controls.webp)
+
+#### Video
+
+The **Video** tab shows resolution, encoding, frame rate and bitrate separately
+for the main and secondary streams.
+
+![Video tab with separate settings for the main and secondary video streams](docs/screenshots/camera-controls-video.webp)
+
+#### Motion detection
+
+The **Rilevamento movimento** tab shows sensitivity, detection zones and
+the schedule for detecting motion.
+
+![Rilevamento movimento tab with the camera's motion detection settings](docs/screenshots/camera-controls-motion.webp)
+
+#### Recording
+
+The **Registrazione** tab shows the camera's microSD recording schedule,
+stream selection and pre-event and post-event durations.
+
+![Registrazione tab with the camera's microSD recording settings](docs/screenshots/camera-controls-recording.webp)
 
 ### Playback, recording and recovery
 
