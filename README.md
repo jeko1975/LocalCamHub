@@ -22,7 +22,7 @@ The interface currently uses Italian labels. The server targets **Windows**, Pyt
 ### Camera enrollment and device controls
 
 - Find cameras on the LAN with ONVIF WS-Discovery or SADP, with optional TCP checks. Add a camera using its local account, scan its label QR from a photo in the browser, or enter its connection details manually. Review the proposed configuration before saving. [Camera enrollment](docs/CAMERA_ENROLLMENT.it.md)
-- Select individual lenses on supported multi-lens cameras. Use ONVIF pan, tilt, zoom, preset positions and home position as the device supports them. Movement steps stop automatically. Different permissions control movement and internal settings.
+- Select individual lenses on supported multi-lens cameras. Use ONVIF pan, tilt, zoom, preset positions and home position as the device supports them. Movement steps stop automatically. Different permissions control movement and internal settings. [See the controls](#ptz-and-per-lens-camera-controls)
 - Read and change supported Hikvision/EZVIZ image, OSD, motion, encoding, speaker volume and microSD recording settings. The native Iris backend is the default, with the separately installed HCNetSDK as an option. Tapo and generic devices can use compatible ONVIF and RTSP functions. Tapo support has been checked with synthetic tests. [Hikvision/EZVIZ capabilities](docs/SERVER_SDK_SURFACE.md) · [Tapo support](docs/TAPO_SUPPORT.md)
 
 ### Events, recording and recovery
@@ -69,18 +69,23 @@ are demonstration data.
 
 </details>
 
-### Camera enrollment and device controls
+### Camera enrollment
 
 ![Camera enrollment with LAN discovery results and guided setup](docs/screenshots/camera-enrollment.webp)
 
 <details>
-<summary>Guided setup, PTZ, presets and per-lens settings</summary>
+<summary>Guided setup with a local account or QR photo</summary>
 
 ![Guided enrollment with a local camera account and a QR-photo option](docs/screenshots/camera-guided-setup.webp)
 
-![Camera preview, PTZ controls, preset locations and per-lens image settings](docs/screenshots/camera-controls.webp)
-
 </details>
+
+### PTZ and per-lens camera controls
+
+Compatible IP cameras show a live preview, movement and zoom controls, and saved
+positions. The settings tabs cover image, video, motion detection and recording.
+
+![IP camera control panel showing the live preview, PTZ pad, saved positions and per-lens settings](docs/screenshots/camera-controls.webp)
 
 ### Playback, recording and recovery
 
