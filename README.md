@@ -114,6 +114,19 @@ stream selection and pre-event and post-event durations.
 
 ![Registrazione tab with the camera's microSD recording settings](docs/screenshots/camera-controls-recording.webp)
 
+#### Name, date and overlays
+
+The **Nome, data e sovrimpressioni** tab controls the name shown on the video,
+the date and time display, and the position and style of the text.
+
+![Name, date and overlays tab with a demo camera name, date format, text positions and display style](docs/screenshots/camera-controls-osd.webp)
+
+#### Speaker volume
+
+The **Volume altoparlante** tab sets the output level of the camera's speaker.
+
+![Speaker volume tab showing a sample output level and the save button](docs/screenshots/camera-controls-speaker.webp)
+
 ### Playback, recording and recovery
 
 ![LocalCamHub recorded events with a demo recording and the list of available clips](docs/screenshots/recorded-events.webp)
