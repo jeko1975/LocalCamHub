@@ -94,7 +94,7 @@ window.lchIntegrations=(()=>{
   panel.append(form,list);
  }
  function destinationsTab(s){
-  const form=el('form'),area=el('textarea');area.rows=6;area.value=s.destinations.join('\n');const l=el('label','Una destinazione per riga, solo schema, host e porta (es. https://integrazione.lan:8443). http è ammesso solo verso un IP privato della LAN; loopback, link-local e il server stesso sono sempre esclusi.');l.append(area);
+  const form=el('form',undefined,'access-stack'),area=el('textarea');area.rows=6;area.value=s.destinations.join('\n');const l=el('label','Una destinazione per riga, solo schema, host e porta (es. https://integrazione.lan:8443). http è ammesso solo verso un IP privato della LAN; loopback, link-local e il server stesso sono sempre esclusi.');l.append(area);
   const submit=el('button','Salva destinazioni','primary');submit.type='submit';form.append(el('h3','Destinazioni consentite per i webhook'),l,submit);
   form.onsubmit=e=>{e.preventDefault();send({action:'destinations',revision:s.revision,destinations:area.value.split('\n').map(v=>v.trim()).filter(Boolean)});};panel.append(form);
  }
