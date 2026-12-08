@@ -10,7 +10,7 @@ license = "LicenseRef-LocalCamHub-GPL-3.0-only-with-HCNetSDK-exception"
 license-files = ["LICENSE", "HCNetSDK-EXCEPTION.txt", "NOTICE", "THIRD_PARTY.md", "third_party/pyezvizapi/LICENSE", "third_party/pyezvizapi/NOTICE", "third_party/jsqr/LICENSE", "third_party/jsqr/NOTICE"]
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["aiohttp>=3.9,<4", "cryptography>=42", "Pillow>=10", "pywin32>=306; sys_platform == 'win32'"]
+dependencies = ["aiohttp>=3.9,<4", "cryptography>=42", "Pillow>=10", "pywin32>=306; sys_platform == 'win32'", "pystray>=0.19,<1; sys_platform == 'win32'"]
 
 [project.optional-dependencies]
 test = ["tzdata"]

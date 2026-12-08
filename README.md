@@ -223,6 +223,8 @@ localcamhub --data-dir data check
 localcamhub --data-dir data serve
 ```
 
+`serve` shows the server icon in the Windows notification area. Its menu opens the server page with the server's own PC identity, the data folder and the log, restarts the video engine, shows the status and stops the server. The icon is the project icon until an administrator chooses a custom name and icon in the branding settings; changes apply without a restart. Use `serve --no-tray` when the server runs without a desktop, for example as a service.
+
 Open `https://<LAN-IP>:9443/video.html`. Establish trust in the generated **public certificate** `data/server.crt` on clients through your normal trusted-certificate procedure, after checking its provenance/fingerprint. Never copy `server.key` to clients and never disable TLS validation.
 
 Default network ports: HTTPS TCP 9443 and WebRTC UDP 8189 on the chosen server address. MediaMTX HTTP signaling TCP 8889, API TCP 9997 and the optional conversion RTSP TCP 18554 stay on loopback. Configure host/network firewall rules deliberately; this project does not alter the global firewall.

@@ -48,7 +48,7 @@ def phone_context(data,config):
         video.LOG.error('Porta HTTPS per i telefoni non avviata: %s',exc)
         return None
 
-async def serve(data,open_browser=False):
+async def serve(data,open_browser=False,tray=True):
     if sys.platform!='win32':raise RuntimeError('The server currently supports Windows. Browser clients can use other operating systems.')
     config=json.loads((data/'server.json').read_text('utf-8-sig'))
     validate_network(config['ip'],config['lan_network'])
@@ -68,7 +68,7 @@ async def serve(data,open_browser=False):
     runner=video.web.AppRunner(app);await runner.setup()
     engine=video_engine.Engine(data,video.LOG,video.ip_cameras.redact_log)
     stop=asyncio.Event();loop=asyncio.get_running_loop()
-    previous={}
+    previous={};icon=None
     for sig in (signal.SIGINT,signal.SIGTERM):
         previous[sig]=signal.signal(sig,lambda *_:loop.call_soon_threadsafe(stop.set))
     try:
@@ -87,7 +87,12 @@ async def serve(data,open_browser=False):
             import webbrowser
             webbrowser.open(await app['access_service'].server_page())
         print(f"LocalCamHub: https://{config['ip']}:{config['port']}/video.html",flush=True)
+        if tray:
+            from localcamhub_app.server import server_tray
+            icon=server_tray.ServerTray(loop,app,data,f"https://{config['ip']}:{config['port']}/video.html",stop)
+            if not icon.start():icon=None
         while not stop.is_set():
+            if icon:icon.refresh()
             try:await video_engine.refresh_network(app,data,config)
             except (OSError,ValueError):video.LOG.error('Configurazione porte non valida: mantenute le porte attive.')
             requested=app['engine_restart'].is_set()
@@ -101,6 +106,7 @@ async def serve(data,open_browser=False):
             try:await asyncio.wait_for(stop.wait(),timeout=3)
             except asyncio.TimeoutError:pass
     finally:
+        if icon:icon.close()
         try:await runner.cleanup()
         finally:await engine.close()
         for sig,handler in previous.items():signal.signal(sig,handler)
@@ -115,6 +121,7 @@ def main(argv=None):
     init.add_argument('--webrtc-port',type=int,default=8889);init.add_argument('--api-port',type=int,default=9997);init.add_argument('--rtsp-port',type=int,default=18554)
     serve_command=commands.add_parser('serve',help='Run the Windows server in the foreground')
     serve_command.add_argument('--open-browser',action='store_true',help='Open the server page with its stable PC identity')
+    serve_command.add_argument('--no-tray',action='store_true',help='Do not show the server icon in the Windows notification area (e.g. when run as a service)')
     commands.add_parser('check',help='Check installation files without contacting cameras')
     phones=commands.add_parser('phone-ca',help='Prepare the local CA and the HTTPS port for phones; server.crt for PCs is unchanged')
     phones.add_argument('--port',type=int,default=phone_ca.DEFAULT_PORT)
@@ -143,7 +150,7 @@ def main(argv=None):
             folder=data/'log';folder.mkdir(exist_ok=True)
             handler=RotatingFileHandler(folder/'localcamhub.log',maxBytes=5*1024*1024,backupCount=3,encoding='utf-8')
             video.LOG.addHandler(handler);video.LOG.setLevel(logging.INFO)
-            asyncio.run(serve(data,open_browser=args.open_browser))
+            asyncio.run(serve(data,open_browser=args.open_browser,tray=not args.no_tray))
     except (OSError,ValueError,RuntimeError) as exc:parser.error(str(exc))
     return 0
 if __name__=='__main__':raise SystemExit(main())

@@ -15,7 +15,7 @@ The owner-authorized exception now supplies GPL-side additional permission for p
 
 The browser/RTSP functionality and standard ONVIF paths should be documented independently of optional vendor support. Camera compatibility remains model/firmware dependent.
 
-The default camera icon in `assets/logo.svg` / `site/logo.png` was created for this project with simple geometry. It is not a copied company/vendor logo. Brand names used to describe compatibility remain the property of their respective owners.
+The project icon `assets/brand/localcamhub-icon.png`, and the application icons `tools/build_logo.py` derives from it (`site/logo.png`, `site/icon-192.png`, `site/icon-512.png`, `assets/brand/localcamhub-icon.ico`), were created for this project. They are not copied company/vendor logos. Brand names used to describe compatibility remain the property of their respective owners.
 
 
 ## SDK review — 2026-10-21

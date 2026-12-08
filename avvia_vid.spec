@@ -22,6 +22,6 @@ a = Analysis(
     noarchive=False, optimize=0,
 )
 pyz = PYZ(a.pure)
-exe = EXE(pyz,a.scripts,a.binaries,a.datas,[],name='avvia_vid',debug=False,
+exe = EXE(pyz,a.scripts,a.binaries,a.datas,[],name='avvia_vid',debug=False,icon=str(base/'assets/brand/localcamhub-icon.ico'),
           bootloader_ignore_signals=False,strip=False,upx=False,console=False,
           disable_windowed_traceback=False)
