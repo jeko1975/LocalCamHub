@@ -17,6 +17,8 @@ from localcamhub_app.server import access_routes
 from localcamhub_app.cameras import camera_feeds
 from localcamhub_app.server import camera_routes
 from localcamhub_app.cameras import ip_cameras
+from localcamhub_app.cameras import shared_account
+from localcamhub_app.cameras import camera_autoconfig
 from localcamhub_app.server import recording_routes
 BASE=Path(os.environ.get('LOCALCAMHUB_DATA_DIR','data')).resolve()
 LOG=logging.getLogger('localcamhub')
@@ -275,6 +277,30 @@ def make_app(config, base=BASE):
             except OSError: raise web.HTTPServiceUnavailable(text='Impossibile salvare INI sul server.') from None
         return web.json_response({'ok':True,'id':key})
 
+    shared_accounts=shared_account.Controller()
+    async def shared_account_route(request):
+        # Come "Prova collegamento": solo dal browser sul server, Origin verificata.
+        admin(request,True)
+        if request.content_length is not None and request.content_length>20000:raise web.HTTPBadRequest(text='Dati non validi')
+        try: body=await request.json()
+        except (ValueError,TypeError): raise web.HTTPBadRequest(text='Dati non validi') from None
+        rows=camera_rows(strict=True);network=config.get('lan_network','127.0.0.0/8');server_ip=config.get('ip','')
+        try:
+            updates,report=await shared_accounts.run(body,rows,server=server_ip,limiter=app['camera_autoconfig'],tcp_open=camera_autoconfig.tcp_open)
+        except shared_account.Busy as exc: raise web.HTTPTooManyRequests(text=str(exc)) from None
+        except shared_account.SharedAccountError as exc: raise web.HTTPBadRequest(text=str(exc)) from None
+        try:
+            admin(request,True)
+            if updates:
+                async with app['camera_lock']:
+                    fresh=camera_rows(strict=True)
+                    if shared_account.apply(fresh,updates,rows,network,server_ip):
+                        try: ip_cameras.save(base/'ip_cameras.ini',fresh,protect_private_key)
+                        except OSError: raise web.HTTPServiceUnavailable(text='Impossibile salvare INI sul server.') from None
+        finally:
+            for update in updates.values(): update['password']=''
+        return web.json_response(report)
+
     async def list_paths():
         async with app['backend'].get(video_engine.http(config,'api_port')+'/v3/paths/list?itemsPerPage=1000') as response:
             if response.status!=200: raise web.HTTPServiceUnavailable(text='Motore video non disponibile')
@@ -470,6 +496,7 @@ def make_app(config, base=BASE):
     app.router.add_post('/api/ip-cameras',camera_config)
     app.router.add_delete('/api/ip-cameras',camera_config)
     app.router.add_post('/api/ip-cameras/test',camera_config)
+    app.router.add_post('/api/ip-cameras/shared-account',shared_account_route)
     app.router.add_get('/api/status',status);app.router.add_get('/api/streams',streams)
     app.router.add_get('/api/audio/{name}',audio_control)
     app.router.add_post('/api/audio/{name}',audio_control)

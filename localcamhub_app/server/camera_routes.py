@@ -108,6 +108,8 @@ def install(app,rows,admin,access=None):
         except camera_discovery.DiscoveryError as error:raise web.HTTPBadRequest(text=str(error)) from None
         return web.json_response({'hint':hint,'message':'Dati identificativi da verificare. Il QR non fornisce l’account locale della telecamera.'})
     autoconfig=camera_autoconfig.Controller()
+    # Same in-memory rejection register for the shared Tapo account (video_server).
+    app['camera_autoconfig']=autoconfig
     async def autoconfigure(request):
         # Stessa autorizzazione di "Prova collegamento": browser sul server e Origin verificata.
         admin(request,True);body=await discovery_body(request)

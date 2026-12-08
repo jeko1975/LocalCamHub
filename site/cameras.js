@@ -177,9 +177,17 @@ window.lchCameras = (() => {
  photo.type='file';photo.accept='image/png,image/jpeg,image/webp';photo.hidden=true;
  const enrollmentMessage=document.createElement('p'),discoveryList=document.createElement('div'),accountHelp=document.createElement('p');enrollmentMessage.setAttribute('role','status');enrollmentMessage.setAttribute('aria-live','polite');discoveryList.className='camera-discovery-list';
  accountHelp.textContent='Seleziona una telecamera e inserisci il suo account locale. Puoi anche compilare i campi manualmente. La foto QR viene letta solo su questo PC.';
- const qualityLabel=document.createElement('label'),quality=document.createElement('select');qualityLabel.className='camera-stream-choice';qualityLabel.textContent='Qualità Tapo ';qualityLabel.hidden=true;
- for(const [value,label] of [['/stream1','Alta qualità'],['/stream2','Qualità ridotta']]){const option=document.createElement('option');option.value=value;option.textContent=label;quality.append(option);}qualityLabel.append(quality);quality.onchange=()=>{field('paths').value=quality.value;};
- enrollmentActions.append(discoverButton,tcpButton,cancelDiscovery,qrButton,photo);enrollment.append(enrollmentTitle,enrollmentActions,enrollmentMessage,discoveryList,accountHelp,qualityLabel);form.prepend(enrollment);
+ const qualityLabel=document.createElement('label'),quality=document.createElement('select');qualityLabel.className='camera-stream-choice wide';qualityLabel.textContent='Qualità del video';qualityLabel.hidden=true;
+ // Tapo: /stream1 alta e /stream2 ridotta; sul secondo obiettivo dei modelli doppi /stream6 e /stream7.
+ const TAPO_MAIN={'/stream2':'/stream1','/stream7':'/stream6'},TAPO_SUB={'/stream1':'/stream2','/stream6':'/stream7'};
+ function tapoQuality(paths){const list=paths.split(',').map(p=>p.trim()).filter(Boolean);if(list.length&&list.every(p=>p in TAPO_SUB))return '/stream1';if(list.length&&list.every(p=>p in TAPO_MAIN))return '/stream2';return 'custom';}
+ function withTapoQuality(paths,value){const map=value==='/stream2'?TAPO_SUB:TAPO_MAIN;return paths.split(',').map(p=>p.trim()).filter(Boolean).map(p=>map[p]||p).join(', ');}
+ for(const [value,label] of [['/stream1','Alta qualità (stream1)'],['/stream2','Qualità ridotta (stream2) · consigliata con molte telecamere in Wi-Fi'],['custom','Personalizzata · vedi Percorso video']]){const option=document.createElement('option');option.value=value;option.textContent=label;option.disabled=value==='custom';quality.append(option);}qualityLabel.append(quality);
+ quality.onchange=()=>{if(quality.value==='custom')return;field('paths').value=withTapoQuality(field('paths').value||'/stream1',quality.value);};
+ field('paths').addEventListener('input',()=>{quality.value=tapoQuality(field('paths').value);});
+ enrollmentActions.append(discoverButton,tcpButton,cancelDiscovery,qrButton,photo);enrollment.append(enrollmentTitle,enrollmentActions,enrollmentMessage,discoveryList,accountHelp);form.prepend(enrollment);
+ // Next to "Percorso video" in the camera grid (fallback: the enrollment box, e.g. without closest()).
+ const pathsLabel=field('paths').closest?.('label');if(pathsLabel?.after)pathsLabel.after(qualityLabel);else enrollment.append(qualityLabel);
  let enrollmentGeneration=0,discoveryRunning=false,openCount=0;
  // Aggiunta guidata: la password e il codice del QR restano solo in queste variabili e nei campi,
  // mai in localStorage; si cancellano chiudendo, annullando o dopo il salvataggio.
@@ -285,7 +293,7 @@ window.lchCameras = (() => {
   }catch(e){if(generation===autoGeneration)wizardMessage.textContent=e.name==='TimeoutError'?'Il rilevamento richiede troppo tempo. Riprova o inserisci i dati manualmente.':'Rilevamento non riuscito. '+e.message;}
   finally{body.password='';if(generation===autoGeneration){autoRunning=false;detectButton.disabled=false;}}
  }
- function providerHelp(){const tapo=field('provider').value==='tapo';qualityLabel.hidden=!tapo;quality.value=field('paths').value==='/stream2'?'/stream2':'/stream1';accountHelp.textContent=tapo?'Tapo: nell’app apri Impostazioni → Impostazioni avanzate → Account telecamera. Usa questo account locale, diverso dal TP-Link ID. La registrazione diretta è disponibile; microSD, movimento e impostazioni dipendono dalle funzioni supportate dal modello.':'Seleziona una telecamera e inserisci il suo account locale. Puoi anche compilare i campi manualmente. La foto QR viene letta solo su questo PC.';field('username').required=tapo;field('password').required=tapo&&!editing;}
+ function providerHelp(){const tapo=field('provider').value==='tapo';qualityLabel.hidden=!tapo;quality.value=tapoQuality(field('paths').value);accountHelp.textContent=tapo?'Tapo: nell’app apri Impostazioni → Impostazioni avanzate → Account telecamera. Usa questo account locale, diverso dal TP-Link ID. La registrazione diretta è disponibile; microSD, movimento e impostazioni dipendono dalle funzioni supportate dal modello.':'Seleziona una telecamera e inserisci il suo account locale. Puoi anche compilare i campi manualmente. La foto QR viene letta solo su questo PC.';field('username').required=tapo;field('password').required=tapo&&!editing;}
  field('provider').onchange=()=>{const tapo=field('provider').value==='tapo';field('onvif_port').value=tapo?'2020':'80';if(tapo&&(!editing||field('paths').value==='/ch1/main'))field('paths').value='/stream1';providerHelp();};
  function fillDiscovered(row){
   const host=window.ngCameraEnrollment.localIPv4(row.host);if(!host){enrollmentMessage.textContent='Indirizzo non utilizzabile. Inserisci i dati manualmente.';return;}
@@ -368,6 +376,48 @@ window.lchCameras = (() => {
  document.getElementById('camera-config-close').onclick=()=>dialog.close();
  dialog.addEventListener('close',()=>{field('password').value='';});
  document.getElementById('ip-camera-new').onclick=()=>edit(null);
+ // Account Tapo comune: una sola utenza per più telecamere Tapo già configurate. Il server prova
+ // una telecamera alla volta e si ferma al primo rifiuto; la password resta solo in questo campo.
+ const shared=element('section',undefined,'camera-wizard');shared.hidden=true;shared.setAttribute('aria-label','Account Tapo comune');
+ const sharedIntro=element('p','Usa lo stesso Account telecamera creato nell’app Tapo (Impostazioni → Impostazioni avanzate → Account telecamera) su più telecamere, non il TP-Link ID. Il server prova una telecamera alla volta e si ferma al primo rifiuto, per non bloccare gli account. L’account viene salvato solo dove la telecamera lo accetta.');
+ const sharedFields=element('div',undefined,'camera-form-grid');
+ function sharedInput(text,type,max){const label=element('label',text),input=element('input');input.type=type;input.autocomplete=type==='password'?'new-password':'off';input.maxLength=max;label.append(input);sharedFields.append(label);return input;}
+ const sharedUser=sharedInput('Utente dell’Account telecamera','text',48),sharedPassword=sharedInput('Password dell’Account telecamera','password',256);
+ const sharedBox=element('fieldset',undefined,'shared-cameras'),sharedList=element('div',undefined,'live-camera-list'),sharedEnable=element('input'),sharedEnableLabel=element('label',undefined,'camera-form-check');
+ sharedEnable.type='checkbox';sharedEnable.checked=sharedEnable.defaultChecked=true;sharedEnableLabel.append(sharedEnable,element('span','Attiva la visualizzazione delle telecamere confermate'));
+ const sharedMessage=element('p'),sharedResults=element('div',undefined,'camera-wizard-summary');sharedMessage.setAttribute('role','status');sharedMessage.setAttribute('aria-live','polite');
+ sharedBox.append(element('legend','Telecamere a cui applicarlo'),sharedList);
+ let sharedChecks=new Map(),sharedRunning=false,sharedEmailWarned='';
+ function renderShared(){
+  const tapo=records.filter(record=>record.provider==='tapo'&&record.host);const previous=sharedChecks;sharedChecks=new Map();sharedList.replaceChildren();
+  if(!tapo.length){sharedList.append(element('p','Nessuna telecamera Tapo configurata: aggiungile prima con Cerca nella rete locale.'));return;}
+  for(const record of tapo){
+   const label=element('label'),box=element('input');box.type='checkbox';
+   box.checked=box.defaultChecked=previous.has(record.id)?previous.get(record.id).checked:!record.has_password;
+   label.append(box,element('span',record.label+(record.has_password?' · account salvato':'')));label.title=record.host;sharedChecks.set(record.id,box);sharedList.append(label);
+  }
+ }
+ const sharedApply=button('Applica e verifica',async()=>{
+  if(sharedRunning)return;const ids=[...sharedChecks].filter(([,box])=>box.checked).map(([id])=>id);
+  if(!sharedUser.value||!sharedPassword.value){sharedMessage.textContent='Inserisci utente e password dell’Account telecamera.';return;}
+  if(!ids.length){sharedMessage.textContent='Scegli almeno una telecamera Tapo.';return;}
+  // Un'email è quasi sempre il TP-Link ID: le telecamere lo rifiutano e ogni rifiuto avvicina il blocco.
+  if(sharedUser.value.includes('@')&&sharedEmailWarned!==sharedUser.value){sharedEmailWarned=sharedUser.value;sharedMessage.textContent='L’utente sembra un indirizzo email, cioè il TP-Link ID: le telecamere non lo accettano. Usa l’Account telecamera (app Tapo → Impostazioni → Impostazioni avanzate → Account telecamera). Se è davvero l’utente locale, premi di nuovo Applica e verifica.';return;}
+  sharedRunning=true;sharedApply.disabled=true;sharedResults.replaceChildren();sharedMessage.textContent='Verifica in corso su '+ids.length+' telecamere, una alla volta…';
+  try{
+   const result=await api('POST','/api/ip-cameras/shared-account',{username:sharedUser.value,password:sharedPassword.value,ids,enable:sharedEnable.checked},Math.max(45000,ids.length*12000));
+   sharedPassword.value='';sharedMessage.textContent=result.message;
+   for(const item of result.items||[])sharedResults.append(element('p',(['ok','ok_enabled'].includes(item.status)?'✓ ':item.status==='paths'?'• ':'✗ ')+item.label+' · '+item.host+': '+item.message));
+   await reload();document.dispatchEvent(new Event('lch-camera-view'));
+  }catch(e){sharedMessage.textContent=e.name==='TimeoutError'?'La verifica ha superato il tempo disponibile: ricarica l’elenco per vedere cosa è stato salvato.':e.message;}
+  finally{sharedRunning=false;sharedApply.disabled=false;}
+ });
+ const sharedClose=button('Chiudi',()=>{shared.hidden=true;sharedPassword.value='';sharedResults.replaceChildren();sharedMessage.textContent='';});
+ const sharedActions=element('div',undefined,'camera-form-actions');sharedActions.append(sharedApply,sharedClose);
+ shared.append(element('strong','Account Tapo comune'),sharedIntro,sharedFields,sharedBox,sharedEnableLabel,sharedActions,sharedMessage,sharedResults);enrollment.append(shared);
+ const sharedOpen=button('Account Tapo comune',()=>{renderShared();shared.hidden=false;sharedMessage.textContent='';sharedResults.replaceChildren();sharedUser.focus();});
+ document.getElementById('ip-camera-sidebar').prepend(sharedOpen);
+ dialog.addEventListener('close',()=>{sharedPassword.value='';shared.hidden=true;});
  async function busy(action){const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await action();}catch(e){message.textContent=e.name==='TimeoutError'?'La prova ha superato il tempo disponibile.':e.message;}finally{buttons.forEach(b=>b.disabled=false);}}
  document.getElementById('ip-camera-test').onclick=()=>{if(!form.reportValidity())return;busy(async()=>{message.textContent='Prova di collegamento in corso…';const result=await api('POST','/api/ip-cameras/test',payload());message.textContent=result.message;});};
  form.onsubmit=e=>{e.preventDefault();busy(async()=>{const result=await api('POST','/api/ip-cameras',payload());field('password').value='';await reload();edit(records.find(r=>r.id===result.id));message.textContent='Salvata sul server. Il collegamento si aggiorna entro pochi secondi.';document.dispatchEvent(new Event('lch-camera-view'));});};

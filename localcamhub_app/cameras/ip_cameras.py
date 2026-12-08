@@ -163,12 +163,15 @@ async def describe(row, path):
                 lines = header.decode('latin1').split('\r\n')
                 status = int(lines[0].split()[1])
                 headers = dict((k.lower(), v.strip()) for k, v in (s.split(':', 1) for s in lines[1:] if ':' in s))
+                # Several WWW-Authenticate lines (Tapo sends Basic, then Digest): always prefer Digest.
+                headers['_challenges'] = [s.split(':', 1)[1].strip() for s in lines[1:] if s.lower().startswith('www-authenticate:')]
                 length = int(headers.get('content-length', '0'))
                 if not 0 <= length <= 128000: raise ValueError()
                 return status, headers, await reader.readexactly(length)
             status, headers, body = await request()
             if status == 401:
-                challenge = headers.get('www-authenticate', '')
+                challenges = headers.get('_challenges', [])
+                challenge = next((c for c in challenges if c.lower().startswith('digest ')), challenges[0] if challenges else '')
                 if challenge.lower().startswith('digest '):
                     params = parse_keqv_list(parse_http_list(challenge[7:]))
                     algorithm = params.get('algorithm', 'MD5').upper()
@@ -184,7 +187,8 @@ async def describe(row, path):
                     response = h(ha1 + ':' + nonce + (':00000001:' + cnonce + ':auth' if qop else '') + ':' + ha2)
                     auth = 'Digest ' + ', '.join(k + '="' + v.replace('"', '\\"') + '"' for k, v in {
                         'username': row['username'], 'realm': realm, 'nonce': nonce, 'uri': uri, 'response': response}.items())
-                    auth += ', algorithm=' + algorithm
+                    # Echo the algorithm only when the camera named it, as FFmpeg does: strict RTSP servers may reject an unrequested one.
+                    if 'algorithm' in params: auth += ', algorithm=' + params['algorithm']
                     if qop: auth += ', qop=auth, nc=00000001, cnonce="' + cnonce + '"'
                     if 'opaque' in params: auth += ', opaque="' + params['opaque'].replace('"', '\\"') + '"'
                 elif challenge.lower().startswith('basic '):

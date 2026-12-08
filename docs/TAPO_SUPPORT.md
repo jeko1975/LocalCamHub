@@ -30,8 +30,63 @@ the existing video/archive path and quota. Tapo SDK-specific internal settings
 and microSD events are not implemented in this batch: the UI hides these
 features and backend settings reject a non-Hikvision provider before SDK startup.
 ONVIF PTZ is offered only after the device actually reports the relevant
-capabilities. No Tapo camera is currently available for a physical compatibility
-check; synthetic tests do not constitute a verified model-support list.
+capabilities. Physical results are limited to the LAN discovery check below;
+live video, recording and PTZ on real Tapo units are still unverified, and
+synthetic tests do not constitute a verified model-support list.
+
+## Field check: LAN discovery (December 2026)
+
+Read-only discovery on one owner LAN with nine Tapo units. No credentials were
+sent and no configuration, stream or motor state was changed.
+
+| Model | Units | Result |
+| --- | --- | --- |
+| C310 | 3 | Multicast WS-Discovery reply, TCP 554 and 2020 open. Identified as Tapo from the ONVIF `name` scope. |
+| C200 | 2 | As C310. |
+| C100 | 1 | No reply to multicast WS-Discovery in repeated runs; replies to the same probe sent by unicast. TCP 554 and 2020 open. |
+| C246D | 1 | TCP 554 and 2020 not answering, only 443 and 8800: RTSP/ONVIF off until a Camera Account exists. |
+| C110 | 1 | As C246D. |
+| D235 (doorbell) | 1 | As C246D; RTSP support of this model not confirmed. |
+
+The units report the bare model as `hardware` (for example `C310`), no
+`manufacturer`, and the brand only in the `name` scope (`Tapo C310`).
+Discovery therefore uses the name as a fallback vendor hint when hardware
+and manufacturer do not identify the vendor; it never overrides them. After
+the TCP check finds port 2020 open, discovery sends one unicast WS-Discovery
+probe to that LAN host on UDP 3702, within the same 9-second budget, so a
+camera such as the C100 is identified as well. Both behaviors are covered by
+offline tests reproducing these replies.
+
+## Field check: live video (December 2026)
+
+All nine units accepted one shared Camera Account and streamed RTSP over TCP:
+- eight send H.264 with G.711 audio;
+- the D235 doorbell sends H.265, converted to H.264 in compatible mode;
+- the C246D second lens answers on `/stream6` and `/stream7`.
+
+Two findings changed the code:
+- **RTSP Digest.** The units send a Basic challenge first and then a Digest one,
+  and reject an `algorithm` parameter they did not ask for. The probe now
+  prefers Digest whatever the order, and echoes `algorithm` only when the
+  challenge names it, as FFmpeg does.
+- **Bandwidth.** Nine `/stream1` main streams at the same time saturated the
+  owner's Wi-Fi: pings of several seconds and up to 70% loss on the farthest
+  units. With `/stream2` the total fell to about 2 Mbit/s and every source
+  connected. The units with weak signal still drop and reconnect by
+  themselves, which is a coverage issue, not a software one. Use `/stream2` for
+  camera walls and keep `/stream1` for the few units near the access point.
+
+## Shared Camera Account
+
+**Configura telecamere → Account Tapo comune** applies one Camera Account to
+several configured Tapo cameras. The server first checks the RTSP port of each
+selected camera without credentials, then sends one authenticated RTSP
+DESCRIBE per camera, one camera at a time, and stops at the first credential
+rejection so the same wrong password cannot approach the lockout of other
+accounts. Rejections share the in-memory register of guided enrollment (three
+in 30 minutes per address). Credentials are saved only where the camera
+accepted them; the password is never returned to the browser. Cameras whose
+second lens path does not answer keep their credentials but stay as they were.
 
 ## Manual discovery
 
