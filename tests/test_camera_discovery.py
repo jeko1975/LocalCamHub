@@ -57,6 +57,14 @@ class Parsing(unittest.TestCase):
             raw=reply(model='IPC',manufacturer='Unknown').replace(b'<d:Scopes>',b'<d:Scopes>onvif://www.onvif.org/name/'+name.encode()+b' ')
             value=discovery.parse_reply(raw,'192.0.2.2',CONFIG,{MESSAGE})[0]
             self.assertEqual(value['model'],name);self.assertEqual(value['label'],name);self.assertEqual(value['provider'],provider)
+    def test_tapo_brand_only_in_name_scope_is_recognized_but_never_overrides_hardware(self):
+        # Field reply of a Tapo C310/C200: bare hardware, no manufacturer, brand in the name scope.
+        raw=reply(model='C310',manufacturer='').replace(b'<d:Scopes>',b'<d:Scopes>onvif://www.onvif.org/name/Tapo%20C310 ')
+        value=discovery.parse_reply(raw,'192.0.2.2',CONFIG,{MESSAGE})[0]
+        self.assertEqual((value['provider'],value['model'],value['label']),('tapo','C310','Tapo C310'))
+        self.assertEqual((value['onvif_port'],value['paths'],value['low_quality_path']),('2020','/stream1','/stream2'))
+        raw=reply(model='EZVIZ_C6N',manufacturer='Hikvision').replace(b'<d:Scopes>',b'<d:Scopes>onvif://www.onvif.org/name/Tapo%20vecchia ')
+        self.assertEqual(discovery.parse_reply(raw,'192.0.2.2',CONFIG,{MESSAGE})[0]['provider'],'hikvision')
 
     def test_qr_hints_ignore_password_urls_and_foreign_hosts(self):
         data={'model':'Tapo C200','host':'192.0.2.2','mac':'02-00-00-00-00-01','device_id':'FAKE-ID',
@@ -163,9 +171,12 @@ class Scanning(unittest.IsolatedAsyncioTestCase):
         with patch.object(discovery.socket,'socket',FakeSocket),patch.object(discovery.asyncio,'get_running_loop',return_value=fake),patch.object(discovery,'time',SimpleNamespace(monotonic=now)):
             value=await discovery.discover(CONFIG,{'test':{'host':'192.0.2.2'}},tcp_scan=True)
         self.assertEqual(value['state'],'ready');self.assertTrue(value['items'][0]['configured'])
-        targets=[target for _,target,_ in fake.sent]
+        targets=[target for _,target,_ in fake.sent if target[0]=='239.255.255.250']
         self.assertEqual(set(targets),{('239.255.255.250',3702),('239.255.255.250',37020)})
         self.assertEqual(targets[:3],[('239.255.255.250',3702)]*2+[('239.255.255.250',37020)]);self.assertIn(len(targets),(3,6,9))  # Identical repeats only, timing permitting.
+        # Unicast WS-Discovery only to LAN hosts that just accepted TCP 2020, on UDP 3702.
+        unicast=[target for _,target,_ in fake.sent if target[0]!='239.255.255.250']
+        self.assertTrue(unicast and all(port==3702 and (host,2020) in fake.connected and host!='192.0.2.1' for host,port in unicast))
         self.assertTrue(all(host.startswith('192.0.2.') and host!='192.0.2.1' and port in (554,2020) for host,port in fake.connected))
         self.assertTrue(all(sock.closed for sock in FakeSocket.created))
         # Senders and TCP checks use the server address; only the SADP group listener
@@ -179,6 +190,27 @@ class Scanning(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(rows['192.0.2.2']['onvif_port'],'2020')
         sadp=rows['192.0.2.3'];self.assertIn('sadp',sadp['protocols']);self.assertEqual((sadp['serial'],sadp['lenses'],sadp['provider']),(FAKE_SERIAL,2,'hikvision'))
         self.assertTrue(all(not key.startswith('_') for row in value['items'] for key in row))
+    async def test_camera_silent_on_multicast_is_identified_by_unicast_probe(self):
+        # Field case Tapo C100: no reply to the multicast probe, normal reply to the
+        # same probe sent by unicast after TCP 2020 accepted the connection.
+        class Silent(FakeLoop):
+            async def sock_recvfrom(self,sock,length):
+                await asyncio.sleep(0)
+                sent=[(data.decode(),target) for data,target,owner in self.sent if owner is sock and target[0]=='192.0.2.4']
+                if sock in self.replied or not sent:raise TimeoutError()
+                self.replied.add(sock)
+                message=sent[0][0].split('<a:MessageID>',1)[1].split('</a:MessageID>',1)[0]
+                raw=reply(host='192.0.2.4',related=message,model='C100',manufacturer='').replace(b'<d:Scopes>',b'<d:Scopes>onvif://www.onvif.org/name/Tapo%20C100 ')
+                return raw,('192.0.2.4',3702)
+        fake=Silent();clock=[0]
+        def now():clock[0]+=.025;return clock[0]
+        FakeSocket.created=[]
+        with patch.object(discovery.socket,'socket',FakeSocket),patch.object(discovery.asyncio,'get_running_loop',return_value=fake),patch.object(discovery,'time',SimpleNamespace(monotonic=now)):
+            value=await discovery.discover(CONFIG,{},tcp_scan=True)
+        row={row['host']:row for row in value['items']}['192.0.2.4']
+        self.assertEqual((row['provider'],row['label'],row['paths']),('tapo','Tapo C100','/stream1'))
+        self.assertEqual(row['protocols'],['onvif','onvif_candidate','rtsp_candidate'])
+        self.assertTrue(all(sock.closed for sock in FakeSocket.created))
     async def test_sadp_port_in_use_still_reads_sender_replies(self):
         class Busy(FakeSocket):
             def bind(self,value):

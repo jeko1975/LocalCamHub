@@ -94,9 +94,15 @@ def endpoint_port(value,host):
         return port if 1<=port<=65535 else None
     except ValueError:return None
 
-def suggestion(host,*,model='',manufacturer='',onvif_port='',protocols=(),configured=False):
-    text=(model+' '+manufacturer).lower()
-    provider='tapo' if 'tapo' in text or 'tp-link' in text or 'tplink' in text else 'hikvision' if 'hikvision' in text or 'ezviz' in text else 'generic'
+def vendor(text):
+    text=text.lower()
+    return 'tapo' if 'tapo' in text or 'tp-link' in text or 'tplink' in text else 'hikvision' if 'hikvision' in text or 'ezviz' in text else 'generic'
+
+def suggestion(host,*,model='',manufacturer='',name='',onvif_port='',protocols=(),configured=False):
+    # Tapo firmware reports hardware "C310" with no manufacturer and the brand only
+    # in the ONVIF name scope ("Tapo C310"): the name is a fallback hint, never an override.
+    provider=vendor(model+' '+manufacturer)
+    if provider=='generic' and name:provider=vendor(name)
     return {'host':host,'port':'554','onvif_port':str(onvif_port or (2020 if provider=='tapo' else 80)),
             'model':clean(model),'label':clean(model) or 'Telecamera '+host,
             'manufacturer':clean(manufacturer),'provider':provider,'protocols':list(protocols),
@@ -129,7 +135,7 @@ def parse_reply(data,peer,config,messages):
             if value.startswith('onvif://www.onvif.org/name/'):name=clean(unquote(value.split('/name/',1)[1]))
             if value.startswith('onvif://www.onvif.org/manufacturer/'):manufacturer=clean(unquote(value.split('/manufacturer/',1)[1]))
         if model.casefold() in ('','ipc','ip camera','ip_camera','network camera','camera') and name:model=name
-        item=suggestion(host,model=model,manufacturer=manufacturer,onvif_port=ports[0],protocols=['onvif'])
+        item=suggestion(host,model=model,manufacturer=manufacturer,name=name,onvif_port=ports[0],protocols=['onvif'])
         if name:item['label']=name
         item['_onvif_rank']=3;item['_identity_rank']=2
         result.append(item)
@@ -326,10 +332,38 @@ async def discover(config,rows,*,tcp_scan=False,stop=None):
                     connection.bind((str(server),0))
                     await asyncio.wait_for(loop.sock_connect(connection,(host,port)),min(.2,max(.001,deadline-time.monotonic())))
                     add(suggestion(host,onvif_port=2020 if port==2020 else '',protocols=['rtsp_candidate' if port==554 else 'onvif_candidate']))
+                    if port==2020:await ask(host)
                 except (OSError,TimeoutError):pass
                 finally:connection.close();queue.task_done()
             if not queue.empty():truncated=True
-        await asyncio.gather(*(worker() for _ in range(16)))
+        # Some Tapo firmware (field: C100) never answers multicast WS-Discovery but does
+        # answer the same probe sent by unicast. Ask only LAN hosts that just accepted
+        # TCP 2020, on UDP 3702, within the same overall deadline.
+        unicast=None;probed=set();last=[0.0]
+        try:
+            unicast=socket.socket(socket.AF_INET,socket.SOCK_DGRAM,socket.IPPROTO_UDP)
+            unicast.bind((str(server),0));unicast.setblocking(False)
+        except OSError:
+            if unicast:unicast.close()
+            unicast=None
+        async def ask(host):
+            if unicast is None or host in probed or len(probed)>=MAX_RESULTS:return
+            probed.add(host);last[0]=time.monotonic()
+            for index,message in enumerate(sorted(messages)):
+                try:await loop.sock_sendto(unicast,probe(message,index==1),(host,3702))
+                except OSError:pass
+        listener=asyncio.ensure_future(receive(unicast,lambda data,peer:parse_reply(data,peer,config,messages),deadline)) if unicast else None
+        try:
+            await asyncio.gather(*(worker() for _ in range(16)))
+            if listener:
+                grace=min(deadline,last[0]+1.2)
+                while not stop.is_set() and not listener.done() and time.monotonic()<grace:await asyncio.sleep(.05)
+        finally:
+            if listener:
+                listener.cancel()
+                try:await listener
+                except asyncio.CancelledError:pass
+            if unicast:unicast.close()
     return {'state':'cancelled' if stop.is_set() else 'ready','items':[public_item(result[host]) for host in sorted(result,key=ipaddress.IPv4Address)],
             'truncated':truncated,'message':'Ricerca interrotta.' if stop.is_set() else 'Risultati da verificare. Scegli la telecamera e inserisci il suo account locale, oppure leggi la foto del suo QR.'}
 
