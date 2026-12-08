@@ -17,6 +17,10 @@ from localcamhub_app.cameras.hikvision.camera_native_sd_streams import read_sche
 from localcamhub_app.cameras.hikvision import camera_native_sd_validation as validation
 from localcamhub_app.cameras.hikvision import camera_native_sd_streams as streams
 ROOT=Path(__file__).resolve().parents[1]
+# The validator Job allows exactly one process (ActiveProcessLimit=1), as for ffmpeg.exe.
+# In a Windows venv sys.executable is a launcher that starts the real interpreter as a
+# second process, which the Job refuses: run the base interpreter directly instead.
+PYTHON=getattr(sys,'_base_executable',None) or sys.executable
 RESULTS=[]
 from localcamhub_app.cameras.hikvision.camera_native_sd_by_name import download_verified
 
@@ -27,7 +31,7 @@ class ProcessControl(unittest.TestCase):
         def factory(*args,**kwargs):
             child=subprocess.Popen(*args,**kwargs);self.children.append(child);return child
         began=time.monotonic()
-        try:return _run_bounded([sys.executable,'-c',source],deadline=began+seconds,stop=stop,check=check,
+        try:return _run_bounded([PYTHON,'-c',source],deadline=began+seconds,stop=stop,check=check,
             stderr_limit=stderr_limit,_popen=factory)
         finally:
             RESULTS.append({'test':self.id().split('.')[-1],'elapsed_s':time.monotonic()-began,
@@ -58,7 +62,7 @@ class ProcessControl(unittest.TestCase):
         def factory(*args,**kwargs):
             child=subprocess.Popen(*args,**kwargs);children.append(child);return child
         with self.assertRaises(MediaValidationError):
-            _run_bounded([sys.executable,'-c','import sys,time; sys.stdout.write("x"*1000000); sys.stdout.flush(); time.sleep(30)'],
+            _run_bounded([PYTHON,'-c','import sys,time; sys.stdout.write("x"*1000000); sys.stdout.flush(); time.sleep(30)'],
                 deadline=time.monotonic()+3,stop=None,check=lambda:None,_popen=factory,_capture_stdout=True)
         self.assertTrue(children);self.assertTrue(all(p.poll() is not None for p in children))
     def real_ffmpeg(self,*,stop=None,seconds=3):
