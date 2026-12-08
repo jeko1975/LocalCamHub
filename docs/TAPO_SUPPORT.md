@@ -76,6 +76,32 @@ Two findings changed the code:
   themselves, which is a coverage issue, not a software one. Use `/stream2` for
   camera walls and keep `/stream1` for the few units near the access point.
 
+## Field check: ONVIF functions (December 2026)
+
+`tools/onvif_field_check.py` in IrisOpenVideoLib, run on the nine owner units.
+It is read-only, except PTZ, which is reversible: temporary preset, short
+pulses, return, removal.
+
+| Model (firmware) | Units | Auth, information, profiles, stream URIs | JPEG snapshot | PTZ |
+| --- | --- | --- | --- | --- |
+| C310 (1.3.16) | 3 | OK | Refused | None (fixed) |
+| C200 (1.3.17) | 2 | OK | Refused | Pan/tilt, no zoom, no home. 8 presets at most, all 8 in use. |
+| C100 (1.3.17) | 1 | OK | Refused | None |
+| C110 (1.5.2) | 1 | OK | Refused | None |
+| C246D (1.1.6) | 1 | OK. ONVIF exposes one lens plus `/stream8`; the telephoto lens only via RTSP `/stream6`/`/stream7`. | Refused | Pan/tilt, presets. Full round trip verified: preset, four pulses, return, removal. |
+| D235 (1.2.2) | 1 | OK | Refused | None |
+
+Findings:
+- **Snapshots.** All units refuse `GetSnapshotUri`. A JPEG has to come from
+  the RTSP stream, as guided enrollment already does with FFmpeg.
+- **Clocks.** Every unit was about 70 s behind the PC. The WS-Security
+  timestamp already follows the camera clock.
+- **Preset list.** With a full list, the C200 answers `SetPreset` with success
+  and saves nothing. The driver now reads `MaximumNumberOfPresets` and refuses
+  the save before sending it. The owner's 8 presets stayed untouched.
+- **Weak Wi-Fi.** One C200 sometimes did not answer ONVIF during the motion
+  run. Its PTZ motion is the same model as the unit already checked.
+
 ## Shared Camera Account
 
 **Configura telecamere → Account Tapo comune** applies one Camera Account to

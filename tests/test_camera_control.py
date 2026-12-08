@@ -228,6 +228,22 @@ class Motion(unittest.TestCase):
                     with self.assertRaises(sd.RecordingError):device.move(1,'left',.2,.1)
                 else:device.move(1,'left',.2,.1)
             self.assertEqual([c[0] for c in calls],['ContinuousMove','Stop']);self.assertIn('<t:Timeout>PT1S</t:Timeout>',calls[0][1])
+    def test_full_preset_list_refuses_set_without_sending_it(self):
+        # Tapo C200 (field, December 2026): SetPreset "succeeds" and saves nothing when 8 of 8 are used.
+        device=self.device()
+        replies={'GetConfigurationOptions':'<E><ContinuousPanTiltVelocitySpace><URI>urn:pan</URI></ContinuousPanTiltVelocitySpace></E>',
+                 'GetNodes':'<E><PTZNode HomeSupported="false"><MaximumNumberOfPresets>2</MaximumNumberOfPresets></PTZNode></E>',
+                 'GetPresets':'<E><Preset token="1"><Name>A</Name></Preset><Preset token="2"><Name>B</Name></Preset></E>'}
+        calls=[]
+        def call(service,method,content=''):
+            calls.append(method);return ET.fromstring(replies.get(method,'<E/>'))
+        with patch.object(device,'call',side_effect=call):
+            cap=device.capabilities(1);self.assertEqual((cap['max_presets'],len(cap['presets']),cap['preset_supported']),(2,2,True))
+            with self.assertRaises(sd.RecordingError):device.preset(1,'set',name='nuova')
+            self.assertNotIn('SetPreset',calls)
+            replies['GetPresets']='<E><Preset token="1"><Name>A</Name></Preset></E>';device.cached.clear()
+            device.preset(1,'set',name='nuova');self.assertIn('SetPreset',calls)
+            self.assertNotIn('1',device.cached)  # The list is read again after a change.
     def test_unsupported_zoom_never_sends_motion(self):
         device=self.device()
         with patch.object(device,'capabilities',return_value={'pan_tilt':True,'zoom':False}),patch.object(device,'call') as call:

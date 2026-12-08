@@ -81,7 +81,7 @@ class Onvif:
         if str(lens) in self.cached:return self.cached[str(lens)]
         profile=self.profile(lens);token=self.token(profile)
         tree=self.call('ptz','GetConfigurationOptions','<t:ConfigurationToken>'+escape(profile['configuration'])+'</t:ConfigurationToken>')
-        result={'pan_tilt':tree.find('.//{*}ContinuousPanTiltVelocitySpace') is not None,'zoom':tree.find('.//{*}ContinuousZoomVelocitySpace') is not None,'presets':[],'home':False,'preset_supported':False}
+        result={'pan_tilt':tree.find('.//{*}ContinuousPanTiltVelocitySpace') is not None,'zoom':tree.find('.//{*}ContinuousZoomVelocitySpace') is not None,'presets':[],'home':False,'preset_supported':False,'max_presets':0}
         for name,tag in (('pan_space','ContinuousPanTiltVelocitySpace'),('zoom_space','ContinuousZoomVelocitySpace')):
             result[name]=tree.findtext('.//{*}'+tag+'/{*}URI') or ''
         if not full:return result
@@ -89,7 +89,8 @@ class Onvif:
         try:
             nodes=self.call('ptz','GetNodes')
             result['home']=any(n.get('HomeSupported','false').lower()=='true' for n in nodes.findall('.//{*}PTZNode'))
-            result['preset_supported']=any(int(n.text or '0')>0 for n in nodes.findall('.//{*}MaximumNumberOfPresets'))
+            limits=[int(n.text or '0') for n in nodes.findall('.//{*}MaximumNumberOfPresets')]
+            result['max_presets']=max(limits,default=0);result['preset_supported']=result['max_presets']>0
         except (RecordingError,ValueError):pass
         try:
             presets=self.call('ptz','GetPresets',token)
@@ -125,5 +126,10 @@ class Onvif:
         if action in ('goto','remove'):
             if ident not in {p['id'] for p in cap['presets']}:raise RecordingError('Posizione non disponibile: aggiornare il pannello.')
             self.call('ptz','GotoPreset' if action=='goto' else 'RemovePreset',content+'<t:PresetToken>'+escape(ident)+'</t:PresetToken>')
-        elif action=='set':self.call('ptz','SetPreset',content+'<t:PresetName>'+escape(name)+'</t:PresetName>')
+        elif action=='set':
+            # Tapo C200 answers SetPreset with success and saves nothing when its list is full.
+            if cap.get('max_presets') and len(cap['presets'])>=cap['max_presets']:
+                raise RecordingError('Elenco posizioni pieno: eliminare una posizione prima di salvarne un’altra.')
+            self.call('ptz','SetPreset',content+'<t:PresetName>'+escape(name)+'</t:PresetName>')
         else:raise RecordingError('Comando posizione non valido.')
+        if action in ('set','remove'):self.cached.pop(str(lens),None)
